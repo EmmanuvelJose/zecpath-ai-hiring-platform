@@ -1,0 +1,173 @@
+{
+  "threshold_used": 0.5,
+  "n_pairs_evaluated": 12,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "confusion_matrix": {
+    "true_negative": 9,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_positive": 3
+  },
+  "pairs": [
+    {
+      "candidate": "Asha Nair",
+      "job": "Machine Learning Engineer",
+      "overall_score": 60.0,
+      "verdict": "Moderate Match",
+      "section_scores": {
+        "skills": 1.0,
+        "experience": 0.3334125758883461,
+        "projects": 1.9003048453532908e-17
+      },
+      "ground_truth_match": true,
+      "predicted_match": true
+    },
+    {
+      "candidate": "Asha Nair",
+      "job": "Frontend Software Engineer",
+      "overall_score": 0.0,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.0,
+        "experience": 0.0,
+        "projects": 0.0
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Asha Nair",
+      "job": "Backend / Distributed Systems Engineer",
+      "overall_score": 0.17,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.0,
+        "experience": 0.005584141996682734,
+        "projects": 0.0
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Marcus Webb",
+      "job": "Machine Learning Engineer",
+      "overall_score": 0.0,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 3.427107574751585e-16,
+        "experience": 0.0,
+        "projects": 0.0
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Marcus Webb",
+      "job": "Frontend Software Engineer",
+      "overall_score": 34.47,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.25735548227720956,
+        "experience": 0.6628741062316416,
+        "projects": 0.085704093925853
+      },
+      "ground_truth_match": true,
+      "predicted_match": true
+    },
+    {
+      "candidate": "Marcus Webb",
+      "job": "Backend / Distributed Systems Engineer",
+      "overall_score": 0.0,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 7.40093345126601e-17,
+        "experience": 0.0,
+        "projects": 9.60622745159702e-16
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Priya Menon",
+      "job": "Machine Learning Engineer",
+      "overall_score": 0.26,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.0,
+        "experience": 0.008511624488495078,
+        "projects": 0.0
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Priya Menon",
+      "job": "Frontend Software Engineer",
+      "overall_score": 0.0,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 3.311259326017591e-16,
+        "experience": 0.0,
+        "projects": 0.0
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Priya Menon",
+      "job": "Backend / Distributed Systems Engineer",
+      "overall_score": 41.37,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.3313585991913868,
+        "experience": 0.16828219361789246,
+        "projects": 0.9877403391460645
+      },
+      "ground_truth_match": true,
+      "predicted_match": true
+    },
+    {
+      "candidate": "Daniel Ortiz",
+      "job": "Machine Learning Engineer",
+      "overall_score": 0.17,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.0,
+        "experience": 0.005756135900048925,
+        "projects": 6.493079508603453e-17
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Daniel Ortiz",
+      "job": "Frontend Software Engineer",
+      "overall_score": 0.0,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 3.428416280070352e-16,
+        "experience": 0.0,
+        "projects": 3.666337446097993e-16
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    },
+    {
+      "candidate": "Daniel Ortiz",
+      "job": "Backend / Distributed Systems Engineer",
+      "overall_score": 0.01,
+      "verdict": "Weak Match",
+      "section_scores": {
+        "skills": 0.0,
+        "experience": 0.0002797964548894112,
+        "projects": 0.0
+      },
+      "ground_truth_match": false,
+      "predicted_match": false
+    }
+  ],
+  "tuned_threshold_f1": 1.0
+}

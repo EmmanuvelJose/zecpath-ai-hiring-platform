@@ -1,0 +1,1922 @@
+[
+  {
+    "doc_id": "FR-029",
+    "name": "Aarav Gupta",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Aarav Gupta\nChennai, India | aarav@example.com | +91-9859596709\n\nSUMMARY\nData Analyst with 0.8 years of experience delivering data analyst outcomes.\n\nSKILLS\nkafka, javascript, linux, git, sql, excel, python, rest apis\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Mar 2025 - Present\nDelivered projects using excel, python, sql.\n\nEDUCATION\nB.Tech from VIT University, 2025\n"
+  },
+  {
+    "doc_id": "TE-019",
+    "name": "Fatima Khan",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Fatima Khan\nDelhi, India  | fatima@example.com | +91-9856458273\n\nSUMMARY\nBackend Engineer with 3.6 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkubernetes, sql, docker, linux, javascript, git\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jun'22 till date\nDelivered programmes using sql, docker, kubernetes.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2019\n"
+  },
+  {
+    "doc_id": "NO-044",
+    "name": "Nisha Pillai",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Nisha Pillai\nKochi, India | nisha@example.com | +91-9819597736\n\nSUMMARY\nSales Executive with 4.9 years of experience delivering sales executive outcomes.\n\nSKILLS\nlea d generation , pipeline management, reporting, negotiation, market research, b2b sales, salesforce\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jun 2021 - Present\nDelivered projects using lead generation, b2b sales, pipeline management.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2019\n"
+  },
+  {
+    "doc_id": "TE-052",
+    "name": "Fatima Fernandes",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Fatima Fernandes\nDelhi, India | fatima@example.com | +91-9883560499\n\nSUMMARY\nData Analyst with 3.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nexcel, sql, rest apis, kafka, graphql, jenkins, r, mongodb, statistics\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2022 - Present\nDelivered initiatives using sql, statistics, excel.\n\nEDUCATION\nDiploma from Christ University, 2020\n"
+  },
+  {
+    "doc_id": "NO-042",
+    "name": "Meera Gupta",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Meera Gupta\nBangalore, India | meera@example.com | +91-9816907626\n\nSUMMARY\nSales Executive with 1.3 years of experience delivering sales executive outcomes.\n\nSKILLS\ncold calling, lead generation, forecasting, pipeline management, b2b sales, reporting, presentation, payroll\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Mar 2024 - Present\nDelivered projects using pipeline management, lead generation, b2b sales.\n\nEDUCATION\nB.Tech from Christ University, 2021\n"
+  },
+  {
+    "doc_id": "SE-049",
+    "name": "Vikram Pillai",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Vikram Pillai\nDelhi, India | vikram@example.com | +91-9819701998\n\nSUMMARY\nData Analyst with 14.7 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, r, graphql, sql, excel, tableau, redis, git, linux\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2011 - Present\nDelivered initiatives using excel, sql, tableau.\n\nEDUCATION\nB.Tech from VIT University, 2008\n"
+  },
+  {
+    "doc_id": "TE-022",
+    "name": "Priya Das",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Priya Das\nMumbai, India | priya@example.com | +91-9890857444\n\nSUMMARY\nBackend Engineer with 4.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\njenkins, kubernetes, numpy, redis, linux, docker, mongodb\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jan 2021 - Present\nDelivered initiatives using docker, kubernetes, mongodb.\n\nEDUCATION\nB.Tech from Christ University, 2021\n"
+  },
+  {
+    "doc_id": "SE-033",
+    "name": "Aarav Nair",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Aarav Nair\nHyderabad, India | aarav@example.com | +91-9861975367\n\nSUMMARY\nHR Business Partner with 10.6 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, hris, presentation, employee relations, communication\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jan 2015 - Present\nDelivered programmes using onboarding, employee relations, hris.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2013\n"
+  },
+  {
+    "doc_id": "SE-008",
+    "name": "Joseph Fernandes",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Joseph Fernandes\nBangalore, India | joseph@example.com | +91-9828368869\n\nSUMMARY\nData Analyst with 13.1 years of experience delivering data analyst outcomes.\n\nSKILLS\npandas, mongodb, redis, sql\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Sep 2012 - Present\nDelivered initiatives using sql, pandas, redis.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2009\n"
+  },
+  {
+    "doc_id": "NO-058",
+    "name": "Fatima Khan",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Fatima Khan\nChennai, India | fatima@example.com | +91-9857771016\n\nSUMMARY\nHR Business Partner with 3.2 years of experience delivering hr business partner outcomes.\n\nSKILLS\naccount management, ms office, payroll, employee relations, vendor management, communication\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - J an 2022 - Present\nDelivered projects using employee relations, payroll, account management.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "TE-021",
+    "name": "Ananya Reddy",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Ananya Reddy\nKochi, India | ananya@example.com | +91-9811810058\n\nSUMMARY\nData Analyst with 1.8 years of experience delivering data analyst outcomes.\n\nSKILLS\nexcel, kafka, pandas, numpy, spark, python\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jan 2024 - Present\nDelivered programmes using python, excel, numpy.\n\nEDUCATION\nDiploma from Anna University, 2021\n"
+  },
+  {
+    "doc_id": "SE-022",
+    "name": "Arjun Gupta",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Arjun Gupta\nKochi, India | arjun@example.com | +91-9861984699\n\nSUMMARY\nHR Business Partner with 10.8 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, ms office, presentation, market research\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Mar 2015 - Present\nDelivered initiatives using onboarding, presentation, ms office.\n\nEDUCATION\nDiploma from Anna University, 2014\n"
+  },
+  {
+    "doc_id": "FR-003",
+    "name": "Ananya Reddy",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Ananya Reddy\nPune, India | ananya@example.com | +91-9826775485\n\nSUMMARY\nBackend Engineer with 0.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\npython, docker, numpy, jenkins, rest apis, mongodb, kafka, kubernetes , fastapi, terraform\n\nEXPERIENCE\nBac kend Engineer, Orbit Solutions - Sep'25 till date\nDelivered initiatives  using fastapi, kubernetes, docker.\n\nEDUCATION\nB.Tech from Pune Institute of T echnology, 2023\n"
+  },
+  {
+    "doc_id": "NO-038",
+    "name": "Diya Iyer",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Diya Iyer\nMumbai, India | diya@example.com | +91-9818333900\n\nSUMMARY\nSales Executive with 0.6 years of experience delivering sales executive outcomes.\n\nSKILLS\ncrm, communication, lead generation, market research, cold calling, ms office\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jan 2025 - Present\nDelivered programmes using crm, lead generation, ms office.\n\nEDUCATION\nB.Tech from Christ University, 2023\n"
+  },
+  {
+    "doc_id": "FR-023",
+    "name": "Aarav Verma",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Aarav Verma\nChennai, India | aarav@example.com | +91-9878461180\n\nSUMMARY\nSales Executive with 0.7 years of experience delivering sales executive outcomes.\n\nSKILLS\npipeline management, reporting, market research, negotiation, b2b sales, lead generation, crm, payroll, presentation\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Mar 2025 - Present\nDelivered projects using b2b sales, lead generation, crm.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "NO-045",
+    "name": "Lakshmi Iyer",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Lakshmi Iyer\nKochi, India | lakshmi@example.com | +91-9856432093\n\nSUMMARY\nSales Executive with 1.2 years of experience delivering sales executive outcomes.\n\nSKILLS\npipeline management, b2b sales, presentation, crm, negotiation, communication\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jun 2024 - Present\nDelivered initiatives using crm, negotiation, pipeline management.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "NO-026",
+    "name": "Sanjay Fernandes",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Sanjay Fernandes\nChennai, India | sanjay@example.com | +91-9867026399\n\nSUMMARY\nHR Business Partner with 5.9 years of experience delivering hr business partner outcomes.\n\nSKILLS\nrecruitment, training, reporting, ms office, stakeholder management, hr policy, account management\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep 2020 - Present\nDelivered programmes using recruitment, hr policy, stakeholder management.\n\nEDUCATION\nDiploma from Delhi Technological University, 2017\n"
+  },
+  {
+    "doc_id": "SE-046",
+    "name": "Ananya Khan",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Ananya Khan\nBangalore, India | ananya@example.com | +91-9850186747\n\nSUMMARY\nSales Executive with 14.5 years of experience delivering sales executive outcomes.\n\nSKILLS\nlead generation, training, ms office, market research, pipeline management, payroll, crm\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jun 2011 - Present\nDelivered initiatives using lead generation, crm, pipeline management.\n\nEDUCATION\nB.Tech from VIT University, 2011\n"
+  },
+  {
+    "doc_id": "NO-051",
+    "name": "Priya Verma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Priya Verma\nBangalore, India | priya@example.com | +91-9899087665\n\nSUMMARY\nHR Business Partner with 6.5 years of experience delivering hr business partner outcomes.\n\nSKILLS\nemployee relations, hr policy, stakeholder management, cold calling, onboarding, presentation, market research, ms office, training\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Jun'19 till date\nDelivered programmes using stakeholder management, employee relations, hr policy.\n\nEDUCATION\nB.Tech from Christ University, 2017\n"
+  },
+  {
+    "doc_id": "FR-031",
+    "name": "Fatima Khan",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Fatima Khan\nDelhi, India | fatima@example.com | +91-9846496172\n\nSUMMARY\nBackend En gineer with 1.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngraphql, git, mongodb, fastapi, kubernetes\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep'24 till date\nDelivered initiatives using fastapi, kubernetes, graphql.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "TE-032",
+    "name": "Priya Menon",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Priya Menon\nPune, India | priya@example.com | +91-9876866477\n\nSUMMARY\nData Analyst with 3.7 years of experience delivering data analyst outcomes.\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jan'22 till da te\nDelivered programmes using sql, tableau, statistics.\n\nEDUCATION\nB.Tech f rom Cochin Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "NO-049",
+    "name": "Diya Fernandes",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Diya Fernandes\nChennai, India | diya@example.com | +91-9853643563\n\nSUMMARY\nSales Executive with 3.8 years of experience delivering sales executive outcomes.\n\nSKILLS\nms office, training, vendor management, salesforce, lead generation, b2b sales, presentation, communication\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jun 2022 - Present\nDelivered initiatives using b2b sales, lead generation, salesforce.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2020\n"
+  },
+  {
+    "doc_id": "FR-030",
+    "name": "Joseph Das",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Joseph Das\nChennai, India | joseph@example.com | +91-9852095307\n\nSUMMARY\nBackend Engineer with 0.1 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngraphql, mongodb, kafka, jenkins, fastapi, rest apis, kubernetes\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep 2025 - Present\nDelivered programmes using kubernetes, fastapi, mongodb.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "FR-026",
+    "name": "Fatima Pillai",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Fatima Pillai\nMumbai, India | fatima@example.com | +91-9871664400\n\nSUMMARY\nData Analyst with 0.8 years of experience delivering data analyst outcomes.\n\nSKILLS\nnumpy, excel, powerbi, sql, linux, redis, tableau, statistics\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2025 - Present\nDelivered initiatives using tableau, sql, excel.\n\nEDUCATION\nDiploma from Cochin Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "FR-057",
+    "name": "Aarav Gupta",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Aarav Gupta\nDelhi, India | aarav@example.com | +91-9837419526\n\nSUMMARY\nBackend Engineer with 0.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\nlinux, jenkins, redis, javascript, rest apis\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Sep 2025 - Present\nDelivered initiatives using jenkins, rest apis, redis.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2025\n"
+  },
+  {
+    "doc_id": "SE-005",
+    "name": "Sanjay Das",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Sanjay Das\nChennai, India | sanjay@example.com | +91-9893376335\n\nSUMMARY\nHR Business Partner with 8.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\nreporting, presentation, onboarding, communication, hr policy, vendor management, stakeholder management\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2017 - Present\nDelivered initiatives using onboarding, stakeholder management, hr policy.\n\nEDUCATION\nB.Tech from Christ University, 2014\n"
+  },
+  {
+    "doc_id": "TE-000",
+    "name": "Nisha Fernandes",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Nisha Fernandes\nBangalore, India | nisha@example.com | +91-9823196952\n\nSUMMARY\nBackend Engineer with 0.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\nredis, docker, python, sql, jenkins, javascript, numpy\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Mar 2025 - Present\nDelivered programmes using docker, python, sql.\n\nEDUCATION\nPhD from Cochin Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "SE-000",
+    "name": "Arjun Menon",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Arjun Menon\nKochi, India | arjun@example.com | +91-9818866244\n\nSUMMARY\nHR Business Partner with 13.9 years of experience delivering hr business partner outcomes.\n\nSKILLS\naccount management, presentation, hr policy, cold calling, ms office, recruitment, market research\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2012 - Present\nDelivered projects using hr policy, recruitment, account management.\n\nEDUCATION\nB.Tech from VIT University, 2012\n"
+  },
+  {
+    "doc_id": "TE-054",
+    "name": "Vikram Menon",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Vikram Menon\nHyderabad, India | vikram@example.com | +91-9870319685\n\nSUMMARY\nBackend Engineer with 3.8 years of experience delivering backend engineer outcomes.\n\nSKILLS\nlinux, jenkins, python, docker, git, rest apis, sql\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep 2022 - Present\nDelivered initiatives using docker, sql, python.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2019\n"
+  },
+  {
+    "doc_id": "FR-058",
+    "name": "Joseph Sharma",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Joseph Sharma\nChennai, India | joseph@example.com | +91-9898673984\n\nSUMMARY\nHR Business Partner with 1.2 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, reporting, onboarding, cold calling, presentation, payroll\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2024 - Present\nDelivered projects using onboarding, reporting, presentation.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "NO-033",
+    "name": "Arjun Verma",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Arjun Verma\nHyderabad, India | arjun@example.com | +91-9880782289\n\nSUMMARY\nSales Executive with 1.2 years of experience delivering sales executive outcomes.\n\nSKILLS\npresentation, reporting, trai ning, communication\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Jun'24 till date\nDelivered projects  using presentation, reporting, communication.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "SE-016",
+    "name": "Arjun Verma",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Arjun Verma\nChennai, India | arjun@example.com | +91-9868259771\n\nSUMMARY\nBackend Engineer with 14.0 years of experience delivering backend engineer outcomes.\n\nSKILLS\nmongodb, fastapi, python, redis, sql, kubernetes, docker\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Mar 2012 - Present\nDelivered initiatives using kubernetes, python, fastapi.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2011\n"
+  },
+  {
+    "doc_id": "NO-008",
+    "name": "Priya Khan",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Priya Khan\nHyderabad, India | priya@example.com | +91-9852994905\n\nSUMMARY\nSales Executive with 2.5 years of experience delivering sales executive outcomes.\n\nSKILLS\ncrm, vendor management, communication, pipeline management, market research, account management, reporting, negotiation\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Sep 2023 - Present\nDelivered projects using pipeline management, negotiation, crm.\n\nEDUCATION\nPhD from Christ University, 2020\n"
+  },
+  {
+    "doc_id": "TE-030",
+    "name": "Sanjay Khan",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Sanjay Khan\nKochi, India | sanjay@example.com | +91-9846298445\n\nSUMMARY\nData Analyst with 6.4 years of experience delivering data analyst outcomes.\n\nSKILLS\npython, spark, jenkins\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jan 2019 - Present\nDelivered programmes using python, spark, jenkins.\n\nEDUCATION\nB.Tech from VIT University, 2019\n"
+  },
+  {
+    "doc_id": "TE-038",
+    "name": "Lakshmi Menon",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Lakshmi Menon\nDelhi, India | lakshmi@example.com | +91-9881256324\n\nSUMMARY\nData Analyst with 3.3 years of experience delivering data analyst outcomes.\n\nSKILLS\npandas, javascript, r, mongodb, tableau, jenkins, excel, graphql\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jan 2022 - Present\nDelivered projects using tableau, excel, r.\n\nEDUCATION\nB.Tech from VIT University, 2020\n"
+  },
+  {
+    "doc_id": "NO-034",
+    "name": "Nisha Iyer",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Nisha Iyer\nDelhi, India | nisha@example.com | +91-9828531459\n\nSUMMARY\nHR Business Partner with 7.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\naccount management, cold calling, recruitment, presentation, onboarding, hris, vendor management, stakeholder management, ms office\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep 2018 - Present\nDelivered programmes using onboarding, stakeholder management, recruitment.\n\nEDUCATION\nM.Tech from Anna University, 2018\n"
+  },
+  {
+    "doc_id": "FR-056",
+    "name": "Meera Iyer",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Meera Iyer\nChennai, India | meera@example.com | +91-9897897189\n\nSUMMARY\nHR Business Partner with 1.7 years of experience delivering hr business partner outcomes.\n\nSKILLS\nstakeholder management, presentation, communication, recruitment, onboarding, employee relations, market research, account management\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Mar 2024 - Present\nDelivered projects using onboarding, stakeholder management, recruitment.\n\nEDUCATION\nB.Tech from VIT University, 2021\n"
+  },
+  {
+    "doc_id": "FR-017",
+    "name": "Aarav Pillai",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Aarav Pillai\nDelhi, India | aarav@example.com | +91-9814859876\n\nSUMMARY\nSales Executive with 0.6 years of experience delivering sales executive outcomes.\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Sep 2025 - Present\nDelivered projects using lead generation, b2b sales, negotiation.\n\nEDUCATION\nPhD from VIT University, 2024\n"
+  },
+  {
+    "doc_id": "NO-017",
+    "name": "Arjun Gupta",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Arjun Gupta\nDelhi, India | arjun@example.com | +91-9830327186\n\nSUMMARY\nHR Business Partner with 4.6 years of experience delivering hr business partner outcomes.\n\nSKILLS\nreporting, account management, hr policy, onboarding, recruitment, presentation\n\nEXP ERIE NCE\nHR Business Partner, Zenith Solutions - Jan'21 till date\nDelivered projects using onboarding, recruitment, hr policy.\n\nEDUCATION\nB.Tech from VIT University, 2018\n"
+  },
+  {
+    "doc_id": "NO-003",
+    "name": "Meera Das",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Meera Das\nDelhi, India | meera@example.com | +91-9865469563\n\nSUMMARY\nHR Business Partner with 7.5 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, cold calling, recruitment, employee relations, market research, training, vendor management, ms office\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2018 - Present\nDelivered projects using employee relations, recruitment, onboarding.\n\nEDUCATION\nB.Tech from Anna University, 2018\n"
+  },
+  {
+    "doc_id": "TE-035",
+    "name": "Lakshmi Gupta",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Lakshmi Gupta\nPune, India | lakshmi@example.com | +91-9843831163\n\nSUMMARY\nData Analyst with 0.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, jenkins, statistics, sql, numpy\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jan 2025 - Present\nDelivered initiatives using statistics, sql, rest apis.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2025\n"
+  },
+  {
+    "doc_id": "NO-009",
+    "name": "Vikram Menon",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Vikram Menon\nBangalore, India | vikram@example.com | +91-9885262183\n\nSUMMARY\nSales Executive with 2.2 years of experience delivering sales executive outcomes.\n\nSKILLS\npipeline management, crm, lead generation, payroll, reporting, presentation, communication, forecasting, ms office\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Sep 2023 - Present\nDelivered programmes using lead generation, pipeline management, crm.\n\nEDUCATION\nB.Tech from Anna University, 2023\n"
+  },
+  {
+    "doc_id": "SE-015",
+    "name": "Nisha Pillai",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Nisha Pillai\nDelhi, India | nisha@example.com | +91-9897320612\n\nSUMMARY\nHR Business Partner with 10.8 years of experience delivering hr business partner outcomes.\n\nSKILLS\npayroll, recruitment, account management, employee relations, stakeholder management, onboarding, hris\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2015 - Present\nDelivered programmes using recruitment, onboarding, employee relations.\n\nEDUCATION\nPhD from Christ University, 2013\n"
+  },
+  {
+    "doc_id": "NO-021",
+    "name": "Sanjay Joseph",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Sanjay Joseph\nBangalore, India | sanjay@example.com | +91-9869401977\n\nSUMMARY\nSales Executive with 4.3 years of experience delivering sales executive outcomes.\n\nSKILLS\nb2b sales, crm, reporting, pipeline management, lead generation, presentation\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Mar 2021 - Present\nDelivered programmes using crm, lead generation, pipeline management.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "FR-054",
+    "name": "Priya Khan",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Priya Khan\nPune, India | priya@example.com | +91-9832458455\n\nSUMMARY\nData Analyst with 0.4 years of experience delivering data analyst outcomes.\n\nSKILLS\nspark, javascript, pandas, mongodb, git\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2025 - Present\nDelivered projects using spark, mongodb, javascript.\n\nEDUCATION\nM.Tech from Delhi Technological University, 2023\n"
+  },
+  {
+    "doc_id": "FR-020",
+    "name": "Meera Gupta",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Meera Gupta\nMumbai, India | meera@example.com | +91-9827472136\n\nSUMMARY\nSales Executive with 0.9 years of experience delivering sales executive outcomes.\n\nSKILLS\npresentation, crm, cold calling, lead generation, ms office\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jan 2025 - Present\nDelivered initiatives using crm, lead generation, presentation.\n\nEDUCATION\nB.Tech from VIT University, 2023\n"
+  },
+  {
+    "doc_id": "FR-005",
+    "name": "Aarav Verma",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Aarav Verma\nKochi, India | aarav@example.com | +91-9874656937\n\nSUMMARY\nHR Business Partner with 0.9 years of experience delivering hr business partner outcomes.\n\nSKILLS\nrecruitment, communication, cold calling, hr policy, employee relations\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Jan'25 till date\nDelivered initiatives using employee relations, hr policy, recruitment.\n\nEDUCATION\nB.Tech from Christ University, 2023\n"
+  },
+  {
+    "doc_id": "FR-004",
+    "name": "Fatima Sharma",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Fatima Sharma\nChennai, India | fatima@example.com | +91-9842060956\n\nSUMMARY\nBackend Engineer with 1.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkafka, rest apis, numpy, jenkins, docker, fastapi, sql, mongodb, kubernetes\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jan 2024 - Present\nDelivered initiatives using docker, sql, kubernetes.\n\nEDUCATION\nM.Tech from VIT University, 2024\n"
+  },
+  {
+    "doc_id": "NO-052",
+    "name": "Meera Reddy",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Meera Reddy\nKochi, India | meera@example.com | +91-9810278452\n\nSUMMARY\nSales Executive with 0.3 years of experience delivering sales executive outcomes.\n\nSKILLS\ncold calling, communication, account management, reporting\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Mar 2025 - Present\nDelivered projects using communication, cold calling, reporting.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "SE-019",
+    "name": "Meera Menon",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Meera Menon\nMumbai, India | meera@example.com | +91-9878607868\n\nSUMMARY\nSales Executive with 13.0 years of experience delivering sales executive outcomes.\n\nSKILLS\nreporting, negotiation, training, b2b sales, pipeline management, crm, lead generation, market research, salesforce, communication\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jan 2013 - Present\nDelivered programmes using negotiation, b2b sales, crm.\n\nEDUCATION\nM.Tech from VIT University, 2012\n"
+  },
+  {
+    "doc_id": "SE-051",
+    "name": "Fatima Fernandes",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Fatima Fernandes\nDelhi, India | fatima@example.com | +91-9858077229\n\nSUMMARY\nData Analyst with 9.2 years of experience delivering data analyst outcomes.\n\nSKILLS\ngit, rest apis, sql, numpy, statistics, spark, kafka, excel\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jan 2016 - Present\nDelivered projects using statistics, sql, excel.\n\nEDUCATION\nDiploma from VIT University, 2013\n"
+  },
+  {
+    "doc_id": "TE-001",
+    "name": "Sanjay Das",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Sanjay Das\nBangalore, India | sanjay@example.com | +91-9860123335\n\nSUMMARY\nData Analyst with 3.0 years of experience delivering data analyst outcomes.\n\nSKILLS\ngit, kafka, spark, statistics, excel, powerbi, tableau, linux\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Mar 2023 - Present\nDelivered initiatives using statistics, tableau, excel.\n\nEDUCATION\nDiploma from VIT University, 2022\n"
+  },
+  {
+    "doc_id": "FR-053",
+    "name": "Aarav Nair",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Aarav Nair\nChennai, India | aarav@example.com | +91-9863823157\n\nSUMMARY\nBackend Engineer with 1.2 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngit, python, docker, jenkins\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jun 2024 - Present\nDelivered projects using python, docker, git.\n\nEDUCATION\nB.Tech from Anna University, 2024\n"
+  },
+  {
+    "doc_id": "TE-040",
+    "name": "Vikram Reddy",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Vikram Reddy\nPune, India | vikram@example.com | +91-9887590654\n\nSUMMARY\nData Analyst with 3.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nnumpy, javascript, statistics, sql, r, tableau\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jun 2022 - Present\nDelivered projects using statistics, sql, tableau.\n\nEDUCATION\nM.Tech from VIT University, 2021\n"
+  },
+  {
+    "doc_id": "SE-011",
+    "name": "Priya Reddy",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Priya Reddy\nPune, India | priya@example.com | +91-9836123349\n\nSUMMARY\nData Analyst with 10.8 years of experience delivering data analyst outcomes.\n\nSKILLS\nspark, python, tableau, rest apis, excel, redis, r\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jan 2015 - Present\nDelivered programmes using python, tableau, excel.\n\nEDUCATION\nDiploma from Anna University, 2012\n"
+  },
+  {
+    "doc_id": "FR-051",
+    "name": "Arjun Das",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Arjun Das\nPune, India | arjun@example.com | +91-9838093738\n\nSUMMARY\nSales Executive with 1.2 years of experience delivering sales executive outcomes.\n\nSKILLS\nlead generation, negotiation, ms office, training, b2b sales, crm, communication, pipeline management\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jun 2024 - Present\nDelivered projects using negotiation, crm, lead generation.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "NO-029",
+    "name": "Arjun Fernandes",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Arjun Fernandes\nDelhi, India | arjun@example.com | +91-9866542616\n\nSUMMARY\nHR Business Partner with 5.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nemployee relations, account management, ms office, onboarding, cold calling, training, stakeholder management\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Mar 2020 - Present\nDelivered initiatives using stakeholder management, onboarding, employee relations.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2020\n"
+  },
+  {
+    "doc_id": "FR-044",
+    "name": "Sanjay Khan",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Sanjay Khan\nDelhi, India | sanjay@example.com | +91-9879197028\n\nSUMMARY\nData Analyst with 0.9 years of experience delivering data analyst outcomes.\n\nEXPERIENCE\nData Analyst, Acme Solutions - Sep'25 till date\nDelivered programmes using excel, statistics, pandas.\n\nEDUCATION\nM .Tech from Christ University, 2024\n"
+  },
+  {
+    "doc_id": "SE-013",
+    "name": "Aarav Iyer",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Aarav Iyer\nMumbai, India | aarav@example.com | +91-9855929414\n\nSUMMARY\nSales Executive with 8.5 years of experience delivering sales executive outcomes.\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jan 2017 - Present\nDelivered initiatives using lead generation, crm, negotiation.\n\nEDUCATION\nPhD from Cochin Institute of Technology, 2016\n"
+  },
+  {
+    "doc_id": "FR-059",
+    "name": "Joseph Iyer",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Joseph Iyer\nBangalore, India | joseph@example.com | +91-9825208051\n\nSUMMARY\nData Analyst with 0.5 years of experience delivering data analyst outcomes.\n\nEXPERIENCE\nData Analyst, Acme Solutions - Sep'25 till date\nDelivered initiatives using statistics, sql, tableau.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "FR-039",
+    "name": "Fatima Das",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Fatima Das\nPune, India | fatima@example.com | +91-9819257485\n\nSUMMARY\nSales Executive with 1.1 years of experience delivering sales executive outcomes.\n\nSKILLS\npipeline management, reporting, b2b sales, lead generation, negotiation, cold calling, ms office, market research\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jan 2024 - Present\nDelivered projects using b2b sales, negotiation, pipeline management.\n\nEDUCATION\nDiploma from Anna University, 2023\n"
+  },
+  {
+    "doc_id": "TE-028",
+    "name": "Rohan Sharma",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Rohan Sharma\nChennai, India | rohan@example.com | +91-9858735854\n\nSUMMARY\nData Analyst with 3.8 years of experience delivering data analyst outcomes.\n\nSKILLS\nlinux, jenkins, graphql, redis, sql, excel\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2022 - Present\nDelivered programmes using excel, sql, jenkins.\n\nEDUCATION\nB.Tech from Christ University, 2020\n"
+  },
+  {
+    "doc_id": "TE-033",
+    "name": "Rohan Gupta",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Rohan Gupta\nChennai, India | rohan@example.com | +91-9867487784\n\nSUMMARY\nBackend Engineer with 3.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\npython, docker, aws, graphql, jenkins, kubernetes\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jan 2022 - Present\nDelivered initiatives using python, kubernetes, docker.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "NO-011",
+    "name": "Lakshmi Gupta",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Lakshmi Gupta\nPune, India | lakshmi@example.com | +91-9871213884\n\nSUMMARY\nHR Business Partner with 4.9 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncold calling, onboarding, communication, recruitment, market research, account management\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2021 - Present\nDelivered projects using recruitment, onboarding, cold calling.\n\nEDUCATION\nB.Tech from Christ University, 2021\n"
+  },
+  {
+    "doc_id": "TE-025",
+    "name": "Lakshmi Reddy",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Reddy\nBangalore, India | lakshmi@example.com | +91-9876362331\n\nSUMMARY\nBackend Engineer with 3.6 years of experience delivering backend engineer outcomes.\n\nSKILLS\njavascript, sql, rest apis, graphql\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Sep 2022 - Present\nDelivered programmes using sql, graphql, javascript.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2019\n"
+  },
+  {
+    "doc_id": "FR-046",
+    "name": "Arjun Nair",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Arjun Nair\nPune, India | arjun@example.com | +91-9856383394\n\nSUMMARY\nSales Executive with 0.8 years of experience delivering sales executive outcomes.\n\nSKILLS\ncold calling, payroll, lead generation, crm\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Mar 2025 - Present\nDelivered initiatives using lead generation, crm, payroll.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "SE-039",
+    "name": "Sanjay Reddy",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Sanjay Reddy\nMumbai, India | sanjay@example.com | +91-9895047817\n\nSUMMARY\nHR Business Partner with 9.5 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncold calling, reporting, training, employee relations\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Mar 2016 - Present\nDelivered projects using employee relations, cold calling, reporting.\n\nEDUCATION\nM.Tech from VIT University, 2015\n"
+  },
+  {
+    "doc_id": "TE-005",
+    "name": "Joseph Fernandes",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Joseph Fernandes\nKochi, India | joseph@example.com | +91-9819288141\n\nSUMMARY\nBackend Engineer with 5.1 years of experience delivering backend engineer outcomes.\n\nSKILLS\nmongodb, javascript, graphql, sql, pandas\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jun 2020 - Present\nDelivered projects using sql, pandas, graphql.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "TE-053",
+    "name": "Sanjay Das",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Sanjay Das\nPune, India | sanjay@example.com | +91-9831337136\n\nSUMMARY\nBackend Engineer with 5.2 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngit, javascript, pandas, mongodb, numpy\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jan 2020 - Present\nDelivered initiatives using numpy, javascript, mongodb.\n\nEDUCATION\nB.Tech from Anna University, 2020\n"
+  },
+  {
+    "doc_id": "NO-030",
+    "name": "Nisha Verma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Nisha Verma\nBangalore, India | nisha@example.com | +91-9863827479\n\nSUMMARY\nHR Business Partner with 6.7 years of experience delivering hr business partner outcomes.\n\nSKILLS\npayroll, vendor management\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Jun 2019 - Present\nDelivered projects using vendor management, payroll.\n\nEDUCATION\nDiploma from Cochin Institute of Technology, 2016\n"
+  },
+  {
+    "doc_id": "SE-014",
+    "name": "Joseph Das",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Joseph Das\nPune, India | joseph@example.com | +91-9880764391\n\nSUMMARY\nBackend Engineer with 14.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\nfastapi, pandas, git, kubernetes, graphql, spark, redis\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep 2011 - Present\nDelivered programmes using kubernetes, fastapi, pandas.\n\nEDUCATION\nB.Tech from Anna University, 2011\n"
+  },
+  {
+    "doc_id": "TE-046",
+    "name": "Fatima Sharma",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Fatima Sharma\nBangalore, India | fatima@example.com | +91-9834141900\n\nSUMMARY\nData Analyst with 4.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, excel, jenkins, javascript, mongodb, pandas, python\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jan 2021 - Present\nDelivered projects using excel, python, mongodb.\n\nEDUCATION\nPhD from Anna University, 2019\n"
+  },
+  {
+    "doc_id": "TE-018",
+    "name": "Joseph Sharma",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Joseph Sharma\nKochi, India | joseph@example.com | +91-9815003142\n\nSUMMARY\nBackend Engineer with 4.1 years of experience delivering backend engineer outcomes.\n\nSKILLS\nsql, pandas, numpy, python, docker\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jun 2021 - Present\nDelivered projects using python, docker, sql.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2020\n"
+  },
+  {
+    "doc_id": "SE-017",
+    "name": "Meera Verma",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Meera Verma\nHyderabad, India | meera@example.com | +91-9867094427\n\nSUMMARY\nHR Business Partner with 15.5 years of experience delivering hr business partner outcomes.\n\nSKILLS\npresentation, recruitment, hr policy, training, market research, employee relations\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep 2010 - Present\nDelivered initiatives using employee relations, recruitment, hr policy.\n\nEDUCATION\nB.Tech from Anna University, 2010\n"
+  },
+  {
+    "doc_id": "SE-006",
+    "name": "Sanjay Iyer",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Sanjay Iyer\nBangalore, India | sanjay@example.com | +91-9873392174\n\nSUMMARY\nSales Executive with 15.6 years of experience delivering sales executive outcomes.\n\nSKILLS\nnegotiation, payroll, lead generation, crm, salesforce, cold calling, reporting, b2b sales, presentation\n\nEXPERIENCE\nSales Executive, Acme Solutions - Mar 2010 - Present\nDelivered initiatives using negotiation, b2b sales, crm.\n\nEDUCATION\nB.Tech from Christ University, 2010\n"
+  },
+  {
+    "doc_id": "FR-019",
+    "name": "Sanjay Iyer",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Sanjay Iyer\nChennai, India | sanjay@example.com | +91-9865225362\n\nSUMMARY\nHR Business Partner with 0.6 years of experience delivering hr business partner outcomes.\n\nSKILLS\nhr policy, recruitment, training, employee relations, market research, ms office, presentation, onboarding, communication, hris, stakeholder management\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Mar 2025 - Present\nDelivered initiatives using stakeholder management, hr policy, employee relations.\n\nEDUCATION\nDiploma from Anna University, 2023\n"
+  },
+  {
+    "doc_id": "TE-013",
+    "name": "Meera Das",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Meera Das\nBangalore, India | meera@example.com | +91-9845240361\n\nSUMMARY\nBackend Engineer with 3.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\nnumpy, fastapi, docker, javascript, python\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jan 2022 - Present\nDelivered programmes using fastapi, python, docker.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "SE-044",
+    "name": "Aarav Menon",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Aarav Menon\nChennai, India | aarav@example.com | +91-9830025448\n\nSUMMARY\nBackend Engineer with 14.9 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngit, spark, python, rest apis, mongodb, sql, fastapi, pandas\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Mar 2011 - Present\nDelivered projects using python, sql, fastapi.\n\nEDUCATION\nB.Tech from Christ University, 2008\n"
+  },
+  {
+    "doc_id": "NO-040",
+    "name": "Meera Verma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Meera Verma\nDelhi, India | meera@example.com | +91-9824794646\n\nSUMMARY\nHR Business Partner with 4.7 years of experience delivering hr business partner outcomes.\n\nSKILLS\nms office, presentation, vendor management, recruitment, reporting\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Mar 2021 - Present\nDelivered projects using recruitment, presentation, vendor management.\n\nEDUCATION\nB.Tech from VIT University, 2018\n"
+  },
+  {
+    "doc_id": "NO-004",
+    "name": "Rohan Iyer",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Rohan Iyer\nBangalore, India | rohan@example.com | +91-9816022961\n\nSUMMARY\nHR Business Partner with 7.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\nrecruitment, hris, reporting, presentation, payroll, hr policy, ms office\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Mar 2018 - Present\nDelivered initiatives using recruitment, hr policy, hris.\n\nEDUCATION\nDiploma from Cochin Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "TE-014",
+    "name": "Karthik Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Karthik Nair\nPune, India | karthik@example.com | +91-9894366793\n\nSUMMARY\nData Analyst with 2.6 years of experience delivering data analyst outcomes.\n\nSKILLS\nkafka, jenkins, excel, statistics, python, sql, linux\n\nEXPERIENCE\nData Analyst, Acme Solutions - Mar 2023 - Present\nDelivered projects using python, excel, statistics.\n\nEDUCATION\nDiploma from Christ University, 2021\n"
+  },
+  {
+    "doc_id": "FR-052",
+    "name": "Rohan Verma",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Rohan Verma\nMumbai, India | rohan@example.com | +91-9839080095\n\nSUMMARY\nHR Business Partner with 0.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, presentation, cold calling, hr policy, payroll, market research, recruitment\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Mar 2025 - Present\nDelivered programmes using onboarding, hr policy, recruitment.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "NO-055",
+    "name": "Karthik Joseph",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Karthik Joseph\nPune, India | karthik@example.com | +91-9882782334\n\nSUMMARY\nSales Executive with 3.6 years of experien ce delivering sales executive outcomes.\n\nSKILLS\nlead generation, negotiation, communication, pipeline management, market research, presentation, account management\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jun 2022 - Present\nDelivered initiatives using negotiation, lead generation, pipeline management.\n\nEDUCA TION\nDiploma from Anna University, 2021\n"
+  },
+  {
+    "doc_id": "FR-041",
+    "name": "Vikram Joseph",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Vikram Joseph\nKochi, India | vikram@example.com | +91-9871721272\n\nSUMMARY\nData Analyst with 1.1 years of experience delivering data analyst outcomes.\n\nSKILLS\npython, powerbi, kafka, excel, javascript, statistics\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Mar 2024 - Present\nDelivered projects using excel, statistics, python.\n\nEDUCATION\nDiploma fro m Christ University, 2023\n"
+  },
+  {
+    "doc_id": "TE-042",
+    "name": "Vikram Menon",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Vikram Menon\nMumbai, India | vikram@example.com | +91-9875492203\n\nSUMMARY\nBackend Engineer with 5.9 years of experience delivering backend engineer outcomes.\n\nSKILLS\nlinux, javascript, jenkins, docker\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Sep 2020 - Present\nDelivered programmes using docker, javascript, linux.\n\nEDUCATION\nPhD from Anna University, 2019\n"
+  },
+  {
+    "doc_id": "NO-007",
+    "name": "Arjun Sharma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Arjun Sharma\nDelhi, India | arjun@example.com | +91-9891042613\n\nSUMMARY\nHR Business Partner with 6.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\nms office, presentation, training, employee relations, labour law, recruitment, market research\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Jun 2019 - Present\nDelivered programmes using employee relations, recruitment, labour law.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2016\n"
+  },
+  {
+    "doc_id": "TE-058",
+    "name": "Karthik Reddy",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Karthik Reddy\nPune, India | karthik@example.com | +91-9846090686\n\nSUMMARY\nData Analyst with 0.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, excel, numpy, tableau, linux, git, jenkins\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jan 2025 - Present\nDelivered initiatives using excel, tableau, git.\n\nEDUCATION\nB.Tech from Christ University, 2025\n"
+  },
+  {
+    "doc_id": "TE-031",
+    "name": "Lakshmi Nair",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Nair\nChennai, India | lakshmi@example.com | +91-9816379251\n\nSUMMARY\nBackend Engineer with 4.6 years of experience delivering backend engineer outcomes.\n\nSKILLS\nlinux, aws, jenkins, sql, docker\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar 2021 - Present\nDelivered projects using docker, sql, aws.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2019\n"
+  },
+  {
+    "doc_id": "TE-015",
+    "name": "Nisha Menon",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Nisha Menon\nBangalore, India | nisha@example.com | +91-9894073298\n\nSUMMARY\nBackend Engineer with 5.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\ndocker, linux, python, redis\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jun 2020 - Present\nDelivered initiatives using docker, python, redis.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2020\n"
+  },
+  {
+    "doc_id": "NO-010",
+    "name": "Arjun Khan",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Arjun Khan\nChennai, India | arjun@example.com | +91-9895892118\n\nSUMMARY\nSales Executive with 2.3 years of experience delivering sales executive outcomes.\n\nSKILLS\nforecasting, presentation, crm, payroll, market research, negotiation, communication\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Mar 2023 - Present\nDelivered projects using negotiation, crm, forecasting.\n\nEDUCATION\nB.Tech from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "TE-029",
+    "name": "Karthik Khan",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Karthik Khan\nMumbai, India | karthik@example.com | +91-9879220292\n\nSUMMARY\nData Analyst with 2.5 years of experience delivering data analyst outcomes.\n\nSKILLS\nsql, mongodb, excel, python, statistics, tableau, kafka\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jan 2023 - Present\nDelivered programmes using sql, statistics, python.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2021\n"
+  },
+  {
+    "doc_id": "FR-034",
+    "name": "Karthik Menon",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Karthik Menon\nHyderabad, India | karthik@example.com | +91-9869551756\n\nSUMMARY\nBackend Engineer with 0.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\nredis, numpy, fastapi, python, kubernetes, terraform\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jan 2025 - Present\nDelivered projects using python, kubernetes, fastapi.\n\nEDUCATION\nDiploma from Delhi Technological University, 2024\n"
+  },
+  {
+    "doc_id": "FR-048",
+    "name": "Lakshmi Reddy",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Lakshmi Reddy\nMumbai, India | lakshmi@example.com | +91-9818521257\n\nSUMMARY\nData Analyst with 0.7 years of experience delivering data analyst outcomes.\n\nSKILLS\nr, git, excel, tableau, sql, statistics, linux\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jun 2025 - Present\nDelivered programmes using excel, sql, tableau.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "FR-024",
+    "name": "Rohan Gupta",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Rohan Gupta\nMumbai, India | rohan@example.com | +91-9810671295\n\nSUMMARY\nData Analyst with 1.4 years of experience delivering data analyst outcomes.\n\nSKILLS\nsql, graphql, python, linux, kafka\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jan 2024 - Present\nDelivered initiatives using sql, python, graphql.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "SE-040",
+    "name": "Fatima Fernandes",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Fatima Fernandes\nMumbai, India | fatima@example.com | +91-9889282140\n\nSUMMARY\nBackend Engineer with 8.6 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngraphql, spark, aws, jenkins, python, kubernetes, numpy, docker\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jan 2017 - Present\nDelivered projects using kubernetes, python, docker.\n\nEDUCATION\nB.Tech from VIT University, 2016\n"
+  },
+  {
+    "doc_id": "FR-037",
+    "name": "Rohan Nair",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Rohan Nair\nChennai, India | rohan@example.com | +91-9811933531\n\nSUMMARY\nSales Executive with 0.6 years of experience delivering sales executive outcomes.\n\nSKILLS\naccount management, market research, salesforce, presentation, communication, lead generation, pipeline management\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Jan 2025 - Present\nDelivered programmes using pipeline management, lead generation, salesforce.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "TE-044",
+    "name": "Ananya Iyer",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Ananya Iyer\nChennai, India | ananya@example.com | +91-9844243432\n\nSUMMARY\nData Analyst with 5.6 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, graphql, git, mongodb, pandas, javascript, r\n\nEXPERIENCE\nData Analyst, Acme Solutions - Mar 2020 - Present\nDelivered initiatives using tableau, r, mongodb.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2017\n"
+  },
+  {
+    "doc_id": "SE-056",
+    "name": "Arjun Reddy",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Arjun Reddy\nDelhi, India | arjun@example.com | +91-9823557172\n\nSUMMARY\nBackend Engineer with 10.0 years of experience delivering backend engineer outcomes.\n\nSKILLS\npython, pandas, kafka, numpy, spark, mongodb\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar 2016 - Present\nDelivered initiatives using python, pandas, kafka.\n\nEDUCATION\nB.Tech from Anna University, 2014\n"
+  },
+  {
+    "doc_id": "FR-001",
+    "name": "Priya Iyer",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Priya Iyer\nKochi, India | priya@example.com | +91-9841912905\n\nSUMMARY\nBackend Engineer with 0.8 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkafka, spark, fastapi\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jan 2025 - Present\nDelivered initiatives using fastapi, kafka, spark.\n\nEDUCATION\nB.Tech from VIT University, 2023\n"
+  },
+  {
+    "doc_id": "FR-002",
+    "name": "Lakshmi Nair",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Nair\nPune, India | lakshmi@example.com | +91-9854031065\n\nSUMMARY\nBackend Engineer with 0.1 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngraphql, kubernetes, linux, fastapi, sql, mongodb, docker\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar 2025 - Present\nDelivered projects using fastapi, docker, kubernetes.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "SE-002",
+    "name": "Arjun Gupta",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Arjun Gupta\nDelhi, India | arjun@example.com | +91-9815352512\n\nSUMMARY\nData Analyst with 11.6 years of experience delivering data analyst outcomes.\n\nSKILLS\nexcel, pandas, python, mongodb, jenkins, red is, rest apis\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Mar'14 till date\nDelivered projects using python, excel, jenkins.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2013\n"
+  },
+  {
+    "doc_id": "SE-045",
+    "name": "Diya Das",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Diya Das\nDelhi, India | diya@example.com | +91-9890289956\n\nSUMMARY\nHR Business Partner with 8.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, presentation, vendor management\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Jun'17 till date\nDelivered initiatives using presentation, vendor management, market research.\n\nEDUCATION\nB.Tech from VIT University, 2017\n"
+  },
+  {
+    "doc_id": "NO-056",
+    "name": "Arjun Joseph",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Arjun Joseph\nPune, India | arjun@example.com | +91-9876283747\n\nSUMMARY\nHR Business Partner with 6.3 years of experience delivering hr business partner outcomes.\n\nSKILLS\nstakeholder management, training, presentation, cold calling, recruitment, hris, market research\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep'19 till date\nDelivered programmes using recruitment, stakeholder management, hris.\n\nEDUCATION\nPhD from Cochin Institute of Technology, 2017\n"
+  },
+  {
+    "doc_id": "TE-007",
+    "name": "Aarav Verma",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Aarav Verma\nBangalore, India | aarav@example.com | +91-9845303703\n\nSUMMARY\nBackend Engineer with 2.2 years of experience delivering backend engineer outcomes.\n\nSKILLS\njenkins, redis, javascript, linux, python, rest apis\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jun 2023 - Present\nDelivered projects using python, javascript, linux.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "FR-011",
+    "name": "Lakshmi Pillai",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Lakshmi Pillai\nMumbai, India | lakshmi@example.com | +91-9869192556\n\nSUMMARY\nHR Business Partner with 0.7 years of experience delivering hr business partner outcomes.\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Jan 2025 - Present\nDelivered initiatives using employee relations, recruitment, stakeholder management.\n\nEDUCATION\nB.Tech from VIT University, 2022\n"
+  },
+  {
+    "doc_id": "TE-020",
+    "name": "Diya Gupta",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Diya Gupta\nPune, India | diya@example.com | +91-9883930983\n\nSUMMARY\nBackend Engineer with 6.6 years of experience delivering backend engineer outcomes.\n\nE XPERIENCE\nBackend Engineer, Orbit Solutions - Jun 2019 - Present\nDelivered initiatives using sql, pandas, javascript.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2018\n"
+  },
+  {
+    "doc_id": "TE-023",
+    "name": "Ananya Reddy",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Ananya Reddy\nPune, India | ananya@example.com | +91-9821494557\n\nSUMMARY\nBackend Engineer with 4.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\nredis, rest apis, fastapi, graphql, linux, spark\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jun 2021 - Present\nDelivered programmes using fastapi, linux, rest apis.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "TE-050",
+    "name": "Rohan Reddy",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Rohan Reddy\nDelhi, India | rohan@example.com | +91-9852364067\n\nSUMMARY\nData Analyst with 2.0 years of experience delivering data analyst outcomes.\n\nSKILLS\npython, graphql, redis, jenkins, javascript, tableau, mongodb, statistics\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Sep 2024 - Present\nDelivered initiatives using python, statistics, tableau.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "TE-010",
+    "name": "Diya Fernandes",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Diya Fernandes\nChennai, India | diya@example.com | +91-9862029025\n\nSUMMARY\nBackend Engineer with 1.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\nsql, kubernetes, numpy, rest apis, graphql, aws, mongodb, git\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar'24 till date\nDelivered initiatives using kubernetes, sql, aws.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "SE-034",
+    "name": "Lakshmi Menon",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Menon\nDelhi, India | lakshmi@example.com | +91-9874503823\n\nSUMMARY\nBackend Engineer with 10.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\nredis, pandas, kubernetes, rest apis, fastapi, python\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Sep 2015 - Present\nDelivered projects using fastapi, kubernetes, python.\n\nEDUCATION\nM.Tech from VIT University, 2013\n"
+  },
+  {
+    "doc_id": "TE-012",
+    "name": "Rohan Khan",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Rohan Khan\nPune, India | rohan@example.com | +91-9812938792\n\nSUMMARY\nData Analyst with 1.5 years of experience delivering data analyst outcomes.\n\nSKILLS\npowerbi, redis, python, sql, tableau, spark, kafka\n\nEXPERIENCE\nData Analyst, Acme Solutions - Sep 2024 - Present\nDelivered initiatives using sql, tableau, python.\n\nEDUCATION\nB.Tech from Anna University, 2023\n"
+  },
+  {
+    "doc_id": "FR-012",
+    "name": "Joseph Gupta",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Joseph Gupta\nBangalore, India | joseph@example.com | +91-9838715644\n\nSUMMARY\nHR Business Partner with 1.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nrecruitment, employee relations, cold calling, payroll, ms office, stakeholder management, market research, onboarding\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2024 - Present\nDelivered projects using stakeholder management, employee relations, recruitment.\n\nEDUCATION\nB.Tech from Christ University, 2024\n"
+  },
+  {
+    "doc_id": "SE-058",
+    "name": "Sanjay Das",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Sanjay Das\nHyderabad, India | sanjay@example.com | +91-9866922772\n\nSUMMARY\nBackend Engineer with 15.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\nmongodb, kubernetes, fastapi, sql, numpy, python, aws, pandas\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jun 2010 - Present\nDelivered projects using kubernetes, python, sql.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2010\n"
+  },
+  {
+    "doc_id": "FR-042",
+    "name": "Nisha Sharma",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Nisha Sharma\nKochi, India | nisha@example.com | +91-9882414411\n\nSUMMARY\nData Analyst with 0.5 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, sql, mongodb, kafka, pandas, excel, numpy, statistics, python, redis\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Mar 2025 - Present\nDelivered initiatives using sql, python, tableau.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2022\n"
+  },
+  {
+    "doc_id": "FR-022",
+    "name": "Aarav Das",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Aarav Das\nChennai, India | aarav@example.com | +91-9827303671\n\nSUMMARY\nData Analyst with 0.4 years of experience delivering data analyst outcomes.\n\nSKILLS\nsql, mongodb, powerbi, git, redis, jenkins, excel, python\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jan 2025 - Present\nDelivered initiatives using excel, sql, python.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "FR-008",
+    "name": "Fatima Das",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Fatima Das\nBangalore, India | fatima@example.com | +91-9876100737\n\nSUMMARY\nSales Executive with 1.0 years of experience delivering sales executive outcomes.\n\nSKILLS\naccount management, market research, reporting, forecasting, training\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jan 2025 - Present\nDelivered programmes using forecasting, training, market research.\n\nEDUCATION\nB.Tech from VIT University, 2023\n"
+  },
+  {
+    "doc_id": "SE-059",
+    "name": "Karthik Khan",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Karthik Khan\nDelhi, India | karthik@example.com | +91-9868581823\n\nSUMMARY\nHR Business Partner with 10.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\ntraining, hr policy, employee relations, payroll, market research, ms office, account management\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Jan 2015 - Present\nDelivered projects using employee relations, hr policy, training.\n\nEDUCATION\nB.Tech from Anna University, 2013\n"
+  },
+  {
+    "doc_id": "TE-036",
+    "name": "Diya Iyer",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Diya Iyer\nChennai, India | diya@example.com | +91-9820051955\n\nSUMMARY\nBackend Engineer with 1.0 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkubernetes, sql, rest apis, python, spark, docker, fastapi\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Sep 2025 - Present\nDelivered initiatives using kubernetes, fastapi, sql.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2024\n"
+  },
+  {
+    "doc_id": "NO-019",
+    "name": "Joseph Pillai",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Joseph Pillai\nBangalore, India | joseph@example.com | +91-9847282932\n\nSUMMARY\nHR Business Partner with 6.9 years of experience delivering hr business partner outcomes.\n\nSKILLS\ntraining, onboarding, communication, hr policy\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Jan 2019 - Present\nDelivered programmes using onboarding, hr policy, communication.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2017\n"
+  },
+  {
+    "doc_id": "SE-052",
+    "name": "Meera Menon",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Meera Menon\nBangalore, India | meera@example.com | +91-9877128592\n\nSUMMARY\nSales Executive with 13.1 years of experience delivering sales executive outcomes.\n\nSKILLS\nnegotiation, market research, payroll, b2b sales, crm, salesforce, cold calling, account management, lead generation\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Sep 2012 - Present\nDelivered initiatives using negotiation, lead generation, crm.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2012\n"
+  },
+  {
+    "doc_id": "SE-024",
+    "name": "Rohan Sharma",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Rohan Sharma\nChennai, India | rohan@example.com | +91-9899897059\n\nSUMMARY\nBackend Engineer with 14.6 years of experience delivering backend engineer outcomes.\n\nSKILLS\ndocker, spark, redis, linux, graphql, pandas\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar'11 till date\nDelivered programmes using docker, spark, linux.\n\nEDUCATION\nM.Tech from Christ University, 2009\n"
+  },
+  {
+    "doc_id": "FR-049",
+    "name": "Arjun Fernandes",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Arjun Fernandes\nMumbai, India | arjun@example.com | +91-9869871869\n\nSUMMARY\nSales Executive with 1.9 years of experience delivering sales executive outcomes.\n\nSKILLS\ntraining, negotiation, vendor management, crm, market research\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Mar 2024 - Present\nDelivered initiatives using crm, negotiation, market research.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "NO-001",
+    "name": "Fatima Verma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Fatima Verma\nDelhi, India | fatima@example.com | +91-9829884331\n\nSUMMARY\nHR Business Partner with 5.5 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, training, communication, reporting, employee relations, vendor management, hr policy\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2020 - Present\nDelivered programmes using hr policy, employee relations, market research.\n\nEDUCATION\nB.Tech from Christ University, 2018\n"
+  },
+  {
+    "doc_id": "TE-047",
+    "name": "Priya Gupta",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Priya Gupta\nPune, India | priya@example.com | +91-9811763953\n\nSUMMARY\nData Analyst with 1.9 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, rest apis, spark, kafka, statistics\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jun 2024 - Present\nDelivered initiatives using statistics, tableau, kafka.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2023\n"
+  },
+  {
+    "doc_id": "SE-018",
+    "name": "Priya Reddy",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Priya Reddy\nHyderabad, India | priya@example.com | +91-9821929934\n\nSUMMARY\nHR Business Partner with 15.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, recruitment, presentation, hr policy, stakeholder management, payroll, communication\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Jan 2010 - Present\nDelivered initiatives using recruitment, hr policy, stakeholder management.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2008\n"
+  },
+  {
+    "doc_id": "NO-027",
+    "name": "Sanjay Das",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Sanjay Das\nDelhi, India | sanjay@example.com | +91-9826805904\n\nSUMMARY\nSales Executive with 0.3 years of experience delivering sales executive outcomes.\n\nSKILLS\nnegotiation, lead generation, salesforce, presentation, training, ms office, crm\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Sep'25 till date\nDelivered initiatives using negotiation, crm, lead generat ion.\n\nED UCATION\nDiploma from Cochin Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "TE-004",
+    "name": "Meera Pillai",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Meera Pillai\nKochi, India | meera@example.com | +91-9895353135\n\nSUMMARY\nData Analyst with 3.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, excel, linux, jenkins, tableau, mongodb, sql, spark, statistics\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jun 2022 - Present\nDelivered programmes using statistics, sql, excel.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "FR-016",
+    "name": "Sanjay Iyer",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Sanjay Iyer\nPune, India | sanjay@example.com | +91-9898127217\n\nSUMMARY\nData Analyst with 0.8 years of experience delivering data analyst outcomes.\n\nSKILLS\npython, tableau, graphql, numpy, mongodb, statistics, sql\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jan 2025 - Present\nDelivered programmes using tableau, sql, statistics.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "NO-059",
+    "name": "Sanjay Joseph",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Sanjay Joseph\nDelhi, India | sanjay@example.com | +91-9861286026\n\nSUMMARY\nSales Executive with 5.0 years of experience delivering sales executive outcomes.\n\nSKILLS\npayroll, vendor management, presentation, ms office, market research\n\nEXPERIENCE\nSales Executive, Acme Solutions - Sep'21 till date\nDelivered programmes using market research, presentation, payroll.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "NO-012",
+    "name": "Rohan Sharma",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Rohan Sharma\nPune, India | rohan@example.com | +91-9879316358\n\nSUMMARY\nSales Executive with 6.7 years of experience delivering sales executive outcomes.\n\nSKILLS\ncrm, reporting, negotiation, communication, lead generation, market research, account management\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jun 2019 - Present\nDelivered projects using lead generation, crm, negotiation.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "NO-013",
+    "name": "Fatima Gupta",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Fatima Gupta\nKochi, India | fatima@example.com | +91-9884540468\n\nSUMMARY\nHR Business Partner with 5.2 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, recruitment, vendor management, training, stakeholder management, presentation, ms office\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2020 - Present\nDelivered programmes using stakeholder management, recruitment, vendor management.\n\nEDUCATION\nB.Tech from Anna University, 2018\n"
+  },
+  {
+    "doc_id": "NO-000",
+    "name": "Lakshmi Das",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Lakshmi Das\nKochi, India | lakshmi@example.com | +91-9814075518\n\nSUMMARY\nHR Business Partner with 4.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, employee relations, presentation, hr policy\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2021 - Present\nDelivered projects using hr policy, employee relations, presentation.\n\nEDUCATION\nM.Tech from VIT University, 2021\n"
+  },
+  {
+    "doc_id": "NO-050",
+    "name": "Joseph Khan",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Joseph Khan\nDelhi, India | joseph@example.com | +91-9884322247\n\nSUMMARY\nHR Business Partner with 9.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncold calling, communication, onboarding, payroll, stakeholder management, presentation\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep 2016 - Present\nDelivered programmes using onboarding, stakeholder management, presentation.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2013\n"
+  },
+  {
+    "doc_id": "NO-057",
+    "name": "Karthik Nair",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Karthik Nair\nChennai, India | karthik@example.com | +91-9893360151\n\nSUMMARY\nHR Business Partner with 3.5 years of experience delivering hr business partner outcom es.\n\nSKILLS\nonboarding, recruitment, ms office, payroll, stakeholder management, reporting, labour law, account management\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep 2022 - Present\nDelivered projects using onboarding, recruitment, stakeholder management.\n\nEDUCATION\nB.Tech from Christ University, 2020\n"
+  },
+  {
+    "doc_id": "FR-006",
+    "name": "Lakshmi Verma",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Lakshmi Verma\nBangalore, India | lakshmi@example.com | +91-9813576516\n\nSUMMARY\nData Analyst with 0.7 years of experience delivering data analyst outcomes.\n\nSKILLS\nredis, python, git, tableau, graphql, powerbi, numpy, sql, pandas\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jan 2025 - Present\nDelivered programmes using sql, python, tableau.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "FR-036",
+    "name": "Joseph Verma",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Joseph Verma\nMumbai, India | joseph@example.com | +91-9818984180\n\nSUMMARY\nSales Executive with 1.2 years of experience delivering sales executive outcomes.\n\nSKILLS\npayroll, cold calling, vendor management\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Sep 2024 - Present\nDelivered programmes using vendor management, cold calling, payroll.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "NO-035",
+    "name": "Karthik Khan",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Karthik Khan\nMumbai, India | karthik@example.com | +91-9812901325\n\nSUMMARY\nSales Executive with 0.3 years of experience delivering sales executive outcomes.\n\nSKILLS\ntraining, communication, neg otiation, cold calling, account management\n\nEXPERIENCE\nSales Executive, Acme Solutions - Sep 2025 - Present\nDelivered initiatives using negotiation, communication, account ma nage ment.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2025\n"
+  },
+  {
+    "doc_id": "NO-047",
+    "name": "Lakshmi Nair",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Lakshmi Nair\nBangalore, India | lakshmi@example.com | +91-9866915232\n\nSUMMARY\nHR Business Partner with 2.8 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncommunication, recruitment, ms office, hris, cold calling\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Sep 2023 - Present\nDelivered projects using recruitment, hris, cold calling.\n\nEDUCATION\nDiploma from Christ University, 2022\n"
+  },
+  {
+    "doc_id": "NO-002",
+    "name": "Lakshmi Menon",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Lakshmi Menon\nKochi, India | lakshmi@example.com | +91-9879451074\n\nSUMMARY\nHR Business Partner with 7.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nstakeholder management, ms office, onboarding, cold calling, training\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Mar 2018 - Present\nDelivered programmes using stakeholder management, onboarding, ms office.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2017\n"
+  },
+  {
+    "doc_id": "TE-057",
+    "name": "Rohan Sharma",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Rohan Sharma\nHyderabad, India | rohan@example.com | +91-9814225238\n\nSUMMARY\nData Analyst with 0.3 years of experience delivering data analyst outcomes.\n\nSKILLS\nlinux, spark, python, javascript, numpy, statistics, kafka, excel\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Sep 2025 - Present\nDelivered programmes using python, excel, statistics.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "NO-024",
+    "name": "Diya Joseph",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Diya Joseph\nHyderabad, India | diya@example.com | +91-9827766481\n\nSUMMARY\nHR Business Partner with 3.2 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, recruitment, communication, vendor management, presentation, reporting, ms office\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Jun 2022 - Present\nDelivered programmes using recruitment, onboarding, ms office.\n\nEDUCATION\nB.Tech from VIT University, 2022\n"
+  },
+  {
+    "doc_id": "NO-025",
+    "name": "Sanjay Verma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Sanjay Verma\nMumbai, India | sanjay@example.com | +91-9813312441\n\nSUMMARY\nHR Business Partner with 7.6 years of experience delivering hr business partner outcomes.\n\nSKILLS\nmarket research, communication, vendor management, hr policy, training\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2018 - Present\nDelivered initiatives using hr policy, communication, market research.\n\nEDUCATION\nDiploma from Christ University, 2018\n"
+  },
+  {
+    "doc_id": "TE-034",
+    "name": "Priya Nair",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Priya Nair\nChennai, India | priya@example.com | +91-9850097720\n\nSUMMARY\nBackend Engineer with 4.2 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkafka, linux, kubernetes, aws, pandas, spark, graphql\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Mar 2021 - Present\nDelivered projects using kubernetes, aws, graphql.\n\nEDUCATION\nB.Tech from Anna University, 2020\n"
+  },
+  {
+    "doc_id": "FR-021",
+    "name": "Joseph Verma",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Joseph Verma\nDelhi, India | joseph@example.com | +91-9819686797\n\nSUMMARY\nSales Executive with 0.0 years of experience delivering sales executive outcomes.\n\nSKILLS\ncrm, negotiation, presentation, market research, b2b sales, communication\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Mar 2026 - Present\nDelivered initiatives using b2b sales, negotiation, crm.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "SE-009",
+    "name": "Rohan Pillai",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Rohan Pillai\nBangalore, India | rohan@example.com | +91-9857037612\n\nSUMMARY\nHR Business Partner with 11.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\nstakeholder management, ms office, training, employee relations, hr policy\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Mar 2014 - Present\nDelivered initiatives using stakeholder management, hr policy, employee relations.\n\nEDUCATION\nB.Tech from Anna University, 2012\n"
+  },
+  {
+    "doc_id": "SE-042",
+    "name": "Fatima Iyer",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Fatima Iyer\nBangalore, India | fatima@example.com | +91-9849061517\n\nSUMMARY\nData Analyst with 15.3 years of experience delivering data analyst outcomes.\n\nSKILLS\ngraphql, javascript, mongodb, pandas, statistics\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jan 2010 - Present\nDelivered initiatives using statistics, javascript, graphql.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2010\n"
+  },
+  {
+    "doc_id": "TE-056",
+    "name": "Vikram Das",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Vikram Das\nPune, India | vikram@example.com | +91-9849429764\n\nSUMMARY\nData Analyst with 5.5 years of experience delivering data analyst outcomes.\n\nSKILLS\ngit, statistics, python, jenkins, linux\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Sep'20 till date\nDelivered projects using python, statistics, linux.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "NO-043",
+    "name": "Meera Sharma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Meera Sharma\nChennai, India | meera@example.c om | +91-9855248132\n\nSUMMARY\nHR Business Partner with 4.1 years of experience delivering hr business partner outcomes.\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Sep'21 till date\nDelivered programmes using recruitment, stakeholder management, onboarding.\n\nEDUCATION\nM.Tech from Delhi Technological University, 2018\n"
+  },
+  {
+    "doc_id": "TE-048",
+    "name": "Rohan Gupta",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Rohan Gupta\nPune, India | rohan@example.com | +91-9868074975\n\nSUMMARY\nData Analyst with 5.1 years of experience delivering data analyst outcomes.\n\nSKILLS\npandas, javascript, tableau, redis, statistics\n\nEXPERIENCE\nData Analyst, Acme Solutions - Mar 2020 - Present\nDelivered projects using tableau, statistics, pandas.\n\nEDUCATION\nB.Tech from Anna University, 2018\n"
+  },
+  {
+    "doc_id": "NO-022",
+    "name": "Priya Pillai",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Priya Pillai\nKochi, India | priya@example.com | +91-9884331080\n\nSUMMARY\nSales Executive with 2.3 years of experience delivering sales executive outcomes.\n\nSKILLS\nb2b sales, account management, training, vendor management, reporting, communication\n\nEXPERIENCE\nSales Executive, Acme Solutions - Sep 2023 - Present\nDelivered projects using b2b sales, communication, account management.\n\nEDUCATION\nB.Tech from Christ University, 2020\n"
+  },
+  {
+    "doc_id": "TE-008",
+    "name": "Diya Gupta",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Diya Gupta\nHyderabad, India | diya@example.com | +91-9859062503\n\nSUMMARY\nBackend Engineer with 2.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngit, terraform, docker, pandas, sql, mongodb, rest apis, javascript\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jun 2023 - Present\nDelivered initiatives using sql, docker, terraform.\n\nEDUCATION\nM.Tech from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "TE-059",
+    "name": "Fatima Iyer",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Fatima Iyer\nDelhi, India | fatima@example.com | +91-9851823374\n\nSUMMARY\nBackend Engineer with 0.8 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngraphql, javascript, kafka, git\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jun 2025 - Present\nDelivered programmes using javascript, graphql, kafka.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "NO-054",
+    "name": "Priya Nair",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Priya Nair\nBangalore, India | priya@example.com | +91-9815573990\n\nSUMMARY\nSales Executive with 4.8 years of experience delivering sales executive outcomes.\n\nSKILLS\nforecasting, cold calling, presentation\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Jun 2021 - Present\nDelivered programmes using forecasting, presentation, cold calling.\n\nEDUCATION\nB.Tech from Anna University, 2018\n"
+  },
+  {
+    "doc_id": "SE-021",
+    "name": "Arjun Pillai",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Arjun Pillai\nBangalore, India | arjun@example.com | +91-9861349524\n\nSUMMARY\nBackend Engineer with 14.8 years of experience delivering backend engineer outcomes.\n\nSKILLS\nnumpy, spark, fastapi, graphql, rest apis\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar 2011 - Present\nDelivered initiatives using fastapi, numpy, graphql.\n\nEDUCATION\nM.Tech from Delhi Technological University, 2008\n"
+  },
+  {
+    "doc_id": "SE-010",
+    "name": "Karthik Pillai",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Karthik Pillai\nMumbai, India | karthik@example.com | +91-9897944936\n\nSUMMARY\nBackend Engineer with 10.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\nsql, graphql, numpy, jenkins, python, docker, kafka, aws, spark\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep 2015 - Present\nDelivered programmes using docker, python, sql.\n\nEDUCATION\nDiploma from Christ University, 2015\n"
+  },
+  {
+    "doc_id": "TE-041",
+    "name": "Meera Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Meera Nair\nKochi, India | meera@example.com | +91-9815747999\n\nSUMMARY\nData Analyst with 2.7 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, rest apis, excel, git, statistics\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Mar 2023 - Present\nDelivered initiatives using excel, tableau, statistics.\n\nEDUCATION\nB.Tech from Anna University, 2023\n"
+  },
+  {
+    "doc_id": "SE-012",
+    "name": "Fatima Sharma",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Fatima Sharma\nKochi, India | fatima@example.com | +91-9893760358\n\nSUMMARY\nData Analyst with 8.9 years of experience delivering data analyst outcomes.\n\nSKILLS\nnumpy, pandas, linux, excel, graphql, tableau\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Sep 2017 - Present\nDelivered programmes using excel, tableau, linux.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2017\n"
+  },
+  {
+    "doc_id": "FR-038",
+    "name": "Diya Joseph",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Diya Joseph\nHyderabad, India | diya@example.com | +91-9831645437\n\nSUMMARY\nBackend Engineer with 0.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\nfastapi, kafka, git, kubernetes, redis, rest apis, javascript\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jan 2025 - Present\nDelivered projects using fastapi, kubernetes, git.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "SE-026",
+    "name": "Aarav Das",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Aarav Das\nMumbai, India | aarav@example.com | +91-9830202455\n\nSUMMARY\nData Analyst with 8.8 years of experience delivering data analyst outcomes.\n\nSKILLS\npython, rest apis, pandas, statistics, sql\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Mar 2017 - Present\nDelivered projects using sql, python, statistics.\n\nEDUCATION\nDiploma from VIT University, 2017\n"
+  },
+  {
+    "doc_id": "NO-036",
+    "name": "Arjun Menon",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Arjun Menon\nChennai, India | arjun@example.com | +91-9895820540\n\nSUMMARY\nHR Business Partner with 5.7 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, ms office, payroll, recruitment, vendor management, stakeholder management, hr policy\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jan 2020 - Present\nDelivered projects using recruitment, hr policy, stakeholder management.\n\nEDUCATION\nM.Tech from Christ University, 2018\n"
+  },
+  {
+    "doc_id": "SE-038",
+    "name": "Nisha Joseph",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Nisha Joseph\nChennai, India | nisha@example.com | +91-9899775972\n\nSUMMARY\nHR Business Partner with 14.0 years of experience delivering hr business partner outcomes.\n\nSKILLS\nreporting, account management, ms office, recruitment, hr policy, communication, onboarding, training, employee relations\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2012 - Present\nDelivered initiatives using onboarding, recruitment, employee relations.\n\nEDUCATION\nB.Tech from Christ University, 2011\n"
+  },
+  {
+    "doc_id": "NO-005",
+    "name": "Sanjay Pillai",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Sanjay Pillai\nMumbai, India | sanjay@example.com | +91-9870523593\n\nSUMMARY\nHR Business Partner with 4.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nreporting, market research, vendor management, recruitment, communication, hr policy, stakeholder management, onboarding, training\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Jan 2021 - Present\nDelivered programmes using hr policy, stakeholder management, recruitment.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2019\n"
+  },
+  {
+    "doc_id": "SE-035",
+    "name": "Karthik Menon",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Karthik Menon\nHyderabad, India | karthik@example.com | +91-9840959058\n\nSUMMARY\nData Analyst with 13.5 years of experience delivering data analyst outcomes.\n\nSKILLS\ngit, javascript\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Mar 2012 - Present\nDelivered initiatives using git, javascript.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2011\n"
+  },
+  {
+    "doc_id": "SE-048",
+    "name": "Diya Nair",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Diya Nair\nMumbai, India | diya@example.com | +91-9816548426\n\nSUMMARY\nSales Executive with 11.5 years of experience delivering sales executive outcomes.\n\nSKILLS\npipeline management, ms office, lead generation, payroll, training, market research, b2b sales\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jun 2014 - Present\nDelivered programmes using pipeline management, b2b sales, lead generation.\n\nEDUCATION\nM.Tech from Anna University, 2012\n"
+  },
+  {
+    "doc_id": "SE-053",
+    "name": "Fatima Pillai",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Fatima Pillai\nMumbai, India | fatima@example.com | +91-9826991055\n\nSUMMARY\nSales Executive with 12.4 years of experience delivering sales executive outcomes.\n\nSKILLS\npayroll, training, negotiation, b2b sales, lead generation, pipeline management, presentation, vendor management, crm, account management\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Mar 2013 - Present\nDelivered projects using lead generation, b2b sales, negotiation.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2012\n"
+  },
+  {
+    "doc_id": "SE-007",
+    "name": "Aarav Reddy",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Aarav Reddy\nMumbai, India | aarav@example.com | +91-9863013499\n\nSUMMARY\nSales Executive with 12.7 years of experience delivering sales executive outcomes.\n\nSKILLS\nvendor management, payroll, lead generation, b2b sales, negotiation, cold calling, presentation, account management\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jun 2013 - Present\nDelivered programmes using b2b sales, lead generation, negotiation.\n\nEDUCATION\nB.Tech from Anna University, 2013\n"
+  },
+  {
+    "doc_id": "FR-032",
+    "name": "Aarav Reddy",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Aarav Reddy\nDelhi, India | aarav@example.com | +91-9837908708\n\nSUMMARY\nBackend Engineer with 0.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngit, pandas, rest apis, jenkins\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jan 2025 - Present\nDelivered programmes using jenkins, git, rest apis.\n\nEDUCATION\nPhD from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "SE-047",
+    "name": "Lakshmi Nair",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Lakshmi Nair\nHyderabad, India | lakshmi@example.com | +91-9868633500\n\nSUMMARY\nSales Executive with 9.6 years of experience delivering sales executive outcomes.\n\nSKILLS\npipeline management, communication, market research, crm, reporting, ms office\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Mar 2016 - Present\nDelivered projects using pipeline management, crm, reporting.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2016\n"
+  },
+  {
+    "doc_id": "FR-045",
+    "name": "Ananya Khan",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Ananya Khan\nDelhi, India | ananya@example.com | +91-9815637451\n\nSUMMARY\nData Analyst with 1.4 years of experience delivering data analyst outcomes.\n\nSKILLS\npowerbi, rest apis, numpy\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Mar 2024 - Present\nDelivered programmes using powerbi, rest apis, numpy.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "NO-014",
+    "name": "Nisha Sharma",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Nisha Sharma\nBangalore, India | nisha@example.com | +91-9896545559\n\nSUMMARY\nHR Business Partner with 5.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncommunication, payroll, presentation, labour law, vendor management, hr policy, market research, onboarding\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jan 2020 - Present\nDelivered initiatives using onboarding, hr policy, labour law.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "NO-041",
+    "name": "Priya Gupta",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Priya Gupta\nChennai, India | priya@example.com | +91-9874121404\n\nSUMMARY\nHR Business Partner with 3.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\ntraining, cold calling, onboarding, account management, hr policy, labour law, stakeholder management, reporting, recruitment\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jan'22 till date\nDelivered projects using onboarding, recruitment, stakeholder management.\n\nEDUCATION\nB.Tech from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "SE-003",
+    "name": "Priya Reddy",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Priya Reddy\nPune, India | priya@example.com | +91-9885607238\n\nSUMMARY\nSales Executive with 10.1 years of experience delivering sales executive outcomes.\n\nSKILLS\ncommunication, ms office, payroll\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jan 2015 - Present\nDelivered programmes using communication, ms office, payroll.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2012\n"
+  },
+  {
+    "doc_id": "NO-018",
+    "name": "Ananya Pillai",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Ananya Pillai\nChennai, India | ananya@example.com | +91-9828450016\n\nSUMMARY\nSales Executive with 3.4 years of experience delivering sales executive outcomes.\n\nSKILLS\nforecasting, reporting, account management, pipeline management, negotiation, payroll, ms office, b2b sales, crm, communication, lead generation\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Mar 2022 - Present\nDelivered projects using negotiation, crm, b2b sales.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "SE-031",
+    "name": "Arjun Menon",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Arjun Menon\nMumbai, India | arjun@example.com | +91-9889058038\n\nSUMMARY\nSales Executive with 13.7 years of experience delivering sales executive outcomes.\n\nSKILLS\nb2b sales, lead generation, communication, reporting, crm, market research, training, forecasting\n\nEXPERIENCE\nSales Executive, Acme Solutions - Mar 2012 - Present\nDelivered projects using b2b sales, crm, lead generation.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2011\n"
+  },
+  {
+    "doc_id": "SE-004",
+    "name": "Joseph Menon",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Joseph Menon\nMumbai, India | joseph@example.com | +91-9836846096\n\nSUMMARY\nSales Executive with 8.5 years of experience delivering sales executive outcomes.\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Mar 2017 - Present\nDelivered programmes using salesforce, vendor management, market research.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2016\n"
+  },
+  {
+    "doc_id": "SE-050",
+    "name": "Lakshmi Pillai",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Pillai\nBangalore, India | lakshmi@example.com | +91-9825741687\n\nSUMMARY\nBackend Engineer with 13.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\nrest apis, docker, numpy, fastapi, kubernetes, spark\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep 2012 - Present\nDelivered projects using kubernetes, docker, fastapi.\n\nEDUCATION\nDiploma from Delhi Technological University, 2012\n"
+  },
+  {
+    "doc_id": "NO-039",
+    "name": "Priya Menon",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Priya Menon\nDelhi, India | priya@example.com | +91-9812443982\n\nSUMMARY\nHR Business Partner with 4.6 years of experience delivering hr business partner outcomes.\n\nSKILLS\nhr policy, cold calling, payroll, onboarding, stakeholder management, training, labour law, market research, recruitme nt\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2021 - Present\nDelivered projects using hr policy, stakeholder management, onboarding.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "FR-007",
+    "name": "Arjun Nair",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Arjun Nair\nChennai, India | arjun@example.com | +91-9868351405\n\nSUMMARY\nData Analyst with 0.0 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, sql, linux, excel, redis, graphql\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jan 2026 - Present\nDelivered programmes using excel, sql, tableau.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2026\n"
+  },
+  {
+    "doc_id": "SE-020",
+    "name": "Lakshmi Pillai",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Lakshmi Pillai\nHyderabad, India | lakshmi@example.com | +91-9877508870\n\nSUMMARY\nData Analyst with 14.2 years of experience delivering data analyst outcomes.\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Sep'11 till date\nDelivered programmes using git, kafka, jenkins.\n\nEDUCATION\nM.Tech from VIT University, 2008\n"
+  },
+  {
+    "doc_id": "TE-039",
+    "name": "Priya Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Priya Nair\nMumbai, India | priya@example.com | +91-9852443143\n\nSUMMARY\nData Analyst with 2.7 years of experience delivering data analyst outcomes.\n\nSKILLS\ngit, kafka, excel, redis, tableau, sql, mongodb, linux\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jan 2023 - Present\nDelivered initiatives using excel, tableau, sql.\n\nEDUCATION\nB.Tech from Christ University, 2021\n"
+  },
+  {
+    "doc_id": "TE-024",
+    "name": "Joseph Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Joseph Nair\nPune, India | joseph@example.com | +91-9855765681\n\nSUMMARY\nData Analyst with 4.4 years of experience delivering data analyst outcomes.\n\nSKILLS\njavascript, linux, sql\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jan 2021 - Present\nDelivered programmes using sql, linux, javascript.\n\nEDUCATION\nM.Tech from Anna University, 2018\n"
+  },
+  {
+    "doc_id": "TE-003",
+    "name": "Nisha Gupta",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Nisha Gupta\nMumbai, India | nisha@example.com | +91-9851144051\n\nSUMMARY\nBackend Engineer with 4.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\ndocker, kubernetes, terraform, fastapi, mongodb, jenkins, javascript, pandas, spark\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Sep 2021 - Present\nDelivered initiatives using kubernetes, docker, fastapi.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "TE-016",
+    "name": "Meera Fernandes",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Meera Fernandes\nKochi, India | meera@example.com | +91-9876429644\n\nSUMMARY\nBackend Engineer with 5.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkafka, docker, kubernetes, redis, linux, mongodb, rest apis\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jun 2020 - Present\nDelivered programmes using kubernetes, docker, mongodb.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2019\n"
+  },
+  {
+    "doc_id": "NO-032",
+    "name": "Diya Nair",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Diya Nair\nChennai, India | diya@example.com | +91-9842256445\n\nSUMMARY\nHR Business Partner with 1.9 years of experience delivering hr business partner outcomes.\n\nSKILLS\nvendor management, recruitment, presentation, reporting, employee relations, hr policy, market research, payroll, stakeholder management\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Sep 2024 - Present\nDelivered initiatives using recruitment, stakeholder management, employee relations.\n\nEDUCATION\nB.Tech from Christ University, 2023\n"
+  },
+  {
+    "doc_id": "TE-011",
+    "name": "Priya Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Priya Nair\nChennai, India | priya@example.com | +91-9813743055\n\nSUMMARY\nData Analyst with 3.5 years of experience delivering data analyst outcomes.\n\nSKILLS\nsql, spark, pandas, numpy, powerbi, excel, jenkins, git\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2022 - Present\nDelivered programmes using sql, excel, powerbi.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "SE-029",
+    "name": "Sanjay Pillai",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Sanjay Pillai\nBangalore, India | sanjay@example.com | +91-9845559357\n\nSUMMARY\nBackend Engineer with 10.0 years of experience delivering backend engineer outcomes.\n\nSKILLS\nspark, mongodb, python, javascript, terraform\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Sep 2016 - Present\nDelivered initiatives using python, terraform, mongodb.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2013\n"
+  },
+  {
+    "doc_id": "SE-023",
+    "name": "Vikram Gupta",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Vikram Gupta\nDelhi, India | vikram@example.com | +91-9855358974\n\nSUMMARY\nHR Business Partner with 9.4 years of experience delivering hr business partner outcomes.\n\nSKILLS\nreporting, presentation, payroll, market research, hr policy, vendor management, onboarding\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Sep 2016 - Present\nDelivered programmes using onboarding, hr policy, vendor management.\n\nEDUCATION\nM.Tech from Anna University, 2013\n"
+  },
+  {
+    "doc_id": "NO-048",
+    "name": "Ananya Menon",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Ananya Menon\nPune, India | ananya@example.com | +91-9849510665\n\nSUMMARY\nSales Executive with 4.1 years of experience delivering sales executive outcomes.\n\nSKILLS\ncommunication, lead generation, pipeline management, market research\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Sep 2021 - Present\nDelivered projects using pipeline management, lead generation, market research.\n\nEDUCATION\nB.Tech from Christ University, 2018\n"
+  },
+  {
+    "doc_id": "TE-037",
+    "name": "Joseph Gupta",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Joseph Gupta\nChennai, India | joseph@example.com | +91-9885859328\n\nSUMMARY\nBackend Engineer with 5.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\nfastapi, aws, kubernetes, jenkins, pandas, graphql, python\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jan 2020 - Present\nDelivered projects using python, fastapi, kubernetes.\n\nEDUCATION\nDiploma from Christ University, 2017\n"
+  },
+  {
+    "doc_id": "FR-027",
+    "name": "Rohan Sharma",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Rohan Sharma\nHyderabad, India | rohan@example.com | +91-9872122808\n\nSUMMARY\nData Analyst with 0.5 years of experience delivering data analyst outcomes.\n\nSKILLS\ngraphql, sql, statistics, kafka, tableau\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jan 2025 - Present\nDelivered initiatives using sql, tableau, statistics.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "TE-026",
+    "name": "Rohan Das",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Rohan Das\nHyderabad, India | rohan@example.com | +91-9824106663\n\nSUMMARY\nBackend Engineer with 3.1 years of experience delivering backend engineer outcomes.\n\nSKILLS\njenkins, kafka, pandas\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Sep 2022 - Present\nDelivered projects using pandas, jenkins, kafka.\n\nEDUCATION\nM.Tech from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "SE-028",
+    "name": "Nisha Nair",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Nisha Nair\nKochi, India | nisha@example.com | +91-9856342268\n\nSUMMARY\nBackend Engineer with 11.0 years of experience delivering backend engineer outcomes.\n\nSKILLS\nnumpy, linux, aws, jenkins, sql, git, spark\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jan 2015 - Present\nDelivered programmes using sql, aws, jenkins.\n\nEDUCATION\nDiploma from Anna University, 2012\n"
+  },
+  {
+    "doc_id": "SE-054",
+    "name": "Ananya Khan",
+    "category": "senior",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Ananya Khan\nChennai, India | ananya@example.com | +91-9845056855\n\nSUMMARY\nHR Business Partner with 12.7 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncold calling, payroll, employee relations, communication\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Mar 2013 - Present\nDelivered projects using employee relations, communication, payroll.\n\nEDUCATION\nM.Tech from Anna University, 2013\n"
+  },
+  {
+    "doc_id": "SE-037",
+    "name": "Priya Sharma",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Priya Sharma\nChennai, India | priya@example.com | +91-9820085895\n\nSUMMARY\nBackend Engineer with 13.7 years of experience delivering backend engineer outcomes.\n\nSKILLS\nkubernetes, jenkins, python, linux\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jan 2012 - Present\nDelivered initiatives using python, kubernetes, jenkins.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2009\n"
+  },
+  {
+    "doc_id": "NO-015",
+    "name": "Priya Khan",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Priya Khan\nMumbai, India | priya@example.com | +91-9888354796\n\nSUMMARY\nHR Business Partner with 6.0 years of experience delivering hr business partner outcomes.\n\nSKILLS\ncold calling, hr policy, reporting, onboarding, hris, presentation, stakeholder management, training, recruitment, vendor management\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2020 - Present\nDelivered programmes using hr policy, stakeholder management, recruitment.\n\nEDUCATION\nDiploma from Christ University, 2017\n"
+  },
+  {
+    "doc_id": "SE-055",
+    "name": "Aarav Sharma",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Aarav Sharma\nHyderabad, India | aarav@example.com | +91-9896223382\n\nSUMMARY\nData Analyst with 8.8 years of experience delivering data analyst outcomes.\n\nSKILLS\npandas, kafka, mongodb, rest apis, linux\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jan 2017 - Present\nDelivered initiatives using mongodb, rest apis, kafka.\n\nEDUCATION\nB.Tech from VIT University, 2017\n"
+  },
+  {
+    "doc_id": "FR-028",
+    "name": "Joseph Khan",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Joseph Khan\nBangalore, India | joseph@example.com | +91-9897186322\n\nSUMMARY\nBackend Engineer with 1.1 years of experience delivering backend engineer outcomes.\n\nSKILLS\npython, mongodb, docker, terraform, sql, fastapi, kubernetes, git\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Mar 2024 - Present\nDelivered projects using docker, kubernetes, sql.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2021\n"
+  },
+  {
+    "doc_id": "FR-010",
+    "name": "Priya Menon",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Priya Menon\nDelhi, India | priya@example.com | +91-9862474335\n\nSUMMARY\nSales Executive with 0.0 years of experience delivering sales executive outcomes.\n\nSKILLS\nnegotiation, pipeline management, reporting, ms office\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Mar 2026 - Present\nDelivered initiatives using pipeline management, negotiation, ms office.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2026\n"
+  },
+  {
+    "doc_id": "TE-049",
+    "name": "Nisha Das",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Nisha Das\nKochi, India | nisha@example.com | +91-9890398475\n\nSUMMARY\nBackend Engineer with 6.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\nredis, graphql, docker, sql, kubernetes, aws\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jun 2019 - Present\nDelivered initiatives using docker, kubernetes, sql.\n\nEDUCATION\nM.Tech from Christ University, 2019\n"
+  },
+  {
+    "doc_id": "TE-051",
+    "name": "Lakshmi Gupta",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Gupta\nPune, India | lakshmi@example.com | +91-9842530935\n\nSUMMARY\nBackend Engineer with 3.4 years of experience delivering backend engineer outcomes.\n\nSKILLS\nspark, kubernetes, fastapi, docker, pandas, numpy, javascript\n\nEXPERIENCE\nBackend Engineer, Northwind Solutions - Jun 2022 - Present\nDelivered initiatives using docker, kubernetes, fastapi.\n\nEDUCATION\nB.Tech from Anna University, 2019\n"
+  },
+  {
+    "doc_id": "FR-025",
+    "name": "Lakshmi Verma",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Lakshmi Verma\nKochi, India | lakshmi@example.com | +91-9877947132\n\nSUMMARY\nData Analyst with 0.4 years of experience delivering data analyst outcomes.\n\nSKILLS\nkafka, statistics, javascript, excel, linux, rest apis\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Mar 2025 - Present\nDelivered projects using excel, statistics, javascript.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2024\n"
+  },
+  {
+    "doc_id": "NO-046",
+    "name": "Lakshmi Nair",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Lakshmi Nair\nChennai, India | lakshmi@example.com | +91-9857886681\n\nSUMMARY\nHR Business Partner with 4.5 years of experience delivering hr business partner outcomes.\n\nSKILLS\nstakeholder management, presentation, account management, training, onboarding, communication, payroll\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Jun 2021 - Present\nDelivered projects using stakeholder management, onboarding, training.\n\nEDUCATION\nDiploma from Pune Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "FR-035",
+    "name": "Fatima Joseph",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Fatima Joseph\nChennai, India | fatima@example.com | +91-9819554933\n\nSUMMARY\nSales Executive with 0.7 years of experience delivering sales executive outcomes.\n\nSKILLS\nlead generation, market research, payroll, pipeline management\n\nEXPERIENCE \nSales Executive, Zenith Solutions - Sep'25 till date\nDelivered projects using lead generation, pipeline management, market research.\n\nEDUCATIO N\nB.Tech from Anna University, 2024\n"
+  },
+  {
+    "doc_id": "TE-009",
+    "name": "Priya Verma",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Priya Verm a\nHyderabad, India | priya@example.com | +91-9845069542\n\nSUMMARY\nData Analyst with 5.2 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, sql, numpy, tableau, pandas, mon godb, kafka\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Jun'20 till date\nDelivered programmes using tableau, sql, numpy.\n\nEDUCATION\nB.Tech from VIT University, 2017\n"
+  },
+  {
+    "doc_id": "SE-036",
+    "name": "Ananya Das",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Ananya Das\nHyderabad, India | ananya@example.com | +91-9867163235\n\nSUMMARY\nSales Executive with 10.9 years of experience delivering sales executive outcomes.\n\nSKILLS\nnegotiation, crm, forecasting, cold calling, b2b sales, lead generation, pipeline management, ms office\n\nEXPERIENCE\nSales Executive, Acme Solutions - Mar 2015 - Present\nDelivered projects using lead generation, negotiation, b2b sales.\n\nEDUCATION\nB.Tech from VIT University, 2012\n"
+  },
+  {
+    "doc_id": "FR-000",
+    "name": "Nisha Joseph",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Nisha Joseph\nPune, India | nisha@example.com | +91-9879543794\n\nSUMMARY\nHR Business Partner with 0.7 years of experience delivering hr business partner outcomes.\n\nSKILLS\nonboarding, hr policy, payroll, reporting, presentation, stakeholder management\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Mar'25 till date\nDelivered initiatives using stakeholder management, hr policy, onboarding.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2024\n"
+  },
+  {
+    "doc_id": "TE-006",
+    "name": "Meera Fernandes",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": true,
+    "resume_text": "Meera Fernandes\nDelhi, India | meera@example.com | +91-9869662990\n\nSUMMARY\nBackend Engineer with 1.0 years of experience delivering backend engineer outcomes.\n\nSKILLS\nredis, linux\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jan'25 till date\nDelivered programmes using redis, linux.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "TE-045",
+    "name": "Rohan Sharma",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Rohan Sharma\nKochi, India | rohan@example.com | +91-9860413139\n\nSUMMARY\nData Analyst with 0.9 years of experience delivering data analyst outcomes.\n\nSKILLS\nredis, jenkins, tableau, statistics, javascript, sql, linux\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Mar 2025 - P resent\nDelivered initiatives using statistics, sql, tableau.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "SE-041",
+    "name": "Ananya Das",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Ananya Das\nPune, India | ananya@example.com | +91-9865289190\n\nSUMMARY\nSales Executive with 11.6 years of experience delivering sales executive outcomes.\n\nSKILLS\nb2b sales, payroll, presentation, cold calling, reporting, market research, negotiation\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jun 2014 - Present\nDelivered programmes using negotiation, b2b sales, cold calling.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2012\n"
+  },
+  {
+    "doc_id": "NO-031",
+    "name": "Karthik Joseph",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Karthik Joseph\nChennai, India | karthik@example.com | +91-9842255904\n\nSUMMARY\nHR Business Partner with 4.3 years of experience delivering hr business partner outcomes.\n\nSKILLS\nreporting, payroll, recruitment, training\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2021 - Present\nDelivered projects using recruitment, training, reporting.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2018\n"
+  },
+  {
+    "doc_id": "FR-040",
+    "name": "Priya Gupta",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Priya Gupta\nKochi, India | priya@example.com | +91-9891328788\n\nSUMMARY\nBackend Engineer with 0.5 years of experience delivering backend engineer outcomes.\n\nSKILLS\ndocker, mongodb, terraform, sql, linux\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Jun 2025 - Present\nDelivered programmes using docker, sql, terraform.\n\nEDUCATION\nB.Tech from Delhi Technological University, 2023\n"
+  },
+  {
+    "doc_id": "FR-014",
+    "name": "Nisha Menon",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Nisha Menon\nKochi, India | nisha@example.com | +91-9883926121\n\nSUMMARY\nBackend Engineer with 0.9 years of experience delivering backend engineer outcomes.\n\nSKILLS\naws, kubernetes, spark, fastapi, rest apis, mongodb, numpy\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar 2025 - Present\nDelivered programmes using kubernetes, fastapi, aws.\n\nEDUCATION\nB.Tech from Christ University, 2025\n"
+  },
+  {
+    "doc_id": "FR-043",
+    "name": "Joseph Nair",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Joseph Nair\nPune, India | joseph@example.com | +91-9889483884\n\nSUMMARY\nSales Executive with 0.9 years of experience delivering sales executive outcomes.\n\nSKILLS\ntraining, account management, lead generation, b2b sales, ms office\n\nEXPERIENCE\nSales Executive, Zenith Solutions - Jan 2025 - Present\nDelivered projects using b2b sales, lead generation, account management.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "SE-030",
+    "name": "Karthik Khan",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Karthik Khan\nHyderabad, India | karthik@example.com | +91-9853681430\n\nSUMMARY\nData Analyst with 13.4 years of experience delivering data analyst outcomes.\n\nSKILLS\ngit, pandas, excel, javascript, statistics, mongodb\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jun 2012 - Present\nDelivered programmes using excel, statistics, git.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2010\n"
+  },
+  {
+    "doc_id": "NO-037",
+    "name": "Meera Pillai",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Meera Pillai\nHyderabad, India | meera@example.com | +91-9833634501\n\nSUMMARY\nHR Business Partner with 6.2 years of experience delivering hr business partner outcomes.\n\nSKILLS\nstakeholder management, ms office, vendor management, hr policy, reporting, recruitment, onboarding, employee relations, hris\n\nEXPERIENCE\nHR Business Partner, Northwind Solutions - Mar 2019 - Present\nDelivered initiatives using recruitment, hr policy, onboarding.\n\nEDUCATION\nB.Tech from VIT University, 2019\n"
+  },
+  {
+    "doc_id": "FR-013",
+    "name": "Vikram Reddy",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Vikram Reddy\nMumbai, India | vikram@example.com | +91-9819960945\n\nSUMMARY\nHR Business Partner with 0.9 years of experience delivering hr business partner outcomes.\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Jan 2025 - Present\nDelivered projects using stakeholder management, recruitment, labour law.\n\nEDUCATION\nB.Tech from Christ University, 2025\n"
+  },
+  {
+    "doc_id": "TE-027",
+    "name": "Aarav Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Aarav Nair\nChennai, India | aarav@example.com | +91-9853994915\n\nSUMMARY\nData Analyst with 2.9 years of experience delivering data analyst outcomes.\n\nSKILLS\nrest apis, javascript, tableau, sql, pandas, numpy, excel, r, redis\n\nEXPERIENCE\nData Analyst, Acme Solutions - Jun 2023 - Present\nDelivered programmes using sql, excel, tableau.\n\nEDUCATION\nB.Tech from Pune Institute of Technology, 2020\n"
+  },
+  {
+    "doc_id": "SE-001",
+    "name": "Rohan Iyer",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": true,
+    "resume_text": "Rohan Iyer\nBangalore, India | rohan@example.com | +91-9841758425\n\nSUMMARY\nSales Executive with 13.1 years of experience delivering sales executive outcomes.\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jun 2012 - Present\nDelivered programmes using pipeline management, crm, b2b sales.\n\nEDUCATION\nB.Tech from VIT University, 2009\n"
+  },
+  {
+    "doc_id": "FR-047",
+    "name": "Ananya Gupta",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Ananya Gupta\nMumbai, India | ananya@ex ample.com | +91-9820978837\n\nSUMMARY\nData Analyst with 0.5 years of experience delivering data analyst outcomes.\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jun'25 till date\nDelivered projects using sql, statistics, linux.\n\nEDUCATION\nB.Tech from Christ University, 2024\n"
+  },
+  {
+    "doc_id": "SE-027",
+    "name": "Aarav Joseph",
+    "category": "senior",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Aarav Joseph\nChennai, India | aarav@example.com | +91-9862044831\n\nSUMMARY\nBackend Engineer with 10.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\nlinux, numpy, kubernetes, redis, fastapi, mongodb, python\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Mar 2015 - Present\nDelivered programmes using python, fastapi, kubernetes.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2014\n"
+  },
+  {
+    "doc_id": "FR-009",
+    "name": "Ananya Joseph",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Ananya Joseph\nKochi, India | ananya@example.com | +91-9892137984\n\nSUMMARY\nBackend Engineer with 0.6 years of experience delivering backend engineer outcomes.\n\nSKILLS\ngit, kubernetes, numpy, graphql, sql, docker\n\nEXPERIENCE\nBackend Engineer, Orbit Solutions - Mar 2025 - Present\nDelivered projects using sql, docker, kubernetes.\n\nEDUCATION\nM.Tech from Cochin Institute of Technology, 2025\n"
+  },
+  {
+    "doc_id": "FR-050",
+    "name": "Lakshmi Das",
+    "category": "fresher",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Lakshmi Das\nBangalore, India | lakshmi@example.com | +91-9810853668\n\nSUMMARY\nBackend Engineer with 1.2 years of experience delivering backend engineer outcomes.\n\nSKILLS\nspark, kafka, jenkins, docker\n\nEXPERIENCE\nBackend Engineer, Acme Solutions - Jun 2024 - Present\nDelivered projects using docker, spark, jenkins.\n\nEDUCATION\nDiploma from VIT University, 2024\n"
+  },
+  {
+    "doc_id": "SE-057",
+    "name": "Sanjay Sharma",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Sanjay Sharma\nBangalore, India | sanjay@example.com | +91-9856991968\n\nSUMMARY\nSales Executive with 13.5 years of experience delivering sales executive outcomes.\n\nSKILLS\nlead generation, vendor management, salesforce, communication, payroll, pipeline management, reporting, crm, negotiation, ms office\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Mar 2012 - Present\nDelivered projects using negotiation, lead generation, pipeline management.\n\nEDUCATION\nDiploma from Christ University, 2011\n"
+  },
+  {
+    "doc_id": "NO-028",
+    "name": "Diya Nair",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Diya Nair\nDelhi, India | diya@example.com | +91-9829035971\n\nSUMMARY\nHR Business Partner with 3.3 years of experience delivering hr business partner outcomes.\n\nSKILLS\naccount management, communication, market research, presentation, employee relations, stakeholder management, hr policy, onboarding, reporting\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Jan 2022 - Present\nDelivered projects using stakeholder management, employee relations, hr policy.\n\nEDUCATION\nB.Tech from Christ University, 2020\n"
+  },
+  {
+    "doc_id": "FR-018",
+    "name": "Karthik Joseph",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Karthik Joseph\nKochi, India | karthik@example.com | +91-9878999684\n\nSUMMARY\nSales Executive with 1.2 years of experience delivering sales executive outcomes.\n\nSKILLS\nvendor management, cold calling, pipeline management, negotiation, reporting, crm, training, communication\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jun 2024 - Present\nDelivered initiatives using negotiation, crm, pipeline management.\n\nEDUCATION\nDiploma from Delhi Technological University, 2022\n"
+  },
+  {
+    "doc_id": "NO-023",
+    "name": "Aarav Iyer",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Aarav Iyer\nMumbai, India | aarav@example.com | +91-9836836277\n\nSUMMARY\nHR Business Partner with 8.3 years of experience delivering hr business partner outcomes.\n\nSKILLS\ntraining, ms office, recruitment, onboarding, employee relations, market research, vendor management\n\nEXPERIENCE\nHR Business Partner, Acme Solutions - Mar 2017 - Present\nDelivered initiatives using employee relations, onboarding, recruitment.\n\nEDUCATION\nM.Tech from VIT University, 2017\n"
+  },
+  {
+    "doc_id": "TE-043",
+    "name": "Karthik Fernandes",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Karthik Fernandes\nHyderabad, India | karthik@example.com | +91-9811661282\n\nSUMMARY\nData Analyst with 0.8 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, javascript, jenkins, statistics\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Sep 2025 - Present\nDelivered initiatives using statistics, tableau, jenkins.\n\nEDUCATION\nB.Tech from Anna University, 2023\n"
+  },
+  {
+    "doc_id": "TE-002",
+    "name": "Vikram Khan",
+    "category": "tech",
+    "job_id": "JD-BE-01",
+    "degraded": false,
+    "resume_text": "Vikram Khan\nDelhi, India | vikram@example.com | +91-9875195727\n\nSUMMARY\nBackend Engineer with 1.3 years of experience delivering backend engineer outcomes.\n\nSKILLS\njenkins, python, git\n\nEXPERIENCE\nBackend Engineer, Zenith Solutions - Jan 2024 - Present\nDelivered projects using python, jenkins, git.\n\nEDUCATION\nB.Tech from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "TE-017",
+    "name": "Karthik Nair",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Karthik Nair\nHyderabad, India | karthik@example.com | +91-9873426814\n\nSUMMARY\nData Analyst with 2.7 years of experience delivering data analyst outcomes.\n\nSKILLS\nkafka, rest apis, numpy\n\nEXPERIENCE\nData Analyst, Zenith Solutions - Mar 2023 - Present\nDelivered initiatives using rest apis, kafka, numpy.\n\nEDUCATION\nPhD from Anna University, 2021\n"
+  },
+  {
+    "doc_id": "FR-015",
+    "name": "Priya Das",
+    "category": "fresher",
+    "job_id": "JD-HR-03",
+    "degraded": true,
+    "resume_text": "Priya Das\nHyderabad, India | priya@example.com | +91-9840183239\n\nSUMMARY\nH R Business Partner with 0.4 years of experience delivering hr business partner outcomes.\n\nEXPERIENCE\nHR Business Partner, Orbit Solutions - Mar'25 till da te\nDelivered projects using stakeholder management, presentation, market research.\n\nEDUCATION\nB.Tech from Anna University, 2022\n"
+  },
+  {
+    "doc_id": "FR-055",
+    "name": "Lakshmi Fernandes",
+    "category": "fresher",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Lakshmi Fernandes\nMumbai, India | lakshmi@example.com | +91-9884137480\n\nSUMMARY\nSales Executive with 0.3 years of experience delivering sales executive outcomes.\n\nSKILLS\nvendor management, market research, account management, lead generation\n\nEXPERIENCE\nSales Executive, Acme Solutions - Sep 2025 - Present\nDelivered projects using lead generation, market research, vendor management.\n\nEDUCATION\nDiploma from Christ University, 2022\n"
+  },
+  {
+    "doc_id": "SE-043",
+    "name": "Meera Verma",
+    "category": "senior",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Meera Verma\nDelhi, India | meera@example.com | +91-9824947813\n\nSUMMARY\nSales Executive with 14.3 years of experience delivering sales executive outcomes.\n\nSKILLS\ntraining, lead generation, presentation, cold calling, vendor management\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jun 2011 - Present\nDelivered projects using lead generation, presentation, training.\n\nEDUCATION\nM.Tech from Anna University, 2010\n"
+  },
+  {
+    "doc_id": "NO-006",
+    "name": "Arjun Fernandes",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Arjun Fernandes\nHyderabad, India | arjun@example.com | +91-9886080021\n\nSUMMARY\nSales Executive with 4.8 years of experience delivering sales executive outcomes.\n\nSKILLS\nvendor management, reporting, market research, negotiation, crm, training, pipeline management\n\nEXPERIENCE\nSales Executive, Acme Solutions - Jun 2021 - Present\nDelivered projects using crm, negotiation, pipeline management.\n\nEDUCATION\nM.Tech from Anna University, 2021\n"
+  },
+  {
+    "doc_id": "FR-033",
+    "name": "Priya Joseph",
+    "category": "fresher",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Priya Joseph\nMumbai, India | priya@example.com | +91-9815724011\n\nSUMMARY\nData Analyst with 0.6 years of experience delivering data analyst outcomes.\n\nSKILLS\ntableau, statistics, powerbi, jenkins, excel, numpy, sql, git, python, kafka, rest apis\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Jun 2025 - Present\nDelivered projects using statistics, excel, python.\n\nEDUCATION\nM.Tech from Pune Institute of Technology, 2023\n"
+  },
+  {
+    "doc_id": "NO-053",
+    "name": "Arjun Joseph",
+    "category": "non_tech",
+    "job_id": "JD-HR-03",
+    "degraded": false,
+    "resume_text": "Arjun Joseph\nBangalore, India | arjun@example.com | +91-9876996876\n\nSUMMARY\nHR Business Partner with 5.1 years of experience delivering hr business partner outcomes.\n\nSKILLS\nhr policy, ms office, communication, stakeholder management\n\nEXPERIENCE\nHR Business Partner, Zenith Solutions - Jun 2020 - Present\nDelivered initiatives using hr policy, stakeholder management, communication.\n\nEDUCATION\nDiploma from Cochin Institute of Technology, 2019\n"
+  },
+  {
+    "doc_id": "NO-016",
+    "name": "Vikram Das",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Vikram Das\nKochi, India | vikram@example.com | +91-9857665566\n\nSUMMARY\nSales Executive with 3.6 years of experience delivering sales executive outcomes.\n\nSKILLS\nb2b sales, market research, training\n\nEXPERIENCE\nSales Executive, Northwind Solutions - Jun 2022 - Present\nDelivered programmes using b2b sales, training, market research.\n\nEDUCATION\nB.Tech from Christ University, 2022\n"
+  },
+  {
+    "doc_id": "SE-025",
+    "name": "Aarav Sharma",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Aarav Sharma\nHyderabad, India | aarav@example.com | +91-9877141433\n\nSUMMARY\nData Analyst with 14.1 years of experience delivering data analyst outcomes.\n\nSKILLS\nstatistics, rest apis, r, mongodb, python, excel, git, jenkins\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Sep 2011 - Present\nDelivered projects using statistics, python, excel.\n\nEDUCATION\nDiploma from Delhi Technological University, 2010\n"
+  },
+  {
+    "doc_id": "SE-032",
+    "name": "Joseph Reddy",
+    "category": "senior",
+    "job_id": "JD-DA-02",
+    "degraded": false,
+    "resume_text": "Joseph Reddy\nPune, India | joseph@example.com | +91-9882754799\n\nSUMMARY\nData Analyst with 10.8 years of experience delivering data analyst outcomes.\n\nSKILLS\njavascript, linux, git, numpy, graphql\n\nEXPERIENCE\nData Analyst, Orbit Solutions - Sep 2015 - Present\nDelivered programmes using git, numpy, graphql.\n\nEDUCATION\nB.Tech from Cochin Institute of Technology, 2013\n"
+  },
+  {
+    "doc_id": "TE-055",
+    "name": "Joseph Das",
+    "category": "tech",
+    "job_id": "JD-DA-02",
+    "degraded": true,
+    "resume_text": "Joseph Das\nBangalore, India | joseph@example.com | +91-9854450347\n\nSUMMARY\nData Analyst with 3.1 years of experience deliver ing data analyst outcomes.\n\nSKILLS\nspark, git, tablea u, kafka, python, statistics, linux, redis\n\nEXPERIENCE\nData Analyst, Northwind Solutions - Jun 2022 - Present\nDelive red initiatives using python, tableau, statistics.\n\nEDUCATION\nB.Tech from VIT University, 2021\n"
+  },
+  {
+    "doc_id": "NO-020",
+    "name": "Nisha Reddy",
+    "category": "non_tech",
+    "job_id": "JD-SE-04",
+    "degraded": false,
+    "resume_text": "Nisha Reddy\nPune, India | nisha@example.com | +91-9877126576\n\nSUMMARY\nSales Executive with 3.2 years of experience delivering sales executive outcomes.\n\nSKILLS\naccount management, training, cold calling, presentation, pipeline management, negotiation, b2b sales, crm\n\nEXPERIENCE\nSales Executive, Orbit Solutions - Jun 2022 - Present\nDelivered projects using negotiation, pipeline management, b2b sales.\n\nEDUCATION\nB.Tech from VIT University, 2022\n"
+  }
+]

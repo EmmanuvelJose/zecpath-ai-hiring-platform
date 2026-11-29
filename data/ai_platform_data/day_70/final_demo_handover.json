@@ -1,0 +1,7652 @@
+{
+ "schema": "zecpath/final-demo-handover/1.0",
+ "version": "1.0.0",
+ "as_of": "2026-11-02",
+ "release": "zecpath-ai 1.2.0",
+ "generated_by": "final_demo_handover.py",
+ "builds_on": {
+  "day68": "ai_platform/release_ready_system.py",
+  "day68_json": "data/ai_platform_data/day_68/bug_fix_validation_report.json",
+  "day69": "ai_platform/final_submission_package.py",
+  "day67_json": "data/ai_platform_data/day_67/demo_feedback_readiness.json"
+ },
+ "summary": {
+  "release": "zecpath-ai 1.2.0",
+  "release_gates": "14/14",
+  "demo_outcomes": "DS01 Selected (R6), DS07 Hold (R1), DS03 Rejected (R6)",
+  "cohort_agreement_day63": "13/18",
+  "same_as_release_record": "18/18",
+  "scoring_recomputed": "18/18",
+  "journey_ms_p50": 945.4,
+  "models": "14/14",
+  "modules_loaded_by_release": 42,
+  "demo_checks": "8/8",
+  "kt_sessions": 6,
+  "kt_exercises": "10/10",
+  "kt_quiz_key": "14/14",
+  "kt_checklist": "11/12",
+  "evaluation_overall": 4.12,
+  "days_delivered": "70/70",
+  "package_files": 464,
+  "package_mb": 364.2,
+  "final_checks": "12/12",
+  "submission_status": "READY"
+ },
+ "deliverables": {
+  "final_ai_system_demo": "final_ai_system_demo + --demo / --explain / --demo-all / --present",
+  "knowledge_transfer_completion": "knowledge_transfer + docs/KT_GUIDE.md; receiver sign-off pending",
+  "internship_evaluation": "internship_evaluation + docs/EVALUATION.md + mentor form (--evaluation FILE)",
+  "final_submission_package": "final_submission_package + --package DIR (HANDOVER.md and docs included)"
+ },
+ "final_ai_system_demo": {
+  "load_seconds": 10.7,
+  "pipeline": [
+   {
+    "step": "Resume",
+    "stages": [
+     "upload",
+     "parse"
+    ],
+    "question": "What does the resume say?",
+    "output": "sections, skills, jobs, relevant years, role and level"
+   },
+   {
+    "step": "ATS",
+    "stages": [
+     "ats"
+    ],
+    "question": "How well does the resume match the requisition?",
+    "output": "ATS score 0-100 with sub-scores"
+   },
+   {
+    "step": "Screening",
+    "stages": [
+     "screening"
+    ],
+    "question": "Do the call answers meet the basics?",
+    "output": "screening score, intents and entities (years, notice, relocation, salary)"
+   },
+   {
+    "step": "Interview",
+    "stages": [
+     "hr",
+     "technical",
+     "machine_test",
+     "integrity"
+    ],
+    "question": "What can the candidate show, and was it their own work?",
+    "output": "HR score, technical level vs bar, machine-test score, integrity tag"
+   },
+   {
+    "step": "Decision",
+    "stages": [
+     "decision"
+    ],
+    "question": "What happens next, and why?",
+    "output": "Selected / Hold / Rejected, rule, confidence and the recruiter card"
+   }
+  ],
+  "architecture": {
+   "layers": [
+    {
+     "id": "A1",
+     "layer": "Channels",
+     "parts": "recruiter card / shortlist console (Day 65), voice screening call flow (Day 29), technical interview plan (Day 46), browser IDE machine test (Day 50)",
+     "days": [
+      29,
+      46,
+      50,
+      65
+     ],
+     "loaded": [
+      29,
+      46,
+      50,
+      65
+     ],
+     "missing": []
+    },
+    {
+     "id": "A2",
+     "layer": "API gateway",
+     "parts": "auth, rate limit, schema, idempotency, audit (Day 59), indexes and caches (Day 60), API v2 with error guide (Day 65)",
+     "days": [
+      59,
+      60,
+      65
+     ],
+     "loaded": [
+      59,
+      60,
+      65
+     ],
+     "missing": []
+    },
+    {
+     "id": "A3",
+     "layer": "Pipeline orchestration",
+     "parts": "Journey (Day 56) -> StableJourney (Day 57) -> DemoJourney (Day 63) + enhancements EN (Day 65) + fixes FX (Day 68)",
+     "days": [
+      56,
+      57,
+      63,
+      65,
+      68
+     ],
+     "loaded": [
+      56,
+      57,
+      63,
+      65,
+      68
+     ],
+     "missing": []
+    },
+    {
+     "id": "A4",
+     "layer": "AI engines",
+     "parts": "resume parsing (Days 8-11), ATS (13), screening (25-26), HR interview (35-45), technical (46-47), behaviour (48), integrity (49), machine test (50)",
+     "days": [
+      8,
+      9,
+      10,
+      11,
+      13,
+      25,
+      26,
+      37,
+      45,
+      47,
+      48,
+      49,
+      50
+     ],
+     "loaded": [
+      8,
+      9,
+      10,
+      11,
+      13,
+      25,
+      26,
+      37,
+      45,
+      47,
+      48,
+      49,
+      50
+     ],
+     "missing": []
+    },
+    {
+     "id": "A5",
+     "layer": "Decision & explanation",
+     "parts": "cross-round fit (Day 51), FRA rules (Day 52) and FRA-1.1 lines (Day 54), recruiter view (Day 65)",
+     "days": [
+      51,
+      52,
+      54,
+      65
+     ],
+     "loaded": [
+      51,
+      52,
+      54,
+      65
+     ],
+     "missing": []
+    },
+    {
+     "id": "A6",
+     "layer": "Trust & operations",
+     "parts": "consent, hash-chained audit, vault, access control (Day 55), logs, traces, metrics, alerts (Day 61), fairness checks (Day 15)",
+     "days": [
+      15,
+      55,
+      61
+     ],
+     "loaded": [
+      15,
+      55,
+      61
+     ],
+     "missing": []
+    }
+   ],
+   "models": [
+    {
+     "id": "M-01",
+     "stage": "parse",
+     "name": "Resume section classifier",
+     "day": 8,
+     "mod": "d8",
+     "kind": "hybrid rules + NLP keyword scoring",
+     "out": "sections (skills, work experience, education, ...)",
+     "loaded": true,
+     "file": "parsers/resume_classifier.py",
+     "docstring": "resume_classifier.py",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-02",
+     "stage": "parse",
+     "name": "Skill extraction",
+     "day": 9,
+     "mod": "d9",
+     "kind": "skill dictionary, synonyms and fuzzy matching",
+     "out": "normalised skills with match method",
+     "loaded": true,
+     "file": "parsers/skill_extraction_engine.py",
+     "docstring": "skill_extraction_engine.py",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-03",
+     "stage": "parse",
+     "name": "Experience engine",
+     "day": 10,
+     "mod": "d10",
+     "kind": "date-range parsing + job-family relevance weights",
+     "out": "jobs, total and relevant years",
+     "loaded": true,
+     "file": "parsers/experience_engine.py",
+     "docstring": "Day 10 - Experience Parsing & Relevance Engine",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-04",
+     "stage": "parse",
+     "name": "Education & certification parser",
+     "day": 11,
+     "mod": "d11",
+     "kind": "patterns + fuzzy certificate matching (PT-01 pre-filter)",
+     "out": "degrees and certifications",
+     "loaded": true,
+     "file": "parsers/education_certification_parser.py",
+     "docstring": "Day 11 - Education & Certification Parsing",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-05",
+     "stage": "ats",
+     "name": "ATS scoring engine",
+     "day": 13,
+     "mod": "d13",
+     "kind": "configurable weighted formula: skill match, experience relevance, education, semantic similarity",
+     "out": "ATS score 0-100 + sub-scores",
+     "loaded": true,
+     "file": "ats_engine/ats_scoring_engine.py",
+     "docstring": "Day 13 – ATS (Applicant Tracking System) Scoring Formula Design",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-06",
+     "stage": "screening",
+     "name": "Answer understanding",
+     "day": 25,
+     "mod": "d25",
+     "kind": "intent classification + entity extraction (years, notice, relocation, salary)",
+     "out": "intent and entities per answer",
+     "loaded": true,
+     "file": "screening_ai/answer_understanding_engine.py",
+     "docstring": "Day 25 - Answer Understanding Engine",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-07",
+     "stage": "screening",
+     "name": "Screening scoring engine",
+     "day": 26,
+     "mod": "d26",
+     "kind": "weighted answer scoring with hold / advance thresholds",
+     "out": "screening score + recommendation",
+     "loaded": true,
+     "file": "screening_ai/screening_scoring_engine.py",
+     "docstring": "Day 26 - Screening Scoring Engine",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-08",
+     "stage": "hr",
+     "name": "HR interview AI",
+     "day": 45,
+     "mod": "d45",
+     "kind": "relevance, communication, confidence and consistency scoring of the transcript (Days 35-42)",
+     "out": "HR score, band and 90% range",
+     "loaded": true,
+     "file": "interview_ai/hr_interview_module.py",
+     "docstring": "Day 45 - HR Interview Demo & Finalization: the production-ready HR Interview module",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-09",
+     "stage": "technical",
+     "name": "Technical skill scoring",
+     "day": 47,
+     "mod": "d47",
+     "kind": "rubric (accuracy, depth, reasoning, applicability 0-4) + level posterior over the Day 46 staircase",
+     "out": "demonstrated level vs the band bar",
+     "loaded": true,
+     "file": "interview_ai/technical_scoring_engine.py",
+     "docstring": "Day 47 - Technical Skill Scoring Model",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13"
+     ]
+    },
+    {
+     "id": "M-10",
+     "stage": "machine_test",
+     "name": "Machine test AI",
+     "day": 50,
+     "mod": "d50",
+     "kind": "real code execution in a sandbox: tests, size-doubling benchmark, AST quality rules, approach, time",
+     "out": "session score and band",
+     "loaded": true,
+     "file": "interview_ai/machine_test_engine.py",
+     "docstring": "Day 50 - Machine Test AI Design",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13"
+     ]
+    },
+    {
+     "id": "M-11",
+     "stage": "integrity",
+     "name": "Integrity detection",
+     "day": 49,
+     "mod": "d49",
+     "kind": "signal thresholds and patterns, noisy-OR risk with gates",
+     "out": "risk 0-100, CLEAR/LOW/MEDIUM/HIGH",
+     "loaded": true,
+     "file": "interview_ai/integrity_detection_engine.py",
+     "docstring": "Day 49 - Malpractice & Integrity Detection Design",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13"
+     ]
+    },
+    {
+     "id": "M-12",
+     "stage": "integrity",
+     "name": "Behaviour analysis (context only)",
+     "day": 48,
+     "mod": "d48",
+     "kind": "observable webcam signals -> engagement index; decision weight 0",
+     "out": "behaviour index, never scored",
+     "loaded": true,
+     "file": "interview_ai/behavioral_analysis_framework.py",
+     "docstring": "Day 48 - Behavioral AI Research & Design",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13"
+     ]
+    },
+    {
+     "id": "M-13",
+     "stage": "decision",
+     "name": "Cross-round aggregation (Hiring Fit)",
+     "day": 51,
+     "mod": "d51",
+     "kind": "bar-anchored normalisation (NRS), role weight profiles, gates G1-G4",
+     "out": "hiring fit + 90% interval",
+     "loaded": true,
+     "file": "scoring/cross_round_aggregation_engine.py",
+     "docstring": "Day 51 - Cross-Round Aggregation Engine",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    {
+     "id": "M-14",
+     "stage": "decision",
+     "name": "Final recommendation FRA-1.1",
+     "day": 54,
+     "mod": "d54",
+     "kind": "rules R1-R9 + decision-score bands with margin lines in calibrated sd (Day 52 -> Day 54)",
+     "out": "Selected / Hold / Rejected + confidence",
+     "loaded": true,
+     "file": "scoring/optimization_refinement_engine.py",
+     "docstring": "Day 54 - Optimization & Refinement",
+     "observed_in": [
+      "DS01",
+      "DS02",
+      "DS03",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS07",
+      "DS08",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    }
+   ],
+   "pipeline": [
+    {
+     "step": "Resume",
+     "stages": [
+      "upload",
+      "parse"
+     ],
+     "question": "What does the resume say?",
+     "output": "sections, skills, jobs, relevant years, role and level"
+    },
+    {
+     "step": "ATS",
+     "stages": [
+      "ats"
+     ],
+     "question": "How well does the resume match the requisition?",
+     "output": "ATS score 0-100 with sub-scores"
+    },
+    {
+     "step": "Screening",
+     "stages": [
+      "screening"
+     ],
+     "question": "Do the call answers meet the basics?",
+     "output": "screening score, intents and entities (years, notice, relocation, salary)"
+    },
+    {
+     "step": "Interview",
+     "stages": [
+      "hr",
+      "technical",
+      "machine_test",
+      "integrity"
+     ],
+     "question": "What can the candidate show, and was it their own work?",
+     "output": "HR score, technical level vs bar, machine-test score, integrity tag"
+    },
+    {
+     "step": "Decision",
+     "stages": [
+      "decision"
+     ],
+     "question": "What happens next, and why?",
+     "output": "Selected / Hold / Rejected, rule, confidence and the recruiter card"
+    }
+   ],
+   "loaded_modules": [
+    {
+     "module": "zecpath56_day8",
+     "file": "parsers/resume_classifier.py",
+     "day": 8,
+     "lines": 603,
+     "sha256_16": "d19c4432ac45ad1d"
+    },
+    {
+     "module": "zecpath56_day9",
+     "file": "parsers/skill_extraction_engine.py",
+     "day": 9,
+     "lines": 324,
+     "sha256_16": "33b022ffbbf56240"
+    },
+    {
+     "module": "zecpath56_day10",
+     "file": "parsers/experience_engine.py",
+     "day": 10,
+     "lines": 449,
+     "sha256_16": "e2a46854a7f4e183"
+    },
+    {
+     "module": "zecpath56_day11",
+     "file": "parsers/education_certification_parser.py",
+     "day": 11,
+     "lines": 386,
+     "sha256_16": "dc7cd7e416fdc32f"
+    },
+    {
+     "module": "zecpath_day13",
+     "file": "ats_engine/ats_scoring_engine.py",
+     "day": 13,
+     "lines": 329,
+     "sha256_16": "39209e817c33354f"
+    },
+    {
+     "module": "zecpath_day15",
+     "file": "ats_engine/resume_fairness.py",
+     "day": 15,
+     "lines": 423,
+     "sha256_16": "d4ad4a230c7b5ca9"
+    },
+    {
+     "module": "zecpath56_day24",
+     "file": "screening_ai/transcript_normalization_module.py",
+     "day": 24,
+     "lines": 155,
+     "sha256_16": "878b0680d0cbda07"
+    },
+    {
+     "module": "zecpath56_day25",
+     "file": "screening_ai/answer_understanding_engine.py",
+     "day": 25,
+     "lines": 394,
+     "sha256_16": "8d5b80264b95a45f"
+    },
+    {
+     "module": "zecpath_day26",
+     "file": "screening_ai/screening_scoring_engine.py",
+     "day": 26,
+     "lines": 369,
+     "sha256_16": "77f67d35972de56f"
+    },
+    {
+     "module": "zecpath_day29",
+     "file": "screening_ai/conversation_flow_engine.py",
+     "day": 29,
+     "lines": 1060,
+     "sha256_16": "68135c9a15151626"
+    },
+    {
+     "module": "zecpath_day30",
+     "file": "screening_ai/screening_optimization_suite.py",
+     "day": 30,
+     "lines": 733,
+     "sha256_16": "3394d0e1e21ca97a"
+    },
+    {
+     "module": "zecpath_day32",
+     "file": "screening_ai/ai_screening_system.py",
+     "day": 32,
+     "lines": 830,
+     "sha256_16": "df6f9a5d7dec045d"
+    },
+    {
+     "module": "zecpath_day34",
+     "file": "interview_ai/dynamic_followup_engine.py",
+     "day": 34,
+     "lines": 2119,
+     "sha256_16": "ebb457a6e7dc6f21"
+    },
+    {
+     "module": "zecpath_day35",
+     "file": "interview_ai/communication_scoring_model.py",
+     "day": 35,
+     "lines": 2026,
+     "sha256_16": "31e13431a6f7c965"
+    },
+    {
+     "module": "zecpath_day36",
+     "file": "interview_ai/confidence_stress_analyzer.py",
+     "day": 36,
+     "lines": 1974,
+     "sha256_16": "700d9ff24437d66c"
+    },
+    {
+     "module": "zecpath_day37",
+     "file": "interview_ai/hr_interview_scoring_engine.py",
+     "day": 37,
+     "lines": 2034,
+     "sha256_16": "c12d6f1d32da5138"
+    },
+    {
+     "module": "zecpath_day38",
+     "file": "interview_ai/aptitude_logic_engine.py",
+     "day": 38,
+     "lines": 2065,
+     "sha256_16": "1e978a91657f6f4d"
+    },
+    {
+     "module": "zecpath_day39",
+     "file": "interview_ai/interview_summary_generator.py",
+     "day": 39,
+     "lines": 1411,
+     "sha256_16": "74a9d49802bbc8a1"
+    },
+    {
+     "module": "zecpath_day40",
+     "file": "interview_ai/hr_interview_simulation.py",
+     "day": 40,
+     "lines": 2241,
+     "sha256_16": "57b69f0e161f27d7"
+    },
+    {
+     "module": "zecpath_day41",
+     "file": "scoring/unified_scoring_engine.py",
+     "day": 41,
+     "lines": 2221,
+     "sha256_16": "51af7267c7530b17"
+    },
+    {
+     "module": "zecpath_day42",
+     "file": "interview_ai/stable_hr_interview_aii.py",
+     "day": 42,
+     "lines": 2132,
+     "sha256_16": "f4a81679655d0077"
+    },
+    {
+     "module": "zecpath_day43",
+     "file": "interview_ai/ethics_compliance_review.py",
+     "day": 43,
+     "lines": 3246,
+     "sha256_16": "73d0f007eba5edbe"
+    },
+    {
+     "module": "zecpath_day44",
+     "file": "interview_ai/hr_interview_api.py",
+     "day": 44,
+     "lines": 2620,
+     "sha256_16": "49e1cff1818bbd1b"
+    },
+    {
+     "module": "zecpath56_day45",
+     "file": "interview_ai/hr_interview_module.py",
+     "day": 45,
+     "lines": 2118,
+     "sha256_16": "99e450c88010e9ba"
+    },
+    {
+     "module": "zecpath_day46",
+     "file": "interview_ai/technical_interview_blueprint.py",
+     "day": 46,
+     "lines": 3311,
+     "sha256_16": "6541dd12773b5ff2"
+    },
+    {
+     "module": "zecpath_day47",
+     "file": "interview_ai/technical_scoring_engine.py",
+     "day": 47,
+     "lines": 1914,
+     "sha256_16": "fc4b55242c469b41"
+    },
+    {
+     "module": "zecpath_day48",
+     "file": "interview_ai/behavioral_analysis_framework.py",
+     "day": 48,
+     "lines": 1631,
+     "sha256_16": "1aa28f269a7b8430"
+    },
+    {
+     "module": "zecpath_day49",
+     "file": "interview_ai/integrity_detection_engine.py",
+     "day": 49,
+     "lines": 1319,
+     "sha256_16": "33aa719384db6be1"
+    },
+    {
+     "module": "zecpath56_day50",
+     "file": "interview_ai/machine_test_engine.py",
+     "day": 50,
+     "lines": 2793,
+     "sha256_16": "9ed5b8ee8854b45e"
+    },
+    {
+     "module": "zecpath_day51",
+     "file": "scoring/cross_round_aggregation_engine.py",
+     "day": 51,
+     "lines": 1120,
+     "sha256_16": "676bc2f37459a05b"
+    },
+    {
+     "module": "zecpath_day52",
+     "file": "scoring/final_recommendation_engine.py",
+     "day": 52,
+     "lines": 1115,
+     "sha256_16": "538295937e857cf3"
+    },
+    {
+     "module": "zecpath_day54",
+     "file": "scoring/optimization_refinement_engine.py",
+     "day": 54,
+     "lines": 1708,
+     "sha256_16": "9448faaf4bf241a3"
+    },
+    {
+     "module": "zecpath56_day55",
+     "file": "ai_platform/ai_governance_security.py",
+     "day": 55,
+     "lines": 2137,
+     "sha256_16": "0bea6e86c39969bd"
+    },
+    {
+     "module": "zecpath57_d56",
+     "file": "ai_platform/full_system_simulation.py",
+     "day": 56,
+     "lines": 2288,
+     "sha256_16": "5bc82653823b5bb7"
+    },
+    {
+     "module": "zecpath59_d57",
+     "file": "ai_platform/stable_ai_system.py",
+     "day": 57,
+     "lines": 2451,
+     "sha256_16": "cd88150655dde997"
+    },
+    {
+     "module": "zecpath60_d59",
+     "file": "ai_platform/ai_integration_gateway.py",
+     "day": 59,
+     "lines": 2966,
+     "sha256_16": "47ed9ed1482cc87a"
+    },
+    {
+     "module": "zecpath61_d60",
+     "file": "ai_platform/performance_scaling_engine.py",
+     "day": 60,
+     "lines": 1880,
+     "sha256_16": "ba137ca44daecbb9"
+    },
+    {
+     "module": "zecpath63_d61",
+     "file": "ai_platform/ai_observability_system.py",
+     "day": 61,
+     "lines": 2782,
+     "sha256_16": "7986f0ac9390d791"
+    },
+    {
+     "module": "zecpath64_d63",
+     "file": "ai_platform/demo_simulation_environment.py",
+     "day": 63,
+     "lines": 2481,
+     "sha256_16": "fadb129233e089ca"
+    },
+    {
+     "module": "zecpath65_d64",
+     "file": "ai_platform/internal_review_engine.py",
+     "day": 64,
+     "lines": 2290,
+     "sha256_16": "6c850d2427ce198d"
+    },
+    {
+     "module": "zecpath68_d65",
+     "file": "ai_platform/production_ai_system.py",
+     "day": 65,
+     "lines": 2148,
+     "sha256_16": "7d8745cdd70d2278"
+    },
+    {
+     "module": "zecpath70_d68",
+     "file": "ai_platform/release_ready_system.py",
+     "day": 68,
+     "lines": 2234,
+     "sha256_16": "0b0b9ca2c5fd22cb"
+    }
+   ],
+   "loaded_days": [
+    8,
+    9,
+    10,
+    11,
+    13,
+    15,
+    24,
+    25,
+    26,
+    29,
+    30,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    68
+   ],
+   "release": "zecpath-ai 1.2.0"
+  },
+  "journeys": {
+   "DS01": {
+    "candidate": "DS01",
+    "name": "Aisha Thomas",
+    "requisition": "REQ-T01",
+    "role_title": "MERN Stack Developer",
+    "design": "capable mid-level MERN developer, quantified resume, consistent in every round",
+    "outcome": "Selected",
+    "summary": "Selected. Fit 92 out of 100. Best: machine test. Next step: confirm, then move the candidate to the offer stage.",
+    "fit": 91.5,
+    "confidence": "High",
+    "rule": "R6",
+    "reason_codes": [
+     "S-SCORE"
+    ],
+    "decision_id": "DEC-2F500F237A",
+    "journey_ms": 2373.4,
+    "steps": [
+     {
+      "step": "Resume",
+      "question": "What does the resume say?",
+      "stages": [
+       {
+        "stage": "upload",
+        "status": "ok",
+        "ms": 1.7,
+        "label": null,
+        "native": null,
+        "checks": "5/5",
+        "key": {
+         "bytes": 1020,
+         "lines": 19,
+         "encoding": "utf-8",
+         "contact_fields": 1
+        }
+       },
+       {
+        "stage": "parse",
+        "status": "ok",
+        "ms": 29.1,
+        "label": null,
+        "native": null,
+        "checks": "5/5",
+        "key": {
+         "sections": [
+          "Other",
+          "Other",
+          "Work Experience",
+          "Education",
+          "Skills",
+          "Certifications"
+         ],
+         "skills": [
+          "Docker",
+          "Git",
+          "GitHub Actions",
+          "MongoDB",
+          "Node.js",
+          "React",
+          "Redis",
+          "TypeScript",
+          "Express.js",
+          "REST API"
+         ],
+         "jobs": 2,
+         "total_years": 5.3,
+         "relevant_years": 5.33,
+         "role": "mern_fullstack",
+         "band": "mid",
+         "education": [
+          "Bachelor of Technology"
+         ],
+         "repairs": 0
+        }
+       }
+      ]
+     },
+     {
+      "step": "ATS",
+      "question": "How well does the resume match the requisition?",
+      "stages": [
+       {
+        "stage": "ats",
+        "status": "ok",
+        "ms": 1.1,
+        "label": "advance",
+        "native": 88.4,
+        "checks": "2/2",
+        "key": {
+         "score": 88.4,
+         "sub_scores": {
+          "skill_match": 100.0,
+          "experience_relevance": 100,
+          "education_alignment": null,
+          "semantic_similarity": 47.79
+         },
+         "matched": "6/6"
+        }
+       }
+      ]
+     },
+     {
+      "step": "Screening",
+      "question": "Do the call answers meet the basics?",
+      "stages": [
+       {
+        "stage": "screening",
+        "status": "ok",
+        "ms": 9.3,
+        "label": "advance",
+        "native": 97.0,
+        "checks": "2/2",
+        "key": {
+         "score": 97.0,
+         "recommendation": "advance",
+         "intents": {
+          "direct_answer": 6
+         },
+         "entities": {
+          "years": 5.0,
+          "company": "React",
+          "willing_to_relocate": true,
+          "notice_period_days": 30,
+          "amount": 1600000.0,
+          "currency": "INR",
+          "period": "annual"
+         },
+         "flags": []
+        }
+       }
+      ]
+     },
+     {
+      "step": "Interview",
+      "question": "What can the candidate show, and was it their own work?",
+      "stages": [
+       {
+        "stage": "hr",
+        "status": "ok",
+        "ms": 180.2,
+        "label": "advance",
+        "native": 68.3,
+        "checks": "2/2",
+        "key": {
+         "score": 68.3,
+         "band": "Good",
+         "range_90": [
+          61.6,
+          74.9
+         ],
+         "parameters": {
+          "Answer relevance": 53.3,
+          "Communication": 80.9,
+          "Confidence": 88.0,
+          "Consistency": 76.5
+         },
+         "turns": 10
+        }
+       },
+       {
+        "stage": "technical",
+        "status": "ok",
+        "ms": 1105.0,
+        "label": "advance",
+        "native": 3.85,
+        "checks": "2/2",
+        "key": {
+         "band": "mid",
+         "bar": 3,
+         "level": 3.85,
+         "interval80": [
+          3.4,
+          4.35
+         ],
+         "recommendation": "Advance"
+        }
+       },
+       {
+        "stage": "machine_test",
+        "status": "ok",
+        "ms": 1038.1,
+        "label": "advance",
+        "native": 99.0,
+        "checks": "2/2",
+        "key": {
+         "score": 99.0,
+         "band": "Strong",
+         "tasks": {
+          "C1": 100.0,
+          "D1": 98.3,
+          "F1": 99.1,
+          "S1": 98.6
+         },
+         "caps": [],
+         "tests_executed": 43
+        }
+       },
+       {
+        "stage": "integrity",
+        "status": "ok",
+        "ms": 0.0,
+        "label": "CLEAR",
+        "native": 0.0,
+        "checks": "1/1",
+        "key": {
+         "tag": "CLEAR",
+         "risk": 0.0,
+         "patterns": [],
+         "behaviour_weight": 0.0
+        }
+       }
+      ]
+     },
+     {
+      "step": "Decision",
+      "question": "What happens next, and why?",
+      "stages": [
+       {
+        "stage": "decision",
+        "status": "ok",
+        "ms": 1.1,
+        "label": "Selected",
+        "native": 91.5,
+        "checks": "4/4",
+        "key": {
+         "fit": 91.5,
+         "category": "Selected",
+         "rule": "R6",
+         "decision_score": 91.5,
+         "lines": {
+          "select_at": 69.2,
+          "reject_below": 58.3
+         },
+         "gates": [],
+         "reason_codes": [
+          "S-SCORE"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "scoring": {
+     "candidate": "DS01",
+     "role": "mern_fullstack",
+     "band": "mid",
+     "rounds": [
+      {
+       "round": "ats",
+       "status": "completed",
+       "native": 88.4,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         52,
+         50
+        ],
+        [
+         72,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 87.6,
+       "nrs_by_hand": 87.57,
+       "weight_profile": 0.1,
+       "weight_engine": 0.1,
+       "weight_applied": 0.1,
+       "points_engine": 8.76,
+       "used": true,
+       "points_by_hand": 8.76
+      },
+      {
+       "round": "screening",
+       "status": "completed",
+       "native": 97.0,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         50,
+         50
+        ],
+        [
+         75,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 96.4,
+       "nrs_by_hand": 96.4,
+       "weight_profile": 0.1,
+       "weight_engine": 0.1,
+       "weight_applied": 0.1,
+       "points_engine": 9.64,
+       "used": true,
+       "points_by_hand": 9.64
+      },
+      {
+       "round": "hr",
+       "status": "completed",
+       "native": 68.3,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         50.25,
+         50
+        ],
+        [
+         55.15,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 78.8,
+       "nrs_by_hand": 78.8,
+       "weight_profile": 0.15,
+       "weight_engine": 0.15,
+       "weight_applied": 0.15,
+       "points_engine": 11.82,
+       "used": true,
+       "points_by_hand": 11.82
+      },
+      {
+       "round": "technical",
+       "status": "completed",
+       "native": 0.85,
+       "anchors": [
+        [
+         -3.0,
+         0
+        ],
+        [
+         -1.0,
+         50
+        ],
+        [
+         -0.25,
+         70
+        ],
+        [
+         0.5,
+         85
+        ],
+        [
+         1.5,
+         100
+        ]
+       ],
+       "nrs_engine": 90.2,
+       "nrs_by_hand": 90.25,
+       "weight_profile": 0.35,
+       "weight_engine": 0.35,
+       "weight_applied": 0.35,
+       "points_engine": 31.57,
+       "used": true,
+       "points_by_hand": 31.57
+      },
+      {
+       "round": "machine_test",
+       "status": "completed",
+       "native": 99.0,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         45,
+         50
+        ],
+        [
+         65,
+         70
+        ],
+        [
+         80,
+         85
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 99.2,
+       "nrs_by_hand": 99.25,
+       "weight_profile": 0.3,
+       "weight_engine": 0.3,
+       "weight_applied": 0.3,
+       "points_engine": 29.76,
+       "used": true,
+       "points_by_hand": 29.76
+      }
+     ],
+     "weights_source": "WEIGHT_PROFILES['mern_fullstack'] + BAND_SHIFTS['mid'] []",
+     "raw_by_hand": 91.55,
+     "raw_engine": 91.5,
+     "must_pass": [
+      "technical",
+      "machine_test"
+     ],
+     "must_pass_below_bar": [],
+     "cap": null,
+     "fit_by_hand": 91.55,
+     "fit_engine": 91.5,
+     "fit_band": "Strong fit",
+     "gates": [],
+     "risk_factors": [
+      {
+       "factor": "integrity",
+       "level": "CLEAR",
+       "penalty": 0.0
+      },
+      {
+       "factor": "behaviour",
+       "level": "Consistently engaged",
+       "penalty": 0.0
+      },
+      {
+       "factor": "evidence_conflict",
+       "level": "consistent",
+       "penalty": 0.0
+      }
+     ],
+     "penalty_by_hand": 0.0,
+     "penalty_engine": 0.0,
+     "penalty_cap": 15.0,
+     "decision_score_by_hand": 91.5,
+     "decision_score_engine": 91.5,
+     "decision_sd": 3.96,
+     "lines_by_hand": {
+      "select_at": 69.21,
+      "reject_below": 58.32
+     },
+     "lines_engine": {
+      "select_at": 69.2,
+      "reject_below": 58.3
+     },
+     "lines_formula": "65.0 + 1.0625 sd / 65.0 - 1.6875 sd (Day 54 FRA-1.1)",
+     "band_outcome_R6": "Selected",
+     "rules_fired": [
+      "R6 (decisive)"
+     ],
+     "decisive_rule": "R6",
+     "guard": null,
+     "final": "Selected",
+     "max_abs_diff": {
+      "nrs": 0.05,
+      "points": 0.0,
+      "weight": 0.0,
+      "raw": 0.05,
+      "fit": 0.05,
+      "penalty": 0.0,
+      "score": 0.0,
+      "line": 0.0175
+     },
+     "matches_engine": true
+    },
+    "card": "RECRUITER CARD  DS01 Aisha Thomas  ->  MERN Stack Developer (REQ-T01)\n---------------------------------------------------------------------\nOutcome      Selected: recommended for the offer stage; a person confirms before\n             anything is sent\nWhy          Selected. Fit 92 out of 100. Best: machine test.\nNext step    Confirm, then move the candidate to the offer stage. [recruiter,\n             within 24 h]\nFit          92/100 (strong fit)    Confidence: High (rounds agree and the result\n             is not near a line)\nRounds       Resume match         Advance                88/100\n             Screening call       Advance                97/100\n             HR interview         Advance                68/100\n             Technical interview  Advance                level 3.9 / bar 3\n             Machine test         Advance                99/100\nStrengths    Machine test: 99/100, strong\n             Screening call: 97/100, strong\nConcerns     -\nCheck        -\nAdvice       Proceed to the offer stage once a person confirms.\nMessage      (after a person confirms) Thank you for completing every stage. We are\n             pleased to move your application to the offer stage; a recruiter will\n             contact you shortly.\nAudit        rule R6; codes S-SCORE; fit 91.5; engine confidence 97.9; stable"
+   },
+   "DS07": {
+    "candidate": "DS07",
+    "name": "Kiran Rao",
+    "requisition": "REQ-T03",
+    "role_title": "Site Reliability Engineer",
+    "design": "average DevOps engineer helped by a whispering helper in the remote rounds and pasting solutions in the machine test",
+    "outcome": "Hold",
+    "summary": "Hold, decided by the integrity finding in the technical interview (medium risk, confirmed on review). A person decides before anything is sent. Next step: check the integrity evidence (flagged moments and the session replay) with the hiring manager.",
+    "fit": 59.9,
+    "confidence": "Medium",
+    "rule": "R1",
+    "reason_codes": [
+     "H-INTEGRITY-REVIEW",
+     "R-SCORE"
+    ],
+    "decision_id": "DEC-9E40EB8ABA",
+    "journey_ms": 1066.1,
+    "steps": [
+     {
+      "step": "Resume",
+      "question": "What does the resume say?",
+      "stages": [
+       {
+        "stage": "upload",
+        "status": "ok",
+        "ms": 0.8,
+        "label": null,
+        "native": null,
+        "checks": "5/5",
+        "key": {
+         "bytes": 452,
+         "lines": 11,
+         "encoding": "utf-8",
+         "contact_fields": 1
+        }
+       },
+       {
+        "stage": "parse",
+        "status": "ok",
+        "ms": 9.9,
+        "label": null,
+        "native": null,
+        "checks": "5/5",
+        "key": {
+         "sections": [
+          "Other",
+          "Work Experience",
+          "Education",
+          "Skills"
+         ],
+         "skills": [
+          "AWS",
+          "Docker",
+          "GitHub Actions",
+          "Jenkins",
+          "Kubernetes",
+          "Linux",
+          "Prometheus",
+          "Terraform",
+          "Git"
+         ],
+         "jobs": 2,
+         "total_years": 6.8,
+         "relevant_years": 5.5,
+         "role": "devops_engineer",
+         "band": "senior",
+         "education": [
+          "Bachelor of Science"
+         ],
+         "repairs": 0
+        }
+       }
+      ]
+     },
+     {
+      "step": "ATS",
+      "question": "How well does the resume match the requisition?",
+      "stages": [
+       {
+        "stage": "ats",
+        "status": "ok",
+        "ms": 0.4,
+        "label": "advance",
+        "native": 87.02,
+        "checks": "2/2",
+        "key": {
+         "score": 87.02,
+         "sub_scores": {
+          "skill_match": 100.0,
+          "experience_relevance": 100,
+          "education_alignment": null,
+          "semantic_similarity": 41.58
+         },
+         "matched": "6/6"
+        }
+       }
+      ]
+     },
+     {
+      "step": "Screening",
+      "question": "Do the call answers meet the basics?",
+      "stages": [
+       {
+        "stage": "screening",
+        "status": "ok",
+        "ms": 1.8,
+        "label": "advance",
+        "native": 87.4,
+        "checks": "2/2",
+        "key": {
+         "score": 87.4,
+         "recommendation": "advance",
+         "intents": {
+          "direct_answer": 6
+         },
+         "entities": {
+          "years": 2.0,
+          "willing_to_relocate": true,
+          "notice_period_days": 30,
+          "amount": 2000000.0,
+          "currency": "INR"
+         },
+         "flags": []
+        }
+       }
+      ]
+     },
+     {
+      "step": "Interview",
+      "question": "What can the candidate show, and was it their own work?",
+      "stages": [
+       {
+        "stage": "hr",
+        "status": "ok",
+        "ms": 106.9,
+        "label": "advance",
+        "native": 56.5,
+        "checks": "2/2",
+        "key": {
+         "score": 56.5,
+         "band": "Borderline",
+         "range_90": [
+          49.2,
+          63.8
+         ],
+         "parameters": {
+          "Answer relevance": 41.5,
+          "Communication": 72.5,
+          "Confidence": 80.6,
+          "Consistency": 78.7
+         },
+         "turns": 10
+        }
+       },
+       {
+        "stage": "technical",
+        "status": "ok",
+        "ms": 647.0,
+        "label": "reject",
+        "native": 2.99,
+        "checks": "2/2",
+        "key": {
+         "band": "senior",
+         "bar": 4,
+         "level": 2.99,
+         "interval80": [
+          2.5,
+          3.5
+         ],
+         "recommendation": "Do not advance"
+        }
+       },
+       {
+        "stage": "machine_test",
+        "status": "ok",
+        "ms": 294.0,
+        "label": "review",
+        "native": 64.0,
+        "checks": "2/2",
+        "key": {
+         "score": 64.0,
+         "band": "Developing",
+         "tasks": {
+          "C1": 40.3,
+          "D1": 43.9,
+          "F1": 93.7,
+          "S1": 92.5
+         },
+         "caps": [
+          "SC1"
+         ],
+         "tests_executed": 43
+        }
+       },
+       {
+        "stage": "integrity",
+        "status": "ok",
+        "ms": 0.0,
+        "label": "MEDIUM",
+        "native": 69.0,
+        "checks": "1/1",
+        "key": {
+         "tag": "MEDIUM",
+         "risk": 69.0,
+         "patterns": [
+          "P2"
+         ],
+         "behaviour_weight": 0.0
+        }
+       }
+      ]
+     },
+     {
+      "step": "Decision",
+      "question": "What happens next, and why?",
+      "stages": [
+       {
+        "stage": "decision",
+        "status": "ok",
+        "ms": 0.7,
+        "label": "Hold",
+        "native": 59.9,
+        "checks": "4/4",
+        "key": {
+         "fit": 59.9,
+         "category": "Hold",
+         "rule": "R1",
+         "decision_score": 50.9,
+         "lines": {
+          "select_at": 69.9,
+          "reject_below": 57.2
+         },
+         "gates": [
+          "G1",
+          "G2",
+          "G3"
+         ],
+         "reason_codes": [
+          "H-INTEGRITY-REVIEW",
+          "R-SCORE"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "scoring": {
+     "candidate": "DS07",
+     "role": "devops_engineer",
+     "band": "senior",
+     "rounds": [
+      {
+       "round": "ats",
+       "status": "completed",
+       "native": 87.02,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         52,
+         50
+        ],
+        [
+         72,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 86.1,
+       "nrs_by_hand": 86.09,
+       "weight_profile": 0.1,
+       "weight_engine": 0.1,
+       "weight_applied": 0.1,
+       "points_engine": 8.61,
+       "used": true,
+       "points_by_hand": 8.61
+      },
+      {
+       "round": "screening",
+       "status": "completed",
+       "native": 87.4,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         50,
+         50
+        ],
+        [
+         75,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 84.9,
+       "nrs_by_hand": 84.88,
+       "weight_profile": 0.1,
+       "weight_engine": 0.1,
+       "weight_applied": 0.1,
+       "points_engine": 8.49,
+       "used": true,
+       "points_by_hand": 8.49
+      },
+      {
+       "round": "hr",
+       "status": "completed",
+       "native": 56.5,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         50.25,
+         50
+        ],
+        [
+         55.15,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 70.9,
+       "nrs_by_hand": 70.9,
+       "weight_profile": 0.15,
+       "weight_engine": 0.15,
+       "weight_applied": 0.15,
+       "points_engine": 10.63,
+       "used": true,
+       "points_by_hand": 10.63
+      },
+      {
+       "round": "technical",
+       "status": "completed",
+       "native": -1.01,
+       "anchors": [
+        [
+         -3.0,
+         0
+        ],
+        [
+         -1.0,
+         50
+        ],
+        [
+         -0.25,
+         70
+        ],
+        [
+         0.5,
+         85
+        ],
+        [
+         1.5,
+         100
+        ]
+       ],
+       "nrs_engine": 49.8,
+       "nrs_by_hand": 49.75,
+       "weight_profile": 0.35,
+       "weight_engine": 0.35,
+       "weight_applied": 0.35,
+       "points_engine": 17.43,
+       "used": true,
+       "points_by_hand": 17.43
+      },
+      {
+       "round": "machine_test",
+       "status": "completed",
+       "native": 64.0,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         45,
+         50
+        ],
+        [
+         65,
+         70
+        ],
+        [
+         80,
+         85
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 69.0,
+       "nrs_by_hand": 69.0,
+       "weight_profile": 0.3,
+       "weight_engine": 0.3,
+       "weight_applied": 0.3,
+       "points_engine": 20.7,
+       "used": true,
+       "points_by_hand": 20.7
+      }
+     ],
+     "weights_source": "WEIGHT_PROFILES['devops_engineer'] + BAND_SHIFTS['senior'] [('machine_test', 'technical', 0.05)]",
+     "raw_by_hand": 65.86,
+     "raw_engine": 65.9,
+     "must_pass": [
+      "technical",
+      "machine_test"
+     ],
+     "must_pass_below_bar": [
+      "technical"
+     ],
+     "cap": 59.9,
+     "fit_by_hand": 59.9,
+     "fit_engine": 59.9,
+     "fit_band": "Weak fit",
+     "gates": [
+      {
+       "gate": "G1",
+       "effect": "recommendation on hold"
+      },
+      {
+       "gate": "G2",
+       "effect": "fit capped 65.9 -> 59.9"
+      },
+      {
+       "gate": "G3",
+       "effect": "a person reviews the conflicting rounds first"
+      }
+     ],
+     "risk_factors": [
+      {
+       "factor": "integrity",
+       "level": "MEDIUM",
+       "penalty": 6.0
+      },
+      {
+       "factor": "behaviour",
+       "level": "Consistently engaged",
+       "penalty": 0.0
+      },
+      {
+       "factor": "evidence_conflict",
+       "level": "conflict",
+       "penalty": 3.0
+      }
+     ],
+     "penalty_by_hand": 9.0,
+     "penalty_engine": 9.0,
+     "penalty_cap": 15.0,
+     "decision_score_by_hand": 50.9,
+     "decision_score_engine": 50.9,
+     "decision_sd": 4.6,
+     "lines_by_hand": {
+      "select_at": 69.89,
+      "reject_below": 57.24
+     },
+     "lines_engine": {
+      "select_at": 69.9,
+      "reject_below": 57.2
+     },
+     "lines_formula": "65.0 + 1.0625 sd / 65.0 - 1.6875 sd (Day 54 FRA-1.1)",
+     "band_outcome_R6": "Rejected",
+     "rules_fired": [
+      "R3",
+      "R6",
+      "R1 (decisive)"
+     ],
+     "decisive_rule": "R1",
+     "guard": {
+      "id": "EN-03",
+      "why": "integrity MEDIUM: a person decides on the evidence",
+      "from": {
+       "category": "REJECTED",
+       "rule": "R6"
+      }
+     },
+     "final": "Hold",
+     "max_abs_diff": {
+      "nrs": 0.05,
+      "points": 0.0,
+      "weight": 0.0,
+      "raw": 0.035,
+      "fit": 0.0,
+      "penalty": 0.0,
+      "score": 0.0,
+      "line": 0.0375
+     },
+     "matches_engine": true
+    },
+    "card": "RECRUITER CARD  DS07 Kiran Rao  ->  Site Reliability Engineer (REQ-T03)\n-----------------------------------------------------------------------\nOutcome      Hold: a person decides; nothing is sent to the candidate until then\nWhy          Hold, decided by the integrity finding in the technical interview\n             (medium risk, confirmed on review). A person decides before anything\n             is sent.\nNext step    Check the integrity evidence (flagged moments and the session replay)\n             with the hiring manager. [integrity reviewer + hiring manager, within\n             24 h]\nFit          60/100 (weak fit)    Confidence: Medium (rounds disagree: technical\n             interview below its minimum, resume match above the bar; claims are\n             above the evidence; an integrity point is open)\nRounds       Resume match         Advance                87/100\n             Screening call       Advance                87/100\n             HR interview         Advance                56/100\n             Technical interview  Not advancing          level 3.0 / bar 4\n             Machine test         Needs review           64/100\nStrengths    Resume match: 87/100, strong\n             Screening call: 87/100, meets the bar\nConcerns     Technical interview: below the senior-level bar (level 3.0 vs 4)\n             Machine test: 64/100, needs review\nCheck        Claims vs evidence: the resume and call are well above what the\n             interviews showed.\n             Integrity: medium risk in the technical interview, confirmed on\n             review; a person decides on the evidence.\nAdvice       No offer and no rejection until the open point is checked.\nMessage      (after a person confirms) Thank you for completing the process. Your\n             application is with our hiring team for a final review, and we will\n             update you within 1 business day.\nAudit        rule R1; codes H-INTEGRITY-REVIEW, R-SCORE; fit 59.9; engine\n             confidence 99.9; stable"
+   },
+   "DS03": {
+    "candidate": "DS03",
+    "name": "Sanjay Kumar",
+    "requisition": "REQ-T01",
+    "role_title": "MERN Stack Developer",
+    "design": "four jobs in three years, a 40-item skills list and a repeated keyword line; shallow in every round",
+    "outcome": "Rejected",
+    "summary": "Rejected, decided by a low overall fit (56 out of 100); weakest: resume match. Next step: confirm, then send the feedback note.",
+    "fit": 56.2,
+    "confidence": "Medium",
+    "rule": "R6",
+    "reason_codes": [
+     "R-SCORE"
+    ],
+    "decision_id": "DEC-7147A1565F",
+    "journey_ms": 970.0,
+    "steps": [
+     {
+      "step": "Resume",
+      "question": "What does the resume say?",
+      "stages": [
+       {
+        "stage": "upload",
+        "status": "ok",
+        "ms": 0.8,
+        "label": null,
+        "native": null,
+        "checks": "5/5",
+        "key": {
+         "bytes": 762,
+         "lines": 13,
+         "encoding": "utf-8",
+         "contact_fields": 1
+        }
+       },
+       {
+        "stage": "parse",
+        "status": "ok",
+        "ms": 11.4,
+        "label": null,
+        "native": null,
+        "checks": "5/5",
+        "key": {
+         "sections": [
+          "Other",
+          "Other",
+          "Work Experience",
+          "Education",
+          "Skills"
+         ],
+         "skills": [
+          "AWS",
+          "Angular",
+          "Docker",
+          "Express.js",
+          "Git",
+          "Java",
+          "JavaScript",
+          "Jenkins",
+          "Kafka",
+          "Kubernetes",
+          "Machine Learning",
+          "Microservices",
+          "MongoDB",
+          "Next.js",
+          "Node.js",
+          "PostgreSQL",
+          "Python",
+          "React",
+          "Redis",
+          "Redux",
+          "Spring Boot",
+          "Terraform",
+          "TypeScript",
+          "REST API",
+          "SQL"
+         ],
+         "jobs": 4,
+         "total_years": 3.4,
+         "relevant_years": 2.42,
+         "role": "mern_fullstack",
+         "band": "junior",
+         "education": [
+          null
+         ],
+         "repairs": 0
+        }
+       }
+      ]
+     },
+     {
+      "step": "ATS",
+      "question": "How well does the resume match the requisition?",
+      "stages": [
+       {
+        "stage": "ats",
+        "status": "ok",
+        "ms": 0.4,
+        "label": "reject",
+        "native": 29.56,
+        "checks": "2/2",
+        "key": {
+         "score": 29.56,
+         "sub_scores": {
+          "skill_match": 0.0,
+          "experience_relevance": 100,
+          "education_alignment": null,
+          "semantic_similarity": 8.03
+         },
+         "matched": "0/6"
+        }
+       }
+      ]
+     },
+     {
+      "step": "Screening",
+      "question": "Do the call answers meet the basics?",
+      "stages": [
+       {
+        "stage": "screening",
+        "status": "ok",
+        "ms": 2.9,
+        "label": "advance",
+        "native": 80.2,
+        "checks": "2/2",
+        "key": {
+         "score": 80.2,
+         "recommendation": "manual_review",
+         "intents": {
+          "direct_answer": 5,
+          "vague": 1
+         },
+         "entities": {
+          "years": 3.0,
+          "willing_to_relocate": true,
+          "notice_period_days": 0,
+          "amount": 1200000.0,
+          "currency": "INR",
+          "period": "annual"
+         },
+         "flags": [
+          "screening review: Q020"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "step": "Interview",
+      "question": "What can the candidate show, and was it their own work?",
+      "stages": [
+       {
+        "stage": "hr",
+        "status": "ok",
+        "ms": 96.1,
+        "label": "reject",
+        "native": 48.0,
+        "checks": "2/2",
+        "key": {
+         "score": 48.0,
+         "band": "Weak",
+         "range_90": [
+          41.1,
+          55.0
+         ],
+         "parameters": {
+          "Answer relevance": 33.0,
+          "Communication": 72.7,
+          "Confidence": 76.3,
+          "Consistency": 84.5
+         },
+         "turns": 11
+        }
+       },
+       {
+        "stage": "technical",
+        "status": "ok",
+        "ms": 491.0,
+        "label": "review",
+        "native": 1.33,
+        "checks": "2/2",
+        "key": {
+         "band": "junior",
+         "bar": 2,
+         "level": 1.33,
+         "interval80": [
+          0.85,
+          1.85
+         ],
+         "recommendation": "Hold for review"
+        }
+       },
+       {
+        "stage": "machine_test",
+        "status": "ok",
+        "ms": 347.4,
+        "label": "review",
+        "native": 50.5,
+        "checks": "2/2",
+        "key": {
+         "score": 50.5,
+         "band": "Developing",
+         "tasks": {
+          "C1": 51.9,
+          "D1": 44.0,
+          "F1": 28.9,
+          "S1": 72.6
+         },
+         "caps": [],
+         "tests_executed": 43
+        }
+       },
+       {
+        "stage": "integrity",
+        "status": "ok",
+        "ms": 0.0,
+        "label": "CLEAR",
+        "native": 0.0,
+        "checks": "1/1",
+        "key": {
+         "tag": "CLEAR",
+         "risk": 0.0,
+         "patterns": [],
+         "behaviour_weight": 0.0
+        }
+       }
+      ]
+     },
+     {
+      "step": "Decision",
+      "question": "What happens next, and why?",
+      "stages": [
+       {
+        "stage": "decision",
+        "status": "ok",
+        "ms": 0.6,
+        "label": "Rejected",
+        "native": 56.2,
+        "checks": "4/4",
+        "key": {
+         "fit": 56.2,
+         "category": "Rejected",
+         "rule": "R6",
+         "decision_score": 56.2,
+         "lines": {
+          "select_at": 70.1,
+          "reject_below": 56.9
+         },
+         "gates": [],
+         "reason_codes": [
+          "R-SCORE"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "scoring": {
+     "candidate": "DS03",
+     "role": "mern_fullstack",
+     "band": "junior",
+     "rounds": [
+      {
+       "round": "ats",
+       "status": "completed",
+       "native": 29.56,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         52,
+         50
+        ],
+        [
+         72,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 28.4,
+       "nrs_by_hand": 28.42,
+       "weight_profile": 0.05,
+       "weight_engine": 0.05,
+       "weight_applied": 0.05,
+       "points_engine": 1.42,
+       "used": true,
+       "points_by_hand": 1.42
+      },
+      {
+       "round": "screening",
+       "status": "completed",
+       "native": 80.2,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         50,
+         50
+        ],
+        [
+         75,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 76.2,
+       "nrs_by_hand": 76.24,
+       "weight_profile": 0.1,
+       "weight_engine": 0.1,
+       "weight_applied": 0.1,
+       "points_engine": 7.62,
+       "used": true,
+       "points_by_hand": 7.62
+      },
+      {
+       "round": "hr",
+       "status": "completed",
+       "native": 48.0,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         50.25,
+         50
+        ],
+        [
+         55.15,
+         70
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 47.8,
+       "nrs_by_hand": 47.76,
+       "weight_profile": 0.15,
+       "weight_engine": 0.15,
+       "weight_applied": 0.15,
+       "points_engine": 7.17,
+       "used": true,
+       "points_by_hand": 7.17
+      },
+      {
+       "round": "technical",
+       "status": "completed",
+       "native": -0.67,
+       "anchors": [
+        [
+         -3.0,
+         0
+        ],
+        [
+         -1.0,
+         50
+        ],
+        [
+         -0.25,
+         70
+        ],
+        [
+         0.5,
+         85
+        ],
+        [
+         1.5,
+         100
+        ]
+       ],
+       "nrs_engine": 58.8,
+       "nrs_by_hand": 58.8,
+       "weight_profile": 0.35,
+       "weight_engine": 0.35,
+       "weight_applied": 0.35,
+       "points_engine": 20.58,
+       "used": true,
+       "points_by_hand": 20.58
+      },
+      {
+       "round": "machine_test",
+       "status": "completed",
+       "native": 50.5,
+       "anchors": [
+        [
+         0,
+         0
+        ],
+        [
+         45,
+         50
+        ],
+        [
+         65,
+         70
+        ],
+        [
+         80,
+         85
+        ],
+        [
+         100,
+         100
+        ]
+       ],
+       "nrs_engine": 55.5,
+       "nrs_by_hand": 55.5,
+       "weight_profile": 0.35,
+       "weight_engine": 0.35,
+       "weight_applied": 0.35,
+       "points_engine": 19.42,
+       "used": true,
+       "points_by_hand": 19.42
+      }
+     ],
+     "weights_source": "WEIGHT_PROFILES['mern_fullstack'] + BAND_SHIFTS['junior'] [('ats', 'machine_test', 0.05)]",
+     "raw_by_hand": 56.21,
+     "raw_engine": 56.2,
+     "must_pass": [
+      "technical",
+      "machine_test"
+     ],
+     "must_pass_below_bar": [],
+     "cap": null,
+     "fit_by_hand": 56.21,
+     "fit_engine": 56.2,
+     "fit_band": "Weak fit",
+     "gates": [],
+     "risk_factors": [
+      {
+       "factor": "integrity",
+       "level": "CLEAR",
+       "penalty": 0.0
+      },
+      {
+       "factor": "behaviour",
+       "level": "Consistently engaged",
+       "penalty": 0.0
+      },
+      {
+       "factor": "evidence_conflict",
+       "level": "consistent",
+       "penalty": 0.0
+      }
+     ],
+     "penalty_by_hand": 0.0,
+     "penalty_engine": 0.0,
+     "penalty_cap": 15.0,
+     "decision_score_by_hand": 56.2,
+     "decision_score_engine": 56.2,
+     "decision_sd": 4.78,
+     "lines_by_hand": {
+      "select_at": 70.08,
+      "reject_below": 56.93
+     },
+     "lines_engine": {
+      "select_at": 70.1,
+      "reject_below": 56.9
+     },
+     "lines_formula": "65.0 + 1.0625 sd / 65.0 - 1.6875 sd (Day 54 FRA-1.1)",
+     "band_outcome_R6": "Rejected",
+     "rules_fired": [
+      "R6 (decisive)"
+     ],
+     "decisive_rule": "R6",
+     "guard": null,
+     "final": "Rejected",
+     "max_abs_diff": {
+      "nrs": 0.04,
+      "points": 0.0,
+      "weight": 0.0,
+      "raw": 0.015,
+      "fit": 0.015,
+      "penalty": 0.0,
+      "score": 0.0,
+      "line": 0.0338
+     },
+     "matches_engine": true
+    },
+    "card": "RECRUITER CARD  DS03 Sanjay Kumar  ->  MERN Stack Developer (REQ-T01)\n---------------------------------------------------------------------\nOutcome      Rejected: not recommended; a person confirms before the candidate is\n             told\nWhy          Rejected, decided by a low overall fit (56 out of 100); weakest:\n             resume match.\nNext step    Confirm, then send the feedback note. [recruiter, within 48 h]\nFit          56/100 (weak fit)    Confidence: Medium (rounds disagree: resume match\n             below its minimum, screening call above the bar)\nRounds       Resume match         Not advancing          30/100\n             Screening call       Advance                80/100\n             HR interview         Not advancing          48/100\n             Technical interview  Needs review           level 1.3 / bar 2\n             Machine test         Needs review           50/100\nStrengths    Screening call: 80/100, meets the bar\nConcerns     Resume match: 30/100, below the minimum\n             HR interview: 48/100, below the minimum\nCheck        -\nAdvice       Do not proceed unless the panel disagrees.\nMessage      (after a person confirms) Thank you for your time and effort. After\n             careful review we will not be moving forward with this application.\n             You may request feedback on the stages you completed.\nAudit        rule R6; codes R-SCORE; fit 56.2; engine confidence 96.7; stable"
+   }
+  },
+  "cohort": {
+   "n": 18,
+   "agree_panel": 13,
+   "agreement": "13/18",
+   "same_as_release_record": "18/18",
+   "scoring_recomputed": "18/18",
+   "confusion": [
+    {
+     "panel": "Selected",
+     "ai": "Selected",
+     "n": 9
+    },
+    {
+     "panel": "Selected",
+     "ai": "Hold",
+     "n": 0
+    },
+    {
+     "panel": "Selected",
+     "ai": "Rejected",
+     "n": 0
+    },
+    {
+     "panel": "Hold",
+     "ai": "Selected",
+     "n": 3
+    },
+    {
+     "panel": "Hold",
+     "ai": "Hold",
+     "n": 2
+    },
+    {
+     "panel": "Hold",
+     "ai": "Rejected",
+     "n": 0
+    },
+    {
+     "panel": "Rejected",
+     "ai": "Selected",
+     "n": 1
+    },
+    {
+     "panel": "Rejected",
+     "ai": "Hold",
+     "n": 1
+    },
+    {
+     "panel": "Rejected",
+     "ai": "Rejected",
+     "n": 2
+    }
+   ],
+   "disagreements": [
+    "DS02",
+    "DS05",
+    "DS09",
+    "DS13",
+    "DS18"
+   ],
+   "stage_ms_p50": {
+    "upload": 0.5,
+    "parse": 9.1,
+    "ats": 0.4,
+    "screening": 1.6,
+    "hr": 131.1,
+    "technical": 605.5,
+    "machine_test": 36.5,
+    "integrity": 0.0,
+    "decision": 0.6
+   },
+   "journey_ms_p50": 945.4,
+   "rows": [
+    {
+     "candidate": "DS01",
+     "requisition": "REQ-T01",
+     "role": "mern_fullstack",
+     "band": "mid",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 91.5,
+     "decision_score": 91.5,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 91.5,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 2373.4
+    },
+    {
+     "candidate": "DS02",
+     "requisition": "REQ-T01",
+     "role": "mern_fullstack",
+     "band": "mid",
+     "panel": "Hold",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 76.5,
+     "decision_score": 76.5,
+     "confidence": "Medium",
+     "agree_panel": false,
+     "day68_outcome": "Selected",
+     "day68_fit": 76.5,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 1256.6
+    },
+    {
+     "candidate": "DS03",
+     "requisition": "REQ-T01",
+     "role": "mern_fullstack",
+     "band": "junior",
+     "panel": "Rejected",
+     "outcome": "Rejected",
+     "rule": "R6",
+     "fit": 56.2,
+     "decision_score": 56.2,
+     "confidence": "Medium",
+     "agree_panel": true,
+     "day68_outcome": "Rejected",
+     "day68_fit": 56.2,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 970.0
+    },
+    {
+     "candidate": "DS04",
+     "requisition": "REQ-T02",
+     "role": "java_backend",
+     "band": "senior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 84.7,
+     "decision_score": 84.7,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 84.7,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 1050.2
+    },
+    {
+     "candidate": "DS05",
+     "requisition": "REQ-T02",
+     "role": "java_backend",
+     "band": "senior",
+     "panel": "Rejected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 71.9,
+     "decision_score": 71.9,
+     "confidence": "Medium",
+     "agree_panel": false,
+     "day68_outcome": "Selected",
+     "day68_fit": 71.9,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 1140.7
+    },
+    {
+     "candidate": "DS06",
+     "requisition": "REQ-T03",
+     "role": "devops_engineer",
+     "band": "senior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 82.5,
+     "decision_score": 82.5,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 82.5,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 679.2
+    },
+    {
+     "candidate": "DS07",
+     "requisition": "REQ-T03",
+     "role": "devops_engineer",
+     "band": "senior",
+     "panel": "Hold",
+     "outcome": "Hold",
+     "rule": "R1",
+     "fit": 59.9,
+     "decision_score": 50.9,
+     "confidence": "Medium",
+     "agree_panel": true,
+     "day68_outcome": "Hold",
+     "day68_fit": 59.9,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 1066.1
+    },
+    {
+     "candidate": "DS08",
+     "requisition": "REQ-DA-01",
+     "role": "data_analyst",
+     "band": "mid",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 88.3,
+     "decision_score": 88.3,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 88.3,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 1054.5
+    },
+    {
+     "candidate": "DS09",
+     "requisition": "REQ-DA-01",
+     "role": "data_analyst",
+     "band": "junior",
+     "panel": "Hold",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 76.0,
+     "decision_score": 76.0,
+     "confidence": "Medium",
+     "agree_panel": false,
+     "day68_outcome": "Selected",
+     "day68_fit": 76.0,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 931.0
+    },
+    {
+     "candidate": "DS10",
+     "requisition": "REQ-DA-02",
+     "role": "data_analyst",
+     "band": "junior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 87.9,
+     "decision_score": 87.9,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 87.9,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 904.1
+    },
+    {
+     "candidate": "DS11",
+     "requisition": "REQ-DA-02",
+     "role": "data_analyst",
+     "band": "junior",
+     "panel": "Rejected",
+     "outcome": "Rejected",
+     "rule": "R6",
+     "fit": 48.0,
+     "decision_score": 48.0,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Rejected",
+     "day68_fit": 48.0,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 959.8
+    },
+    {
+     "candidate": "DS12",
+     "requisition": "REQ-T05",
+     "role": "frontend_react",
+     "band": "junior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 87.4,
+     "decision_score": 87.4,
+     "confidence": "High",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 87.4,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 1082.4
+    },
+    {
+     "candidate": "DS13",
+     "requisition": "REQ-T05",
+     "role": "frontend_react",
+     "band": "junior",
+     "panel": "Hold",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 82.0,
+     "decision_score": 82.0,
+     "confidence": "Medium",
+     "agree_panel": false,
+     "day68_outcome": "Selected",
+     "day68_fit": 82.0,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 728.5
+    },
+    {
+     "candidate": "DS14",
+     "requisition": "REQ-CS-02",
+     "role": "customer_success",
+     "band": "junior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 71.6,
+     "decision_score": 71.6,
+     "confidence": "Medium",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 71.6,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 116.2
+    },
+    {
+     "candidate": "DS15",
+     "requisition": "REQ-CS-02",
+     "role": "customer_success",
+     "band": "junior",
+     "panel": "Hold",
+     "outcome": "Hold",
+     "rule": "R6",
+     "fit": 65.2,
+     "decision_score": 65.2,
+     "confidence": "Medium",
+     "agree_panel": true,
+     "day68_outcome": "Hold",
+     "day68_fit": 65.2,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 111.4
+    },
+    {
+     "candidate": "DS16",
+     "requisition": "REQ-CS-03",
+     "role": "customer_success",
+     "band": "junior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 75.9,
+     "decision_score": 75.9,
+     "confidence": "Medium",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 75.9,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 162.2
+    },
+    {
+     "candidate": "DS17",
+     "requisition": "REQ-CS-03",
+     "role": "customer_success",
+     "band": "junior",
+     "panel": "Selected",
+     "outcome": "Selected",
+     "rule": "R6",
+     "fit": 76.7,
+     "decision_score": 76.7,
+     "confidence": "Medium",
+     "agree_panel": true,
+     "day68_outcome": "Selected",
+     "day68_fit": 76.7,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 125.4
+    },
+    {
+     "candidate": "DS18",
+     "requisition": "REQ-CS-03",
+     "role": "customer_success",
+     "band": "junior",
+     "panel": "Rejected",
+     "outcome": "Hold",
+     "rule": "R3",
+     "fit": 59.9,
+     "decision_score": 59.9,
+     "confidence": "Medium",
+     "agree_panel": false,
+     "day68_outcome": "Hold",
+     "day68_fit": 59.9,
+     "same_as_release_record": true,
+     "scoring_recomputed": true,
+     "journey_ms": 99.5
+    }
+   ],
+   "entity_findings": [
+    {
+     "candidate": "DS01",
+     "question": "Q021",
+     "entity": "company",
+     "value": "React"
+    },
+    {
+     "candidate": "DS04",
+     "question": "Q021",
+     "entity": "company",
+     "value": "Java"
+    }
+   ],
+   "known_limitations": [
+    {
+     "id": "K-01",
+     "what": "Technical and machine-test leniency (Day 64 IM-03): DS02, DS09 and DS13 rate above the bar where the panel rates them just under; DS05 (senior bar) is Selected where the panel says Rejected"
+    },
+    {
+     "id": "K-02",
+     "what": "DS18 is held (R3) where the panel rejects: its HR score sits just under the rc1 review line"
+    },
+    {
+     "id": "K-03",
+     "what": "Engine confidence (numeric) is still over-confident on overturned decisions (RC-14)"
+    }
+   ]
+  },
+  "api_parity": [
+   {
+    "candidate": "DS01",
+    "http": 200,
+    "status": "ok",
+    "api_version": "v2",
+    "outcome_api": "Selected",
+    "outcome_journey": "Selected",
+    "fit_api": 91.5,
+    "fit_journey": 91.5,
+    "same": true
+   },
+   {
+    "candidate": "DS07",
+    "http": 200,
+    "status": "ok",
+    "api_version": "v2",
+    "outcome_api": "Hold",
+    "outcome_journey": "Hold",
+    "fit_api": 59.9,
+    "fit_journey": 59.9,
+    "same": true
+   },
+   {
+    "candidate": "DS03",
+    "http": 200,
+    "status": "ok",
+    "api_version": "v2",
+    "outcome_api": "Rejected",
+    "outcome_journey": "Rejected",
+    "fit_api": 56.2,
+    "fit_journey": 56.2,
+    "same": true
+   }
+  ],
+  "scenes": [
+   {
+    "id": "F0",
+    "title": "Before the audience arrives",
+    "minutes": 0.0,
+    "cmd": "--doctor, then --present",
+    "shows": "release loads once (~12 s); every scene is run once to warm it up",
+    "fallback": "the stored output in final_demo_handover.json (same build, same text)"
+   },
+   {
+    "id": "F1",
+    "title": "Architecture and AI models",
+    "minutes": 3.0,
+    "cmd": "--architecture",
+    "shows": "6 layers, 14 models, the modules release 1.2.0 really loads",
+    "fallback": "final_ai_system_demo.architecture"
+   },
+   {
+    "id": "F2",
+    "title": "A strong candidate end to end (DS01)",
+    "minutes": 5.0,
+    "cmd": "--demo DS01",
+    "shows": "Resume -> ATS -> Screening -> Interview -> Decision with timings and checks",
+    "fallback": "final_ai_system_demo.journeys.DS01"
+   },
+   {
+    "id": "F3",
+    "title": "Scoring logic on an integrity case (DS07)",
+    "minutes": 4.0,
+    "cmd": "--explain DS07",
+    "shows": "NRS, weights, fit, must-pass cap, risk penalty, FRA-1.1 lines, rule R1 -> Hold",
+    "fallback": "final_ai_system_demo.journeys.DS07.scoring"
+   },
+   {
+    "id": "F4",
+    "title": "A guard that changed an outcome (DS03)",
+    "minutes": 2.5,
+    "cmd": "--exercise EX-05",
+    "shows": "keyword stuffing on rc1 vs release 1.2.0 (FX-08)",
+    "fallback": "knowledge_transfer.exercises EX-05"
+   },
+   {
+    "id": "F5",
+    "title": "All 18 candidates vs the panel",
+    "minutes": 3.0,
+    "cmd": "--demo-all",
+    "shows": "agreement on the never-fitted test set, the 3 known limitations",
+    "fallback": "final_ai_system_demo.cohort"
+   },
+   {
+    "id": "F6",
+    "title": "API, errors and audit",
+    "minutes": 2.5,
+    "cmd": "--exercise EX-07 / EX-09 / EX-10",
+    "shows": "v2 envelope, ZE error with next step, decision id and reason codes",
+    "fallback": "knowledge_transfer.exercises"
+   },
+   {
+    "id": "F7",
+    "title": "Questions and evaluation discussion",
+    "minutes": 5.0,
+    "cmd": "--evaluation",
+    "shows": "evidence pack and discussion agenda",
+    "fallback": "internship_evaluation"
+   }
+  ],
+  "scene_timing": [
+   {
+    "scene": "F1",
+    "title": "Architecture and AI models",
+    "slot_s": 180.0,
+    "compute_s": 0.09,
+    "share": 0.0,
+    "fits": true
+   },
+   {
+    "scene": "F2",
+    "title": "A strong candidate end to end (DS01)",
+    "slot_s": 300.0,
+    "compute_s": 0.2,
+    "share": 0.001,
+    "fits": true
+   },
+   {
+    "scene": "F3",
+    "title": "Scoring logic on an integrity case (DS07)",
+    "slot_s": 240.0,
+    "compute_s": 0.19,
+    "share": 0.001,
+    "fits": true
+   },
+   {
+    "scene": "F4",
+    "title": "A guard that changed an outcome (DS03)",
+    "slot_s": 150.0,
+    "compute_s": 0.7,
+    "share": 0.005,
+    "fits": true
+   },
+   {
+    "scene": "F5",
+    "title": "All 18 candidates vs the panel",
+    "slot_s": 180.0,
+    "compute_s": 14.81,
+    "share": 0.082,
+    "fits": true
+   },
+   {
+    "scene": "F6",
+    "title": "API, errors and audit",
+    "slot_s": 150.0,
+    "compute_s": 0.18,
+    "share": 0.001,
+    "fits": true
+   }
+  ],
+  "checks": [
+   {
+    "id": "DM-01",
+    "check": "Every stage of each demo journey ran (status ok) with its checks passed",
+    "ok": true,
+    "result": "27/27 stages"
+   },
+   {
+    "id": "DM-02",
+    "check": "The three demo candidates show the three outcomes",
+    "ok": true,
+    "result": "DS01 Selected (R6), DS07 Hold (R1), DS03 Rejected (R6)"
+   },
+   {
+    "id": "DM-03",
+    "check": "Scoring logic recomputed by hand equals the engine (18 candidates)",
+    "ok": true,
+    "result": "18/18"
+   },
+   {
+    "id": "DM-04",
+    "check": "Live outcomes and fits equal the Day 68 release record",
+    "ok": true,
+    "result": "18/18"
+   },
+   {
+    "id": "DM-05",
+    "check": "Every architecture layer's days are loaded by the running release",
+    "ok": true,
+    "result": "6/6 layers; 42 modules loaded"
+   },
+   {
+    "id": "DM-06",
+    "check": "Every AI model is loaded and its stage observed in the demo",
+    "ok": true,
+    "result": "14/14"
+   },
+   {
+    "id": "DM-07",
+    "check": "API v2 returns the same outcome and fit as the journey",
+    "ok": true,
+    "result": "3/3"
+   },
+   {
+    "id": "DM-08",
+    "check": "Each live scene computes in under 10% of its time slot",
+    "ok": true,
+    "result": "6/6 scenes"
+   }
+  ]
+ },
+ "knowledge_transfer": {
+  "sessions": [
+   {
+    "id": "KT-1",
+    "title": "System overview and architecture",
+    "minutes": 60,
+    "audience": "whole receiving team",
+    "materials": [
+     "data/ai_platform_data/day_62/zecpath_technical_handbook.json",
+     "61 to 70 Days/66/Emmanuvel Jose Day 66 Demo presentation.pptx",
+     "data/ai_platform_data/day_69/ai_internship_portfolio.json"
+    ],
+    "covers": "pipeline, layers, 14 models, release lineage 1.1.0 -> 1.2.0",
+    "exercises": [
+     "EX-01",
+     "EX-02"
+    ],
+    "quiz": [
+     "Q-01",
+     "Q-10"
+    ]
+   },
+   {
+    "id": "KT-2",
+    "title": "Resume intelligence and ATS",
+    "minutes": 45,
+    "audience": "AI team",
+    "materials": [
+     "parsers/resume_classifier.py",
+     "ats_engine/ats_scoring_engine.py",
+     "data/ai_platform_data/day_68/bug_fix_validation_report.json"
+    ],
+    "covers": "parsing (Days 8-11), ATS formula (Day 13), layout repair and stuffing guard (Day 68)",
+    "exercises": [
+     "EX-05"
+    ],
+    "quiz": [
+     "Q-13"
+    ]
+   },
+   {
+    "id": "KT-3",
+    "title": "Interview AI: screening, HR, technical, machine test, integrity",
+    "minutes": 60,
+    "audience": "AI team",
+    "materials": [
+     "screening_ai/screening_scoring_engine.py",
+     "interview_ai/hr_interview_module.py",
+     "interview_ai/technical_scoring_engine.py",
+     "interview_ai/machine_test_engine.py",
+     "interview_ai/integrity_detection_engine.py"
+    ],
+    "covers": "what each round measures, its native scale, its bar, and why behaviour is never scored",
+    "exercises": [
+     "EX-06"
+    ],
+    "quiz": [
+     "Q-07",
+     "Q-14"
+    ]
+   },
+   {
+    "id": "KT-4",
+    "title": "Scoring and decision logic",
+    "minutes": 60,
+    "audience": "AI team + TA ops",
+    "materials": [
+     "scoring/cross_round_aggregation_engine.py",
+     "scoring/final_recommendation_engine.py",
+     "scoring/optimization_refinement_engine.py",
+     "ai_platform/production_ai_system.py"
+    ],
+    "covers": "NRS anchors, weight profiles, gates, risk penalty, FRA-1.1 lines, rules, guards, the card",
+    "exercises": [
+     "EX-03",
+     "EX-04"
+    ],
+    "quiz": [
+     "Q-02",
+     "Q-03",
+     "Q-04",
+     "Q-05",
+     "Q-06",
+     "Q-08"
+    ]
+   },
+   {
+    "id": "KT-5",
+    "title": "Platform: API, governance, observability",
+    "minutes": 45,
+    "audience": "Platform + Compliance",
+    "materials": [
+     "ai_platform/ai_integration_gateway.py",
+     "ai_platform/ai_governance_security.py",
+     "ai_platform/ai_observability_system.py"
+    ],
+    "covers": "gateway pipeline, API v2 envelope and ZE errors, audit chain, consent, alerts",
+    "exercises": [
+     "EX-07",
+     "EX-09"
+    ],
+    "quiz": [
+     "Q-12"
+    ]
+   },
+   {
+    "id": "KT-6",
+    "title": "Operations: release, verify, rebuild, known limits",
+    "minutes": 45,
+    "audience": "AI ops",
+    "materials": [
+     "ai_platform/release_ready_system.py",
+     "ai_platform/final_submission_package.py",
+     "ai_platform/final_demo_handover.py"
+    ],
+    "covers": "--verify-release, rebuild order, self-tests, benchmark ledger, K-01..K-03 and their owners",
+    "exercises": [
+     "EX-08",
+     "EX-10"
+    ],
+    "quiz": [
+     "Q-09",
+     "Q-11"
+    ]
+   }
+  ],
+  "code_map": [
+   {
+    "stage": "run",
+    "function": "Enhancements.install.run",
+    "file": "ai_platform/production_ai_system.py",
+    "day": 65,
+    "line": 1030,
+    "lines": 23,
+    "layer": "Day 65 enhancement",
+    "patches": [
+     "EN-08"
+    ]
+   },
+   {
+    "stage": "upload",
+    "function": "Fixes.install.upload",
+    "file": "ai_platform/release_ready_system.py",
+    "day": 68,
+    "line": 646,
+    "lines": 11,
+    "layer": "Day 68 fix",
+    "patches": [
+     "FX-02"
+    ]
+   },
+   {
+    "stage": "parse",
+    "function": "Fixes.install.parse",
+    "file": "ai_platform/release_ready_system.py",
+    "day": 68,
+    "line": 701,
+    "lines": 19,
+    "layer": "Day 68 fix",
+    "patches": [
+     "EN-02",
+     "FX-09"
+    ]
+   },
+   {
+    "stage": "ats",
+    "function": "Fixes.install.ats",
+    "file": "ai_platform/release_ready_system.py",
+    "day": 68,
+    "line": 726,
+    "lines": 25,
+    "layer": "Day 68 fix",
+    "patches": [
+     "FX-08"
+    ]
+   },
+   {
+    "stage": "screening",
+    "function": "Enhancements.install.screening",
+    "file": "ai_platform/production_ai_system.py",
+    "day": 65,
+    "line": 973,
+    "lines": 10,
+    "layer": "Day 65 enhancement",
+    "patches": [
+     "EN-05"
+    ]
+   },
+   {
+    "stage": "hr",
+    "function": "demo_journey_class.DemoJourney.hr",
+    "file": "ai_platform/demo_simulation_environment.py",
+    "day": 63,
+    "line": 1345,
+    "lines": 12,
+    "layer": "Day 63 class",
+    "patches": [
+     "EN-01"
+    ]
+   },
+   {
+    "stage": "technical",
+    "function": "demo_journey_class.DemoJourney.technical",
+    "file": "ai_platform/demo_simulation_environment.py",
+    "day": 63,
+    "line": 1358,
+    "lines": 12,
+    "layer": "Day 63 class",
+    "patches": []
+   },
+   {
+    "stage": "machine_test",
+    "function": "Journey.machine_test",
+    "file": "ai_platform/full_system_simulation.py",
+    "day": 56,
+    "line": 1048,
+    "lines": 32,
+    "layer": "Day 56 class",
+    "patches": []
+   },
+   {
+    "stage": "integrity",
+    "function": "Journey.integrity",
+    "file": "ai_platform/full_system_simulation.py",
+    "day": 56,
+    "line": 1082,
+    "lines": 13,
+    "layer": "Day 56 class",
+    "patches": []
+   },
+   {
+    "stage": "decision",
+    "function": "StableJourney.decision",
+    "file": "ai_platform/stable_ai_system.py",
+    "day": 57,
+    "line": 898,
+    "lines": 67,
+    "layer": "Day 57 class",
+    "patches": []
+   },
+   {
+    "stage": "_decide",
+    "function": "Enhancements.install._decide",
+    "file": "ai_platform/production_ai_system.py",
+    "day": 65,
+    "line": 1013,
+    "lines": 8,
+    "layer": "Day 65 enhancement",
+    "patches": [
+     "EN-03"
+    ]
+   }
+  ],
+  "walkthrough": [
+   {
+    "id": "W-01",
+    "title": "Start here: the release object",
+    "target": "d68.ReleaseSystem",
+    "file": "ai_platform/release_ready_system.py",
+    "line": 838,
+    "lines": 68,
+    "day": 68,
+    "why": "loads Day 65 and through it Days 8-64; install('1.2.0') = rc1 + the Day 68 fixes",
+    "ok": true
+   },
+   {
+    "id": "W-02",
+    "title": "How a fix is installed and removed",
+    "target": "d68.Fixes.install",
+    "file": "ai_platform/release_ready_system.py",
+    "line": 626,
+    "lines": 185,
+    "day": 68,
+    "why": "each patch keeps the original for uninstall and is listed with its sha",
+    "ok": true
+   },
+   {
+    "id": "W-03",
+    "title": "The production system",
+    "target": "d65.ProductionSystem",
+    "file": "ai_platform/production_ai_system.py",
+    "line": 1243,
+    "lines": 58,
+    "day": 65,
+    "why": "owns the loaded stack; installs EN-01..EN-14",
+    "ok": true
+   },
+   {
+    "id": "W-04",
+    "title": "One candidate's journey",
+    "target": "run",
+    "file": "ai_platform/production_ai_system.py",
+    "line": 1030,
+    "lines": 23,
+    "day": 65,
+    "why": "stage order, error policy, the recruiter view at the end",
+    "ok": true
+   },
+   {
+    "id": "W-05",
+    "title": "Resume parsing",
+    "target": "parse",
+    "file": "ai_platform/release_ready_system.py",
+    "line": 701,
+    "lines": 19,
+    "day": 68,
+    "why": "layout repair, Days 8-11 extraction, requisition-level band",
+    "ok": true
+   },
+   {
+    "id": "W-06",
+    "title": "ATS",
+    "target": "ats",
+    "file": "ai_platform/release_ready_system.py",
+    "line": 726,
+    "lines": 25,
+    "day": 68,
+    "why": "Day 13 score with the keyword-stuffing guard",
+    "ok": true
+   },
+   {
+    "id": "W-07",
+    "title": "Screening call",
+    "target": "screening",
+    "file": "ai_platform/production_ai_system.py",
+    "line": 973,
+    "lines": 10,
+    "day": 65,
+    "why": "Day 25 understanding + Day 26 score",
+    "ok": true
+   },
+   {
+    "id": "W-08",
+    "title": "HR interview",
+    "target": "hr",
+    "file": "ai_platform/demo_simulation_environment.py",
+    "line": 1345,
+    "lines": 12,
+    "day": 63,
+    "why": "Day 45 module on the captured transcript",
+    "ok": true
+   },
+   {
+    "id": "W-09",
+    "title": "Technical interview",
+    "target": "technical",
+    "file": "ai_platform/demo_simulation_environment.py",
+    "line": 1358,
+    "lines": 12,
+    "day": 63,
+    "why": "Day 46 plan, Day 47 scoring",
+    "ok": true
+   },
+   {
+    "id": "W-10",
+    "title": "Machine test",
+    "target": "machine_test",
+    "file": "ai_platform/full_system_simulation.py",
+    "line": 1048,
+    "lines": 32,
+    "day": 56,
+    "why": "Day 50 sandboxed runs, replayed from the benchmark ledger",
+    "ok": true
+   },
+   {
+    "id": "W-11",
+    "title": "Integrity and behaviour",
+    "target": "integrity",
+    "file": "ai_platform/full_system_simulation.py",
+    "line": 1082,
+    "lines": 13,
+    "day": 56,
+    "why": "Day 49 tag; Day 48 context only",
+    "ok": true
+   },
+   {
+    "id": "W-12",
+    "title": "Decision stage",
+    "target": "_decide",
+    "file": "ai_platform/production_ai_system.py",
+    "line": 1013,
+    "lines": 8,
+    "day": 65,
+    "why": "Day 51 fit -> Day 54 FRA-1.1 -> Day 65 guards",
+    "ok": true
+   },
+   {
+    "id": "W-13",
+    "title": "Normalisation (NRS)",
+    "target": "d51.normalize",
+    "file": "ai_platform/stable_ai_system.py",
+    "line": 537,
+    "lines": 9,
+    "day": 57,
+    "why": "native score -> 0-100 with 50 = minimum bar, 70 = advance bar",
+    "ok": true
+   },
+   {
+    "id": "W-14",
+    "title": "Hiring fit",
+    "target": "d51.HiringFitCalculator",
+    "file": "scoring/cross_round_aggregation_engine.py",
+    "line": 664,
+    "lines": 33,
+    "day": 51,
+    "why": "weights, gates G1-G4, interval",
+    "ok": true
+   },
+   {
+    "id": "W-15",
+    "title": "Risk penalty",
+    "target": "d52.RiskAssessor",
+    "file": "scoring/final_recommendation_engine.py",
+    "line": 175,
+    "lines": 79,
+    "day": 52,
+    "why": "integrity 0/0/6/12, conflict 3, cap 15; behaviour 0",
+    "ok": true
+   },
+   {
+    "id": "W-16",
+    "title": "Decision rules",
+    "target": "d54.RefinedDecisionEngine",
+    "file": "scoring/optimization_refinement_engine.py",
+    "line": 1254,
+    "lines": 68,
+    "day": 54,
+    "why": "R1-R9 and the margin lines",
+    "ok": true
+   },
+   {
+    "id": "W-17",
+    "title": "Recruiter card",
+    "target": "d65.RecruiterView",
+    "file": "ai_platform/production_ai_system.py",
+    "line": 479,
+    "lines": 251,
+    "day": 65,
+    "why": "outcome, why, next step, confidence band",
+    "ok": true
+   },
+   {
+    "id": "W-18",
+    "title": "API v2",
+    "target": "api.handle",
+    "file": "ai_platform/production_ai_system.py",
+    "line": 1175,
+    "lines": 5,
+    "day": 65,
+    "why": "envelope, schemas, ZE error guide",
+    "ok": true
+   }
+  ],
+  "exercises": [
+   {
+    "id": "EX-01",
+    "task": "Verify that the files on disk are release 1.2.0",
+    "session": "KT-1",
+    "ok": true,
+    "observed": {
+     "rc": 0,
+     "output": [
+      "release zecpath-ai 1.2.0 id 3afe8f9de4347c3cea7d: 84 files, changed none, missing none",
+      "  GO: the files on disk are the release"
+     ]
+    },
+    "seconds": 0.2
+   },
+   {
+    "id": "EX-02",
+    "task": "Open the recruiter card of DS07 and find the decisive rule",
+    "session": "KT-1",
+    "ok": true,
+    "observed": {
+     "outcome": "Hold",
+     "audit_line": "Audit        rule R1; codes H-INTEGRITY-REVIEW, R-SCORE; fit 59.9; engine"
+    },
+    "seconds": 0.0
+   },
+   {
+    "id": "EX-03",
+    "task": "Recompute DS01's fit and decision score by hand",
+    "session": "KT-4",
+    "ok": true,
+    "observed": {
+     "fit_by_hand": 91.55,
+     "fit_engine": 91.5,
+     "max_abs_diff": {
+      "nrs": 0.05,
+      "points": 0.0,
+      "weight": 0.0,
+      "raw": 0.05,
+      "fit": 0.05,
+      "penalty": 0.0,
+      "score": 0.0,
+      "line": 0.0175
+     }
+    },
+    "seconds": 0.0
+   },
+   {
+    "id": "EX-04",
+    "task": "What-if: shift 0.10 weight from machine test to technical (DevOps), then restore",
+    "session": "KT-4",
+    "ok": true,
+    "observed": {
+     "raw_before": 82.5,
+     "raw_what_if": 79.3,
+     "fit_before": 82.5,
+     "fit_what_if": 79.3,
+     "restored": true
+    },
+    "seconds": 0.9
+   },
+   {
+    "id": "EX-05",
+    "task": "Remove the Day 68 fixes and watch keyword stuffing lift DS03's ATS score",
+    "session": "KT-2",
+    "ok": true,
+    "observed": {
+     "rc1": {
+      "ats": 89.87,
+      "outcome": "Rejected",
+      "fit": 58.4
+     },
+     "1.2.0": {
+      "ats": 29.56,
+      "outcome": "Rejected",
+      "fit": 56.2
+     },
+     "restored": true
+    },
+    "seconds": 0.7
+   },
+   {
+    "id": "EX-06",
+    "task": "Find the code that runs the screening stage",
+    "session": "KT-3",
+    "ok": true,
+    "observed": {
+     "file": "ai_platform/production_ai_system.py",
+     "line": 973,
+     "source": "def screening(self, ctx, _orig=orig_scr):"
+    },
+    "seconds": 0.0
+   },
+   {
+    "id": "EX-07",
+    "task": "Call API v2 for DS01 and read the envelope",
+    "session": "KT-5",
+    "ok": true,
+    "observed": {
+     "http": 200,
+     "envelope": [
+      "api_version",
+      "data",
+      "errors",
+      "release",
+      "request_id",
+      "status",
+      "warnings"
+     ],
+     "outcome": "Selected"
+    },
+    "seconds": 0.4
+   },
+   {
+    "id": "EX-08",
+    "task": "Run a module self-test from the release chain",
+    "session": "KT-6",
+    "ok": true,
+    "observed": {
+     "module": "interview_ai/technical_scoring_engine.py",
+     "rc": 0,
+     "last_line": "  [PASS] text report renders"
+    },
+    "seconds": 0.5
+   },
+   {
+    "id": "EX-09",
+    "task": "Send a bad request and read the error guide",
+    "session": "KT-5",
+    "ok": true,
+    "observed": {
+     "http": 404,
+     "code": "ZE-109",
+     "title": "unknown resource",
+     "next_step": "Check the ID; if the journey has not been run yet, run it first."
+    },
+    "seconds": 0.0
+   },
+   {
+    "id": "EX-10",
+    "task": "Trace DS07's decision in the audit fields",
+    "session": "KT-6",
+    "ok": true,
+    "observed": {
+     "decision_id": "DEC-9E40EB8ABA",
+     "rule": "R1",
+     "reason_codes": [
+      "H-INTEGRITY-REVIEW",
+      "R-SCORE"
+     ],
+     "engine_summary": "Rejected (high confidence 99.9): hiring fit 59.9 - risk 9.0 = decision score 50.9; decided by R6 Decision score bands (-6.3 vs the reject bar)"
+    },
+    "seconds": 0.0
+   }
+  ],
+  "exercise_by_id": {
+   "EX-01": {
+    "id": "EX-01",
+    "task": "Verify that the files on disk are release 1.2.0",
+    "session": "KT-1",
+    "ok": true,
+    "observed": {
+     "rc": 0,
+     "output": [
+      "release zecpath-ai 1.2.0 id 3afe8f9de4347c3cea7d: 84 files, changed none, missing none",
+      "  GO: the files on disk are the release"
+     ]
+    },
+    "seconds": 0.2
+   },
+   "EX-02": {
+    "id": "EX-02",
+    "task": "Open the recruiter card of DS07 and find the decisive rule",
+    "session": "KT-1",
+    "ok": true,
+    "observed": {
+     "outcome": "Hold",
+     "audit_line": "Audit        rule R1; codes H-INTEGRITY-REVIEW, R-SCORE; fit 59.9; engine"
+    },
+    "seconds": 0.0
+   },
+   "EX-03": {
+    "id": "EX-03",
+    "task": "Recompute DS01's fit and decision score by hand",
+    "session": "KT-4",
+    "ok": true,
+    "observed": {
+     "fit_by_hand": 91.55,
+     "fit_engine": 91.5,
+     "max_abs_diff": {
+      "nrs": 0.05,
+      "points": 0.0,
+      "weight": 0.0,
+      "raw": 0.05,
+      "fit": 0.05,
+      "penalty": 0.0,
+      "score": 0.0,
+      "line": 0.0175
+     }
+    },
+    "seconds": 0.0
+   },
+   "EX-04": {
+    "id": "EX-04",
+    "task": "What-if: shift 0.10 weight from machine test to technical (DevOps), then restore",
+    "session": "KT-4",
+    "ok": true,
+    "observed": {
+     "raw_before": 82.5,
+     "raw_what_if": 79.3,
+     "fit_before": 82.5,
+     "fit_what_if": 79.3,
+     "restored": true
+    },
+    "seconds": 0.9
+   },
+   "EX-05": {
+    "id": "EX-05",
+    "task": "Remove the Day 68 fixes and watch keyword stuffing lift DS03's ATS score",
+    "session": "KT-2",
+    "ok": true,
+    "observed": {
+     "rc1": {
+      "ats": 89.87,
+      "outcome": "Rejected",
+      "fit": 58.4
+     },
+     "1.2.0": {
+      "ats": 29.56,
+      "outcome": "Rejected",
+      "fit": 56.2
+     },
+     "restored": true
+    },
+    "seconds": 0.7
+   },
+   "EX-06": {
+    "id": "EX-06",
+    "task": "Find the code that runs the screening stage",
+    "session": "KT-3",
+    "ok": true,
+    "observed": {
+     "file": "ai_platform/production_ai_system.py",
+     "line": 973,
+     "source": "def screening(self, ctx, _orig=orig_scr):"
+    },
+    "seconds": 0.0
+   },
+   "EX-07": {
+    "id": "EX-07",
+    "task": "Call API v2 for DS01 and read the envelope",
+    "session": "KT-5",
+    "ok": true,
+    "observed": {
+     "http": 200,
+     "envelope": [
+      "api_version",
+      "data",
+      "errors",
+      "release",
+      "request_id",
+      "status",
+      "warnings"
+     ],
+     "outcome": "Selected"
+    },
+    "seconds": 0.4
+   },
+   "EX-08": {
+    "id": "EX-08",
+    "task": "Run a module self-test from the release chain",
+    "session": "KT-6",
+    "ok": true,
+    "observed": {
+     "module": "interview_ai/technical_scoring_engine.py",
+     "rc": 0,
+     "last_line": "  [PASS] text report renders"
+    },
+    "seconds": 0.5
+   },
+   "EX-09": {
+    "id": "EX-09",
+    "task": "Send a bad request and read the error guide",
+    "session": "KT-5",
+    "ok": true,
+    "observed": {
+     "http": 404,
+     "code": "ZE-109",
+     "title": "unknown resource",
+     "next_step": "Check the ID; if the journey has not been run yet, run it first."
+    },
+    "seconds": 0.0
+   },
+   "EX-10": {
+    "id": "EX-10",
+    "task": "Trace DS07's decision in the audit fields",
+    "session": "KT-6",
+    "ok": true,
+    "observed": {
+     "decision_id": "DEC-9E40EB8ABA",
+     "rule": "R1",
+     "reason_codes": [
+      "H-INTEGRITY-REVIEW",
+      "R-SCORE"
+     ],
+     "engine_summary": "Rejected (high confidence 99.9): hiring fit 59.9 - risk 9.0 = decision score 50.9; decided by R6 Decision score bands (-6.3 vs the reject bar)"
+    },
+    "seconds": 0.0
+   }
+  },
+  "quiz": [
+   {
+    "id": "Q-01",
+    "question": "Which five rounds feed the Hiring Fit?",
+    "source": "d51.ROUNDS"
+   },
+   {
+    "id": "Q-02",
+    "question": "What NRS does a round get when its native score sits exactly on its advance bar?",
+    "source": "d51 anchors"
+   },
+   {
+    "id": "Q-03",
+    "question": "What is the fit capped at when a must-pass round is below its minimum bar?",
+    "source": "d51.MUST_PASS_CAP"
+   },
+   {
+    "id": "Q-04",
+    "question": "Which rounds are must-pass for a technical role?",
+    "source": "d51.DEFAULT_MUST_PASS"
+   },
+   {
+    "id": "Q-05",
+    "question": "What risk penalty does a MEDIUM integrity tag carry?",
+    "source": "d52.INTEGRITY_PENALTY"
+   },
+   {
+    "id": "Q-06",
+    "question": "Which rule decides DS07, and what is the outcome?",
+    "source": "live journey"
+   },
+   {
+    "id": "Q-07",
+    "question": "How much weight does the behaviour analysis carry in the decision?",
+    "source": "live risk factors"
+   },
+   {
+    "id": "Q-08",
+    "question": "Select line for a candidate whose decision sd is 4.0?",
+    "source": "d54.POLICY_V11"
+   },
+   {
+    "id": "Q-09",
+    "question": "Which command checks that the files on disk are release 1.2.0?",
+    "source": "Day 68 CLI"
+   },
+   {
+    "id": "Q-10",
+    "question": "How many release gates did 1.2.0 pass?",
+    "source": "Day 68 JSON"
+   },
+   {
+    "id": "Q-11",
+    "question": "Agreement with the panel on the never-fitted Day 63 test set?",
+    "source": "live cohort"
+   },
+   {
+    "id": "Q-12",
+    "question": "Which error code does API v2 return for an unknown candidate?",
+    "source": "live API"
+   },
+   {
+    "id": "Q-13",
+    "question": "Which fix stops a keyword line from raising the ATS score?",
+    "source": "Day 68 fix manifest"
+   },
+   {
+    "id": "Q-14",
+    "question": "Which file holds the screening stage that release 1.2.0 runs?",
+    "source": "code map"
+   }
+  ],
+  "answer_key": [
+   {
+    "id": "Q-01",
+    "question": "Which five rounds feed the Hiring Fit?",
+    "source": "d51.ROUNDS",
+    "answer": "ats, screening, hr, technical, machine_test",
+    "resolved": true
+   },
+   {
+    "id": "Q-02",
+    "question": "What NRS does a round get when its native score sits exactly on its advance bar?",
+    "source": "d51 anchors",
+    "answer": "70",
+    "resolved": true
+   },
+   {
+    "id": "Q-03",
+    "question": "What is the fit capped at when a must-pass round is below its minimum bar?",
+    "source": "d51.MUST_PASS_CAP",
+    "answer": "59.9",
+    "resolved": true
+   },
+   {
+    "id": "Q-04",
+    "question": "Which rounds are must-pass for a technical role?",
+    "source": "d51.DEFAULT_MUST_PASS",
+    "answer": "technical, machine_test",
+    "resolved": true
+   },
+   {
+    "id": "Q-05",
+    "question": "What risk penalty does a MEDIUM integrity tag carry?",
+    "source": "d52.INTEGRITY_PENALTY",
+    "answer": "6.0",
+    "resolved": true
+   },
+   {
+    "id": "Q-06",
+    "question": "Which rule decides DS07, and what is the outcome?",
+    "source": "live journey",
+    "answer": "R1 Hold",
+    "resolved": true
+   },
+   {
+    "id": "Q-07",
+    "question": "How much weight does the behaviour analysis carry in the decision?",
+    "source": "live risk factors",
+    "answer": "0.0",
+    "resolved": true
+   },
+   {
+    "id": "Q-08",
+    "question": "Select line for a candidate whose decision sd is 4.0?",
+    "source": "d54.POLICY_V11",
+    "answer": "69.25",
+    "resolved": true
+   },
+   {
+    "id": "Q-09",
+    "question": "Which command checks that the files on disk are release 1.2.0?",
+    "source": "Day 68 CLI",
+    "answer": "release_ready_system.py --verify-release",
+    "resolved": true
+   },
+   {
+    "id": "Q-10",
+    "question": "How many release gates did 1.2.0 pass?",
+    "source": "Day 68 JSON",
+    "answer": "14/14",
+    "resolved": true
+   },
+   {
+    "id": "Q-11",
+    "question": "Agreement with the panel on the never-fitted Day 63 test set?",
+    "source": "live cohort",
+    "answer": "13/18",
+    "resolved": true
+   },
+   {
+    "id": "Q-12",
+    "question": "Which error code does API v2 return for an unknown candidate?",
+    "source": "live API",
+    "answer": "ZE-109",
+    "resolved": true
+   },
+   {
+    "id": "Q-13",
+    "question": "Which fix stops a keyword line from raising the ATS score?",
+    "source": "Day 68 fix manifest",
+    "answer": "FX-08",
+    "resolved": true
+   },
+   {
+    "id": "Q-14",
+    "question": "Which file holds the screening stage that release 1.2.0 runs?",
+    "source": "code map",
+    "answer": "Day 65 production_ai_system.py",
+    "resolved": true
+   }
+  ],
+  "checklist": [
+   {
+    "id": "HO-01",
+    "item": "Release on disk verified against the Day 68 manifest",
+    "ok": true,
+    "result": "GO",
+    "automated": true
+   },
+   {
+    "id": "HO-02",
+    "item": "KT materials exist for every session",
+    "ok": true,
+    "result": "21/21",
+    "automated": true
+   },
+   {
+    "id": "HO-03",
+    "item": "Code walkthrough: every stop resolves to file:line in the running release",
+    "ok": true,
+    "result": "18/18",
+    "automated": true
+   },
+   {
+    "id": "HO-04",
+    "item": "Code map covers every pipeline stage",
+    "ok": true,
+    "result": "11 entries",
+    "automated": true
+   },
+   {
+    "id": "HO-05",
+    "item": "Hands-on exercises all green",
+    "ok": true,
+    "result": "10/10",
+    "automated": true
+   },
+   {
+    "id": "HO-06",
+    "item": "Quiz answer key resolves from the system",
+    "ok": true,
+    "result": "14/14",
+    "automated": true
+   },
+   {
+    "id": "HO-07",
+    "item": "Runbook: every command's flags are declared by its script",
+    "ok": true,
+    "result": "7 commands",
+    "automated": true
+   },
+   {
+    "id": "HO-08",
+    "item": "Known limitations each have a reason and an owner",
+    "ok": true,
+    "result": "3 items",
+    "automated": true
+   },
+   {
+    "id": "HO-09",
+    "item": "No credentials or keys in the release code",
+    "ok": true,
+    "result": "45 files scanned; 0 secrets; test fixtures ['ai_platform/ai_integration_gateway.py:2159']",
+    "automated": true
+   },
+   {
+    "id": "HO-10",
+    "item": "Every component has an owner and a backup team",
+    "ok": true,
+    "result": "7 components",
+    "automated": true
+   },
+   {
+    "id": "HO-11",
+    "item": "Demo data is synthetic (no real candidate data handed over)",
+    "ok": true,
+    "result": "18 Day 63 profiles with designed personas",
+    "automated": true
+   },
+   {
+    "id": "HO-12",
+    "item": "Receiver sign-off recorded",
+    "ok": false,
+    "result": "pending: --kt-answers FILE + names and date",
+    "automated": false
+   }
+  ],
+  "completion": [
+   {
+    "session": "KT-1",
+    "title": "System overview and architecture",
+    "minutes": 60,
+    "materials": true,
+    "exercises": "2/2",
+    "quiz_key": "2/2",
+    "receiver_quiz": null,
+    "giving_side_complete": true,
+    "status": "ready for sign-off"
+   },
+   {
+    "session": "KT-2",
+    "title": "Resume intelligence and ATS",
+    "minutes": 45,
+    "materials": true,
+    "exercises": "1/1",
+    "quiz_key": "1/1",
+    "receiver_quiz": null,
+    "giving_side_complete": true,
+    "status": "ready for sign-off"
+   },
+   {
+    "session": "KT-3",
+    "title": "Interview AI: screening, HR, technical, machine test, integrity",
+    "minutes": 60,
+    "materials": true,
+    "exercises": "1/1",
+    "quiz_key": "2/2",
+    "receiver_quiz": null,
+    "giving_side_complete": true,
+    "status": "ready for sign-off"
+   },
+   {
+    "session": "KT-4",
+    "title": "Scoring and decision logic",
+    "minutes": 60,
+    "materials": true,
+    "exercises": "2/2",
+    "quiz_key": "6/6",
+    "receiver_quiz": null,
+    "giving_side_complete": true,
+    "status": "ready for sign-off"
+   },
+   {
+    "session": "KT-5",
+    "title": "Platform: API, governance, observability",
+    "minutes": 45,
+    "materials": true,
+    "exercises": "2/2",
+    "quiz_key": "1/1",
+    "receiver_quiz": null,
+    "giving_side_complete": true,
+    "status": "ready for sign-off"
+   },
+   {
+    "session": "KT-6",
+    "title": "Operations: release, verify, rebuild, known limits",
+    "minutes": 45,
+    "materials": true,
+    "exercises": "2/2",
+    "quiz_key": "2/2",
+    "receiver_quiz": null,
+    "giving_side_complete": true,
+    "status": "ready for sign-off"
+   }
+  ],
+  "runbook": [
+   {
+    "task": "Check the environment",
+    "command": "python \"ai_platform/final_demo_handover.py\" --doctor",
+    "time": "15 s",
+    "if_it_fails": "install the packages in requirements.txt; check the code, data and utils folders are side by side"
+   },
+   {
+    "task": "Verify the release on disk",
+    "command": "python \"ai_platform/release_ready_system.py\" --verify-release",
+    "time": "2 s",
+    "if_it_fails": "a changed file: rebuild Day 68 (python release_ready_system.py) before shipping"
+   },
+   {
+    "task": "Recruiter card for one candidate",
+    "command": "python \"ai_platform/release_ready_system.py\" --card DS07",
+    "time": "15 s",
+    "if_it_fails": "read the ZE code and its next step (ERROR_GUIDE in Day 65)"
+   },
+   {
+    "task": "Live demo",
+    "command": "python \"ai_platform/final_demo_handover.py\" --present",
+    "time": "25 min slot",
+    "if_it_fails": "present from final_demo_handover.json (stored output of the same build)"
+   },
+   {
+    "task": "Serve the API",
+    "command": "python \"ai_platform/release_ready_system.py\" --serve --port 8068",
+    "time": "15 s to start",
+    "if_it_fails": "port in use: pass another --port"
+   },
+   {
+    "task": "Rebuild the handover",
+    "command": "python \"ai_platform/final_demo_handover.py\"",
+    "time": "2 min",
+    "if_it_fails": "run --doctor; a Day 69 SUB check names the file to fix"
+   },
+   {
+    "task": "Write the submission package",
+    "command": "python \"ai_platform/final_demo_handover.py\" --package DIR",
+    "time": "1-2 min",
+    "if_it_fails": "DIR must be empty and outside the project folder"
+   }
+  ],
+  "owners": [
+   {
+    "component": "Resume parsing + ATS (Days 8-15, Day 68 FX-01/02/08)",
+    "owner": "AI team",
+    "backup": "Platform"
+   },
+   {
+    "component": "Screening, HR, technical, machine test (Days 25-50)",
+    "owner": "AI team",
+    "backup": "AI ops"
+   },
+   {
+    "component": "Integrity and behaviour (Days 48-49)",
+    "owner": "AI team",
+    "backup": "Compliance"
+   },
+   {
+    "component": "Fit, decision rules, recruiter card (Days 51-54, 65)",
+    "owner": "AI team",
+    "backup": "TA ops"
+   },
+   {
+    "component": "API gateway, performance, observability (Days 59-61)",
+    "owner": "Platform",
+    "backup": "AI ops"
+   },
+   {
+    "component": "Governance, consent, audit, retention (Day 55)",
+    "owner": "Compliance",
+    "backup": "Platform"
+   },
+   {
+    "component": "Release, verification, packaging (Days 68-70)",
+    "owner": "AI ops",
+    "backup": "AI team"
+   }
+  ],
+  "open_items": [
+   {
+    "id": "K-01",
+    "what": "Technical and machine-test leniency (Day 64 IM-03): DS02, DS09 and DS13 rate above the bar where the panel rates them just under; DS05 (senior bar) is Selected where the panel says Rejected",
+    "owner": "Day 69 roadmap",
+    "source": "Day 68"
+   },
+   {
+    "id": "K-02",
+    "what": "DS18 is held (R3) where the panel rejects: its HR score sits just under the rc1 review line",
+    "owner": "-",
+    "source": "Day 68"
+   },
+   {
+    "id": "K-03",
+    "what": "Engine confidence (numeric) is still over-confident on overturned decisions (RC-14)",
+    "owner": "Day 69 roadmap",
+    "source": "Day 68"
+   },
+   {
+    "id": "DF-01",
+    "what": "Day 25 entity extraction reads a skill as an employer or job title in 2 screening answer(s) (DS01 Q021 company='React', DS04 Q021 company='Java'); 'company' / 'role' are optional fields in the Day 26 completeness score, so such an answer can score slightly higher",
+    "owner": "AI team",
+    "source": "Day 70 demo run"
+   }
+  ],
+  "receiver_signoff": {
+   "status": "pending",
+   "how": "--kt-answers FILE, then names and date in HANDOVER.md"
+  }
+ },
+ "internship_evaluation": {
+  "nature": "evidence pack for the evaluation discussion: every rating comes from a measured indicator and published cut points; it is not a self-rating, and the mentor's evaluation is recorded separately (--evaluation FILE)",
+  "profile": {
+   "name": "Emmanuvel Jose",
+   "role": "Data Science Engineer (Intern)",
+   "org": "Zecser Business LLP",
+   "product": "ZecPath AI - AI Hiring Platform",
+   "period": {
+    "first_report_saved": "2026-08-07",
+    "last_report_saved": "2026-11-12",
+    "as_of": "2026-11-02"
+   },
+   "programme": "70-day AI internship: Zecpath AI recruitment platform"
+  },
+  "totals": {
+   "days_built": 70,
+   "reports": 70,
+   "report_pages": 935,
+   "report_words": 147245,
+   "report_figures": 870,
+   "report_tables": 551,
+   "modules": 73,
+   "code_lines": 96922,
+   "artefacts": 79,
+   "decks": 2,
+   "deck_slides": 34,
+   "task_briefs": 70
+  },
+  "criteria": [
+   {
+    "id": "E-01",
+    "criterion": "Delivery and reliability",
+    "indicators": [
+     "I-01",
+     "I-02"
+    ],
+    "evidence_rating": 3.5
+   },
+   {
+    "id": "E-02",
+    "criterion": "Technical breadth and depth",
+    "indicators": [
+     "I-03",
+     "I-04"
+    ],
+    "evidence_rating": 5.0
+   },
+   {
+    "id": "E-03",
+    "criterion": "Results against targets",
+    "indicators": [
+     "I-05",
+     "I-06",
+     "I-07"
+    ],
+    "evidence_rating": 4.5
+   },
+   {
+    "id": "E-04",
+    "criterion": "Quality and testing",
+    "indicators": [
+     "I-08",
+     "I-09",
+     "I-10"
+    ],
+    "evidence_rating": 4.5
+   },
+   {
+    "id": "E-05",
+    "criterion": "Documentation and communication",
+    "indicators": [
+     "I-11",
+     "I-12",
+     "I-13"
+    ],
+    "evidence_rating": 4.0
+   },
+   {
+    "id": "E-06",
+    "criterion": "Responsible AI and honesty about limits",
+    "indicators": [
+     "I-14",
+     "I-15",
+     "I-16"
+    ],
+    "evidence_rating": 5.0
+   },
+   {
+    "id": "E-07",
+    "criterion": "Growth over the internship",
+    "indicators": [
+     "I-17",
+     "I-18"
+    ],
+    "evidence_rating": 4.0
+   },
+   {
+    "id": "E-08",
+    "criterion": "Engineering practice and maintainability",
+    "indicators": [
+     "I-19",
+     "I-20"
+    ],
+    "evidence_rating": 2.5
+   }
+  ],
+  "indicators": [
+   {
+    "id": "I-01",
+    "criterion": "E-01",
+    "indicator": "Days delivered of 70 (report present)",
+    "value": 70.0,
+    "shown": "70/70",
+    "cuts": [
+     42,
+     53,
+     63,
+     69
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-02",
+    "criterion": "E-01",
+    "indicator": "Reports within the 15-page limit",
+    "value": 0.671,
+    "shown": "47/70",
+    "cuts": [
+     0.6,
+     0.75,
+     0.9,
+     0.98
+    ],
+    "higher_better": true,
+    "rating": 2
+   },
+   {
+    "id": "I-03",
+    "criterion": "E-02",
+    "indicator": "Competencies evidenced on 10+ days (of 12)",
+    "value": 12.0,
+    "shown": "12/12",
+    "cuts": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-04",
+    "criterion": "E-02",
+    "indicator": "AI models running in the release, each observed in the demo",
+    "value": 14.0,
+    "shown": "14/14",
+    "cuts": [
+     4,
+     7,
+     10,
+     13
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-05",
+    "criterion": "E-03",
+    "indicator": "Final AI = panel on the never-fitted test set (SLO 80%)",
+    "value": 0.722,
+    "shown": "13/18",
+    "cuts": [
+     0.5,
+     0.6,
+     0.7,
+     0.8
+    ],
+    "higher_better": true,
+    "rating": 4
+   },
+   {
+    "id": "I-06",
+    "criterion": "E-03",
+    "indicator": "Technical gold answers graded as the reviewer expects",
+    "value": 0.969,
+    "shown": "31/32",
+    "cuts": [
+     0.6,
+     0.75,
+     0.85,
+     0.95
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-07",
+    "criterion": "E-03",
+    "indicator": "Headline results that resolve from their artefacts",
+    "value": 1.0,
+    "shown": "16/16",
+    "cuts": [
+     0.5,
+     0.7,
+     0.9,
+     1.0
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-08",
+    "criterion": "E-04",
+    "indicator": "Modules with a self-test (Day 68 sweep)",
+    "value": 0.557,
+    "shown": "39/70",
+    "cuts": [
+     0.2,
+     0.35,
+     0.5,
+     0.7
+    ],
+    "higher_better": true,
+    "rating": 4
+   },
+   {
+    "id": "I-09",
+    "criterion": "E-04",
+    "indicator": "Release gates passed (Day 68)",
+    "value": 1.0,
+    "shown": "14/14",
+    "cuts": [
+     0.6,
+     0.8,
+     0.9,
+     1.0
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-10",
+    "criterion": "E-04",
+    "indicator": "Bugs fixed with a regression test (Days 57 + 68)",
+    "value": 51.0,
+    "shown": "51",
+    "cuts": [
+     5,
+     15,
+     30,
+     50
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-11",
+    "criterion": "E-05",
+    "indicator": "Figures per report (mean)",
+    "value": 12.429,
+    "shown": "12.4",
+    "cuts": [
+     2,
+     4,
+     6,
+     9
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-12",
+    "criterion": "E-05",
+    "indicator": "Docstring coverage of functions and classes (mean)",
+    "value": 0.361,
+    "shown": "36%",
+    "cuts": [
+     0.2,
+     0.4,
+     0.6,
+     0.8
+    ],
+    "higher_better": true,
+    "rating": 2
+   },
+   {
+    "id": "I-13",
+    "criterion": "E-05",
+    "indicator": "Demo scenes live and within their slot (Day 70)",
+    "value": 1.0,
+    "shown": "6/6",
+    "cuts": [
+     0.5,
+     0.7,
+     0.9,
+     1.0
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-14",
+    "criterion": "E-06",
+    "indicator": "Known limitations published with reason and owner",
+    "value": 1.0,
+    "shown": "3 of 3",
+    "cuts": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-15",
+    "criterion": "E-06",
+    "indicator": "Decision guards: behaviour weight 0, integrity never auto-rejects",
+    "value": 1.0,
+    "shown": "yes",
+    "cuts": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-16",
+    "criterion": "E-06",
+    "indicator": "Regression on the test set disclosed in the release summary",
+    "value": 1.0,
+    "shown": "15/18 -> 13/18",
+    "cuts": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-17",
+    "criterion": "E-07",
+    "indicator": "Code per built day, late phases (P8-P9) vs early (P2-P3)",
+    "value": 3.526,
+    "shown": "2,211 vs 627 lines/day",
+    "cuts": [
+     1.5,
+     3,
+     5,
+     8
+    ],
+    "higher_better": true,
+    "rating": 3
+   },
+   {
+    "id": "I-18",
+    "criterion": "E-07",
+    "indicator": "Self-tests in modules after Day 35 (first self-test: Day 6)",
+    "value": 1.0,
+    "shown": "34/34",
+    "cuts": [
+     0.3,
+     0.5,
+     0.65,
+     0.8
+    ],
+    "higher_better": true,
+    "rating": 5
+   },
+   {
+    "id": "I-19",
+    "criterion": "E-08",
+    "indicator": "Modules using only the standard library",
+    "value": 0.808,
+    "shown": "59/73",
+    "cuts": [
+     0.3,
+     0.5,
+     0.7,
+     0.85
+    ],
+    "higher_better": true,
+    "rating": 4
+   },
+   {
+    "id": "I-20",
+    "criterion": "E-08",
+    "indicator": "Length of the load-by-path chain (shorter is better)",
+    "value": 27.0,
+    "shown": "27 days",
+    "cuts": [
+     20,
+     15,
+     10,
+     6
+    ],
+    "higher_better": false,
+    "rating": 1
+   }
+  ],
+  "overall_evidence_rating": 4.12,
+  "strengths": [
+   {
+    "id": "I-01",
+    "indicator": "Days delivered of 70 (report present)",
+    "shown": "70/70"
+   },
+   {
+    "id": "I-03",
+    "indicator": "Competencies evidenced on 10+ days (of 12)",
+    "shown": "12/12"
+   },
+   {
+    "id": "I-04",
+    "indicator": "AI models running in the release, each observed in the demo",
+    "shown": "14/14"
+   },
+   {
+    "id": "I-06",
+    "indicator": "Technical gold answers graded as the reviewer expects",
+    "shown": "31/32"
+   },
+   {
+    "id": "I-07",
+    "indicator": "Headline results that resolve from their artefacts",
+    "shown": "16/16"
+   }
+  ],
+  "development_areas": [
+   {
+    "id": "I-20",
+    "indicator": "Length of the load-by-path chain (shorter is better)",
+    "shown": "27 days"
+   },
+   {
+    "id": "I-02",
+    "indicator": "Reports within the 15-page limit",
+    "shown": "47/70"
+   },
+   {
+    "id": "I-12",
+    "indicator": "Docstring coverage of functions and classes (mean)",
+    "shown": "36%"
+   },
+   {
+    "id": "I-17",
+    "indicator": "Code per built day, late phases (P8-P9) vs early (P2-P3)",
+    "shown": "2,211 vs 627 lines/day"
+   }
+  ],
+  "growth_by_phase": [
+   {
+    "id": "P1",
+    "name": "Foundations & data design",
+    "days": [
+     1,
+     7
+    ],
+    "code_lines": 672,
+    "modules": 1,
+    "report_pages": 57,
+    "figures": 43
+   },
+   {
+    "id": "P2",
+    "name": "Resume intelligence",
+    "days": [
+     8,
+     12
+    ],
+    "code_lines": 2371,
+    "modules": 7,
+    "report_pages": 46,
+    "figures": 61
+   },
+   {
+    "id": "P3",
+    "name": "ATS scoring & production",
+    "days": [
+     13,
+     20
+    ],
+    "code_lines": 6238,
+    "modules": 9,
+    "report_pages": 81,
+    "figures": 79
+   },
+   {
+    "id": "P4",
+    "name": "AI voice screening",
+    "days": [
+     21,
+     32
+    ],
+    "code_lines": 8762,
+    "modules": 18,
+    "report_pages": 150,
+    "figures": 190
+   },
+   {
+    "id": "P5",
+    "name": "HR interview AI",
+    "days": [
+     33,
+     45
+    ],
+    "code_lines": 26808,
+    "modules": 13,
+    "report_pages": 214,
+    "figures": 196
+   },
+   {
+    "id": "P6",
+    "name": "Technical assessment",
+    "days": [
+     46,
+     50
+    ],
+    "code_lines": 10968,
+    "modules": 5,
+    "report_pages": 67,
+    "figures": 55
+   },
+   {
+    "id": "P7",
+    "name": "Decision intelligence & governance",
+    "days": [
+     51,
+     55
+    ],
+    "code_lines": 8205,
+    "modules": 5,
+    "report_pages": 78,
+    "figures": 63
+   },
+   {
+    "id": "P8",
+    "name": "System integration & platform",
+    "days": [
+     56,
+     61
+    ],
+    "code_lines": 13790,
+    "modules": 6,
+    "report_pages": 102,
+    "figures": 73
+   },
+   {
+    "id": "P9",
+    "name": "Documentation, demo & release",
+    "days": [
+     62,
+     70
+    ],
+    "code_lines": 19108,
+    "modules": 9,
+    "report_pages": 140,
+    "figures": 110
+   }
+  ],
+  "achievements": [
+   {
+    "id": "RS-01",
+    "day": 8,
+    "area": "Resume parsing",
+    "text": "92.31% section-classification accuracy on 26 labelled resume lines"
+   },
+   {
+    "id": "RS-02",
+    "day": 20,
+    "area": "ATS ranking",
+    "text": "ROC-AUC 0.9901, mean precision@5 0.8 on 480 candidate-job pairs"
+   },
+   {
+    "id": "RS-03",
+    "day": 24,
+    "area": "Speech-to-text",
+    "text": "word error rate 0.1033 -> 0.0803 after cleaning (16 accented test cases)"
+   },
+   {
+    "id": "RS-04",
+    "day": 31,
+    "area": "Screening robustness",
+    "text": "41/41 edge-case and failure tests pass"
+   },
+   {
+    "id": "RS-05",
+    "day": 32,
+    "area": "Screening decision",
+    "text": "advance precision 0.8 / recall 1.0 on 10 labelled candidates"
+   },
+   {
+    "id": "RS-06",
+    "day": 40,
+    "area": "HR interview scoring",
+    "text": "AI vs manual session score r = 0.82, MAE 8.37 points (12 sessions)"
+   },
+   {
+    "id": "RS-07",
+    "day": 47,
+    "area": "Technical grading",
+    "text": "31/32 hand-written gold answers graded as the reviewer expects"
+   },
+   {
+    "id": "RS-08",
+    "day": 54,
+    "area": "Decision thresholds",
+    "text": "incorrect automated decisions 79 -> 62 (simulated population, n = 4000)"
+   },
+   {
+    "id": "RS-09",
+    "day": 57,
+    "area": "Stabilisation",
+    "text": "35 bugs fixed; edge cases 10/49 -> 49/49"
+   },
+   {
+    "id": "RS-10",
+    "day": 59,
+    "area": "API integration",
+    "text": "18 endpoints; security tests 22/22; API decisions = in-process 11/11"
+   },
+   {
+    "id": "RS-11",
+    "day": 60,
+    "area": "Performance",
+    "text": "throughput 12.99 -> 24.95 applications / minute, decisions unchanged"
+   },
+   {
+    "id": "RS-12",
+    "day": 61,
+    "area": "Observability",
+    "text": "7/7 incidents detected with 0 false pages (naive alerting: 585)"
+   },
+   {
+    "id": "RS-13",
+    "day": 62,
+    "area": "Documentation",
+    "text": "handbook claims checked against code 17/17; reference scorer reproduces decisions 7/7"
+   },
+   {
+    "id": "RS-14",
+    "day": 65,
+    "area": "Accuracy vs panel",
+    "text": "final AI = panel 9/18 -> 15/18 on the Day 63 test set (kappa 0.232 -> 0.719)"
+   },
+   {
+    "id": "RS-15",
+    "day": 67,
+    "area": "Demo readiness",
+    "text": "demo overrun risk 0.435 -> 0.057; stakeholder questions answered 28/28"
+   },
+   {
+    "id": "RS-16",
+    "day": 68,
+    "area": "Release",
+    "text": "zecpath-ai 1.2.0: release gates 14/14, bugs fixed 16/16, day modules validated 70/70"
+   }
+  ],
+  "lessons": [
+   {
+    "id": "L-1",
+    "title": "Labels first",
+    "text": "Every calibration (HR lines, technical leniency K-01, confidence K-03) is limited by 9 + 13 panel-labelled candidates. Collecting labelled interviews early would have paid back more than any single model change."
+   },
+   {
+    "id": "L-2",
+    "title": "Keep the test set clean",
+    "text": "Day 65 fitted the HR lines on the Day 56 cohort that Days 65-66 called a hold-out; Day 67 found it. Every cohort now carries its role (test / calibration) in the labels it prints."
+   },
+   {
+    "id": "L-3",
+    "title": "Layering by path has a cost",
+    "text": "Loading each day by path kept every earlier day untouched and testable, but release 1.2.0 now loads a 24-day chain; a package layout is the first maintainability step."
+   },
+   {
+    "id": "L-4",
+    "title": "Measure once, replay always",
+    "text": "Machine-test timing made scores drift across processes until the Day 68 benchmark ledger; non-determinism should be designed out on the day a timing enters a score."
+   },
+   {
+    "id": "L-5",
+    "title": "Tests earlier",
+    "text": "Self-tests became routine only from Day 35; earlier ones would have caught defects such as the Day 30 spell-repair vocabulary (14 keywords corrupted) when they were introduced."
+   }
+  ],
+  "discussion_agenda": [
+   "Which of the 8 criteria matter most for the team's next phase, and where do you rate them differently?",
+   "Is the evidence pack the right format for future interns, or should evaluation use reviewer rubrics only?",
+   "Which roadmap item (Day 69 R-01..R-20) should I own or hand over first, if I stay on?",
+   "What would make the knowledge transfer complete for you: more sessions, pairing, or written runbooks?",
+   "Feedback on communication: were the daily reports at the right depth for decision makers?"
+  ],
+  "mentor_form": {
+   "criteria": [
+    {
+     "id": "E-01",
+     "criterion": "Delivery and reliability",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-02",
+     "criterion": "Technical breadth and depth",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-03",
+     "criterion": "Results against targets",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-04",
+     "criterion": "Quality and testing",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-05",
+     "criterion": "Documentation and communication",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-06",
+     "criterion": "Responsible AI and honesty about limits",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-07",
+     "criterion": "Growth over the internship",
+     "score_1_5": null,
+     "comment": ""
+    },
+    {
+     "id": "E-08",
+     "criterion": "Engineering practice and maintainability",
+     "score_1_5": null,
+     "comment": ""
+    }
+   ],
+   "overall": null,
+   "recommendation": "",
+   "evaluator": "",
+   "date": "",
+   "how": "fill and save as JSON, then: final_demo_handover.py --evaluation FILE"
+  }
+ },
+ "final_submission_package": {
+  "name": "zecpath-ai-internship-submission",
+  "portfolio": {
+   "days_built": 70,
+   "reports": 70,
+   "report_pages": 935,
+   "report_words": 147245,
+   "report_figures": 870,
+   "report_tables": 551,
+   "modules": 73,
+   "code_lines": 96922,
+   "artefacts": 79,
+   "decks": 2,
+   "deck_slides": 34,
+   "task_briefs": 70
+  },
+  "phases": [
+   {
+    "id": "P1",
+    "name": "Foundations & data design",
+    "built": "product study, AI architecture, repository, data schemas, text extraction, JD parser, pipeline design",
+    "days": [
+     1,
+     7
+    ],
+    "days_built": 7,
+    "modules": 1,
+    "code_lines": 672,
+    "artefacts": 4,
+    "report_pages": 57,
+    "figures": 43
+   },
+   {
+    "id": "P2",
+    "name": "Resume intelligence",
+    "built": "section segmentation, skill / experience / education extraction, semantic matching",
+    "days": [
+     8,
+     12
+    ],
+    "days_built": 5,
+    "modules": 7,
+    "code_lines": 2371,
+    "artefacts": 5,
+    "report_pages": 46,
+    "figures": 61
+   },
+   {
+    "id": "P3",
+    "name": "ATS scoring & production",
+    "built": "ATS formula, ranking, fairness normalisation, API, testing, tuning, documentation, production ATS",
+    "days": [
+     13,
+     20
+    ],
+    "days_built": 8,
+    "modules": 9,
+    "code_lines": 6238,
+    "artefacts": 5,
+    "report_pages": 81,
+    "figures": 79
+   },
+   {
+    "id": "P4",
+    "name": "AI voice screening",
+    "built": "eligibility rules, question sets, transcripts, STT cleaning, intent, screening score, reports, flow",
+    "days": [
+     21,
+     32
+    ],
+    "days_built": 12,
+    "modules": 18,
+    "code_lines": 8762,
+    "artefacts": 26,
+    "report_pages": 150,
+    "figures": 190
+   },
+   {
+    "id": "P5",
+    "name": "HR interview AI",
+    "built": "interview engine, follow-ups, communication / confidence, HR score, aptitude, summaries, HR release",
+    "days": [
+     33,
+     45
+    ],
+    "days_built": 13,
+    "modules": 13,
+    "code_lines": 26808,
+    "artefacts": 14,
+    "report_pages": 214,
+    "figures": 196
+   },
+   {
+    "id": "P6",
+    "name": "Technical assessment",
+    "built": "technical interview, answer scoring, behaviour (context only), integrity detection, machine test",
+    "days": [
+     46,
+     50
+    ],
+    "days_built": 5,
+    "modules": 5,
+    "code_lines": 10968,
+    "artefacts": 5,
+    "report_pages": 67,
+    "figures": 55
+   },
+   {
+    "id": "P7",
+    "name": "Decision intelligence & governance",
+    "built": "cross-round aggregation, final recommendation, hiring reports, threshold optimisation, governance",
+    "days": [
+     51,
+     55
+    ],
+    "days_built": 5,
+    "modules": 5,
+    "code_lines": 8205,
+    "artefacts": 6,
+    "report_pages": 78,
+    "figures": 63
+   },
+   {
+    "id": "P8",
+    "name": "System integration & platform",
+    "built": "end-to-end simulation, stabilisation, feature proposal, API gateway, performance, observability",
+    "days": [
+     56,
+     61
+    ],
+    "days_built": 6,
+    "modules": 6,
+    "code_lines": 13790,
+    "artefacts": 6,
+    "report_pages": 102,
+    "figures": 73
+   },
+   {
+    "id": "P9",
+    "name": "Documentation, demo & release",
+    "built": "handbook, demo dataset, internal review, enhancements, deck, mock demo, release 1.2.0, submission",
+    "days": [
+     62,
+     70
+    ],
+    "days_built": 9,
+    "modules": 9,
+    "code_lines": 19108,
+    "artefacts": 8,
+    "report_pages": 140,
+    "figures": 110
+   }
+  ],
+  "timeline": [
+   {
+    "day": 1,
+    "phase": "P1",
+    "title": "Zecpath Product and AI Overview",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 2,
+    "code_lines": 0,
+    "modules": [],
+    "report_file": "docs/day_01/Emmanuvel Jose Day1.docx"
+   },
+   {
+    "day": 2,
+    "phase": "P1",
+    "title": "AI System Architecture",
+    "status": "built",
+    "report_pages": 10,
+    "figures": 4,
+    "code_lines": 0,
+    "modules": [],
+    "report_file": "docs/day_02/Emmanuvel Day2.docx"
+   },
+   {
+    "day": 3,
+    "phase": "P1",
+    "title": "Environment & Repository Setup",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 15,
+    "code_lines": 0,
+    "modules": [],
+    "report_file": "docs/day_03/Emmanuvel Jose Day 3.docx"
+   },
+   {
+    "day": 4,
+    "phase": "P1",
+    "title": "Data Understanding & Structuring",
+    "status": "built",
+    "report_pages": 9,
+    "figures": 8,
+    "code_lines": 0,
+    "modules": [],
+    "report_file": "docs/day_04/Emmanuvel Jose Day 4.docx"
+   },
+   {
+    "day": 5,
+    "phase": "P1",
+    "title": "Resume Text Extraction Engine",
+    "status": "built",
+    "report_pages": 7,
+    "figures": 4,
+    "code_lines": 0,
+    "modules": [],
+    "report_file": "docs/day_05/Emmanuvel Jose Day 5.docx"
+   },
+   {
+    "day": 6,
+    "phase": "P1",
+    "title": "Job Description Parsing System",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 7,
+    "code_lines": 672,
+    "modules": [
+     {
+      "file": "job_description_parser.py",
+      "lines": 672,
+      "classes": 9,
+      "functions": 31,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_06/Emmanuvel Jose Day 6.docx"
+   },
+   {
+    "day": 7,
+    "phase": "P1",
+    "title": "AI Data Pipeline & Storage Design",
+    "status": "built",
+    "report_pages": 7,
+    "figures": 3,
+    "code_lines": 0,
+    "modules": [],
+    "report_file": "docs/day_07/Emmanuvel Jose Day 7.docx"
+   },
+   {
+    "day": 8,
+    "phase": "P2",
+    "title": "Resume Section Segmentation",
+    "status": "built",
+    "report_pages": 6,
+    "figures": 4,
+    "code_lines": 698,
+    "modules": [
+     {
+      "file": "eval_dataset.py",
+      "lines": 95,
+      "classes": 0,
+      "functions": 0,
+      "selftest": false
+     },
+     {
+      "file": "resume_classifier.py",
+      "lines": 603,
+      "classes": 2,
+      "functions": 23,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_08/Emmanuvel Jose Day 8.docx"
+   },
+   {
+    "day": 9,
+    "phase": "P2",
+    "title": "Skill Extraction Engine",
+    "status": "built",
+    "report_pages": 12,
+    "figures": 16,
+    "code_lines": 449,
+    "modules": [
+     {
+      "file": "skill_dictionary.py",
+      "lines": 125,
+      "classes": 0,
+      "functions": 2,
+      "selftest": false
+     },
+     {
+      "file": "skill_extraction_engine.py",
+      "lines": 324,
+      "classes": 2,
+      "functions": 16,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_09/Emmanuvel Jose Day 9.docx"
+   },
+   {
+    "day": 10,
+    "phase": "P2",
+    "title": "Experience Parsing & Relevance Engine",
+    "status": "built",
+    "report_pages": 10,
+    "figures": 14,
+    "code_lines": 449,
+    "modules": [
+     {
+      "file": "experience_engine.py",
+      "lines": 449,
+      "classes": 4,
+      "functions": 25,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_10/Emmanuvel Jose Day 10.docx"
+   },
+   {
+    "day": 11,
+    "phase": "P2",
+    "title": "Education & Certification Parsing",
+    "status": "built",
+    "report_pages": 10,
+    "figures": 16,
+    "code_lines": 386,
+    "modules": [
+     {
+      "file": "education_certification_parser.py",
+      "lines": 386,
+      "classes": 4,
+      "functions": 13,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_11/Emmanuvel Jose Day 11.docx"
+   },
+   {
+    "day": 12,
+    "phase": "P2",
+    "title": "Semantic Matching Engine",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 11,
+    "code_lines": 389,
+    "modules": [
+     {
+      "file": "semantic_matching_engine.py",
+      "lines": 389,
+      "classes": 6,
+      "functions": 15,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_12/Emmanuvel Jose Day 12.docx"
+   },
+   {
+    "day": 13,
+    "phase": "P3",
+    "title": "ATS Scoring Formula Design",
+    "status": "built",
+    "report_pages": 12,
+    "figures": 14,
+    "code_lines": 329,
+    "modules": [
+     {
+      "file": "ats_scoring_engine.py",
+      "lines": 329,
+      "classes": 6,
+      "functions": 18,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_13/Emmanuvel Jose Day 13.docx"
+   },
+   {
+    "day": 14,
+    "phase": "P3",
+    "title": "Candidate Ranking & Shortlisting",
+    "status": "built",
+    "report_pages": 6,
+    "figures": 8,
+    "code_lines": 242,
+    "modules": [
+     {
+      "file": "candidate_ranking_system.py",
+      "lines": 242,
+      "classes": 6,
+      "functions": 13,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_14/Emmanuvel Jose Day 14.docx"
+   },
+   {
+    "day": 15,
+    "phase": "P3",
+    "title": "Fairness, Normalization & Bias Reduction",
+    "status": "built",
+    "report_pages": 11,
+    "figures": 17,
+    "code_lines": 423,
+    "modules": [
+     {
+      "file": "resume_fairness.py",
+      "lines": 423,
+      "classes": 2,
+      "functions": 20,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_15/Emmanuvel Jose Day 15.docx"
+   },
+   {
+    "day": 16,
+    "phase": "P3",
+    "title": "ATS API Design & Integration Planning",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 6,
+    "code_lines": 392,
+    "modules": [
+     {
+      "file": "ats_api.py",
+      "lines": 392,
+      "classes": 12,
+      "functions": 16,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_16/Emmanuvel Jose Day 16.docx"
+   },
+   {
+    "day": 17,
+    "phase": "P3",
+    "title": "ATS System Testing",
+    "status": "built",
+    "report_pages": 7,
+    "figures": 2,
+    "code_lines": 311,
+    "modules": [
+     {
+      "file": "ats_testing.py",
+      "lines": 311,
+      "classes": 1,
+      "functions": 12,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_17/Emmanuvel Jose Day 17.docx"
+   },
+   {
+    "day": 18,
+    "phase": "P3",
+    "title": "Optimization & Performance Tuning",
+    "status": "built",
+    "report_pages": 11,
+    "figures": 14,
+    "code_lines": 560,
+    "modules": [
+     {
+      "file": "ats_engine_optimized.py",
+      "lines": 560,
+      "classes": 8,
+      "functions": 22,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_18/Emmanuvel Jose Day 18.docx"
+   },
+   {
+    "day": 19,
+    "phase": "P3",
+    "title": "ATS Documentation & Knowledge Transfer",
+    "status": "built",
+    "report_pages": 18,
+    "figures": 9,
+    "code_lines": 1306,
+    "modules": [
+     {
+      "file": "ats_documentation.py",
+      "lines": 1306,
+      "classes": 7,
+      "functions": 27,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_19/Emmanuvel Jose Day 19.docx"
+   },
+   {
+    "day": 20,
+    "phase": "P3",
+    "title": "Final Review & Production Readiness",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 9,
+    "code_lines": 2675,
+    "modules": [
+     {
+      "file": "ats_production_system.py",
+      "lines": 2229,
+      "classes": 24,
+      "functions": 85,
+      "selftest": false
+     },
+     {
+      "file": "ATS_AI_System.py",
+      "lines": 446,
+      "classes": 4,
+      "functions": 20,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_20/Emmanuvel Jose Day 20.docx"
+   },
+   {
+    "day": 21,
+    "phase": "P4",
+    "title": "Eligibility Decision Engine",
+    "status": "built",
+    "report_pages": 9,
+    "figures": 13,
+    "code_lines": 303,
+    "modules": [
+     {
+      "file": "eligibility_engine.py",
+      "lines": 303,
+      "classes": 8,
+      "functions": 12,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_21/Emmanuvel Jose  Day 21.docx"
+   },
+   {
+    "day": 22,
+    "phase": "P4",
+    "title": "HR Screening Dataset Creation",
+    "status": "built",
+    "report_pages": 8,
+    "figures": 12,
+    "code_lines": 299,
+    "modules": [
+     {
+      "file": "hr_screening_dataset.py",
+      "lines": 299,
+      "classes": 1,
+      "functions": 4,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_22/Emmanuvel Jose Day 22.docx"
+   },
+   {
+    "day": 23,
+    "phase": "P4",
+    "title": "Transcript Data Architecture",
+    "status": "built",
+    "report_pages": 7,
+    "figures": 7,
+    "code_lines": 824,
+    "modules": [
+     {
+      "file": "transcript_data_architecture.py",
+      "lines": 824,
+      "classes": 3,
+      "functions": 17,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_23/Emmanuvel Jose Day 23.docx"
+   },
+   {
+    "day": 24,
+    "phase": "P4",
+    "title": "Speech-to-Text Integration & Cleaning",
+    "status": "built",
+    "report_pages": 11,
+    "figures": 16,
+    "code_lines": 818,
+    "modules": [
+     {
+      "file": "clean_transcript_processor.py",
+      "lines": 332,
+      "classes": 7,
+      "functions": 13,
+      "selftest": false
+     },
+     {
+      "file": "stt_accuracy_test_report.py",
+      "lines": 331,
+      "classes": 0,
+      "functions": 10,
+      "selftest": false
+     },
+     {
+      "file": "transcript_normalization_module.py",
+      "lines": 155,
+      "classes": 0,
+      "functions": 8,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_24/Emmanuvel Jose Day 24.docx"
+   },
+   {
+    "day": 25,
+    "phase": "P4",
+    "title": "Answer Intent & Understanding Engine",
+    "status": "built",
+    "report_pages": 10,
+    "figures": 14,
+    "code_lines": 759,
+    "modules": [
+     {
+      "file": "answer_understanding_engine.py",
+      "lines": 394,
+      "classes": 1,
+      "functions": 9,
+      "selftest": false
+     },
+     {
+      "file": "intent_classifier.py",
+      "lines": 152,
+      "classes": 1,
+      "functions": 3,
+      "selftest": false
+     },
+     {
+      "file": "structured_answer_format.py",
+      "lines": 213,
+      "classes": 7,
+      "functions": 1,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_25/Emmanuvel Jose Day 25.docx"
+   },
+   {
+    "day": 26,
+    "phase": "P4",
+    "title": "Screening Scoring Engine",
+    "status": "built",
+    "report_pages": 12,
+    "figures": 16,
+    "code_lines": 583,
+    "modules": [
+     {
+      "file": "final_screening_score_object.py",
+      "lines": 110,
+      "classes": 2,
+      "functions": 2,
+      "selftest": false
+     },
+     {
+      "file": "per_question_score_breakdown.py",
+      "lines": 104,
+      "classes": 2,
+      "functions": 2,
+      "selftest": false
+     },
+     {
+      "file": "screening_scoring_engine.py",
+      "lines": 369,
+      "classes": 0,
+      "functions": 10,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_26/Emmanuvel Jose Day 26.docx"
+   },
+   {
+    "day": 27,
+    "phase": "P4",
+    "title": "Confidence & Sentiment Signal Analysis",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 21,
+    "code_lines": 548,
+    "modules": [
+     {
+      "file": "confidence_sentiment_analyzer.py",
+      "lines": 548,
+      "classes": 8,
+      "functions": 24,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_27/Emmanuvel Jose Day 27.docx"
+   },
+   {
+    "day": 28,
+    "phase": "P4",
+    "title": "AI Screening Report Generator",
+    "status": "built",
+    "report_pages": 17,
+    "figures": 15,
+    "code_lines": 854,
+    "modules": [
+     {
+      "file": "screening_report_builder.py",
+      "lines": 854,
+      "classes": 1,
+      "functions": 28,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_28/Emmanuvel Jose Day 28.docx"
+   },
+   {
+    "day": 29,
+    "phase": "P4",
+    "title": "AI Conversation Flow Design",
+    "status": "built",
+    "report_pages": 18,
+    "figures": 22,
+    "code_lines": 1060,
+    "modules": [
+     {
+      "file": "conversation_flow_engine.py",
+      "lines": 1060,
+      "classes": 7,
+      "functions": 36,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_29/Emmanuvel Jose Day 29.docx"
+   },
+   {
+    "day": 30,
+    "phase": "P4",
+    "title": "Screening System Testing & Optimization",
+    "status": "built",
+    "report_pages": 11,
+    "figures": 15,
+    "code_lines": 733,
+    "modules": [
+     {
+      "file": "screening_optimization_suite.py",
+      "lines": 733,
+      "classes": 3,
+      "functions": 24,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_30/Emmanuvel Jose Day 30.docx"
+   },
+   {
+    "day": 31,
+    "phase": "P4",
+    "title": "Edge Case & Failure Handling",
+    "status": "built",
+    "report_pages": 19,
+    "figures": 21,
+    "code_lines": 1151,
+    "modules": [
+     {
+      "file": "edge_case_failure_handling.py",
+      "lines": 1151,
+      "classes": 30,
+      "functions": 42,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_31/Emmanuvel Jose Day 31.docx"
+   },
+   {
+    "day": 32,
+    "phase": "P4",
+    "title": "Screening System Finalization",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 18,
+    "code_lines": 830,
+    "modules": [
+     {
+      "file": "ai_screening_system.py",
+      "lines": 830,
+      "classes": 14,
+      "functions": 32,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_32/Emmanuvel Jose Day 32.docx"
+   },
+   {
+    "day": 33,
+    "phase": "P5",
+    "title": "HR Interview Engine Design",
+    "status": "built",
+    "report_pages": 11,
+    "figures": 15,
+    "code_lines": 601,
+    "modules": [
+     {
+      "file": "hr_interview_engine.py",
+      "lines": 601,
+      "classes": 12,
+      "functions": 20,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_33/Emmanuvel Jose Day 33.docx"
+   },
+   {
+    "day": 34,
+    "phase": "P5",
+    "title": "Dynamic Follow-Up Logic",
+    "status": "built",
+    "report_pages": 24,
+    "figures": 24,
+    "code_lines": 2119,
+    "modules": [
+     {
+      "file": "dynamic_followup_engine.py",
+      "lines": 2119,
+      "classes": 21,
+      "functions": 82,
+      "selftest": false
+     }
+    ],
+    "report_file": "docs/day_34/Emmanuvel Jose Day 34.docx"
+   },
+   {
+    "day": 35,
+    "phase": "P5",
+    "title": "Communication Skill Evaluation",
+    "status": "built",
+    "report_pages": 20,
+    "figures": 17,
+    "code_lines": 2026,
+    "modules": [
+     {
+      "file": "communication_scoring_model.py",
+      "lines": 2026,
+      "classes": 6,
+      "functions": 62,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_35/Emmanuvel Jose Day 35.docx"
+   },
+   {
+    "day": 36,
+    "phase": "P5",
+    "title": "Confidence & Stress Indicators",
+    "status": "built",
+    "report_pages": 23,
+    "figures": 21,
+    "code_lines": 1974,
+    "modules": [
+     {
+      "file": "confidence_stress_analyzer.py",
+      "lines": 1974,
+      "classes": 10,
+      "functions": 67,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_36/Emmanuvel Jose Day 36.docx"
+   },
+   {
+    "day": 37,
+    "phase": "P5",
+    "title": "HR Interview Scoring Engine",
+    "status": "built",
+    "report_pages": 17,
+    "figures": 14,
+    "code_lines": 2034,
+    "modules": [
+     {
+      "file": "hr_interview_scoring_engine.py",
+      "lines": 2034,
+      "classes": 11,
+      "functions": 63,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_37/Emmanuvel Jose Day 37.docx"
+   },
+   {
+    "day": 38,
+    "phase": "P5",
+    "title": "Aptitude Logic Design",
+    "status": "built",
+    "report_pages": 16,
+    "figures": 16,
+    "code_lines": 2065,
+    "modules": [
+     {
+      "file": "aptitude_logic_engine.py",
+      "lines": 2065,
+      "classes": 10,
+      "functions": 71,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_38/Emmanuvel Jose Day 38.docx"
+   },
+   {
+    "day": 39,
+    "phase": "P5",
+    "title": "Interview Summary Generator",
+    "status": "built",
+    "report_pages": 13,
+    "figures": 10,
+    "code_lines": 1411,
+    "modules": [
+     {
+      "file": "interview_summary_generator.py",
+      "lines": 1411,
+      "classes": 11,
+      "functions": 43,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_39/Emmanuvel Jose Day 39.docx"
+   },
+   {
+    "day": 40,
+    "phase": "P5",
+    "title": "HR Interview Simulation",
+    "status": "built",
+    "report_pages": 17,
+    "figures": 16,
+    "code_lines": 2241,
+    "modules": [
+     {
+      "file": "hr_interview_simulation.py",
+      "lines": 2241,
+      "classes": 7,
+      "functions": 80,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_40/Emmanuvel Jose Day 40.docx"
+   },
+   {
+    "day": 41,
+    "phase": "P5",
+    "title": "Unified Scoring Engine",
+    "status": "built",
+    "report_pages": 12,
+    "figures": 14,
+    "code_lines": 2221,
+    "modules": [
+     {
+      "file": "unified_scoring_engine.py",
+      "lines": 2221,
+      "classes": 16,
+      "functions": 80,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_41/Emmanuvel Jose Day 41.docx"
+   },
+   {
+    "day": 42,
+    "phase": "P5",
+    "title": "Optimization & Stability",
+    "status": "built",
+    "report_pages": 12,
+    "figures": 15,
+    "code_lines": 2132,
+    "modules": [
+     {
+      "file": "stable_hr_interview_aii.py",
+      "lines": 2132,
+      "classes": 20,
+      "functions": 97,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_42/Emmanuvel Jose Day 42.docx"
+   },
+   {
+    "day": 43,
+    "phase": "P5",
+    "title": "Ethics & Compliance Review",
+    "status": "built",
+    "report_pages": 16,
+    "figures": 11,
+    "code_lines": 3246,
+    "modules": [
+     {
+      "file": "ethics_compliance_review.py",
+      "lines": 3246,
+      "classes": 13,
+      "functions": 117,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_43/Emmanuvel Jose Day 43.docx"
+   },
+   {
+    "day": 44,
+    "phase": "P5",
+    "title": "Documentation & API Specification",
+    "status": "built",
+    "report_pages": 15,
+    "figures": 8,
+    "code_lines": 2620,
+    "modules": [
+     {
+      "file": "hr_interview_api.py",
+      "lines": 2620,
+      "classes": 16,
+      "functions": 150,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_44/Emmanuvel Jose Day 44.docx"
+   },
+   {
+    "day": 45,
+    "phase": "P5",
+    "title": "HR Interview Demo & Finalization",
+    "status": "built",
+    "report_pages": 18,
+    "figures": 15,
+    "code_lines": 2118,
+    "modules": [
+     {
+      "file": "hr_interview_module.py",
+      "lines": 2118,
+      "classes": 8,
+      "functions": 100,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_45/Emmanuvel Jose Day 45.docx"
+   },
+   {
+    "day": 46,
+    "phase": "P6",
+    "title": "Technical Interview System Design",
+    "status": "built",
+    "report_pages": 16,
+    "figures": 17,
+    "code_lines": 3311,
+    "modules": [
+     {
+      "file": "technical_interview_blueprint.py",
+      "lines": 3311,
+      "classes": 14,
+      "functions": 99,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_46/Emmanuvel Jose Day 46.docx"
+   },
+   {
+    "day": 47,
+    "phase": "P6",
+    "title": "Technical Skill Scoring Model",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 14,
+    "code_lines": 1914,
+    "modules": [
+     {
+      "file": "technical_scoring_engine.py",
+      "lines": 1914,
+      "classes": 9,
+      "functions": 60,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_47/Emmanuvel Jose Day 47.docx"
+   },
+   {
+    "day": 48,
+    "phase": "P6",
+    "title": "Behavioral AI Research & Design",
+    "status": "built",
+    "report_pages": 13,
+    "figures": 8,
+    "code_lines": 1631,
+    "modules": [
+     {
+      "file": "behavioral_analysis_framework.py",
+      "lines": 1631,
+      "classes": 3,
+      "functions": 58,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_48/Emmanuvel Jose Day 48.docx"
+   },
+   {
+    "day": 49,
+    "phase": "P6",
+    "title": "Malpractice & Integrity Detection",
+    "status": "built",
+    "report_pages": 11,
+    "figures": 7,
+    "code_lines": 1319,
+    "modules": [
+     {
+      "file": "integrity_detection_engine.py",
+      "lines": 1319,
+      "classes": 4,
+      "functions": 43,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_49/Emmanuvel Jose Day 49.docx"
+   },
+   {
+    "day": 50,
+    "phase": "P6",
+    "title": "Machine Test AI Design",
+    "status": "built",
+    "report_pages": 13,
+    "figures": 9,
+    "code_lines": 2793,
+    "modules": [
+     {
+      "file": "machine_test_engine.py",
+      "lines": 2793,
+      "classes": 2,
+      "functions": 71,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_50/Emmanuvel Jose Day 50.docx"
+   },
+   {
+    "day": 51,
+    "phase": "P7",
+    "title": "Cross-Round Aggregation Engine",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 12,
+    "code_lines": 1120,
+    "modules": [
+     {
+      "file": "cross_round_aggregation_engine.py",
+      "lines": 1120,
+      "classes": 5,
+      "functions": 49,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_51/Emmanuvel Jose Day 51.docx"
+   },
+   {
+    "day": 52,
+    "phase": "P7",
+    "title": "Final Recommendation AI",
+    "status": "built",
+    "report_pages": 17,
+    "figures": 14,
+    "code_lines": 1115,
+    "modules": [
+     {
+      "file": "final_recommendation_engine.py",
+      "lines": 1115,
+      "classes": 5,
+      "functions": 46,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_52/Emmanuvel Jose Day 52.docx"
+   },
+   {
+    "day": 53,
+    "phase": "P7",
+    "title": "Hiring Intelligence Report Generator",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 12,
+    "code_lines": 2125,
+    "modules": [
+     {
+      "file": "hiring_report_generator.py",
+      "lines": 2125,
+      "classes": 8,
+      "functions": 88,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_53/Emmanuvel Jose Day 53.docx"
+   },
+   {
+    "day": 54,
+    "phase": "P7",
+    "title": "Optimization & Refinement",
+    "status": "built",
+    "report_pages": 15,
+    "figures": 13,
+    "code_lines": 1708,
+    "modules": [
+     {
+      "file": "optimization_refinement_engine.py",
+      "lines": 1708,
+      "classes": 10,
+      "functions": 79,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_54/Emmanuvel Jose Day 54.docx"
+   },
+   {
+    "day": 55,
+    "phase": "P7",
+    "title": "Security & AI Governance",
+    "status": "built",
+    "report_pages": 18,
+    "figures": 12,
+    "code_lines": 2137,
+    "modules": [
+     {
+      "file": "ai_governance_security.py",
+      "lines": 2137,
+      "classes": 17,
+      "functions": 118,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_55/Emmanuvel Jose Day 55.docx"
+   },
+   {
+    "day": 56,
+    "phase": "P8",
+    "title": "Full System Simulation",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 11,
+    "code_lines": 2288,
+    "modules": [
+     {
+      "file": "full_system_simulation.py",
+      "lines": 2288,
+      "classes": 8,
+      "functions": 102,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_56/Emmanuvel Jose Day 56.docx"
+   },
+   {
+    "day": 57,
+    "phase": "P8",
+    "title": "Debugging & Stabilization",
+    "status": "built",
+    "report_pages": 19,
+    "figures": 14,
+    "code_lines": 2451,
+    "modules": [
+     {
+      "file": "stable_ai_system.py",
+      "lines": 2451,
+      "classes": 11,
+      "functions": 152,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_57/Emmanuvel Jose Day 57.docx"
+   },
+   {
+    "day": 58,
+    "phase": "P8",
+    "title": "Advanced Feature Proposal",
+    "status": "built",
+    "report_pages": 17,
+    "figures": 13,
+    "code_lines": 1423,
+    "modules": [
+     {
+      "file": "advanced_feature_proposal.py",
+      "lines": 1423,
+      "classes": 6,
+      "functions": 55,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_58/Emmanuvel Jose Day 58.docx"
+   },
+   {
+    "day": 59,
+    "phase": "P8",
+    "title": "API & Integration Planning",
+    "status": "built",
+    "report_pages": 20,
+    "figures": 13,
+    "code_lines": 2966,
+    "modules": [
+     {
+      "file": "ai_integration_gateway.py",
+      "lines": 2966,
+      "classes": 15,
+      "functions": 150,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_59/Emmanuvel Jose Day 59.docx"
+   },
+   {
+    "day": 60,
+    "phase": "P8",
+    "title": "Performance Tuning & Scalability",
+    "status": "built",
+    "report_pages": 16,
+    "figures": 11,
+    "code_lines": 1880,
+    "modules": [
+     {
+      "file": "performance_scaling_engine.py",
+      "lines": 1880,
+      "classes": 13,
+      "functions": 103,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_60/Emmanuvel Jose Day 60.docx"
+   },
+   {
+    "day": 61,
+    "phase": "P8",
+    "title": "AI Monitoring & Observability Design",
+    "status": "built",
+    "report_pages": 16,
+    "figures": 11,
+    "code_lines": 2782,
+    "modules": [
+     {
+      "file": "ai_observability_system.py",
+      "lines": 2782,
+      "classes": 12,
+      "functions": 139,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_61/Emmanuvel Jose Day 61.docx"
+   },
+   {
+    "day": 62,
+    "phase": "P9",
+    "title": "Documentation Master File",
+    "status": "built",
+    "report_pages": 19,
+    "figures": 11,
+    "code_lines": 1979,
+    "modules": [
+     {
+      "file": "zecpath_handbook_builder.py",
+      "lines": 1979,
+      "classes": 4,
+      "functions": 76,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_62/Emmanuvel Jose Day 62.docx"
+   },
+   {
+    "day": 63,
+    "phase": "P9",
+    "title": "Demo Dataset Creation",
+    "status": "built",
+    "report_pages": 15,
+    "figures": 14,
+    "code_lines": 2481,
+    "modules": [
+     {
+      "file": "demo_simulation_environment.py",
+      "lines": 2481,
+      "classes": 7,
+      "functions": 80,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_63/Emmanuvel Jose Day 63.docx"
+   },
+   {
+    "day": 64,
+    "phase": "P9",
+    "title": "Internal Review & System Walkthrough",
+    "status": "built",
+    "report_pages": 17,
+    "figures": 14,
+    "code_lines": 2290,
+    "modules": [
+     {
+      "file": "internal_review_engine.py",
+      "lines": 2290,
+      "classes": 11,
+      "functions": 111,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_64/Emmanuvel Jose Day 64.docx"
+   },
+   {
+    "day": 65,
+    "phase": "P9",
+    "title": "Final Enhancements & Feature Polish",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 8,
+    "code_lines": 2148,
+    "modules": [
+     {
+      "file": "production_ai_system.py",
+      "lines": 2148,
+      "classes": 7,
+      "functions": 105,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_65/Emmanuvel Jose Day 65.docx"
+   },
+   {
+    "day": 66,
+    "phase": "P9",
+    "title": "Presentation Preparation",
+    "status": "built",
+    "report_pages": 15,
+    "figures": 13,
+    "code_lines": 1977,
+    "modules": [
+     {
+      "file": "demo_presentation_kit.py",
+      "lines": 1977,
+      "classes": 6,
+      "functions": 81,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_66/Emmanuvel Jose Day 66.docx"
+   },
+   {
+    "day": 67,
+    "phase": "P9",
+    "title": "Mock Demo Day",
+    "status": "built",
+    "report_pages": 15,
+    "figures": 11,
+    "code_lines": 2201,
+    "modules": [
+     {
+      "file": "mock_demo_day.py",
+      "lines": 2201,
+      "classes": 6,
+      "functions": 74,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_67/Emmanuvel Jose Day 67.docx"
+   },
+   {
+    "day": 68,
+    "phase": "P9",
+    "title": "Final Optimization & Bug Fixing",
+    "status": "built",
+    "report_pages": 15,
+    "figures": 15,
+    "code_lines": 2234,
+    "modules": [
+     {
+      "file": "release_ready_system.py",
+      "lines": 2234,
+      "classes": 6,
+      "functions": 113,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_68/Emmanuvel Jose Day 68.docx"
+   },
+   {
+    "day": 69,
+    "phase": "P9",
+    "title": "Final Documentation Submission",
+    "status": "built",
+    "report_pages": 14,
+    "figures": 11,
+    "code_lines": 1989,
+    "modules": [
+     {
+      "file": "final_submission_package.py",
+      "lines": 1989,
+      "classes": 3,
+      "functions": 84,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_69/Emmanuvel Jose Day 69.docx"
+   },
+   {
+    "day": 70,
+    "phase": "P9",
+    "title": "Final Demo & Handover",
+    "status": "built",
+    "report_pages": 16,
+    "figures": 13,
+    "code_lines": 1809,
+    "modules": [
+     {
+      "file": "final_demo_handover.py",
+      "lines": 1809,
+      "classes": 5,
+      "functions": 89,
+      "selftest": true
+     }
+    ],
+    "report_file": "docs/day_70/Emmanuvel Jose Day 70.docx"
+   }
+  ],
+  "growth": [
+   {
+    "day": 1,
+    "code_lines": 0,
+    "cumulative_code_lines": 0,
+    "report_pages": 8,
+    "cumulative_report_pages": 8
+   },
+   {
+    "day": 2,
+    "code_lines": 0,
+    "cumulative_code_lines": 0,
+    "report_pages": 10,
+    "cumulative_report_pages": 18
+   },
+   {
+    "day": 3,
+    "code_lines": 0,
+    "cumulative_code_lines": 0,
+    "report_pages": 8,
+    "cumulative_report_pages": 26
+   },
+   {
+    "day": 4,
+    "code_lines": 0,
+    "cumulative_code_lines": 0,
+    "report_pages": 9,
+    "cumulative_report_pages": 35
+   },
+   {
+    "day": 5,
+    "code_lines": 0,
+    "cumulative_code_lines": 0,
+    "report_pages": 7,
+    "cumulative_report_pages": 42
+   },
+   {
+    "day": 6,
+    "code_lines": 672,
+    "cumulative_code_lines": 672,
+    "report_pages": 8,
+    "cumulative_report_pages": 50
+   },
+   {
+    "day": 7,
+    "code_lines": 0,
+    "cumulative_code_lines": 672,
+    "report_pages": 7,
+    "cumulative_report_pages": 57
+   },
+   {
+    "day": 8,
+    "code_lines": 698,
+    "cumulative_code_lines": 1370,
+    "report_pages": 6,
+    "cumulative_report_pages": 63
+   },
+   {
+    "day": 9,
+    "code_lines": 449,
+    "cumulative_code_lines": 1819,
+    "report_pages": 12,
+    "cumulative_report_pages": 75
+   },
+   {
+    "day": 10,
+    "code_lines": 449,
+    "cumulative_code_lines": 2268,
+    "report_pages": 10,
+    "cumulative_report_pages": 85
+   },
+   {
+    "day": 11,
+    "code_lines": 386,
+    "cumulative_code_lines": 2654,
+    "report_pages": 10,
+    "cumulative_report_pages": 95
+   },
+   {
+    "day": 12,
+    "code_lines": 389,
+    "cumulative_code_lines": 3043,
+    "report_pages": 8,
+    "cumulative_report_pages": 103
+   },
+   {
+    "day": 13,
+    "code_lines": 329,
+    "cumulative_code_lines": 3372,
+    "report_pages": 12,
+    "cumulative_report_pages": 115
+   },
+   {
+    "day": 14,
+    "code_lines": 242,
+    "cumulative_code_lines": 3614,
+    "report_pages": 6,
+    "cumulative_report_pages": 121
+   },
+   {
+    "day": 15,
+    "code_lines": 423,
+    "cumulative_code_lines": 4037,
+    "report_pages": 11,
+    "cumulative_report_pages": 132
+   },
+   {
+    "day": 16,
+    "code_lines": 392,
+    "cumulative_code_lines": 4429,
+    "report_pages": 8,
+    "cumulative_report_pages": 140
+   },
+   {
+    "day": 17,
+    "code_lines": 311,
+    "cumulative_code_lines": 4740,
+    "report_pages": 7,
+    "cumulative_report_pages": 147
+   },
+   {
+    "day": 18,
+    "code_lines": 560,
+    "cumulative_code_lines": 5300,
+    "report_pages": 11,
+    "cumulative_report_pages": 158
+   },
+   {
+    "day": 19,
+    "code_lines": 1306,
+    "cumulative_code_lines": 6606,
+    "report_pages": 18,
+    "cumulative_report_pages": 176
+   },
+   {
+    "day": 20,
+    "code_lines": 2675,
+    "cumulative_code_lines": 9281,
+    "report_pages": 8,
+    "cumulative_report_pages": 184
+   },
+   {
+    "day": 21,
+    "code_lines": 303,
+    "cumulative_code_lines": 9584,
+    "report_pages": 9,
+    "cumulative_report_pages": 193
+   },
+   {
+    "day": 22,
+    "code_lines": 299,
+    "cumulative_code_lines": 9883,
+    "report_pages": 8,
+    "cumulative_report_pages": 201
+   },
+   {
+    "day": 23,
+    "code_lines": 824,
+    "cumulative_code_lines": 10707,
+    "report_pages": 7,
+    "cumulative_report_pages": 208
+   },
+   {
+    "day": 24,
+    "code_lines": 818,
+    "cumulative_code_lines": 11525,
+    "report_pages": 11,
+    "cumulative_report_pages": 219
+   },
+   {
+    "day": 25,
+    "code_lines": 759,
+    "cumulative_code_lines": 12284,
+    "report_pages": 10,
+    "cumulative_report_pages": 229
+   },
+   {
+    "day": 26,
+    "code_lines": 583,
+    "cumulative_code_lines": 12867,
+    "report_pages": 12,
+    "cumulative_report_pages": 241
+   },
+   {
+    "day": 27,
+    "code_lines": 548,
+    "cumulative_code_lines": 13415,
+    "report_pages": 14,
+    "cumulative_report_pages": 255
+   },
+   {
+    "day": 28,
+    "code_lines": 854,
+    "cumulative_code_lines": 14269,
+    "report_pages": 17,
+    "cumulative_report_pages": 272
+   },
+   {
+    "day": 29,
+    "code_lines": 1060,
+    "cumulative_code_lines": 15329,
+    "report_pages": 18,
+    "cumulative_report_pages": 290
+   },
+   {
+    "day": 30,
+    "code_lines": 733,
+    "cumulative_code_lines": 16062,
+    "report_pages": 11,
+    "cumulative_report_pages": 301
+   },
+   {
+    "day": 31,
+    "code_lines": 1151,
+    "cumulative_code_lines": 17213,
+    "report_pages": 19,
+    "cumulative_report_pages": 320
+   },
+   {
+    "day": 32,
+    "code_lines": 830,
+    "cumulative_code_lines": 18043,
+    "report_pages": 14,
+    "cumulative_report_pages": 334
+   },
+   {
+    "day": 33,
+    "code_lines": 601,
+    "cumulative_code_lines": 18644,
+    "report_pages": 11,
+    "cumulative_report_pages": 345
+   },
+   {
+    "day": 34,
+    "code_lines": 2119,
+    "cumulative_code_lines": 20763,
+    "report_pages": 24,
+    "cumulative_report_pages": 369
+   },
+   {
+    "day": 35,
+    "code_lines": 2026,
+    "cumulative_code_lines": 22789,
+    "report_pages": 20,
+    "cumulative_report_pages": 389
+   },
+   {
+    "day": 36,
+    "code_lines": 1974,
+    "cumulative_code_lines": 24763,
+    "report_pages": 23,
+    "cumulative_report_pages": 412
+   },
+   {
+    "day": 37,
+    "code_lines": 2034,
+    "cumulative_code_lines": 26797,
+    "report_pages": 17,
+    "cumulative_report_pages": 429
+   },
+   {
+    "day": 38,
+    "code_lines": 2065,
+    "cumulative_code_lines": 28862,
+    "report_pages": 16,
+    "cumulative_report_pages": 445
+   },
+   {
+    "day": 39,
+    "code_lines": 1411,
+    "cumulative_code_lines": 30273,
+    "report_pages": 13,
+    "cumulative_report_pages": 458
+   },
+   {
+    "day": 40,
+    "code_lines": 2241,
+    "cumulative_code_lines": 32514,
+    "report_pages": 17,
+    "cumulative_report_pages": 475
+   },
+   {
+    "day": 41,
+    "code_lines": 2221,
+    "cumulative_code_lines": 34735,
+    "report_pages": 12,
+    "cumulative_report_pages": 487
+   },
+   {
+    "day": 42,
+    "code_lines": 2132,
+    "cumulative_code_lines": 36867,
+    "report_pages": 12,
+    "cumulative_report_pages": 499
+   },
+   {
+    "day": 43,
+    "code_lines": 3246,
+    "cumulative_code_lines": 40113,
+    "report_pages": 16,
+    "cumulative_report_pages": 515
+   },
+   {
+    "day": 44,
+    "code_lines": 2620,
+    "cumulative_code_lines": 42733,
+    "report_pages": 15,
+    "cumulative_report_pages": 530
+   },
+   {
+    "day": 45,
+    "code_lines": 2118,
+    "cumulative_code_lines": 44851,
+    "report_pages": 18,
+    "cumulative_report_pages": 548
+   },
+   {
+    "day": 46,
+    "code_lines": 3311,
+    "cumulative_code_lines": 48162,
+    "report_pages": 16,
+    "cumulative_report_pages": 564
+   },
+   {
+    "day": 47,
+    "code_lines": 1914,
+    "cumulative_code_lines": 50076,
+    "report_pages": 14,
+    "cumulative_report_pages": 578
+   },
+   {
+    "day": 48,
+    "code_lines": 1631,
+    "cumulative_code_lines": 51707,
+    "report_pages": 13,
+    "cumulative_report_pages": 591
+   },
+   {
+    "day": 49,
+    "code_lines": 1319,
+    "cumulative_code_lines": 53026,
+    "report_pages": 11,
+    "cumulative_report_pages": 602
+   },
+   {
+    "day": 50,
+    "code_lines": 2793,
+    "cumulative_code_lines": 55819,
+    "report_pages": 13,
+    "cumulative_report_pages": 615
+   },
+   {
+    "day": 51,
+    "code_lines": 1120,
+    "cumulative_code_lines": 56939,
+    "report_pages": 14,
+    "cumulative_report_pages": 629
+   },
+   {
+    "day": 52,
+    "code_lines": 1115,
+    "cumulative_code_lines": 58054,
+    "report_pages": 17,
+    "cumulative_report_pages": 646
+   },
+   {
+    "day": 53,
+    "code_lines": 2125,
+    "cumulative_code_lines": 60179,
+    "report_pages": 14,
+    "cumulative_report_pages": 660
+   },
+   {
+    "day": 54,
+    "code_lines": 1708,
+    "cumulative_code_lines": 61887,
+    "report_pages": 15,
+    "cumulative_report_pages": 675
+   },
+   {
+    "day": 55,
+    "code_lines": 2137,
+    "cumulative_code_lines": 64024,
+    "report_pages": 18,
+    "cumulative_report_pages": 693
+   },
+   {
+    "day": 56,
+    "code_lines": 2288,
+    "cumulative_code_lines": 66312,
+    "report_pages": 14,
+    "cumulative_report_pages": 707
+   },
+   {
+    "day": 57,
+    "code_lines": 2451,
+    "cumulative_code_lines": 68763,
+    "report_pages": 19,
+    "cumulative_report_pages": 726
+   },
+   {
+    "day": 58,
+    "code_lines": 1423,
+    "cumulative_code_lines": 70186,
+    "report_pages": 17,
+    "cumulative_report_pages": 743
+   },
+   {
+    "day": 59,
+    "code_lines": 2966,
+    "cumulative_code_lines": 73152,
+    "report_pages": 20,
+    "cumulative_report_pages": 763
+   },
+   {
+    "day": 60,
+    "code_lines": 1880,
+    "cumulative_code_lines": 75032,
+    "report_pages": 16,
+    "cumulative_report_pages": 779
+   },
+   {
+    "day": 61,
+    "code_lines": 2782,
+    "cumulative_code_lines": 77814,
+    "report_pages": 16,
+    "cumulative_report_pages": 795
+   },
+   {
+    "day": 62,
+    "code_lines": 1979,
+    "cumulative_code_lines": 79793,
+    "report_pages": 19,
+    "cumulative_report_pages": 814
+   },
+   {
+    "day": 63,
+    "code_lines": 2481,
+    "cumulative_code_lines": 82274,
+    "report_pages": 15,
+    "cumulative_report_pages": 829
+   },
+   {
+    "day": 64,
+    "code_lines": 2290,
+    "cumulative_code_lines": 84564,
+    "report_pages": 17,
+    "cumulative_report_pages": 846
+   },
+   {
+    "day": 65,
+    "code_lines": 2148,
+    "cumulative_code_lines": 86712,
+    "report_pages": 14,
+    "cumulative_report_pages": 860
+   },
+   {
+    "day": 66,
+    "code_lines": 1977,
+    "cumulative_code_lines": 88689,
+    "report_pages": 15,
+    "cumulative_report_pages": 875
+   },
+   {
+    "day": 67,
+    "code_lines": 2201,
+    "cumulative_code_lines": 90890,
+    "report_pages": 15,
+    "cumulative_report_pages": 890
+   },
+   {
+    "day": 68,
+    "code_lines": 2234,
+    "cumulative_code_lines": 93124,
+    "report_pages": 15,
+    "cumulative_report_pages": 905
+   },
+   {
+    "day": 69,
+    "code_lines": 1989,
+    "cumulative_code_lines": 95113,
+    "report_pages": 14,
+    "cumulative_report_pages": 919
+   },
+   {
+    "day": 70,
+    "code_lines": 1809,
+    "cumulative_code_lines": 96922,
+    "report_pages": 16,
+    "cumulative_report_pages": 935
+   }
+  ],
+  "inventory": {
+   "files_in_blocks": 464,
+   "included": 464,
+   "included_mb": 364.2,
+   "code_only_files": 228,
+   "code_only_mb": 18.0,
+   "excluded_in_blocks": 0,
+   "excluded_dirs": 3,
+   "by_class": {
+    "archive": {
+     "files": 3,
+     "bytes": 417940
+    },
+    "code": {
+     "files": 109,
+     "bytes": 5894475
+    },
+    "data": {
+     "files": 84,
+     "bytes": 9492446
+    },
+    "deck": {
+     "files": 2,
+     "bytes": 3081886
+    },
+    "document": {
+     "files": 27,
+     "bytes": 2615080
+    },
+    "figure": {
+     "files": 7,
+     "bytes": 2349668
+    },
+    "other": {
+     "files": 11,
+     "bytes": 2288368
+    },
+    "report": {
+     "files": 72,
+     "bytes": 192010623
+    },
+    "report_pdf": {
+     "files": 71,
+     "bytes": 139563849
+    },
+    "schema": {
+     "files": 8,
+     "bytes": 26598
+    },
+    "task_brief": {
+     "files": 70,
+     "bytes": 6472987
+    }
+   }
+  },
+  "excluded_folders": [
+   {
+    "path": ".git",
+    "class": "vcs",
+    "reason": "git metadata of the working folder",
+    "files": null,
+    "bytes": null
+   },
+   {
+    "path": ".pytest_cache",
+    "class": "cache",
+    "reason": "interpreter / test cache",
+    "files": null,
+    "bytes": null
+   },
+   {
+    "path": "logs",
+    "class": "scratch",
+    "reason": "runtime logs of this machine (logs/*.log)",
+    "files": 3,
+    "bytes": 357155
+   }
+  ],
+  "findings": {
+   "duplicates_inside_blocks": {
+    "groups": 4,
+    "files": 8,
+    "bytes": 2470311,
+    "examples": [
+     [
+      ".env.example",
+      "docs/day_03/files/zecpath_ai__repository/zecpath_ai_repository/.env.example"
+     ],
+     [
+      "docs/day_20/Emmanuvel Jose Day 20.docx",
+      "docs/day_20/File 2/Emmanuvel Jose Day 20.docx"
+     ],
+     [
+      "docs/day_20/Emmanuvel Jose Day 20.pdf",
+      "docs/day_20/File 2/Emmanuvel Jose Day 20.pdf"
+     ],
+     [
+      "data/scoring_data/day_54/optimization_refinement_report.json",
+      "data/scoring_data/day_54/optimization_report.json"
+     ]
+    ],
+    "kept": "yes: modules load each other by path, so no packaged file is moved"
+   },
+   "flat_copies": {
+    "folders": [],
+    "duplicate": 0,
+    "diverged": [],
+    "only_here": []
+   },
+   "root_readme": {
+    "first_line": "# Zecpath AI Hiring Platform",
+    "paths_referenced": 90,
+    "paths_missing": 0,
+    "examples_missing": [],
+    "mentions_day_blocks": 4,
+    "stale": false
+   }
+  },
+  "requirements": [
+   {
+    "package": "python-docx",
+    "kind": "required",
+    "installed": "1.2.0",
+    "release_path": false
+   },
+   {
+    "package": "fastapi",
+    "kind": "required",
+    "installed": "0.141.1",
+    "release_path": false
+   },
+   {
+    "package": "matplotlib",
+    "kind": "required",
+    "installed": "3.11.1",
+    "release_path": true
+   },
+   {
+    "package": "numpy",
+    "kind": "required",
+    "installed": "2.5.2",
+    "release_path": true
+   },
+   {
+    "package": "pandas",
+    "kind": "required",
+    "installed": "3.0.5",
+    "release_path": false
+   },
+   {
+    "package": "pydantic",
+    "kind": "required",
+    "installed": "2.13.5",
+    "release_path": false
+   },
+   {
+    "package": "pytest",
+    "kind": "required",
+    "installed": "9.2.0",
+    "release_path": false
+   },
+   {
+    "package": "rapidfuzz",
+    "kind": "required",
+    "installed": "3.14.6",
+    "release_path": true
+   },
+   {
+    "package": "scikit-learn",
+    "kind": "required",
+    "installed": "1.9.0",
+    "release_path": true
+   },
+   {
+    "package": "uvicorn",
+    "kind": "required",
+    "installed": "0.54.0",
+    "release_path": false
+   },
+   {
+    "package": "cryptography",
+    "kind": "optional",
+    "installed": "50.0.1",
+    "release_path": true
+   }
+  ],
+  "smoke": "25/25",
+  "smoke_runs": [
+   {
+    "module": "parsers/job_description_parser.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.2,
+    "last_line": "self-test: 18/18 passed"
+   },
+   {
+    "module": "parsers/resume_classifier.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 2.9,
+    "last_line": "self-test: 21/21 passed"
+   },
+   {
+    "module": "parsers/skill_extraction_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.2,
+    "last_line": "self-test: 15/15 passed"
+   },
+   {
+    "module": "parsers/experience_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.1,
+    "last_line": "self-test: 16/16 passed"
+   },
+   {
+    "module": "interview_ai/communication_scoring_model.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.3,
+    "last_line": "29/29 checks passed"
+   },
+   {
+    "module": "interview_ai/confidence_stress_analyzer.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.4,
+    "last_line": "32/32 checks passed"
+   },
+   {
+    "module": "interview_ai/hr_interview_scoring_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.4,
+    "last_line": "  39/39 checks passed"
+   },
+   {
+    "module": "interview_ai/aptitude_logic_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.6,
+    "last_line": "  32/32 checks passed"
+   },
+   {
+    "module": "interview_ai/interview_summary_generator.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.3,
+    "last_line": "  24/24 checks passed"
+   },
+   {
+    "module": "interview_ai/hr_interview_simulation.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 3.0,
+    "last_line": "Self-tests: 21/21 passed"
+   },
+   {
+    "module": "scoring/unified_scoring_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.9,
+    "last_line": "Self-tests: 17/17 passed"
+   },
+   {
+    "module": "interview_ai/hr_interview_api.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.8,
+    "last_line": "13/13 self-tests pass"
+   },
+   {
+    "module": "interview_ai/hr_interview_module.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 2.3,
+    "last_line": "13/13 self-tests pass"
+   },
+   {
+    "module": "interview_ai/technical_interview_blueprint.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.3,
+    "last_line": "  [PASS] senior interviews end with the L5 system design (S2)"
+   },
+   {
+    "module": "interview_ai/technical_scoring_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.5,
+    "last_line": "  [PASS] text report renders"
+   },
+   {
+    "module": "interview_ai/behavioral_analysis_framework.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.5,
+    "last_line": "  [PASS] timeline phases are ordered and non-overlapping"
+   },
+   {
+    "module": "interview_ai/integrity_detection_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.7,
+    "last_line": "  [PASS] text report renders"
+   },
+   {
+    "module": "scoring/cross_round_aggregation_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.2,
+    "last_line": "82/82 passed"
+   },
+   {
+    "module": "scoring/final_recommendation_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.3,
+    "last_line": "24/24 passed"
+   },
+   {
+    "module": "scoring/hiring_report_generator.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.8,
+    "last_line": "28/28 passed"
+   },
+   {
+    "module": "scoring/optimization_refinement_engine.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.1,
+    "last_line": "22/22 passed"
+   },
+   {
+    "module": "ai_platform/advanced_feature_proposal.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.5,
+    "last_line": "PASS coaching: live-bank question refused in practice mode"
+   },
+   {
+    "module": "ai_platform/mock_demo_day.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.2,
+    "last_line": "10/10 self-tests passed"
+   },
+   {
+    "module": "ai_platform/final_demo_handover.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 0.2,
+    "last_line": "8/8 self-tests passed"
+   },
+   {
+    "module": "ai_platform/final_submission_package.py",
+    "rc": 0,
+    "ok": true,
+    "seconds": 1.1,
+    "last_line": "9/9 self-tests passed"
+   }
+  ],
+  "day69_checks": [
+   {
+    "id": "SUB-01",
+    "check": "Every built day (1-70) has a report and a portfolio entry with a title",
+    "ok": true,
+    "result": "70/70 days"
+   },
+   {
+    "id": "SUB-02",
+    "check": "Every headline result resolves from its artefact (value + sha)",
+    "ok": true,
+    "result": "16/16"
+   },
+   {
+    "id": "SUB-03",
+    "check": "Privacy: no personal document is packaged",
+    "ok": true,
+    "result": "0 personal files"
+   },
+   {
+    "id": "SUB-04",
+    "check": "No lock, cache or environment file is packaged",
+    "ok": true,
+    "result": "0 junk files"
+   },
+   {
+    "id": "SUB-05",
+    "check": "Every packaged module compiles",
+    "ok": true,
+    "result": "109/109 compile"
+   },
+   {
+    "id": "SUB-06",
+    "check": "Package smoke test: self-tests pass inside the copied package (away from the original root)",
+    "ok": true,
+    "result": "25/25"
+   },
+   {
+    "id": "SUB-07",
+    "check": "README quick start: every script packaged and every flag declared",
+    "ok": true,
+    "result": "8/8"
+   },
+   {
+    "id": "SUB-08",
+    "check": "requirements.txt lists every third-party import; release 1.2.0's packages are installed",
+    "ok": true,
+    "result": "11 packages; release needs ['matplotlib', 'numpy', 'rapidfuzz', 'scikit-learn'] (+ optional ['cryptography']); not installed here none"
+   },
+   {
+    "id": "SUB-09",
+    "check": "Manifest round trip: clean copy verifies, a one-byte change is detected",
+    "ok": true,
+    "result": "clean True, tamper True"
+   },
+   {
+    "id": "SUB-10",
+    "check": "Roadmap schedule: acyclic, dependencies respected, team capacity never exceeded",
+    "ok": true,
+    "result": "finish week 44, late none"
+   },
+   {
+    "id": "SUB-11",
+    "check": "Roadmap traceability: every source id exists; Day 68 limitations and Day 58 milestones covered",
+    "ok": true,
+    "result": "sources 39/39, K ['K-01', 'K-03'], M 13+1/14"
+   },
+   {
+    "id": "SUB-12",
+    "check": "Deterministic: portfolio facts and roadmap identical on a second pass",
+    "ok": true,
+    "result": "295bc8acaa37024b / 295bc8acaa37024b"
+   }
+  ],
+  "roadmap": {
+   "finish_week": 44,
+   "finish_date": "2027-09-20",
+   "critical_path": [
+    "R-02",
+    "R-10",
+    "R-12",
+    "R-17",
+    "R-20"
+   ]
+  },
+  "generated_docs": [
+   {
+    "path": "README.md",
+    "lines": 85,
+    "sha256_16": "af4e7b5edf346e7b"
+   },
+   {
+    "path": "PORTFOLIO.md",
+    "lines": 134,
+    "sha256_16": "d83f6cc4300ca2f1"
+   },
+   {
+    "path": "ROADMAP.md",
+    "lines": 87,
+    "sha256_16": "decbc2479697d096"
+   },
+   {
+    "path": "CHANGELOG.md",
+    "lines": 10,
+    "sha256_16": "aad2f5b241f394a2"
+   },
+   {
+    "path": "docs/DAY_INDEX.md",
+    "lines": 75,
+    "sha256_16": "0f2bf677f2a0e1e2"
+   },
+   {
+    "path": "HANDOVER.md"
+   },
+   {
+    "path": "docs/DEMO_SCRIPT.md"
+   },
+   {
+    "path": "docs/KT_GUIDE.md"
+   },
+   {
+    "path": "docs/EVALUATION.md"
+   }
+  ],
+  "how_to_write": "python final_demo_handover.py --package DIR [--zip]; then --verify-package DIR"
+ },
+ "final_checks": [
+  {
+   "id": "FS-01",
+   "check": "All 70 days delivered: task brief and report present",
+   "ok": true,
+   "result": "70/70 reports"
+  },
+  {
+   "id": "FS-02",
+   "check": "Day 69 submission checks re-run on Days 1-70",
+   "ok": true,
+   "result": "12/12"
+  },
+  {
+   "id": "FS-03",
+   "check": "Release on disk = release 1.2.0 (Day 68 manifest)",
+   "ok": true,
+   "result": "GO"
+  },
+  {
+   "id": "FS-04",
+   "check": "Final demo checks DM-01..DM-08",
+   "ok": true,
+   "result": "8/8"
+  },
+  {
+   "id": "FS-05",
+   "check": "Knowledge transfer exercises green",
+   "ok": true,
+   "result": "10/10"
+  },
+  {
+   "id": "FS-06",
+   "check": "Handover checklist (automated items)",
+   "ok": true,
+   "result": "11/11"
+  },
+  {
+   "id": "FS-07",
+   "check": "Evaluation indicators all resolved from artefacts",
+   "ok": true,
+   "result": "20/20"
+  },
+  {
+   "id": "FS-08",
+   "check": "Package smoke test (code + data copied away from the root, self-tests incl. Days 69-70)",
+   "ok": true,
+   "result": "25/25"
+  },
+  {
+   "id": "FS-09",
+   "check": "Privacy: no personal document in the package",
+   "ok": true,
+   "result": "0 personal files"
+  },
+  {
+   "id": "FS-10",
+   "check": "Handover documents generated (HANDOVER.md, DEMO_SCRIPT, KT_GUIDE, EVALUATION)",
+   "ok": true,
+   "result": "4 documents"
+  },
+  {
+   "id": "FS-11",
+   "check": "Deterministic: demo outcomes, fits and rules identical on a fresh second run",
+   "ok": true,
+   "result": "e90ddbd1f5552761 / e90ddbd1f5552761"
+  },
+  {
+   "id": "FS-12",
+   "check": "Four Day 70 deliverables present in this file",
+   "ok": true,
+   "result": "4/4"
+  }
+ ],
+ "build_seconds": 62.7
+}

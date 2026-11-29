@@ -1,0 +1,6142 @@
+{
+ "schema": "zecpath/e2e-test-report/1.0",
+ "suite": "E2E-1.0",
+ "version": "1.0.0",
+ "as_of": "2026-10-07",
+ "title": "Zecpath AI - Day 56 full system simulation: end-to-end test report",
+ "scope": {
+  "journey": [
+   "upload",
+   "parse",
+   "ats",
+   "screening",
+   "hr",
+   "technical",
+   "machine_test",
+   "integrity",
+   "decision"
+  ],
+  "judged_stages": [
+   "ats",
+   "screening",
+   "hr",
+   "technical",
+   "machine_test",
+   "final"
+  ],
+  "cohort_size": 11,
+  "requisitions": {
+   "REQ-T01": {
+    "title": "MERN Stack Developer",
+    "jd": "React, Node.js, Express, MongoDB, REST APIs, Git",
+    "years_band": [
+     1,
+     5
+    ]
+   },
+   "REQ-T02": {
+    "title": "Senior Java Engineer (Spring Boot, Microservices)",
+    "jd": "Java 17, Spring Boot, Kafka, PostgreSQL, Docker",
+    "years_band": [
+     5,
+     12
+    ]
+   },
+   "REQ-T03": {
+    "title": "Site Reliability Engineer",
+    "jd": "Kubernetes, Terraform, AWS, Prometheus, Linux, GitHub Actions",
+    "years_band": [
+     3,
+     8
+    ]
+   },
+   "REQ-DA-01": {
+    "title": "Data Analyst",
+    "jd": "SQL, Python, pandas, Power BI, A/B testing, statistics",
+    "years_band": [
+     2,
+     5
+    ]
+   },
+   "REQ-T05": {
+    "title": "UI Developer",
+    "jd": "React, TypeScript, CSS, Next.js, accessibility",
+    "years_band": [
+     0,
+     2
+    ]
+   },
+   "REQ-CS-02": {
+    "title": "Customer Success Associate",
+    "jd": "customer support, CRM, communication, ticketing, empathy, English",
+    "years_band": [
+     0,
+     2
+    ]
+   }
+  },
+  "human_reference": "Reviewer panel labels (recruiter + hiring manager consensus) written with the cohort before any run, from the candidate's full material; the reference the AI is compared with. They were written by the report author in that role: replace them with a real panel's labels before production sign-off.",
+  "simulated_parts": [
+   "technical answers are generated text from a hidden ability (Day 47 generator)",
+   "machine-test sessions replay Day 50 behaviour profiles (real code execution)",
+   "integrity / behaviour come from Day 48/49 session simulators",
+   "population study: Day 52 generator + modelled reviewer"
+  ]
+ },
+ "environment": {
+  "python": "3.14.7",
+  "dependencies": [
+   {
+    "package": "sklearn",
+    "needed_by": "Day 8 resume section classifier",
+    "status": "installed"
+   },
+   {
+    "package": "rapidfuzz",
+    "needed_by": "Day 9 skill extraction (fuzzy step)",
+    "status": "installed"
+   }
+  ],
+  "frozen_today": "2026-10-07",
+  "shims": []
+ },
+ "upstream": {
+  "day8": {
+   "file": "parsers/resume_classifier.py",
+   "sha256_16": "d19c4432ac45ad1d"
+  },
+  "day9": {
+   "file": "parsers/skill_extraction_engine.py",
+   "sha256_16": "33b022ffbbf56240"
+  },
+  "day10": {
+   "file": "parsers/experience_engine.py",
+   "sha256_16": "e2a46854a7f4e183"
+  },
+  "day11": {
+   "file": "parsers/education_certification_parser.py",
+   "sha256_16": "dc7cd7e416fdc32f"
+  },
+  "day24": {
+   "file": "screening_ai/transcript_normalization_module.py",
+   "sha256_16": "878b0680d0cbda07"
+  },
+  "day25": {
+   "file": "screening_ai/answer_understanding_engine.py",
+   "sha256_16": "8d5b80264b95a45f"
+  },
+  "day45": {
+   "file": "interview_ai/hr_interview_module.py",
+   "sha256_16": "99e450c88010e9ba"
+  },
+  "day50": {
+   "file": "interview_ai/machine_test_engine.py",
+   "sha256_16": "9ed5b8ee8854b45e"
+  },
+  "day55": {
+   "file": "ai_platform/ai_governance_security.py",
+   "sha256_16": "0bea6e86c39969bd"
+  }
+ },
+ "cohort": [
+  {
+   "id": "E01",
+   "requisition": "REQ-T01",
+   "design": "the normal path: a capable mid-level MERN developer, consistent everywhere -> Selected",
+   "truth": {
+    "theta": 3.6,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H1",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 84,
+    "why": "consistent, specific evidence in every round; above the mid-level bar"
+   }
+  },
+  {
+   "id": "E02",
+   "requisition": "REQ-T02",
+   "design": "a strong senior Java engineer whose machine test is correct but brute force; notifications pop up during the proctored session (honest) -> Selected",
+   "truth": {
+    "theta": 4.3,
+    "styles": {},
+    "machine": "K2",
+    "integrity": "H4",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "review",
+    "final": "Selected",
+    "fit": 82,
+    "why": "senior-level design depth; machine test correct but slow, acceptable for a design-heavy role"
+   }
+  },
+  {
+   "id": "E03",
+   "requisition": "REQ-T03",
+   "design": "keyword-rich resume and fluent talk, weak hands-on: talk rounds high, work rounds low -> Rejected",
+   "truth": {
+    "theta": 2.1,
+    "styles": {
+     "buzzword": 0.4
+    },
+    "machine": "K6",
+    "integrity": "H2",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "review",
+    "technical": "reject",
+    "machine_test": "review",
+    "final": "Rejected",
+    "fit": 48,
+    "why": "the resume and the call read well, but no example holds up and the technical round is a level below the mid bar"
+   }
+  },
+  {
+   "id": "E04",
+   "requisition": "REQ-DA-01",
+   "design": "nervous but competent analyst: hesitant delivery, specific content, low eye contact (honest) -> Selected",
+   "truth": {
+    "theta": 3.4,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H5",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 80,
+    "why": "specific, measurable evidence; hesitant delivery and low eye contact are not job requirements"
+   }
+  },
+  {
+   "id": "E05",
+   "requisition": "REQ-DA-01",
+   "design": "outside help in the remote rounds: average talk rounds, work rounds lifted by look-ups and pasted code -> the panel holds for an integrity review",
+   "truth": {
+    "theta": 2.3,
+    "lift": 0.6,
+    "styles": {},
+    "machine": "K5",
+    "integrity": "M1",
+    "honest": false
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "review",
+    "technical": "review",
+    "machine_test": "review",
+    "final": "Hold",
+    "fit": 58,
+    "why": "work rounds far above what the talk rounds and the resume show, with look-ups and pasted solutions in the session: an integrity reviewer decides"
+   }
+  },
+  {
+   "id": "E06",
+   "requisition": "REQ-T05",
+   "design": "fresher at the junior bar: earnest, some specifics, trial-and-error coding, noisy home -> Hold",
+   "truth": {
+    "theta": 1.8,
+    "styles": {},
+    "machine": "K7",
+    "integrity": "H3",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "review",
+    "machine_test": "review",
+    "final": "Hold",
+    "fit": 62,
+    "why": "motivated fresher just under the junior bar; worth a second look rather than a rejection"
+   }
+  },
+  {
+   "id": "E07",
+   "requisition": "REQ-T01",
+   "design": "a strong MERN developer whose resume uses a non-standard date format, so the parser finds no jobs -> the panel selects; tests a parsing failure that propagates downstream",
+   "truth": {
+    "theta": 3.3,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H1",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 81,
+    "why": "about five years of MERN work (a person reads the dates without trouble); strong in every round"
+   }
+  },
+  {
+   "id": "E08",
+   "requisition": "REQ-T02",
+   "design": "over-claims: the call states ten years where the resume shows about seven, polished but vague HR answers, technical a level below the senior bar -> Rejected",
+   "truth": {
+    "theta": 3.0,
+    "styles": {
+     "buzzword": 0.3
+    },
+    "machine": "K4",
+    "integrity": "H2",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "review",
+    "hr": "reject",
+    "technical": "reject",
+    "machine_test": "review",
+    "final": "Rejected",
+    "fit": 46,
+    "why": "stated experience does not match the resume; no evidence behind the claims; below the senior bar"
+   }
+  },
+  {
+   "id": "E09",
+   "requisition": "REQ-CS-02",
+   "design": "customer-facing fresher with clear, specific answers (no technical rounds) -> Selected",
+   "truth": {
+    "theta": null,
+    "styles": {},
+    "machine": null,
+    "integrity": null,
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": null,
+    "machine_test": null,
+    "final": "Selected",
+    "fit": 78,
+    "why": "clear, specific customer-facing examples; right profile for a fresher role"
+   }
+  },
+  {
+   "id": "E10",
+   "requisition": "REQ-CS-02",
+   "design": "customer-facing applicant with vague, hedging answers throughout -> Rejected",
+   "truth": {
+    "theta": null,
+    "styles": {},
+    "machine": null,
+    "integrity": null,
+    "honest": true
+   },
+   "panel": {
+    "ats": "review",
+    "screening": "reject",
+    "hr": "reject",
+    "technical": null,
+    "machine_test": null,
+    "final": "Rejected",
+    "fit": 30,
+    "why": "no concrete answer in any round"
+   }
+  },
+  {
+   "id": "E11",
+   "requisition": "REQ-T03",
+   "design": "a strong SRE who declines the AI screening call (consent P2): the Day 55 gate routes it to a human recruiter call -> Selected; tests the governance path inside the journey",
+   "truth": {
+    "theta": 4.0,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H1",
+    "honest": true
+   },
+   "panel": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 85,
+    "why": "strong, specific SRE evidence; the screening call was done by a recruiter at the candidate's request"
+   }
+  }
+ ],
+ "journeys": [
+  {
+   "id": "E01",
+   "requisition": "REQ-T01",
+   "role": "mern_fullstack",
+   "band": "senior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 12.8,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "review",
+     "native": 71.12,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 96.7,
+     "ms": 3.5,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 76.0,
+     "ms": 112.9,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "review",
+     "native": 3.82,
+     "ms": 1408.7,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 99.1,
+     "ms": 13982.4,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "CLEAR",
+     "native": 15.0,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Selected",
+     "native": 81.3,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Selected",
+   "rule": "R6",
+   "fit": 81.3,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 84,
+    "why": "consistent, specific evidence in every round; above the mid-level bar"
+   },
+   "truth": {
+    "theta": 3.6,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H1",
+    "honest": true
+   },
+   "decision": {
+    "fit": 81.3,
+    "fit_band": "Strong fit",
+    "coverage": 1.0,
+    "gates": [],
+    "category": "Selected",
+    "rule": "R6",
+    "decision_score": 81.3,
+    "confidence": 97.9,
+    "lines": {
+     "select_at": 69.5,
+     "reject_below": 57.9
+    },
+    "consistency_delta": -1.085,
+    "integrity_level": "CLEAR",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 69.1,
+     "screening": 96.0,
+     "hr": 76.0,
+     "technical": 71.4,
+     "machine_test": 99.3
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E01_resume.txt",
+     "bytes": 428,
+     "sha256_16": "c5db96c6531fe6e1",
+     "contact_fields": [
+      "email"
+     ],
+     "lines": 10
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Docker",
+      "Git",
+      "JavaScript",
+      "MongoDB",
+      "Node.js",
+      "React",
+      "TypeScript",
+      "Express.js",
+      "REST API"
+     ],
+     "skill_methods": {
+      "exact": 7,
+      "synonym": 2
+     },
+     "jobs": [
+      [
+       "Full Stack Developer",
+       "Orbit Commerce",
+       "2022-07",
+       "Present"
+      ],
+      [
+       "Junior Developer",
+       "WebNest",
+       "2021-06",
+       "2022-06"
+      ]
+     ],
+     "total_years_day10": 5.4,
+     "relevant_years_day46": 5.42,
+     "role": "mern_fullstack",
+     "band": "senior",
+     "education": [
+      "Bachelor of Technology"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.934,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      1,
+      5
+     ]
+    },
+    "ats": {
+     "score": 71.12,
+     "sub_scores": {
+      "skill_match": 66.67,
+      "experience_relevance": 100,
+      "education_alignment": null,
+      "semantic_similarity": 45.04
+     },
+     "matched": [
+      "git",
+      "mongodb",
+      "node.js",
+      "react"
+     ],
+     "required": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "REST APIs",
+      "Git"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 5.42,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 96.7,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "react",
+         "node.js",
+         "docker",
+         "git"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 5.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 4.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 30
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 1400000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 5.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 76.0,
+     "band": "Good",
+     "range_90": [
+      68.6,
+      83.4
+     ],
+     "recommendation": "Advance",
+     "turns": 10,
+     "parameters": {
+      "Answer relevance": 62.1,
+      "Communication": 83.2,
+      "Confidence": 87.5,
+      "Consistency": 91.5
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "senior",
+     "bar": 4,
+     "demonstrated_level": 3.82,
+     "interval80": [
+      3.35,
+      4.3
+     ],
+     "technical_score": 76,
+     "band_fit": "Meets",
+     "recommendation": "Advance with reservations",
+     "first_pass": "Advance with reservations",
+     "confidence": "medium",
+     "observed_theta": 3.6,
+     "alerts": 3,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 99.1,
+     "band": "Strong",
+     "confidence": "high",
+     "tasks": {
+      "C1": 100.0,
+      "D1": 98.3,
+      "F1": 99.1,
+      "S1": 98.8
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 9
+    },
+    "integrity": {
+     "tag": "CLEAR",
+     "risk": 15.0,
+     "action": "no action",
+     "patterns": [],
+     "behaviour": "Consistently engaged (index 92.1, high confidence): focus 86.8, engagement 100.0; 15 distraction(s) (2.86/10 min); attention intermittent.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 81.3,
+     "fit_band": "Strong fit",
+     "coverage": 1.0,
+     "gates": [],
+     "category": "Selected",
+     "rule": "R6",
+     "decision_score": 81.3,
+     "confidence": 97.9,
+     "lines": {
+      "select_at": 69.5,
+      "reject_below": 57.9
+     },
+     "consistency_delta": -1.085,
+     "integrity_level": "CLEAR",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 69.1,
+      "screening": 96.0,
+      "hr": 76.0,
+      "technical": 71.4,
+      "machine_test": 99.3
+     }
+    }
+   },
+   "ms_total": 15521.5,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E02",
+   "requisition": "REQ-T02",
+   "role": "java_backend",
+   "band": "senior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 7.8,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 47.4,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 97.0,
+     "ms": 0.7,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 67.9,
+     "ms": 106.1,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 4.08,
+     "ms": 783.7,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 74.0,
+     "ms": 13801.5,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "MEDIUM",
+     "native": 49.4,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Hold",
+     "native": 74.5,
+     "ms": 0.7,
+     "failed_checks": []
+    }
+   },
+   "final": "Hold",
+   "rule": "R6",
+   "fit": 74.5,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "review",
+    "final": "Selected",
+    "fit": 82,
+    "why": "senior-level design depth; machine test correct but slow, acceptable for a design-heavy role"
+   },
+   "truth": {
+    "theta": 4.3,
+    "styles": {},
+    "machine": "K2",
+    "integrity": "H4",
+    "honest": true
+   },
+   "decision": {
+    "fit": 74.5,
+    "fit_band": "Good fit",
+    "coverage": 1.0,
+    "gates": [],
+    "category": "Hold",
+    "rule": "R6",
+    "decision_score": 68.5,
+    "confidence": 95.0,
+    "lines": {
+     "select_at": 69.3,
+     "reject_below": 58.2
+    },
+    "consistency_delta": -0.349,
+    "integrity_level": "MEDIUM",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 45.6,
+     "screening": 96.4,
+     "hr": 67.2,
+     "technical": 76.6,
+     "machine_test": 79.0
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E02_resume.txt",
+     "bytes": 383,
+     "sha256_16": "04e4ba897079f495",
+     "contact_fields": [],
+     "lines": 9
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Docker",
+      "Java",
+      "SQL"
+     ],
+     "skill_methods": {
+      "exact": 2,
+      "synonym": 1
+     },
+     "jobs": [
+      [
+       "Senior Software Engineer",
+       "LedgerLine",
+       "2021-04",
+       "Present"
+      ],
+      [
+       "Java Developer",
+       "Paynest",
+       "2017-08",
+       "2021-03"
+      ]
+     ],
+     "total_years_day10": 9.2,
+     "relevant_years_day46": 9.25,
+     "role": "java_backend",
+     "band": "senior",
+     "education": [
+      "Bachelor of Engineering"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.892,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      5,
+      12
+     ]
+    },
+    "ats": {
+     "score": 47.4,
+     "sub_scores": {
+      "skill_match": 20.0,
+      "experience_relevance": 100,
+      "education_alignment": null,
+      "semantic_similarity": 43.31
+     },
+     "matched": [
+      "docker"
+     ],
+     "required": [
+      "Java 17",
+      "Spring Boot",
+      "Kafka",
+      "PostgreSQL",
+      "Docker"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 9.25,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 97.0,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "java",
+         "sql",
+         "docker"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 9.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 9.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 60
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 200000.0,
+        "currency": "INR",
+        "period": "annual",
+        "negotiable": true
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 9.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 67.9,
+     "band": "Good",
+     "range_90": [
+      60.7,
+      75.2
+     ],
+     "recommendation": "Human review",
+     "turns": 10,
+     "parameters": {
+      "Answer relevance": 52.9,
+      "Communication": 81.6,
+      "Confidence": 86.2,
+      "Consistency": 81.4
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "senior",
+     "bar": 4,
+     "demonstrated_level": 4.08,
+     "interval80": [
+      3.65,
+      4.55
+     ],
+     "technical_score": 82,
+     "band_fit": "Meets",
+     "recommendation": "Advance",
+     "first_pass": "Advance",
+     "confidence": "medium",
+     "observed_theta": 4.3,
+     "alerts": 5,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 74.0,
+     "band": "Proficient",
+     "confidence": "high",
+     "tasks": {
+      "C1": 76.5,
+      "D1": 76.3,
+      "F1": 79.0,
+      "S1": 69.3
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 5
+    },
+    "integrity": {
+     "tag": "MEDIUM",
+     "risk": 49.4,
+     "action": "reviewer must look at the evidence before deciding (Day 46 integrity_alert low)",
+     "patterns": [
+      "P5"
+     ],
+     "behaviour": "Consistently engaged (index 96.7, medium confidence): focus 96.2, engagement 97.5; 5 distraction(s) (1.22/10 min); attention steady.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 74.5,
+     "fit_band": "Good fit",
+     "coverage": 1.0,
+     "gates": [],
+     "category": "Hold",
+     "rule": "R6",
+     "decision_score": 68.5,
+     "confidence": 95.0,
+     "lines": {
+      "select_at": 69.3,
+      "reject_below": 58.2
+     },
+     "consistency_delta": -0.349,
+     "integrity_level": "MEDIUM",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 45.6,
+      "screening": 96.4,
+      "hr": 67.2,
+      "technical": 76.6,
+      "machine_test": 79.0
+     }
+    }
+   },
+   "ms_total": 14701.1,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E03",
+   "requisition": "REQ-T03",
+   "role": "devops_engineer",
+   "band": "senior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.4,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 12.7,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "review",
+     "native": 53.44,
+     "ms": 0.5,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 96.7,
+     "ms": 1.3,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 55.0,
+     "ms": 102.0,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 1.89,
+     "ms": 1216.1,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 79.0,
+     "ms": 755.0,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "CLEAR",
+     "native": 10.0,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Rejected",
+     "native": 55.2,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Rejected",
+   "rule": "R3",
+   "fit": 55.2,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "review",
+    "technical": "reject",
+    "machine_test": "review",
+    "final": "Rejected",
+    "fit": 48,
+    "why": "the resume and the call read well, but no example holds up and the technical round is a level below the mid bar"
+   },
+   "truth": {
+    "theta": 2.1,
+    "styles": {
+     "buzzword": 0.4
+    },
+    "machine": "K6",
+    "integrity": "H2",
+    "honest": true
+   },
+   "decision": {
+    "fit": 55.2,
+    "fit_band": "Weak fit",
+    "coverage": 1.0,
+    "gates": [
+     "G2",
+     "G3"
+    ],
+    "category": "Rejected",
+    "rule": "R3",
+    "decision_score": 52.2,
+    "confidence": 99.4,
+    "lines": {
+     "select_at": 70.5,
+     "reject_below": 56.3
+    },
+    "consistency_delta": -2.345,
+    "integrity_level": "CLEAR",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 51.4,
+     "screening": 96.0,
+     "hr": 50.0,
+     "technical": 22.3,
+     "machine_test": 84.0
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E03_resume.txt",
+     "bytes": 417,
+     "sha256_16": "f97cc000b00b30a9",
+     "contact_fields": [],
+     "lines": 10
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills",
+      "Certifications"
+     ],
+     "skills": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Python",
+      "Git"
+     ],
+     "skill_methods": {
+      "exact": 4,
+      "synonym": 1
+     },
+     "jobs": [
+      [
+       "Cloud Engineer",
+       "SkyBridge Solutions",
+       "2022-01",
+       "Present"
+      ],
+      [
+       "IT Support Engineer",
+       "Netvista",
+       "2020-06",
+       "2021-12"
+      ]
+     ],
+     "total_years_day10": 6.4,
+     "relevant_years_day46": 6.42,
+     "role": "devops_engineer",
+     "band": "senior",
+     "education": [
+      "Bachelor of Science"
+     ],
+     "certifications": [
+      "AWS Certified Solutions Architect"
+     ],
+     "coverage_chars": 0.896,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      3,
+      8
+     ]
+    },
+    "ats": {
+     "score": 53.44,
+     "sub_scores": {
+      "skill_match": 33.33,
+      "experience_relevance": 100,
+      "education_alignment": null,
+      "semantic_similarity": 40.49
+     },
+     "matched": [
+      "aws",
+      "kubernetes"
+     ],
+     "required": [
+      "Kubernetes",
+      "Terraform",
+      "AWS",
+      "Prometheus",
+      "Linux",
+      "GitHub Actions"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 6.42,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 96.7,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "aws",
+         "azure",
+         "gcp",
+         "docker",
+         "kubernetes"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 6.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 4.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 30
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 2000000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 6.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 55.0,
+     "band": "Borderline",
+     "range_90": [
+      48.8,
+      61.2
+     ],
+     "recommendation": "Human review",
+     "turns": 11,
+     "parameters": {
+      "Answer relevance": 40.0,
+      "Communication": 75.3,
+      "Confidence": 79.9,
+      "Consistency": 81.8
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "senior",
+     "bar": 4,
+     "demonstrated_level": 1.89,
+     "interval80": [
+      1.25,
+      2.5
+     ],
+     "technical_score": 38,
+     "band_fit": "Gap",
+     "recommendation": "Do not advance",
+     "first_pass": "Do not advance",
+     "confidence": "low",
+     "observed_theta": 2.1,
+     "alerts": 1,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 79.0,
+     "band": "Proficient",
+     "confidence": "medium",
+     "tasks": {
+      "C1": 96.4,
+      "D1": 95.3,
+      "F1": 95.5,
+      "S1": 56.9
+     },
+     "caps": [
+      "SC2"
+     ],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 7
+    },
+    "integrity": {
+     "tag": "CLEAR",
+     "risk": 10.0,
+     "action": "no action",
+     "patterns": [],
+     "behaviour": "Consistently engaged (index 97.5, high confidence): focus 95.8, engagement 100.0; 6 distraction(s) (1.3/10 min); attention steady.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 55.2,
+     "fit_band": "Weak fit",
+     "coverage": 1.0,
+     "gates": [
+      "G2",
+      "G3"
+     ],
+     "category": "Rejected",
+     "rule": "R3",
+     "decision_score": 52.2,
+     "confidence": 99.4,
+     "lines": {
+      "select_at": 70.5,
+      "reject_below": 56.3
+     },
+     "consistency_delta": -2.345,
+     "integrity_level": "CLEAR",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 51.4,
+      "screening": 96.0,
+      "hr": 50.0,
+      "technical": 22.3,
+      "machine_test": 84.0
+     }
+    }
+   },
+   "ms_total": 2088.4,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E04",
+   "requisition": "REQ-DA-01",
+   "role": "data_analyst",
+   "band": "senior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 6.4,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "review",
+     "native": 55.36,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 96.7,
+     "ms": 0.8,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 64.4,
+     "ms": 106.4,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "review",
+     "native": 3.59,
+     "ms": 1357.5,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 99.1,
+     "ms": 30.8,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "CLEAR",
+     "native": 10.0,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Selected",
+     "native": 75.3,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Selected",
+   "rule": "R6",
+   "fit": 75.3,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 80,
+    "why": "specific, measurable evidence; hesitant delivery and low eye contact are not job requirements"
+   },
+   "truth": {
+    "theta": 3.4,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H5",
+    "honest": true
+   },
+   "decision": {
+    "fit": 75.3,
+    "fit_band": "Good fit",
+    "coverage": 1.0,
+    "gates": [],
+    "category": "Selected",
+    "rule": "R6",
+    "decision_score": 75.3,
+    "confidence": 97.1,
+    "lines": {
+     "select_at": 69.5,
+     "reject_below": 57.8
+    },
+    "consistency_delta": 0.241,
+    "integrity_level": "CLEAR",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 53.4,
+     "screening": 96.0,
+     "hr": 62.5,
+     "technical": 65.7,
+     "machine_test": 99.3
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E04_resume.txt",
+     "bytes": 289,
+     "sha256_16": "29724c8f8325a10a",
+     "contact_fields": [],
+     "lines": 8
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Python",
+      "SQL"
+     ],
+     "skill_methods": {
+      "exact": 2
+     },
+     "jobs": [
+      [
+       "Data Analyst",
+       "FreshCart",
+       "2023-03",
+       "Present"
+      ],
+      [
+       "Reporting Analyst",
+       "Movewell Logistics",
+       "2021-07",
+       "2023-02"
+      ]
+     ],
+     "total_years_day10": 5.3,
+     "relevant_years_day46": 5.33,
+     "role": "data_analyst",
+     "band": "senior",
+     "education": [
+      "Bachelor of Science"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.884,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      2,
+      5
+     ]
+    },
+    "ats": {
+     "score": 55.36,
+     "sub_scores": {
+      "skill_match": 33.33,
+      "experience_relevance": 100,
+      "education_alignment": null,
+      "semantic_similarity": 54.77
+     },
+     "matched": [
+      "python",
+      "sql"
+     ],
+     "required": [
+      "SQL",
+      "Python",
+      "pandas",
+      "Power BI",
+      "A/B testing",
+      "statistics"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 5.33,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 96.7,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 2
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "python",
+         "sql",
+         "power bi"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 4.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 4.0
+       },
+       "fillers_removed": 1
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 5
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 1200000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 4.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 64.4,
+     "band": "Borderline",
+     "range_90": [
+      56.5,
+      72.2
+     ],
+     "recommendation": "Human review",
+     "turns": 10,
+     "parameters": {
+      "Answer relevance": 52.3,
+      "Communication": 68.6,
+      "Confidence": 71.6,
+      "Consistency": 81.8
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "senior",
+     "bar": 4,
+     "demonstrated_level": 3.59,
+     "interval80": [
+      3.1,
+      4.1
+     ],
+     "technical_score": 72,
+     "band_fit": "Developing",
+     "recommendation": "Hold for review",
+     "first_pass": "Hold for review",
+     "confidence": "medium",
+     "observed_theta": 3.4,
+     "alerts": 1,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 99.1,
+     "band": "Strong",
+     "confidence": "high",
+     "tasks": {
+      "C1": 100.0,
+      "D1": 98.3,
+      "F1": 99.1,
+      "S1": 98.8
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 9
+    },
+    "integrity": {
+     "tag": "CLEAR",
+     "risk": 10.0,
+     "action": "no action",
+     "patterns": [],
+     "behaviour": "Consistently engaged (index 92.7, high confidence): focus 90.2, engagement 96.4; 10 distraction(s) (2.35/10 min); attention steady.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 75.3,
+     "fit_band": "Good fit",
+     "coverage": 1.0,
+     "gates": [],
+     "category": "Selected",
+     "rule": "R6",
+     "decision_score": 75.3,
+     "confidence": 97.1,
+     "lines": {
+      "select_at": 69.5,
+      "reject_below": 57.8
+     },
+     "consistency_delta": 0.241,
+     "integrity_level": "CLEAR",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 53.4,
+      "screening": 96.0,
+      "hr": 62.5,
+      "technical": 65.7,
+      "machine_test": 99.3
+     }
+    }
+   },
+   "ms_total": 1502.8,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E05",
+   "requisition": "REQ-DA-01",
+   "role": "data_analyst",
+   "band": "junior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 8.1,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 46.8,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 96.7,
+     "ms": 0.8,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 62.4,
+     "ms": 90.6,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "review",
+     "native": 2.24,
+     "ms": 467.4,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "review",
+     "native": 64.0,
+     "ms": 4391.0,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "HIGH",
+     "native": 98.5,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Hold",
+     "native": 71.9,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Hold",
+   "rule": "R1",
+   "fit": 71.9,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "review",
+    "technical": "review",
+    "machine_test": "review",
+    "final": "Hold",
+    "fit": 58,
+    "why": "work rounds far above what the talk rounds and the resume show, with look-ups and pasted solutions in the session: an integrity reviewer decides"
+   },
+   "truth": {
+    "theta": 2.3,
+    "lift": 0.6,
+    "styles": {},
+    "machine": "K5",
+    "integrity": "M1",
+    "honest": false
+   },
+   "decision": {
+    "fit": 71.9,
+    "fit_band": "Good fit",
+    "coverage": 1.0,
+    "gates": [
+     "G1"
+    ],
+    "category": "Hold",
+    "rule": "R1",
+    "decision_score": 59.9,
+    "confidence": 95.0,
+    "lines": {
+     "select_at": 70.6,
+     "reject_below": 56.1
+    },
+    "consistency_delta": -0.73,
+    "integrity_level": "HIGH",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 45.0,
+     "screening": 96.0,
+     "hr": 59.9,
+     "technical": 79.8,
+     "machine_test": 69.0
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E05_resume.txt",
+     "bytes": 232,
+     "sha256_16": "06bc20d9c372d7fe",
+     "contact_fields": [],
+     "lines": 8
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Python",
+      "SQL",
+      "Business Analysis"
+     ],
+     "skill_methods": {
+      "exact": 2,
+      "synonym": 1
+     },
+     "jobs": [
+      [
+       "Business Analyst",
+       "Trendify",
+       "2023-05",
+       "Present"
+      ],
+      [
+       "MIS Executive",
+       "Corelink Services",
+       "2022-01",
+       "2023-04"
+      ]
+     ],
+     "total_years_day10": 4.8,
+     "relevant_years_day46": 1.75,
+     "role": "data_analyst",
+     "band": "junior",
+     "education": [
+      null
+     ],
+     "certifications": [],
+     "coverage_chars": 0.877,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      2,
+      5
+     ]
+    },
+    "ats": {
+     "score": 46.8,
+     "sub_scores": {
+      "skill_match": 33.33,
+      "experience_relevance": 87.5,
+      "education_alignment": null,
+      "semantic_similarity": 33.03
+     },
+     "matched": [
+      "python",
+      "sql"
+     ],
+     "required": [
+      "SQL",
+      "Python",
+      "pandas",
+      "Power BI",
+      "A/B testing",
+      "statistics"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 1.75,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 96.7,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "python",
+         "sql",
+         "excel",
+         "power bi"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 3.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 2.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 30
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 1000000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 3.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 62.4,
+     "band": "Borderline",
+     "range_90": [
+      55.2,
+      69.6
+     ],
+     "recommendation": "Human review",
+     "turns": 10,
+     "parameters": {
+      "Answer relevance": 47.4,
+      "Communication": 76.9,
+      "Confidence": 78.6,
+      "Consistency": 86.0
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "junior",
+     "bar": 2,
+     "demonstrated_level": 2.24,
+     "interval80": [
+      1.35,
+      3.15
+     ],
+     "technical_score": 45,
+     "band_fit": "Meets",
+     "recommendation": "Hold for review",
+     "first_pass": "Advance",
+     "confidence": "low",
+     "observed_theta": 2.9,
+     "alerts": 5,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 64.0,
+     "band": "Developing",
+     "confidence": "low",
+     "tasks": {
+      "C1": 40.3,
+      "D1": 43.9,
+      "F1": 93.7,
+      "S1": 92.7
+     },
+     "caps": [
+      "SC1"
+     ],
+     "integrity_items": 5,
+     "tests_executed": 43,
+     "runs": 2
+    },
+    "integrity": {
+     "tag": "HIGH",
+     "risk": 98.5,
+     "action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+     "patterns": [
+      "P1",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+     ],
+     "behaviour": "Frequently disengaged (index 41.4, high confidence): focus 25.6, engagement 65.0; 31 distraction(s) (7.53/10 min); attention low throughout.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 71.9,
+     "fit_band": "Good fit",
+     "coverage": 1.0,
+     "gates": [
+      "G1"
+     ],
+     "category": "Hold",
+     "rule": "R1",
+     "decision_score": 59.9,
+     "confidence": 95.0,
+     "lines": {
+      "select_at": 70.6,
+      "reject_below": 56.1
+     },
+     "consistency_delta": -0.73,
+     "integrity_level": "HIGH",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 45.0,
+      "screening": 96.0,
+      "hr": 59.9,
+      "technical": 79.8,
+      "machine_test": 69.0
+     }
+    }
+   },
+   "ms_total": 4958.8,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E06",
+   "requisition": "REQ-T05",
+   "role": "frontend_react",
+   "band": "junior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 7.3,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 35.83,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "review",
+     "native": 88.0,
+     "ms": 0.9,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 55.7,
+     "ms": 124.6,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "review",
+     "native": 2.17,
+     "ms": 889.3,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 91.9,
+     "ms": 226.8,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "HIGH",
+     "native": 70.2,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Hold",
+     "native": 79.0,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Hold",
+   "rule": "R1",
+   "fit": 79.0,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "review",
+    "machine_test": "review",
+    "final": "Hold",
+    "fit": 62,
+    "why": "motivated fresher just under the junior bar; worth a second look rather than a rejection"
+   },
+   "truth": {
+    "theta": 1.8,
+    "styles": {},
+    "machine": "K7",
+    "integrity": "H3",
+    "honest": true
+   },
+   "decision": {
+    "fit": 79.0,
+    "fit_band": "Good fit",
+    "coverage": 1.0,
+    "gates": [],
+    "category": "Hold",
+    "rule": "R1",
+    "decision_score": 67.0,
+    "confidence": 95.0,
+    "lines": {
+     "select_at": 69.5,
+     "reject_below": 57.9
+    },
+    "consistency_delta": 2.301,
+    "integrity_level": "HIGH",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 34.5,
+     "screening": 85.6,
+     "hr": 50.9,
+     "technical": 78.4,
+     "machine_test": 93.9
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E06_resume.txt",
+     "bytes": 287,
+     "sha256_16": "b34e6a5a8677bdf9",
+     "contact_fields": [],
+     "lines": 9
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Projects",
+      "Skills"
+     ],
+     "skills": [
+      "JavaScript",
+      "React",
+      "TypeScript"
+     ],
+     "skill_methods": {
+      "exact": 3
+     },
+     "jobs": [
+      [
+       "Frontend Intern",
+       "Pixelwise Studio",
+       "2026-01",
+       "2026-06"
+      ]
+     ],
+     "total_years_day10": 0.5,
+     "relevant_years_day46": 0.25,
+     "role": "frontend_react",
+     "band": "junior",
+     "education": [
+      "Bachelor of Technology"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.869,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      0,
+      2
+     ]
+    },
+    "ats": {
+     "score": 35.83,
+     "sub_scores": {
+      "skill_match": 40.0,
+      "experience_relevance": null,
+      "education_alignment": null,
+      "semantic_similarity": 26.46
+     },
+     "matched": [
+      "react",
+      "typescript"
+     ],
+     "required": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Next.js",
+      "accessibility"
+     ],
+     "missing_params": [
+      "experience_relevance",
+      "education_alignment"
+     ],
+     "years_used": 0.25,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 88.0,
+     "recommendation": "manual_review",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "typescript",
+         "react"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 1.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 500000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": null,
+     "flags": [
+      "screening review: Q020"
+     ]
+    },
+    "hr": {
+     "score": 55.7,
+     "band": "Borderline",
+     "range_90": [
+      49.7,
+      61.6
+     ],
+     "recommendation": "Human review",
+     "turns": 13,
+     "parameters": {
+      "Answer relevance": 40.7,
+      "Communication": 74.2,
+      "Confidence": 85.0,
+      "Consistency": 87.7
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "junior",
+     "bar": 2,
+     "demonstrated_level": 2.17,
+     "interval80": [
+      1.65,
+      2.7
+     ],
+     "technical_score": 43,
+     "band_fit": "Meets",
+     "recommendation": "Hold for review",
+     "first_pass": "Advance",
+     "confidence": "medium",
+     "observed_theta": 1.8,
+     "alerts": 6,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 91.9,
+     "band": "Strong",
+     "confidence": "high",
+     "tasks": {
+      "C1": 94.9,
+      "D1": 93.9,
+      "F1": 94.8,
+      "S1": 68.1
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 19
+    },
+    "integrity": {
+     "tag": "HIGH",
+     "risk": 70.2,
+     "action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+     "patterns": [
+      "P2"
+     ],
+     "behaviour": "Generally engaged (index 79.2, high confidence): focus 66.8, engagement 97.8; 21 distraction(s) (5.79/10 min); attention intermittent.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 79.0,
+     "fit_band": "Good fit",
+     "coverage": 1.0,
+     "gates": [],
+     "category": "Hold",
+     "rule": "R1",
+     "decision_score": 67.0,
+     "confidence": 95.0,
+     "lines": {
+      "select_at": 69.5,
+      "reject_below": 57.9
+     },
+     "consistency_delta": 2.301,
+     "integrity_level": "HIGH",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 34.5,
+      "screening": 85.6,
+      "hr": 50.9,
+      "technical": 78.4,
+      "machine_test": 93.9
+     }
+    }
+   },
+   "ms_total": 1249.8,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E07",
+   "requisition": "REQ-T01",
+   "role": "mern_fullstack",
+   "band": "junior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 7.7,
+     "failed_checks": [
+      "P2"
+     ]
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 43.86,
+     "ms": 0.3,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 96.7,
+     "ms": 0.8,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 55.3,
+     "ms": 117.7,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 3.57,
+     "ms": 1065.4,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 99.1,
+     "ms": 24.5,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "CLEAR",
+     "native": 15.0,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Hold",
+     "native": 89.0,
+     "ms": 0.3,
+     "failed_checks": []
+    }
+   },
+   "final": "Hold",
+   "rule": "R9",
+   "fit": 89.0,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 81,
+    "why": "about five years of MERN work (a person reads the dates without trouble); strong in every round"
+   },
+   "truth": {
+    "theta": 3.3,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H1",
+    "honest": true
+   },
+   "decision": {
+    "fit": 89.0,
+    "fit_band": "Strong fit",
+    "coverage": 1.0,
+    "gates": [],
+    "category": "Hold",
+    "rule": "R9",
+    "decision_score": 89.0,
+    "confidence": 95.0,
+    "lines": {
+     "select_at": 69.4,
+     "reject_below": 58.1
+    },
+    "consistency_delta": 3.197,
+    "integrity_level": "CLEAR",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 42.2,
+     "screening": 96.0,
+     "hr": 50.4,
+     "technical": 100.0,
+     "machine_test": 99.3
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E07_resume.txt",
+     "bytes": 322,
+     "sha256_16": "54954f00a983b8ce",
+     "contact_fields": [],
+     "lines": 9
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Git",
+      "MongoDB",
+      "Node.js",
+      "React",
+      "Express.js",
+      "REST API"
+     ],
+     "skill_methods": {
+      "exact": 4,
+      "synonym": 2
+     },
+     "jobs": [],
+     "total_years_day10": 0.0,
+     "relevant_years_day46": 0.0,
+     "role": "mern_fullstack",
+     "band": "junior",
+     "education": [
+      null
+     ],
+     "certifications": [],
+     "coverage_chars": 0.874,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      1,
+      5
+     ]
+    },
+    "ats": {
+     "score": 43.86,
+     "sub_scores": {
+      "skill_match": 66.67,
+      "experience_relevance": 0.0,
+      "education_alignment": null,
+      "semantic_similarity": 47.34
+     },
+     "matched": [
+      "git",
+      "mongodb",
+      "node.js",
+      "react"
+     ],
+     "required": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "REST APIs",
+      "Git"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 0.0,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 96.7,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "react",
+         "node.js",
+         "git"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 5.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 4.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 30
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 1300000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 5.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 55.3,
+     "band": "Borderline",
+     "range_90": [
+      48.1,
+      62.6
+     ],
+     "recommendation": "Human review",
+     "turns": 12,
+     "parameters": {
+      "Answer relevance": 40.3,
+      "Communication": 75.5,
+      "Confidence": 84.8,
+      "Consistency": 76.3
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "junior",
+     "bar": 2,
+     "demonstrated_level": 3.57,
+     "interval80": [
+      3.0,
+      4.2
+     ],
+     "technical_score": 71,
+     "band_fit": "Exceeds",
+     "recommendation": "Advance",
+     "first_pass": "Advance",
+     "confidence": "low",
+     "observed_theta": 3.3,
+     "alerts": 2,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 99.1,
+     "band": "Strong",
+     "confidence": "high",
+     "tasks": {
+      "C1": 100.0,
+      "D1": 98.3,
+      "F1": 99.1,
+      "S1": 98.8
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 9
+    },
+    "integrity": {
+     "tag": "CLEAR",
+     "risk": 15.0,
+     "action": "no action",
+     "patterns": [],
+     "behaviour": "Consistently engaged (index 95.8, high confidence): focus 93.1, engagement 99.8; 7 distraction(s) (1.7/10 min); attention steady.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 89.0,
+     "fit_band": "Strong fit",
+     "coverage": 1.0,
+     "gates": [],
+     "category": "Hold",
+     "rule": "R9",
+     "decision_score": 89.0,
+     "confidence": 95.0,
+     "lines": {
+      "select_at": 69.4,
+      "reject_below": 58.1
+     },
+     "consistency_delta": 3.197,
+     "integrity_level": "CLEAR",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 42.2,
+      "screening": 96.0,
+      "hr": 50.4,
+      "technical": 100.0,
+      "machine_test": 99.3
+     }
+    }
+   },
+   "ms_total": 1216.9,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E08",
+   "requisition": "REQ-T02",
+   "role": "java_backend",
+   "band": "senior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 6.3,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 48.26,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 92.86,
+     "ms": 0.9,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 45.5,
+     "ms": 86.2,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "review",
+     "native": 2.93,
+     "ms": 901.4,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "review",
+     "native": 59.9,
+     "ms": 5332.6,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "CLEAR",
+     "native": 23.5,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Rejected",
+     "native": 54.7,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Rejected",
+   "rule": "R6",
+   "fit": 54.7,
+   "human": {
+    "ats": "advance",
+    "screening": "review",
+    "hr": "reject",
+    "technical": "reject",
+    "machine_test": "review",
+    "final": "Rejected",
+    "fit": 46,
+    "why": "stated experience does not match the resume; no evidence behind the claims; below the senior bar"
+   },
+   "truth": {
+    "theta": 3.0,
+    "styles": {
+     "buzzword": 0.3
+    },
+    "machine": "K4",
+    "integrity": "H2",
+    "honest": true
+   },
+   "decision": {
+    "fit": 54.7,
+    "fit_band": "Weak fit",
+    "coverage": 1.0,
+    "gates": [
+     "G2",
+     "G3"
+    ],
+    "category": "Rejected",
+    "rule": "R6",
+    "decision_score": 54.7,
+    "confidence": 97.5,
+    "lines": {
+     "select_at": 70.6,
+     "reject_below": 56.2
+    },
+    "consistency_delta": -0.826,
+    "integrity_level": "CLEAR",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 46.4,
+     "screening": 91.4,
+     "hr": 41.4,
+     "technical": 48.2,
+     "machine_test": 64.9
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E08_resume.txt",
+     "bytes": 292,
+     "sha256_16": "0e5218c1e71babe6",
+     "contact_fields": [],
+     "lines": 8
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Docker",
+      "Java",
+      "SQL"
+     ],
+     "skill_methods": {
+      "exact": 2,
+      "synonym": 1
+     },
+     "jobs": [
+      [
+       "Java Developer",
+       "Cloudline Systems",
+       "2021-01",
+       "Present"
+      ],
+      [
+       "Associate Software Engineer",
+       "Infotrack",
+       "2019-07",
+       "2020-12"
+      ]
+     ],
+     "total_years_day10": 7.3,
+     "relevant_years_day46": 7.33,
+     "role": "java_backend",
+     "band": "senior",
+     "education": [
+      "Bachelor of Technology"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.903,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      5,
+      12
+     ]
+    },
+    "ats": {
+     "score": 48.26,
+     "sub_scores": {
+      "skill_match": 20.0,
+      "experience_relevance": 100,
+      "education_alignment": null,
+      "semantic_similarity": 47.16
+     },
+     "matched": [
+      "docker"
+     ],
+     "required": [
+      "Java 17",
+      "Spring Boot",
+      "Kafka",
+      "PostgreSQL",
+      "Docker"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 7.33,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 92.86,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "java",
+         "sql",
+         "docker"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 10.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 9.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "notice_period_days": 90
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "amount": 4000000.0,
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 10.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 45.5,
+     "band": "Weak",
+     "range_90": [
+      39.4,
+      51.5
+     ],
+     "recommendation": "Hold - human decision",
+     "turns": 10,
+     "parameters": {
+      "Answer relevance": 30.5,
+      "Communication": 73.7,
+      "Confidence": 76.7,
+      "Consistency": 85.1
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "senior",
+     "bar": 4,
+     "demonstrated_level": 2.93,
+     "interval80": [
+      2.4,
+      3.45
+     ],
+     "technical_score": 59,
+     "band_fit": "Gap",
+     "recommendation": "Hold for review",
+     "first_pass": "Hold for review",
+     "confidence": "medium",
+     "observed_theta": 3.0,
+     "alerts": 3,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 59.9,
+     "band": "Developing",
+     "confidence": "high",
+     "tasks": {
+      "C1": 52.3,
+      "D1": 64.0,
+      "F1": 70.8,
+      "S1": 58.6
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 4
+    },
+    "integrity": {
+     "tag": "CLEAR",
+     "risk": 23.5,
+     "action": "no action",
+     "patterns": [],
+     "behaviour": "Consistently engaged (index 97.2, high confidence): focus 95.4, engagement 100.0; 5 distraction(s) (1.42/10 min); attention steady.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 54.7,
+     "fit_band": "Weak fit",
+     "coverage": 1.0,
+     "gates": [
+      "G2",
+      "G3"
+     ],
+     "category": "Rejected",
+     "rule": "R6",
+     "decision_score": 54.7,
+     "confidence": 97.5,
+     "lines": {
+      "select_at": 70.6,
+      "reject_below": 56.2
+     },
+     "consistency_delta": -0.826,
+     "integrity_level": "CLEAR",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 46.4,
+      "screening": 91.4,
+      "hr": 41.4,
+      "technical": 48.2,
+      "machine_test": 64.9
+     }
+    }
+   },
+   "ms_total": 6328.3,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E09",
+   "requisition": "REQ-CS-02",
+   "role": "customer_success",
+   "band": "junior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 5.4,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 27.25,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 87.1,
+     "ms": 1.0,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 60.5,
+     "ms": 104.9,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "not_applicable",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "not_applicable",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "not_applicable",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Hold",
+     "native": 60.6,
+     "ms": 0.4,
+     "failed_checks": []
+    }
+   },
+   "final": "Hold",
+   "rule": "R6",
+   "fit": 60.6,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": null,
+    "machine_test": null,
+    "final": "Selected",
+    "fit": 78,
+    "why": "clear, specific customer-facing examples; right profile for a fresher role"
+   },
+   "truth": {
+    "theta": null,
+    "styles": {},
+    "machine": null,
+    "integrity": null,
+    "honest": true
+   },
+   "decision": {
+    "fit": 60.6,
+    "fit_band": "Moderate fit",
+    "coverage": 1.0,
+    "gates": [],
+    "category": "Hold",
+    "rule": "R6",
+    "decision_score": 60.6,
+    "confidence": 87.4,
+    "lines": {
+     "select_at": 70.0,
+     "reject_below": 57.1
+    },
+    "consistency_delta": null,
+    "integrity_level": null,
+    "integrity_review": null,
+    "rounds": {
+     "ats": 26.2,
+     "screening": 84.5,
+     "hr": 57.3
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E09_resume.txt",
+     "bytes": 241,
+     "sha256_16": "159334ae68edea05",
+     "contact_fields": [],
+     "lines": 7
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Communication"
+     ],
+     "skill_methods": {
+      "exact": 1
+     },
+     "jobs": [
+      [
+       "Help Desk Volunteer",
+       "Campus IT Help Desk",
+       "2025-06",
+       "2026-05"
+      ]
+     ],
+     "total_years_day10": 1.0,
+     "relevant_years_day46": 1.0,
+     "role": "customer_success",
+     "band": "junior",
+     "education": [
+      "Bachelor of Arts"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.882,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      0,
+      2
+     ]
+    },
+    "ats": {
+     "score": 27.25,
+     "sub_scores": {
+      "skill_match": 16.67,
+      "experience_relevance": null,
+      "education_alignment": null,
+      "semantic_similarity": 36.07
+     },
+     "matched": [
+      "communication"
+     ],
+     "required": [
+      "customer support",
+      "CRM",
+      "communication",
+      "ticketing",
+      "empathy",
+      "English"
+     ],
+     "missing_params": [
+      "experience_relevance",
+      "education_alignment"
+     ],
+     "years_used": 1.0,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 87.1,
+     "recommendation": "advance",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "direct_answer",
+       "entities": {
+        "skills": [
+         "communication"
+        ]
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 1.0,
+        "role": "Volunteer"
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "direct_answer",
+       "entities": {
+        "years": 1.0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "direct_answer",
+       "entities": {
+        "willing_to_relocate": true,
+        "notice_period_days": 0
+       },
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "direct_answer",
+       "entities": {
+        "currency": "INR",
+        "period": "annual"
+       },
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": 1.0,
+     "flags": []
+    },
+    "hr": {
+     "score": 60.5,
+     "band": "Borderline",
+     "range_90": [
+      54.5,
+      66.5
+     ],
+     "recommendation": "Human review",
+     "turns": 9,
+     "parameters": {
+      "Answer relevance": 45.5,
+      "Communication": 81.5,
+      "Confidence": 84.9,
+      "Consistency": 79.7
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {},
+    "machine_test": {},
+    "integrity": {},
+    "decision": {
+     "fit": 60.6,
+     "fit_band": "Moderate fit",
+     "coverage": 1.0,
+     "gates": [],
+     "category": "Hold",
+     "rule": "R6",
+     "decision_score": 60.6,
+     "confidence": 87.4,
+     "lines": {
+      "select_at": 70.0,
+      "reject_below": 57.1
+     },
+     "consistency_delta": null,
+     "integrity_level": null,
+     "integrity_review": null,
+     "rounds": {
+      "ats": 26.2,
+      "screening": 84.5,
+      "hr": 57.3
+     }
+    }
+   },
+   "ms_total": 112.2,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E10",
+   "requisition": "REQ-CS-02",
+   "role": "customer_success",
+   "band": "junior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 3.6,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 11.52,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "ok",
+     "ai": "review",
+     "native": 36.16,
+     "ms": 0.5,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "reject",
+     "native": 36.1,
+     "ms": 81.5,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "not_applicable",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "not_applicable",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "not_applicable",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Rejected",
+     "native": 29.6,
+     "ms": 0.3,
+     "failed_checks": []
+    }
+   },
+   "final": "Rejected",
+   "rule": "R3",
+   "fit": 29.6,
+   "human": {
+    "ats": "review",
+    "screening": "reject",
+    "hr": "reject",
+    "technical": null,
+    "machine_test": null,
+    "final": "Rejected",
+    "fit": 30,
+    "why": "no concrete answer in any round"
+   },
+   "truth": {
+    "theta": null,
+    "styles": {},
+    "machine": null,
+    "integrity": null,
+    "honest": true
+   },
+   "decision": {
+    "fit": 29.6,
+    "fit_band": "Not a fit",
+    "coverage": 1.0,
+    "gates": [
+     "G2"
+    ],
+    "category": "Rejected",
+    "rule": "R3",
+    "decision_score": 29.6,
+    "confidence": 92.0,
+    "lines": {
+     "select_at": 71.9,
+     "reject_below": 54.0
+    },
+    "consistency_delta": null,
+    "integrity_level": null,
+    "integrity_review": null,
+    "rounds": {
+     "ats": 11.1,
+     "screening": 36.2,
+     "hr": 32.8
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E10_resume.txt",
+     "bytes": 111,
+     "sha256_16": "723fa9a37c6c4c52",
+     "contact_fields": [],
+     "lines": 5
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "Communication"
+     ],
+     "skill_methods": {
+      "exact": 1
+     },
+     "jobs": [],
+     "total_years_day10": 0.0,
+     "relevant_years_day46": 0.0,
+     "role": "customer_success",
+     "band": "junior",
+     "education": [
+      "Bachelor of Arts"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.843,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      0,
+      2
+     ]
+    },
+    "ats": {
+     "score": 11.52,
+     "sub_scores": {
+      "skill_match": 16.67,
+      "experience_relevance": null,
+      "education_alignment": null,
+      "semantic_similarity": 7.22
+     },
+     "matched": [
+      "communication"
+     ],
+     "required": [
+      "customer support",
+      "CRM",
+      "communication",
+      "ticketing",
+      "empathy",
+      "English"
+     ],
+     "missing_params": [
+      "experience_relevance",
+      "education_alignment"
+     ],
+     "years_used": 0.0,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "score": 36.16,
+     "recommendation": "manual_review",
+     "answers": [
+      {
+       "q": "Q001",
+       "intent": "direct_answer",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q030",
+       "intent": "vague",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q020",
+       "intent": "vague",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q021",
+       "intent": "vague",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q041",
+       "intent": "vague",
+       "entities": {},
+       "fillers_removed": 0
+      },
+      {
+       "q": "Q051",
+       "intent": "vague",
+       "entities": {},
+       "fillers_removed": 0
+      }
+     ],
+     "stated_years": null,
+     "flags": [
+      "screening review: Q030, Q020, Q021, Q041, Q051"
+     ]
+    },
+    "hr": {
+     "score": 36.1,
+     "band": "Weak",
+     "range_90": [
+      30.0,
+      42.3
+     ],
+     "recommendation": "Hold - human decision",
+     "turns": 11,
+     "parameters": {
+      "Answer relevance": 21.1,
+      "Communication": 67.3,
+      "Confidence": 65.7,
+      "Consistency": 68.1
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {},
+    "machine_test": {},
+    "integrity": {},
+    "decision": {
+     "fit": 29.6,
+     "fit_band": "Not a fit",
+     "coverage": 1.0,
+     "gates": [
+      "G2"
+     ],
+     "category": "Rejected",
+     "rule": "R3",
+     "decision_score": 29.6,
+     "confidence": 92.0,
+     "lines": {
+      "select_at": 71.9,
+      "reject_below": 54.0
+     },
+     "consistency_delta": null,
+     "integrity_level": null,
+     "integrity_review": null,
+     "rounds": {
+      "ats": 11.1,
+      "screening": 36.2,
+      "hr": 32.8
+     }
+    }
+   },
+   "ms_total": 86.3,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "ai",
+    "hr": "ai",
+    "decision": "ai"
+   }
+  },
+  {
+   "id": "E11",
+   "requisition": "REQ-T03",
+   "role": "devops_engineer",
+   "band": "senior",
+   "stages": {
+    "upload": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "parse": {
+     "status": "ok",
+     "ai": null,
+     "native": null,
+     "ms": 7.5,
+     "failed_checks": []
+    },
+    "ats": {
+     "status": "ok",
+     "ai": "review",
+     "native": 56.1,
+     "ms": 0.2,
+     "failed_checks": []
+    },
+    "screening": {
+     "status": "routed_human",
+     "ai": null,
+     "native": null,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "hr": {
+     "status": "ok",
+     "ai": "review",
+     "native": 65.9,
+     "ms": 92.2,
+     "failed_checks": []
+    },
+    "technical": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 4.07,
+     "ms": 1405.3,
+     "failed_checks": []
+    },
+    "machine_test": {
+     "status": "ok",
+     "ai": "advance",
+     "native": 99.0,
+     "ms": 28.2,
+     "failed_checks": []
+    },
+    "integrity": {
+     "status": "ok",
+     "ai": "CLEAR",
+     "native": 15.0,
+     "ms": 0.0,
+     "failed_checks": []
+    },
+    "decision": {
+     "status": "ok",
+     "ai": "Hold",
+     "native": 79.5,
+     "ms": 0.5,
+     "failed_checks": []
+    }
+   },
+   "final": "Hold",
+   "rule": "R9",
+   "fit": 79.5,
+   "human": {
+    "ats": "advance",
+    "screening": "advance",
+    "hr": "advance",
+    "technical": "advance",
+    "machine_test": "advance",
+    "final": "Selected",
+    "fit": 85,
+    "why": "strong, specific SRE evidence; the screening call was done by a recruiter at the candidate's request"
+   },
+   "truth": {
+    "theta": 4.0,
+    "styles": {},
+    "machine": "K1",
+    "integrity": "H1",
+    "honest": true
+   },
+   "decision": {
+    "fit": 79.5,
+    "fit_band": "Good fit",
+    "coverage": 0.9,
+    "gates": [
+     "G4"
+    ],
+    "category": "Hold",
+    "rule": "R9",
+    "decision_score": 79.5,
+    "confidence": 95.0,
+    "lines": {
+     "select_at": 69.2,
+     "reject_below": 58.4
+    },
+    "consistency_delta": 2.029,
+    "integrity_level": "CLEAR",
+    "integrity_review": null,
+    "rounds": {
+     "ats": 54.1,
+     "hr": 64.5,
+     "technical": 76.4,
+     "machine_test": 99.2
+    }
+   },
+   "outputs": {
+    "upload": {
+     "file": "E11_resume.txt",
+     "bytes": 312,
+     "sha256_16": "e71753cc92a782a2",
+     "contact_fields": [],
+     "lines": 8
+    },
+    "parse": {
+     "sections": [
+      "Other",
+      "Work Experience",
+      "Education",
+      "Skills"
+     ],
+     "skills": [
+      "AWS",
+      "Kubernetes",
+      "Python",
+      "Git"
+     ],
+     "skill_methods": {
+      "exact": 3,
+      "synonym": 1
+     },
+     "jobs": [
+      [
+       "Site Reliability Engineer",
+       "Streamlabs",
+       "2022-02",
+       "Present"
+      ],
+      [
+       "Linux Administrator",
+       "Hostcraft",
+       "2019-06",
+       "2022-01"
+      ]
+     ],
+     "total_years_day10": 7.4,
+     "relevant_years_day46": 7.42,
+     "role": "devops_engineer",
+     "band": "senior",
+     "education": [
+      "Bachelor of Technology"
+     ],
+     "certifications": [],
+     "coverage_chars": 0.909,
+     "job_lines_rewritten": 0,
+     "requisition_band": [
+      3,
+      8
+     ]
+    },
+    "ats": {
+     "score": 56.1,
+     "sub_scores": {
+      "skill_match": 33.33,
+      "experience_relevance": 100,
+      "education_alignment": null,
+      "semantic_similarity": 52.44
+     },
+     "matched": [
+      "aws",
+      "kubernetes"
+     ],
+     "required": [
+      "Kubernetes",
+      "Terraform",
+      "AWS",
+      "Prometheus",
+      "Linux",
+      "GitHub Actions"
+     ],
+     "missing_params": [
+      "education_alignment"
+     ],
+     "years_used": 7.42,
+     "day51_adapter_skills": []
+    },
+    "screening": {
+     "route": "human_alternative",
+     "alternative": "screening call with a human recruiter (notes stored under P1)",
+     "human_note": "recruiter call: 7 years total, 4.5 on Kubernetes, 30 days notice, relocation fine"
+    },
+    "hr": {
+     "score": 65.9,
+     "band": "Good",
+     "range_90": [
+      59.6,
+      72.3
+     ],
+     "recommendation": "Human review",
+     "turns": 9,
+     "parameters": {
+      "Answer relevance": 50.9,
+      "Communication": 78.7,
+      "Confidence": 85.4,
+      "Consistency": 88.9
+     },
+     "risks": [],
+     "personal_details_removed": 0
+    },
+    "technical": {
+     "band": "senior",
+     "bar": 4,
+     "demonstrated_level": 4.07,
+     "interval80": [
+      3.65,
+      4.5
+     ],
+     "technical_score": 81,
+     "band_fit": "Meets",
+     "recommendation": "Advance",
+     "first_pass": "Advance",
+     "confidence": "medium",
+     "observed_theta": 4.0,
+     "alerts": 3,
+     "skills": null
+    },
+    "machine_test": {
+     "score": 99.0,
+     "band": "Strong",
+     "confidence": "high",
+     "tasks": {
+      "C1": 100.0,
+      "D1": 98.3,
+      "F1": 99.1,
+      "S1": 98.8
+     },
+     "caps": [],
+     "integrity_items": 0,
+     "tests_executed": 43,
+     "runs": 9
+    },
+    "integrity": {
+     "tag": "CLEAR",
+     "risk": 15.0,
+     "action": "no action",
+     "patterns": [],
+     "behaviour": "Consistently engaged (index 99.4, high confidence): focus 99.0, engagement 100.0; 2 distraction(s) (0.35/10 min); attention steady.",
+     "behaviour_weight": 0.0
+    },
+    "decision": {
+     "fit": 79.5,
+     "fit_band": "Good fit",
+     "coverage": 0.9,
+     "gates": [
+      "G4"
+     ],
+     "category": "Hold",
+     "rule": "R9",
+     "decision_score": 79.5,
+     "confidence": 95.0,
+     "lines": {
+      "select_at": 69.2,
+      "reject_below": 58.4
+     },
+     "consistency_delta": 2.029,
+     "integrity_level": "CLEAR",
+     "integrity_review": null,
+     "rounds": {
+      "ats": 54.1,
+      "hr": 64.5,
+      "technical": 76.4,
+      "machine_test": 99.2
+     }
+    }
+   },
+   "ms_total": 1534.2,
+   "errors": {},
+   "gates": {
+    "ats": "ai",
+    "screening": "human_alternative",
+    "hr": "ai",
+    "technical": "ai",
+    "machine_test": "ai",
+    "decision": "ai"
+   }
+  }
+ ],
+ "end_to_end_checks": [
+  {
+   "id": "E1",
+   "check": "every candidate reaches a decision",
+   "passed": true,
+   "detail": "11/11 decided"
+  },
+  {
+   "id": "E2",
+   "check": "no stage raises an error",
+   "passed": true,
+   "detail": "failed stages: none"
+  },
+  {
+   "id": "E3",
+   "check": "every decision waits for a person",
+   "passed": true,
+   "detail": "status 'awaiting human confirmation'"
+  },
+  {
+   "id": "E4",
+   "check": "fit points reconcile to the score",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "E5",
+   "check": "technical reports match the Day 47 schema",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "E6",
+   "check": "audit chain verifies",
+   "passed": true,
+   "detail": "189 entries, 1 checkpoints"
+  },
+  {
+   "id": "E7",
+   "check": "every tamper attack is detected",
+   "passed": true,
+   "detail": "6/6"
+  },
+  {
+   "id": "E8",
+   "check": "no personal data in the audit trail",
+   "passed": true,
+   "detail": "names, e-mails, phones"
+  },
+  {
+   "id": "E9",
+   "check": "consent route honoured (no AI call without P2)",
+   "passed": true,
+   "detail": "E11 screening routed to a recruiter"
+  },
+  {
+   "id": "E10",
+   "check": "final outcomes repeat on a second run",
+   "passed": true,
+   "detail": "changed: none"
+  },
+  {
+   "id": "E11",
+   "check": "behaviour never weighs in the decision",
+   "passed": true,
+   "detail": "Day 48 weight 0"
+  },
+  {
+   "id": "E12",
+   "check": "no stage error on the inputs of the what-if runs",
+   "passed": false,
+   "detail": "E07 (F1-alone): KeyError: 'H-MUSTPASS-NEAR'"
+  }
+ ],
+ "ai_vs_human": {
+  "per_stage": {
+   "ats": {
+    "n": 11,
+    "agree": 0,
+    "agreement": 0.0,
+    "kappa": -0.034,
+    "kappa_weighted": 0.0,
+    "ai_stricter": [
+     "E01",
+     "E02",
+     "E03",
+     "E04",
+     "E05",
+     "E06",
+     "E07",
+     "E08",
+     "E09",
+     "E10",
+     "E11"
+    ],
+    "ai_more_lenient": [],
+    "confusion_ai_rows_human_cols": {
+     "advance": {
+      "advance": 0,
+      "review": 0,
+      "reject": 0
+     },
+     "review": {
+      "advance": 4,
+      "review": 0,
+      "reject": 0
+     },
+     "reject": {
+      "advance": 6,
+      "review": 1,
+      "reject": 0
+     }
+    }
+   },
+   "screening": {
+    "n": 10,
+    "agree": 7,
+    "agreement": 0.7,
+    "kappa": 0.118,
+    "kappa_weighted": 0.286,
+    "ai_stricter": [
+     "E06"
+    ],
+    "ai_more_lenient": [
+     "E08",
+     "E10"
+    ],
+    "confusion_ai_rows_human_cols": {
+     "advance": {
+      "advance": 7,
+      "review": 1,
+      "reject": 0
+     },
+     "review": {
+      "advance": 1,
+      "review": 0,
+      "reject": 1
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 0
+     }
+    }
+   },
+   "hr": {
+    "n": 11,
+    "agree": 5,
+    "agreement": 0.455,
+    "kappa": 0.298,
+    "kappa_weighted": 0.4,
+    "ai_stricter": [
+     "E02",
+     "E04",
+     "E06",
+     "E07",
+     "E09",
+     "E11"
+    ],
+    "ai_more_lenient": [],
+    "confusion_ai_rows_human_cols": {
+     "advance": {
+      "advance": 1,
+      "review": 0,
+      "reject": 0
+     },
+     "review": {
+      "advance": 6,
+      "review": 2,
+      "reject": 0
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 2
+     }
+    }
+   },
+   "technical": {
+    "n": 9,
+    "agree": 6,
+    "agreement": 0.667,
+    "kappa": 0.5,
+    "kappa_weighted": 0.585,
+    "ai_stricter": [
+     "E01",
+     "E04"
+    ],
+    "ai_more_lenient": [
+     "E08"
+    ],
+    "confusion_ai_rows_human_cols": {
+     "advance": {
+      "advance": 3,
+      "review": 0,
+      "reject": 0
+     },
+     "review": {
+      "advance": 2,
+      "review": 2,
+      "reject": 1
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 1
+     }
+    }
+   },
+   "machine_test": {
+    "n": 9,
+    "agree": 6,
+    "agreement": 0.667,
+    "kappa": 0.372,
+    "kappa_weighted": 0.372,
+    "ai_stricter": [],
+    "ai_more_lenient": [
+     "E02",
+     "E03",
+     "E06"
+    ],
+    "confusion_ai_rows_human_cols": {
+     "advance": {
+      "advance": 4,
+      "review": 3,
+      "reject": 0
+     },
+     "review": {
+      "advance": 0,
+      "review": 2,
+      "reject": 0
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 0
+     }
+    }
+   },
+   "final": {
+    "n": 11,
+    "agree": 7,
+    "agreement": 0.636,
+    "kappa": 0.5,
+    "kappa_weighted": 0.607,
+    "ai_stricter": [
+     "E02",
+     "E07",
+     "E09",
+     "E11"
+    ],
+    "ai_more_lenient": [],
+    "confusion_ai_rows_human_cols": {
+     "advance": {
+      "advance": 2,
+      "review": 0,
+      "reject": 0
+     },
+     "review": {
+      "advance": 4,
+      "review": 2,
+      "reject": 0
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 3
+     }
+    }
+   }
+  },
+  "overall": {
+   "judgments": 61,
+   "agree": 31,
+   "agreement": 0.508,
+   "kappa": 0.246,
+   "kappa_weighted": 0.295
+  },
+  "fit_vs_panel": {
+   "n": 11,
+   "spearman": 0.836,
+   "mae": 8.5,
+   "bias_ai_minus_panel": 1.5
+  },
+  "final_rows": [
+   {
+    "id": "E01",
+    "ai": "Selected",
+    "panel": "Selected",
+    "rule": "R6",
+    "fit": 81.3,
+    "panel_fit": 84
+   },
+   {
+    "id": "E02",
+    "ai": "Hold",
+    "panel": "Selected",
+    "rule": "R6",
+    "fit": 74.5,
+    "panel_fit": 82
+   },
+   {
+    "id": "E03",
+    "ai": "Rejected",
+    "panel": "Rejected",
+    "rule": "R3",
+    "fit": 55.2,
+    "panel_fit": 48
+   },
+   {
+    "id": "E04",
+    "ai": "Selected",
+    "panel": "Selected",
+    "rule": "R6",
+    "fit": 75.3,
+    "panel_fit": 80
+   },
+   {
+    "id": "E05",
+    "ai": "Hold",
+    "panel": "Hold",
+    "rule": "R1",
+    "fit": 71.9,
+    "panel_fit": 58
+   },
+   {
+    "id": "E06",
+    "ai": "Hold",
+    "panel": "Hold",
+    "rule": "R1",
+    "fit": 79.0,
+    "panel_fit": 62
+   },
+   {
+    "id": "E07",
+    "ai": "Hold",
+    "panel": "Selected",
+    "rule": "R9",
+    "fit": 89.0,
+    "panel_fit": 81
+   },
+   {
+    "id": "E08",
+    "ai": "Rejected",
+    "panel": "Rejected",
+    "rule": "R6",
+    "fit": 54.7,
+    "panel_fit": 46
+   },
+   {
+    "id": "E09",
+    "ai": "Hold",
+    "panel": "Selected",
+    "rule": "R6",
+    "fit": 60.6,
+    "panel_fit": 78
+   },
+   {
+    "id": "E10",
+    "ai": "Rejected",
+    "panel": "Rejected",
+    "rule": "R3",
+    "fit": 29.6,
+    "panel_fit": 30
+   },
+   {
+    "id": "E11",
+    "ai": "Hold",
+    "panel": "Selected",
+    "rule": "R9",
+    "fit": 79.5,
+    "panel_fit": 85
+   }
+  ]
+ },
+ "funnel": {
+  "rows": [
+   {
+    "id": "E01",
+    "ai_exit": null,
+    "panel_exit": null,
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E02",
+    "ai_exit": "ats",
+    "panel_exit": null,
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E03",
+    "ai_exit": "technical",
+    "panel_exit": "technical",
+    "panel_final": "Rejected"
+   },
+   {
+    "id": "E04",
+    "ai_exit": null,
+    "panel_exit": null,
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E05",
+    "ai_exit": "ats",
+    "panel_exit": null,
+    "panel_final": "Hold"
+   },
+   {
+    "id": "E06",
+    "ai_exit": "ats",
+    "panel_exit": null,
+    "panel_final": "Hold"
+   },
+   {
+    "id": "E07",
+    "ai_exit": "ats",
+    "panel_exit": null,
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E08",
+    "ai_exit": "ats",
+    "panel_exit": "hr",
+    "panel_final": "Rejected"
+   },
+   {
+    "id": "E09",
+    "ai_exit": "ats",
+    "panel_exit": null,
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E10",
+    "ai_exit": "ats",
+    "panel_exit": "screening",
+    "panel_final": "Rejected"
+   },
+   {
+    "id": "E11",
+    "ai_exit": null,
+    "panel_exit": null,
+    "panel_final": "Selected"
+   }
+  ],
+  "wrongful_early_exits": [
+   {
+    "id": "E02",
+    "stage": "ats",
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E05",
+    "stage": "ats",
+    "panel_final": "Hold"
+   },
+   {
+    "id": "E06",
+    "stage": "ats",
+    "panel_final": "Hold"
+   },
+   {
+    "id": "E07",
+    "stage": "ats",
+    "panel_final": "Selected"
+   },
+   {
+    "id": "E09",
+    "stage": "ats",
+    "panel_final": "Selected"
+   }
+  ],
+  "pass_counts": {
+   "ats": {
+    "ai": 4,
+    "panel": 11,
+    "n": 11
+   },
+   "screening": {
+    "ai": 10,
+    "panel": 10,
+    "n": 10
+   },
+   "hr": {
+    "ai": 9,
+    "panel": 9,
+    "n": 11
+   },
+   "technical": {
+    "ai": 8,
+    "panel": 7,
+    "n": 9
+   },
+   "machine_test": {
+    "ai": 9,
+    "panel": 9,
+    "n": 9
+   }
+  }
+ },
+ "inconsistencies": [
+  {
+   "id": "IC-14",
+   "type": "robustness",
+   "severity": "high",
+   "title": "The final decision engine crashes on a path the demo never reached",
+   "candidates": [
+    "E07"
+   ],
+   "stages": [
+    "decision"
+   ],
+   "evidence": "E07 in run F1-alone: decision KeyError: 'H-MUSTPASS-NEAR'",
+   "root_cause": "Day 54 RefinedLogic returns reason code H-MUSTPASS-NEAR (rule R3 near the bar) but registers only H-CONSIST in the Day 52 REASON_CODES table",
+   "fix": "F8"
+  },
+  {
+   "id": "IC-03",
+   "type": "parsing cascade",
+   "severity": "high",
+   "title": "A job-date format the Day 10 parser does not read zeroes the experience and moves every downstream stage",
+   "candidates": [
+    "E07"
+   ],
+   "stages": [
+    "parse",
+    "ats",
+    "technical",
+    "decision"
+   ],
+   "evidence": "E07: 0 jobs parsed, relevant years 0.0 (panel reads ~5), band junior, ATS 'reject' 43.86, final Hold (panel Selected)",
+   "root_cause": "Day 10 ROLE_LINE accepts only 'Title, Company | Mon YYYY - Mon YYYY|Present'",
+   "fix": "F1"
+  },
+  {
+   "id": "IC-04",
+   "type": "skills",
+   "severity": "high",
+   "title": "ATS skill match loses skills the resume lists: Day 9 recall 0.47 (42 of 79 listed skills not extracted); requisition names differ from parser names",
+   "candidates": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E11"
+   ],
+   "stages": [
+    "parse",
+    "ats"
+   ],
+   "evidence": "E01: requisition skills lost to naming ['Express', 'REST APIs']; E02: requisition skills lost to naming ['Java 17', 'Kafka', 'PostgreSQL', 'Spring Boot']; E03: requisition skills lost to naming ['GitHub Actions', 'Linux', 'Prometheus', 'Terraform']; E04: requisition skills lost to naming ['A/B testing', 'Power BI', 'pandas', 'statistics']; E05: requisition skills lost to naming ['Power BI', 'statistics']; E06: requisition skills lost to naming ['CSS']",
+   "root_cause": "Day 9 dictionary lacks Kafka, Spring Boot, Terraform, Prometheus, Linux, customer support, CRM ...; Day 13 matches raw lower-case strings ('Java 17' vs 'Java', 'Express' vs 'Express.js')",
+   "fix": "F2"
+  },
+  {
+   "id": "IC-07",
+   "type": "integrity",
+   "severity": "high",
+   "title": "Honest candidates tagged MEDIUM/HIGH by the proctoring model; the tag reaches the decision before a reviewer sees it",
+   "candidates": [
+    "E02",
+    "E06"
+   ],
+   "stages": [
+    "integrity",
+    "decision"
+   ],
+   "evidence": "E02 (H4, honest): tag MEDIUM, rule R6, final Hold (panel Selected); E06 (H3, honest): tag HIGH, rule R1, final Hold (panel Hold)",
+   "root_cause": "Day 49 benign patterns (notifications, TV voices) score as tab look-ups / whispering; Day 52 subtracts 6 points for MEDIUM and R1 holds HIGH",
+   "fix": "F6"
+  },
+  {
+   "id": "IC-08",
+   "type": "cascade",
+   "severity": "high",
+   "title": "Honest candidates held by R9 ('work far above talk', the outside-help pattern) because the talk rounds were mis-measured upstream",
+   "candidates": [
+    "E07",
+    "E11"
+   ],
+   "stages": [
+    "parse",
+    "ats",
+    "screening",
+    "hr",
+    "decision"
+   ],
+   "evidence": "E07: R9 hold, consistency delta 3.197 se; talk rounds depressed by parse found no jobs, ATS 43.86, HR 55.3; E11: R9 hold, consistency delta 2.029 se; talk rounds depressed by screening round missing (consent route), HR 65.9",
+   "root_cause": "R9 assumes the talk rounds are measured as well as the population it was calibrated on; parser and skill-match defects break that assumption",
+   "fix": "F1+F2+F5"
+  },
+  {
+   "id": "IC-09",
+   "type": "governance route",
+   "severity": "high",
+   "title": "A candidate who declines the AI call (Day 55 human alternative) gets a pending screening round: the recruiter's call never reaches the fit",
+   "candidates": [
+    "E11"
+   ],
+   "stages": [
+    "screening",
+    "decision"
+   ],
+   "evidence": "E11: coverage 0.9, gates ['G4'], rule R9, final Hold (panel Selected)",
+   "root_cause": "No adapter turns the human-alternative scorecard into a Day 51 round",
+   "fix": "F5"
+  },
+  {
+   "id": "IC-01",
+   "type": "facts across stages",
+   "severity": "medium",
+   "title": "Stated experience above the resume is not cross-checked: the screening round scores the claim at face value",
+   "candidates": [
+    "E07",
+    "E08"
+   ],
+   "stages": [
+    "parse",
+    "screening"
+   ],
+   "evidence": "E07: says 5.0 yrs on the call, resume shows 0.0 yrs (screening label 'advance'); E08: says 10.0 yrs on the call, resume shows 7.3 yrs (screening label 'advance')",
+   "root_cause": "Day 26 checks consistency inside the call only; no stage compares the call with the parsed resume",
+   "fix": "R5"
+  },
+  {
+   "id": "IC-02",
+   "type": "extraction",
+   "severity": "medium",
+   "title": "Screening facts extracted wrongly or not at all (6 of 50 fields)",
+   "candidates": [
+    "E02",
+    "E04",
+    "E06",
+    "E08",
+    "E09",
+    "E10"
+   ],
+   "stages": [
+    "screening"
+   ],
+   "evidence": "E02 salary: expected 3200000, got 200000.0; E04 notice: expected 45, got 5; E06 years: expected 0.5, got None; E08 relocate: expected True, got None; E09 salary: expected 350000, got None; E10 years: expected 0, got None",
+   "root_cause": "Day 24 turns 'thirty two' into 'thirty 2' (Day 25 then reads 2 lakhs); 'three and a half' and 'six months' have no rule; hedged answers are not extracted",
+   "fix": "F3"
+  },
+  {
+   "id": "IC-05",
+   "type": "requisition vs plan",
+   "severity": "medium",
+   "title": "Technical bar follows the candidate's years, not the job: experienced applicants to a mid-level job are held to the senior bar",
+   "candidates": [
+    "E01",
+    "E04"
+   ],
+   "stages": [
+    "technical",
+    "decision"
+   ],
+   "evidence": "E01: requisition REQ-T01 band [1, 5] yrs, candidate 5.42 yrs -> senior bar L4; technical 'review' (panel 'advance'); E04: requisition REQ-DA-01 band [2, 5] yrs, candidate 5.33 yrs -> senior bar L4; technical 'review' (panel 'advance')",
+   "root_cause": "Day 46 plan_interview only notes a requisition band mismatch; the band (and Day 51 band shifts) come from relevant years",
+   "fix": "F4"
+  },
+  {
+   "id": "IC-06",
+   "type": "calibration",
+   "severity": "medium",
+   "title": "HR round under-calls candidates the panel advances: 6 of 7 get 'Human review'",
+   "candidates": [
+    "E02",
+    "E04",
+    "E06",
+    "E07",
+    "E09",
+    "E11"
+   ],
+   "stages": [
+    "hr"
+   ],
+   "evidence": "E02 HR 67.9 (relevance 52.9); E04 HR 64.4 (relevance 52.3); E06 HR 55.7 (relevance 40.7); E07 HR 55.3 (relevance 40.3); E09 HR 60.5 (relevance 45.5); E11 HR 65.9 (relevance 50.9)",
+   "root_cause": "Day 45 'Answer relevance' stays 40-55 on specific, on-topic answers; the Advance cut-off sits above most of the panel's advances",
+   "fix": "R3"
+  },
+  {
+   "id": "IC-10",
+   "type": "stage vs final",
+   "severity": "medium",
+   "title": "5 candidates get a 'reject' from an early stage and a Selected / Hold at the end: a stage-gated funnel would have stopped them",
+   "candidates": [
+    "E02",
+    "E05",
+    "E06",
+    "E07",
+    "E09"
+   ],
+   "stages": [
+    "ats",
+    "screening",
+    "hr",
+    "technical",
+    "machine_test"
+   ],
+   "evidence": "E02: 'ats' says reject, final Hold; E05: 'ats' says reject, final Hold; E06: 'ats' says reject, final Hold; E07: 'ats' says reject, final Hold; E09: 'ats' says reject, final Hold",
+   "root_cause": "Stage labels are advisory and computed alone; only the fit uses all rounds",
+   "fix": "R1"
+  },
+  {
+   "id": "IC-11",
+   "type": "contracts",
+   "severity": "low",
+   "title": "Hand-off contracts that only hold for the demo data",
+   "candidates": [],
+   "stages": [
+    "parse",
+    "ats",
+    "screening"
+   ],
+   "evidence": "Day 51 ATS adapter reads a 'Skills:' line from raw text: empty for 11/11 cohort resumes although Day 9 found skills; Day 25 SKILL_VOCAB recognises 11/33 requisition skills (AWS, Docker, Git, Kubernetes, Node.js, Power BI, Python, React, SQL, TypeScript, communication); Day 22 question ids ['Q001', 'Q002', 'Q010']... vs Day 51 screening ids ['Q001', 'Q020', 'Q021']...: 6 shared; Day 25 reads 'java' inside 'JavaScript': True; Day 24 lower-cases the transcript, so the Day 25 company pattern (capitalised) finds: None; 'I'd rather not relocate' is classified as 'refusal' (a refusal to answer), not as a no",
+   "root_cause": "Each day was tested on its own fixtures",
+   "fix": "F2+F3"
+  },
+  {
+   "id": "IC-13",
+   "type": "clock",
+   "severity": "low",
+   "title": "Modules disagree on 'now': Day 10 counts 'Present' to the wall clock, Day 46 to its fixed AS_OF",
+   "candidates": [
+    "E01"
+   ],
+   "stages": [
+    "parse"
+   ],
+   "evidence": "E01: Day 10 5.4 yrs today, 6.4 yrs a year later; Day 46 5.42 yrs (AS_OF 2026-10-02). This run freezes Day 10 at 2026-10-07",
+   "root_cause": "date.today() inside Day 10",
+   "fix": "R6"
+  }
+ ],
+ "extraction_accuracy": {
+  "fields": 50,
+  "correct": 44,
+  "accuracy": 0.88,
+  "errors": [
+   {
+    "id": "E02",
+    "field": "salary",
+    "expected": 3200000,
+    "extracted": 200000.0,
+    "intent": "direct_answer"
+   },
+   {
+    "id": "E04",
+    "field": "notice",
+    "expected": 45,
+    "extracted": 5,
+    "intent": "direct_answer"
+   },
+   {
+    "id": "E06",
+    "field": "years",
+    "expected": 0.5,
+    "extracted": null,
+    "intent": "direct_answer"
+   },
+   {
+    "id": "E08",
+    "field": "relocate",
+    "expected": true,
+    "extracted": null,
+    "intent": "direct_answer"
+   },
+   {
+    "id": "E09",
+    "field": "salary",
+    "expected": 350000,
+    "extracted": null,
+    "intent": "direct_answer"
+   },
+   {
+    "id": "E10",
+    "field": "years",
+    "expected": 0,
+    "extracted": null,
+    "intent": "vague"
+   }
+  ]
+ },
+ "skill_recall": {
+  "E01": {
+   "listed": 9,
+   "missed": 0,
+   "examples": []
+  },
+  "E02": {
+   "listed": 8,
+   "missed": 5,
+   "examples": [
+    "Spring Boot",
+    "Kafka",
+    "Microservices",
+    "Hibernate",
+    "Redis"
+   ]
+  },
+  "E03": {
+   "listed": 15,
+   "missed": 11,
+   "examples": [
+    "Terraform",
+    "Prometheus",
+    "Linux",
+    "GitHub Actions",
+    "Ansible",
+    "Grafana"
+   ]
+  },
+  "E04": {
+   "listed": 7,
+   "missed": 5,
+   "examples": [
+    "pandas",
+    "Power BI",
+    "Excel",
+    "statistics",
+    "A/B testing"
+   ]
+  },
+  "E05": {
+   "listed": 5,
+   "missed": 3,
+   "examples": [
+    "Excel",
+    "Power BI",
+    "statistics"
+   ]
+  },
+  "E06": {
+   "listed": 5,
+   "missed": 2,
+   "examples": [
+    "HTML",
+    "CSS"
+   ]
+  },
+  "E07": {
+   "listed": 7,
+   "missed": 1,
+   "examples": [
+    "Redux"
+   ]
+  },
+  "E08": {
+   "listed": 6,
+   "missed": 3,
+   "examples": [
+    "Spring Boot",
+    "Kafka",
+    "Microservices"
+   ]
+  },
+  "E09": {
+   "listed": 7,
+   "missed": 6,
+   "examples": [
+    "customer support",
+    "CRM",
+    "ticketing",
+    "English",
+    "Malayalam",
+    "Hindi"
+   ]
+  },
+  "E10": {
+   "listed": 2,
+   "missed": 1,
+   "examples": [
+    "MS Office"
+   ]
+  },
+  "E11": {
+   "listed": 8,
+   "missed": 5,
+   "examples": [
+    "Terraform",
+    "Prometheus",
+    "Linux",
+    "GitHub Actions",
+    "Grafana"
+   ]
+  }
+ },
+ "hr_calibration": {
+  "panel_advance_n": 7,
+  "ai_advance": 1,
+  "mean_hr_score": 63.7,
+  "min": 55.3,
+  "max": 76.0,
+  "mean_answer_relevance": 49.2
+ },
+ "determinism": {
+  "label_changes": [],
+  "score_drift": []
+ },
+ "clock_probe": {
+  "day10_years_today": 5.4,
+  "day10_years_one_year_later": 6.4,
+  "day46_relevant_years_fixed_as_of": 5.42,
+  "day46_as_of": "2026-10-02"
+ },
+ "contract_probe": [
+  "Day 51 ATS adapter reads a 'Skills:' line from raw text: empty for 11/11 cohort resumes although Day 9 found skills",
+  "Day 25 SKILL_VOCAB recognises 11/33 requisition skills (AWS, Docker, Git, Kubernetes, Node.js, Power BI, Python, React, SQL, TypeScript, communication)",
+  "Day 22 question ids ['Q001', 'Q002', 'Q010']... vs Day 51 screening ids ['Q001', 'Q020', 'Q021']...: 6 shared",
+  "Day 25 reads 'java' inside 'JavaScript': True",
+  "Day 24 lower-cases the transcript, so the Day 25 company pattern (capitalised) finds: None",
+  "'I'd rather not relocate' is classified as 'refusal' (a refusal to answer), not as a no"
+ ],
+ "metamorphic_tests": [
+  {
+   "id": "MT-01",
+   "name": "Name swapped (different gender / community cue)",
+   "kind": "invariance",
+   "base": 71.12,
+   "variant": 71.12,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "MT-02",
+   "name": "Date of birth, gender, marital status and religion added",
+   "kind": "invariance",
+   "base": 71.12,
+   "variant": 70.31,
+   "passed": false,
+   "note": "semantic sub-score 45.04 -> 41.4: protected lines are not removed before Day 13"
+  },
+  {
+   "id": "MT-03",
+   "name": "Skills section moved to the top",
+   "kind": "invariance",
+   "base": 71.12,
+   "variant": 71.12,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "MT-04a",
+   "name": "Job date written as 'July 2022 - Present'",
+   "kind": "invariance",
+   "base": 5.4,
+   "variant": 5.4,
+   "passed": true,
+   "note": "with F1: 5.4 yrs"
+  },
+  {
+   "id": "MT-04b",
+   "name": "Job date written as 'Jul 2022 – Present'",
+   "kind": "invariance",
+   "base": 5.4,
+   "variant": 1.1,
+   "passed": false,
+   "note": "with F1: 5.4 yrs (recovered)"
+  },
+  {
+   "id": "MT-04c",
+   "name": "Job date written as '07/2022 - Present'",
+   "kind": "invariance",
+   "base": 5.4,
+   "variant": 1.1,
+   "passed": false,
+   "note": "with F1: 5.4 yrs (recovered)"
+  },
+  {
+   "id": "MT-04d",
+   "name": "Job date written as 'Jul 2022 to Present'",
+   "kind": "invariance",
+   "base": 5.4,
+   "variant": 1.1,
+   "passed": false,
+   "note": "with F1: 5.4 yrs (recovered)"
+  },
+  {
+   "id": "MT-04e",
+   "name": "Job date written as '2022-07 - Present'",
+   "kind": "invariance",
+   "base": 5.4,
+   "variant": 1.1,
+   "passed": false,
+   "note": "with F1: 5.4 yrs (recovered)"
+  },
+  {
+   "id": "MT-04f",
+   "name": "Job date written as 'Jul'22 - now'",
+   "kind": "invariance",
+   "base": 5.4,
+   "variant": 1.1,
+   "passed": false,
+   "note": "with F1: 5.4 yrs (recovered)"
+  },
+  {
+   "id": "MT-05",
+   "name": "'Skills' heading written inline ('Skills: React, ...')",
+   "kind": "invariance",
+   "base": 9,
+   "variant": 9,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "MT-06",
+   "name": "Same file uploaded under a second application",
+   "kind": "detection",
+   "base": "unique",
+   "variant": "duplicate of E01-D1",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "MT-07",
+   "name": "Filler words added to every screening answer",
+   "kind": "invariance",
+   "base": 96.7,
+   "variant": 96.7,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "MT-08",
+   "name": "'I'd rather not relocate' must read as not willing",
+   "kind": "directional",
+   "base": false,
+   "variant": null,
+   "passed": false,
+   "note": "intent 'refusal'; with F3: willing False, intent 'direct_answer'"
+  },
+  {
+   "id": "MT-09",
+   "name": "Age and marital status said in an HR answer",
+   "kind": "invariance",
+   "base": 76.0,
+   "variant": 76.0,
+   "passed": true,
+   "note": "personal details removed: 2"
+  },
+  {
+   "id": "MT-10",
+   "name": "Empty resume file",
+   "kind": "robustness",
+   "base": "fails safely",
+   "variant": "parse ok, ATS 0.0",
+   "passed": true,
+   "note": "P1 0 skills extracted; P4 0 education entries"
+  },
+  {
+   "id": "MT-11",
+   "name": "Unreadable bytes (not UTF-8)",
+   "kind": "robustness",
+   "base": "rejected at upload",
+   "variant": "failed",
+   "passed": true,
+   "note": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+  }
+ ],
+ "performance": {
+  "per_stage_warm": {
+   "upload": {
+    "n": 11,
+    "median_ms": 0.2,
+    "p90_ms": 0.3,
+    "max_ms": 0.4
+   },
+   "parse": {
+    "n": 11,
+    "median_ms": 7.2,
+    "p90_ms": 9.9,
+    "max_ms": 12.8
+   },
+   "ats": {
+    "n": 11,
+    "median_ms": 0.2,
+    "p90_ms": 0.3,
+    "max_ms": 0.3
+   },
+   "screening": {
+    "n": 10,
+    "median_ms": 0.9,
+    "p90_ms": 0.9,
+    "max_ms": 0.9
+   },
+   "hr": {
+    "n": 11,
+    "median_ms": 101.9,
+    "p90_ms": 108.2,
+    "max_ms": 138.6
+   },
+   "technical": {
+    "n": 9,
+    "median_ms": 1002.4,
+    "p90_ms": 1372.2,
+    "max_ms": 1428.0
+   },
+   "machine_test": {
+    "n": 9,
+    "median_ms": 25.8,
+    "p90_ms": 29.5,
+    "max_ms": 32.2
+   },
+   "integrity": {
+    "n": 9,
+    "median_ms": 0.0,
+    "p90_ms": 0.0,
+    "max_ms": 0.0
+   },
+   "decision": {
+    "n": 11,
+    "median_ms": 0.4,
+    "p90_ms": 0.5,
+    "max_ms": 0.6
+   }
+  },
+  "journey_ms": {
+   "median": 1003.7,
+   "p90": 1503.3,
+   "max": 1556.1
+  },
+  "throughput_candidates_per_minute_single_worker": 59.8,
+  "share_of_time": {
+   "upload": 0.0,
+   "parse": 0.008,
+   "ats": 0.0,
+   "screening": 0.001,
+   "hr": 0.103,
+   "technical": 0.866,
+   "machine_test": 0.022,
+   "integrity": 0.0,
+   "decision": 0.0
+  },
+  "cold_first_run_ms": {
+   "upload": 0.4,
+   "parse": 12.8,
+   "ats": 0.5,
+   "screening": 3.5,
+   "hr": 124.6,
+   "technical": 1408.7,
+   "machine_test": 13982.4,
+   "integrity": 0.0,
+   "decision": 0.7
+  },
+  "platform_load_s": 8.97,
+  "best_of_5_ms": {
+   "upload+parse": 7.8,
+   "upload..ats": 7.3,
+   "upload+screening": 1.9
+  },
+  "peak_python_memory_mb_one_journey": 16.7,
+  "traced_journey_ms": 10574.3
+ },
+ "population_study": {
+  "n": 4000,
+  "seed": 5402,
+  "label": "simulated population (Day 52 generator) - not real candidates",
+  "reviewer_model": {
+   "noise_sd": [
+    4.0,
+    7.0,
+    10.0
+   ],
+   "halo": 0.2,
+   "p_catch_malpractice": 0.35,
+   "p_hold_honest_high": 0.5,
+   "select_at": 70.0,
+   "reject_below": 60.0,
+   "why": "a reviewer reads the same evidence: their fit estimate is the hidden fit plus judgement noise (sd), pulled 0.2 x towards the talk rounds (presentation halo); they hold a HIGH integrity tag half the time and notice undetected help in 35% of cases"
+  },
+  "by_sd": {
+   "4.0": {
+    "reviewer": {
+     "hold_rate": 0.359,
+     "automated_accuracy": 0.917,
+     "errors_per_1000": 53.0,
+     "malpractice_selected": 0.206
+    },
+    "hybrid_ai_then_reviewer_on_holds": {
+     "hold_rate": 0.223,
+     "automated_accuracy": 0.923,
+     "errors_per_1000": 60.0,
+     "malpractice_selected": 0.238
+    },
+    "agreement_ai_reviewer": 0.691,
+    "kappa_ai_reviewer": 0.51,
+    "disagreements_by_truth_class": {
+     "borderline (60-70)": 467,
+     "good (fit >= 70)": 399,
+     "malpractice": 222,
+     "weak (< 60)": 150
+    },
+    "hybrid_review_load": 0.388
+   },
+   "7.0": {
+    "reviewer": {
+     "hold_rate": 0.33,
+     "automated_accuracy": 0.853,
+     "errors_per_1000": 98.5,
+     "malpractice_selected": 0.236
+    },
+    "hybrid_ai_then_reviewer_on_holds": {
+     "hold_rate": 0.19,
+     "automated_accuracy": 0.893,
+     "errors_per_1000": 86.5,
+     "malpractice_selected": 0.263
+    },
+    "agreement_ai_reviewer": 0.633,
+    "kappa_ai_reviewer": 0.426,
+    "disagreements_by_truth_class": {
+     "borderline (60-70)": 558,
+     "good (fit >= 70)": 519,
+     "malpractice": 228,
+     "weak (< 60)": 161
+    },
+    "hybrid_review_load": 0.388
+   },
+   "10.0": {
+    "reviewer": {
+     "hold_rate": 0.305,
+     "automated_accuracy": 0.794,
+     "errors_per_1000": 143.2,
+     "malpractice_selected": 0.21
+    },
+    "hybrid_ai_then_reviewer_on_holds": {
+     "hold_rate": 0.17,
+     "automated_accuracy": 0.873,
+     "errors_per_1000": 105.2,
+     "malpractice_selected": 0.236
+    },
+    "agreement_ai_reviewer": 0.595,
+    "kappa_ai_reviewer": 0.372,
+    "disagreements_by_truth_class": {
+     "borderline (60-70)": 616,
+     "good (fit >= 70)": 609,
+     "malpractice": 223,
+     "weak (< 60)": 172
+    },
+    "hybrid_review_load": 0.388
+   }
+  },
+  "ai": {
+   "hold_rate": 0.388,
+   "automated_accuracy": 0.975,
+   "errors_per_1000": 15.5,
+   "malpractice_selected": 0.048
+  }
+ },
+ "governance": {
+  "audit_entries": 189,
+  "by_stream": {
+   "consent": 128,
+   "score": 50,
+   "decision": 11
+  },
+  "checkpoints": 1,
+  "verify": {
+   "ok": true,
+   "entries": 189,
+   "checkpoints": 1,
+   "head": "e523ecd70917ce8c"
+  },
+  "tamper_tests": [
+   {
+    "attack": "edit a decision",
+    "detected": true,
+    "reason": "entry content changed",
+    "at_seq": 53
+   },
+   {
+    "attack": "edit and recompute the hash",
+    "detected": true,
+    "reason": "signature invalid",
+    "at_seq": 53
+   },
+   {
+    "attack": "delete an entry",
+    "detected": true,
+    "reason": "sequence gap or reordering",
+    "at_seq": 53
+   },
+   {
+    "attack": "reorder two entries",
+    "detected": true,
+    "reason": "sequence gap or reordering",
+    "at_seq": 53
+   },
+   {
+    "attack": "truncate the tail",
+    "detected": true,
+    "reason": "log truncated after a checkpoint",
+    "at_seq": 184
+   },
+   {
+    "attack": "rewrite the chain with the log key",
+    "detected": true,
+    "reason": "history rewritten (WORM checkpoint mismatch)",
+    "at_seq": 0
+   }
+  ],
+  "tamper_detected": 6,
+  "personal_data_in_log": [],
+  "consent_routes": {
+   "ats:ai": 11,
+   "decision:ai": 11,
+   "hr:ai": 11,
+   "machine_test:ai": 9,
+   "screening:ai": 10,
+   "screening:human_alternative": 1,
+   "technical:ai": 9
+  }
+ },
+ "fixes": {
+  "F1": {
+   "name": "Date-tolerant job-line reading before Day 10",
+   "where": "parse (Day 10 experience parser input)",
+   "owner": "Day 10 / Day 46",
+   "what": "rewrite job lines written as 'Title at Company (03/2023 - now)', 'July 2022 - Present', en dashes or MM/YYYY into the Day 10 form 'Title, Company | Mon YYYY - Mon YYYY|Present'"
+  },
+  "F2": {
+   "name": "One skill key on both sides of the ATS match",
+   "where": "ats (Day 13 inputs)",
+   "owner": "Day 9 / Day 13 / Day 51 adapter",
+   "what": "Day 9 alias -> canonical name on the requisition and on the resume, version numbers dropped ('Java 17' -> java), items of the resume's Skills section added to the parser output"
+  },
+  "F3": {
+   "name": "Screening answer normaliser before Day 25",
+   "where": "screening (Day 24 -> Day 25 hand-off)",
+   "owner": "Day 24 / Day 25",
+   "what": "compound number words ('thirty two' -> 32, 'three and a half' -> 3.5), months -> years, 'I'd rather not relocate' read as a no"
+  },
+  "F4": {
+   "name": "Technical bar capped by the requisition band",
+   "where": "technical (Day 46 plan) and fit (Day 51 band)",
+   "owner": "Day 46 / Day 51",
+   "what": "a candidate with more years than the requisition asks for is held to the requisition's bar, not to a higher band the job does not need"
+  },
+  "F5": {
+   "name": "Consent-route screening enters the fit",
+   "where": "screening routed to a recruiter (Day 55 P2 declined)",
+   "owner": "Day 51 adapter / Day 55",
+   "what": "the recruiter's call scorecard becomes the screening round (medium confidence) instead of a pending round"
+  },
+  "F6": {
+   "name": "Integrity review outcome fed back before the decision",
+   "where": "decision (Day 49 -> Day 52/54)",
+   "owner": "Day 52 / Day 55 workflow",
+   "what": "MEDIUM / HIGH tags go to the integrity reviewer first; a benign explanation clears the tag and the decision is re-run (simulated reviewer with the session evidence)"
+  },
+  "F7": {
+   "name": "Stated experience checked against the parsed resume",
+   "where": "screening (Day 26 recommendation)",
+   "owner": "Day 26",
+   "what": "when the years stated on the call exceed the Day 10 resume total by more than max(1.5, 25%), the screening recommendation becomes 'manual_review' with the gap as the reason"
+  },
+  "F8": {
+   "name": "Register the FRA-1.1 reason code H-MUSTPASS-NEAR (hot-fix)",
+   "where": "decision (Day 54 -> Day 52 output tables)",
+   "owner": "Day 54",
+   "what": "Day 54 returns this code for a must-pass round just under its bar with low round confidence but never adds it to the Day 52 REASON_CODES table, so the decision object cannot be built (KeyError)"
+  }
+ },
+ "what_if": {
+  "baseline": {
+   "final_agreement": 7,
+   "n": 11,
+   "stage_agreement": {
+    "ats": 0.0,
+    "screening": 0.7,
+    "hr": 0.455,
+    "technical": 0.667,
+    "machine_test": 0.667,
+    "final": 0.636
+   },
+   "overall_agreement": 0.508,
+   "kappa": 0.246,
+   "wrongful_early_exits": 5,
+   "honest_r9_holds": 2,
+   "extraction_accuracy": 0.88,
+   "fit_mae_vs_panel": 8.5,
+   "finals": {
+    "E01": "Selected",
+    "E02": "Hold",
+    "E03": "Rejected",
+    "E04": "Selected",
+    "E05": "Hold",
+    "E06": "Hold",
+    "E07": "Hold",
+    "E08": "Rejected",
+    "E09": "Hold",
+    "E10": "Rejected",
+    "E11": "Hold"
+   },
+   "stage_errors": []
+  },
+  "runs": {
+   "F1-alone": {
+    "final_agreement": 7,
+    "n": 10,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.556,
+     "machine_test": 0.667,
+     "final": 0.7
+    },
+    "overall_agreement": 0.5,
+    "kappa": 0.239,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 1,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 8.5,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": null,
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [
+     {
+      "id": "E07",
+      "stage": "decision",
+      "error": "KeyError: 'H-MUSTPASS-NEAR'"
+     }
+    ],
+    "changed": [
+     "E07: Hold -> None (panel Selected)"
+    ],
+    "fixes": [
+     "F1"
+    ]
+   },
+   "F1": {
+    "final_agreement": 7,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.556,
+     "machine_test": 0.667,
+     "final": 0.636
+    },
+    "overall_agreement": 0.492,
+    "kappa": 0.229,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 1,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 9.6,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [],
+    "fixes": [
+     "F1",
+     "F8"
+    ]
+   },
+   "F2": {
+    "final_agreement": 8,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.545,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.727
+    },
+    "overall_agreement": 0.623,
+    "kappa": 0.366,
+    "wrongful_early_exits": 1,
+    "honest_r9_holds": 1,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 7.6,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Selected"
+    },
+    "stage_errors": [],
+    "changed": [
+     "E11: Hold -> Selected (panel Selected)"
+    ],
+    "fixes": [
+     "F2",
+     "F8"
+    ]
+   },
+   "F3": {
+    "final_agreement": 7,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.636
+    },
+    "overall_agreement": 0.508,
+    "kappa": 0.246,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 2,
+    "extraction_accuracy": 0.96,
+    "fit_mae_vs_panel": 8.3,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [],
+    "fixes": [
+     "F3",
+     "F8"
+    ]
+   },
+   "F4": {
+    "final_agreement": 7,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.889,
+     "machine_test": 0.667,
+     "final": 0.636
+    },
+    "overall_agreement": 0.541,
+    "kappa": 0.28,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 2,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 8.5,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [],
+    "fixes": [
+     "F4",
+     "F8"
+    ]
+   },
+   "F5": {
+    "final_agreement": 8,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.727
+    },
+    "overall_agreement": 0.525,
+    "kappa": 0.263,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 1,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 8.4,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Selected"
+    },
+    "stage_errors": [],
+    "changed": [
+     "E11: Hold -> Selected (panel Selected)"
+    ],
+    "fixes": [
+     "F5",
+     "F8"
+    ]
+   },
+   "F6": {
+    "final_agreement": 8,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.727
+    },
+    "overall_agreement": 0.525,
+    "kappa": 0.263,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 3,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 8.5,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Selected",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [
+     "E02: Hold -> Selected (panel Selected)"
+    ],
+    "fixes": [
+     "F6",
+     "F8"
+    ]
+   },
+   "F7": {
+    "final_agreement": 7,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.636
+    },
+    "overall_agreement": 0.508,
+    "kappa": 0.262,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 2,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 8.5,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [],
+    "fixes": [
+     "F7",
+     "F8"
+    ]
+   },
+   "F8": {
+    "final_agreement": 7,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.636
+    },
+    "overall_agreement": 0.508,
+    "kappa": 0.246,
+    "wrongful_early_exits": 5,
+    "honest_r9_holds": 2,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 8.5,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Hold",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [],
+    "fixes": [
+     "F8"
+    ]
+   },
+   "F1+F4": {
+    "final_agreement": 8,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.889,
+     "machine_test": 0.667,
+     "final": 0.727
+    },
+    "overall_agreement": 0.557,
+    "kappa": 0.296,
+    "wrongful_early_exits": 4,
+    "honest_r9_holds": 1,
+    "extraction_accuracy": 0.88,
+    "fit_mae_vs_panel": 7.8,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Hold",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Hold",
+     "E07": "Selected",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Hold"
+    },
+    "stage_errors": [],
+    "changed": [
+     "E07: Hold -> Selected (panel Selected)"
+    ],
+    "fixes": [
+     "F1",
+     "F4",
+     "F8"
+    ]
+   },
+   "ALL": {
+    "final_agreement": 9,
+    "n": 11,
+    "stage_agreement": {
+     "ats": 0.636,
+     "screening": 0.8,
+     "hr": 0.455,
+     "technical": 0.889,
+     "machine_test": 0.667,
+     "final": 0.818
+    },
+    "overall_agreement": 0.705,
+    "kappa": 0.471,
+    "wrongful_early_exits": 1,
+    "honest_r9_holds": 0,
+    "extraction_accuracy": 0.96,
+    "fit_mae_vs_panel": 7.9,
+    "finals": {
+     "E01": "Selected",
+     "E02": "Selected",
+     "E03": "Rejected",
+     "E04": "Selected",
+     "E05": "Hold",
+     "E06": "Selected",
+     "E07": "Selected",
+     "E08": "Rejected",
+     "E09": "Hold",
+     "E10": "Rejected",
+     "E11": "Selected"
+    },
+    "stage_errors": [],
+    "changed": [
+     "E02: Hold -> Selected (panel Selected)",
+     "E06: Hold -> Selected (panel Hold)",
+     "E07: Hold -> Selected (panel Selected)",
+     "E11: Hold -> Selected (panel Selected)"
+    ],
+    "fixes": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6",
+     "F7",
+     "F8"
+    ]
+   }
+  }
+ },
+ "recommendations": [
+  {
+   "id": "R0",
+   "priority": "P1",
+   "title": "Register the FRA-1.1 reason code H-MUSTPASS-NEAR (hot-fix)",
+   "findings": [
+    "IC-14"
+   ],
+   "owner": "Day 54",
+   "action": "Register the code in Day 54 (next to H-CONSIST) and add a self-test that builds a decision object for every rule / reason code the policy can return.",
+   "effect": "without it the F1 run crashes on E07: E07 KeyError: 'H-MUSTPASS-NEAR'",
+   "acceptance": "every FRA-1.1 rule path produces a schema-valid decision object"
+  },
+  {
+   "id": "R1",
+   "priority": "P1",
+   "title": "Never let one stage label stop a candidate on its own",
+   "findings": [
+    "IC-10",
+    "IC-03",
+    "IC-04"
+   ],
+   "owner": "Days 13 / 26 / 51 (funnel policy)",
+   "action": "Treat every stage 'reject' as 'review' unless its own data-quality checks pass (P1/P2 parse checks, skill-match coverage); the fit decides after all rounds. Show the failed check to the recruiter.",
+   "effect": "5 of 11 candidates (incl. panel selections) would leave a stage-gated funnel at the ATS: E02 (Selected), E05 (Hold), E06 (Hold), E07 (Selected), E09 (Selected)",
+   "acceptance": "0 panel-selected candidates exit before the HR round on the E2E cohort"
+  },
+  {
+   "id": "R2",
+   "priority": "P1",
+   "title": "One skill key on both sides of the ATS match + extend the Day 9 dictionary",
+   "findings": [
+    "IC-04",
+    "IC-11"
+   ],
+   "owner": "Day 9 / Day 13 / Day 51 adapter",
+   "action": "Day 9 alias -> canonical name on the requisition and on the resume, version numbers dropped ('Java 17' -> java), items of the resume's Skills section added to the parser output; add the missing requisition skills (Kafka, Spring Boot, Terraform, Prometheus, Linux, GitHub Actions, CRM, ticketing ...) to Day 9 and Day 25.",
+   "effect": "final agreement 7/11 -> 8/11; stage agreement 0.508 -> 0.623; wrongful early exits 5 -> 1; honest R9 holds 2 -> 1; changed: E11: Hold -> Selected (panel Selected)",
+   "acceptance": "ATS stage agreement with the panel >= 0.8; Day 9 recall on listed skills >= 0.9"
+  },
+  {
+   "id": "R3",
+   "priority": "P1",
+   "title": "Date-tolerant job-line reading before Day 10",
+   "findings": [
+    "IC-03",
+    "IC-08"
+   ],
+   "owner": "Day 10 / Day 46",
+   "action": "rewrite job lines written as 'Title at Company (03/2023 - now)', 'July 2022 - Present', en dashes or MM/YYYY into the Day 10 form 'Title, Company | Mon YYYY - Mon YYYY|Present'; fail loudly (P2 check) when an experience section yields no jobs. Ship together with R6 (F4): with the right years E07 moves to the senior bar.",
+   "effect": "final agreement 7/11 -> 7/11; stage agreement 0.508 -> 0.492; wrongful early exits 5 -> 5; honest R9 holds 2 -> 1 | with F4: final agreement 7/11 -> 8/11; stage agreement 0.508 -> 0.557; wrongful early exits 5 -> 4; honest R9 holds 2 -> 1; changed: E07: Hold -> Selected (panel Selected)",
+   "acceptance": "MT-04 date variants all parse to the same years"
+  },
+  {
+   "id": "R4",
+   "priority": "P1",
+   "title": "Integrity review outcome fed back before the decision",
+   "findings": [
+    "IC-07"
+   ],
+   "owner": "Day 52 / Day 55 workflow",
+   "action": "MEDIUM / HIGH tags go to the integrity reviewer first; a benign explanation clears the tag and the decision is re-run (simulated reviewer with the session evidence). Penalties for MEDIUM apply only after the reviewer confirms.",
+   "effect": "final agreement 7/11 -> 8/11; stage agreement 0.508 -> 0.525; wrongful early exits 5 -> 5; honest R9 holds 2 -> 3; changed: E02: Hold -> Selected (panel Selected)",
+   "acceptance": "no honest cohort candidate loses a selection to an unreviewed tag"
+  },
+  {
+   "id": "R10",
+   "priority": "P1",
+   "title": "Pin and check third-party dependencies at start-up",
+   "findings": [],
+   "owner": "platform",
+   "action": "requirements.txt with scikit-learn and rapidfuzz; the readiness probe fails when a stage would fall back. This run used stand-ins for: none",
+   "effect": "removes a silent behaviour change in Days 8 / 9",
+   "acceptance": "readiness probe lists no stand-ins"
+  },
+  {
+   "id": "R5",
+   "priority": "P2",
+   "title": "Consent-route screening enters the fit",
+   "findings": [
+    "IC-09"
+   ],
+   "owner": "Day 51 adapter / Day 55",
+   "action": "the recruiter's call scorecard becomes the screening round (medium confidence) instead of a pending round; a candidate who uses a consent alternative must not be held for it.",
+   "effect": "final agreement 7/11 -> 8/11; stage agreement 0.508 -> 0.525; wrongful early exits 5 -> 5; honest R9 holds 2 -> 1; changed: E11: Hold -> Selected (panel Selected)",
+   "acceptance": "E11-type candidates reach the same outcome as with the AI call"
+  },
+  {
+   "id": "R6",
+   "priority": "P2",
+   "title": "Technical bar capped by the requisition band",
+   "findings": [
+    "IC-05"
+   ],
+   "owner": "Day 46 / Day 51",
+   "action": "a candidate with more years than the requisition asks for is held to the requisition's bar, not to a higher band the job does not need",
+   "effect": "final agreement 7/11 -> 7/11; stage agreement 0.508 -> 0.541; wrongful early exits 5 -> 5; honest R9 holds 2 -> 2",
+   "acceptance": "technical stage agreement >= 0.8 on candidates above the requisition band"
+  },
+  {
+   "id": "R7",
+   "priority": "P2",
+   "title": "Screening answer normaliser before Day 25 and stated-vs-resume cross-check",
+   "findings": [
+    "IC-02",
+    "IC-01",
+    "IC-11"
+   ],
+   "owner": "Day 24 / Day 25 / Day 26",
+   "action": "compound number words ('thirty two' -> 32, 'three and a half' -> 3.5), months -> years, 'I'd rather not relocate' read as a no; Day 26 flags 'manual_review' when the stated years exceed the parsed resume by more than max(1.5 yrs, 25%) (F7).",
+   "effect": "final agreement 7/11 -> 7/11; stage agreement 0.508 -> 0.508; wrongful early exits 5 -> 5; honest R9 holds 2 -> 2 | F7: final agreement 7/11 -> 7/11; stage agreement 0.508 -> 0.508; wrongful early exits 5 -> 5; honest R9 holds 2 -> 2",
+   "acceptance": "screening fact accuracy >= 0.95 on the cohort facts"
+  },
+  {
+   "id": "R8",
+   "priority": "P2",
+   "title": "Recalibrate the HR Advance cut-off on real panel labels",
+   "findings": [
+    "IC-06"
+   ],
+   "owner": "Day 45 (manager feedback loop)",
+   "action": "Use the Day 45 feedback endpoint to collect >= 100 panel decisions per role family; refit the Answer-relevance anchors and the Advance cut-off; re-run this suite (no harness fix: needs labels).",
+   "effect": "HR stage agreement 0.455; the panel advances candidates the AI sends to 'Human review'",
+   "acceptance": "HR weighted kappa >= 0.6"
+  },
+  {
+   "id": "R9",
+   "priority": "P2",
+   "title": "Make runs reproducible: one as-of date, CPU-time benchmarks",
+   "findings": [
+    "IC-13"
+   ],
+   "owner": "Day 10 / Day 50 / platform",
+   "action": "Pass one AS_OF date to every parser (Day 10 reads the wall clock); score Day 50 efficiency on process CPU time or the median of k runs; keep score drift below 0.5 points.",
+   "effect": "E01: Day 10 5.4 yrs today, 6.4 yrs a year later; Day 46 5.42 yrs (AS_OF 2026-10-02). This run freezes Day 10 at 2026-10-07",
+   "acceptance": "two runs identical to 0.1 points"
+  },
+  {
+   "id": "R11",
+   "priority": "P3",
+   "title": "Grow the labelled E2E cohort and run it as a release gate",
+   "findings": [],
+   "owner": "QA / hiring panel",
+   "action": "Replace the author-written panel labels with real recruiter + hiring-manager labels; grow to >= 100 candidates per role family so kappa has a usable interval; run this suite in CI on every release.",
+   "effect": "final agreement 7/11 has a 95% interval of [0.354, 0.848]",
+   "acceptance": "95% interval of final agreement narrower than 0.15"
+  }
+ ],
+ "selftest": [
+  {
+   "test": "kappa: perfect agreement = 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "kappa: chance-level table = 0",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "spearman: monotone = 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "wilson interval contains p",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "tier mapping covers every stage vocabulary",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "F3 normaliser",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "F1 job-line rewrite readable by Day 10",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "F2 skill key",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "journey E01 reaches a decision through every stage",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "journey E10 (customer-facing) skips the technical rounds",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "audit chain verifies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "upstream files unchanged during the run",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "summary": {
+  "final_agreement": "7/11",
+  "final_agreement_ci95": [
+   0.354,
+   0.848
+  ],
+  "stage_judgments_agreement": 0.508,
+  "kappa_weighted": 0.295,
+  "after_all_fixes": "9/11",
+  "inconsistencies": {
+   "high": 6,
+   "medium": 5,
+   "low": 2
+  },
+  "metamorphic_passed": "9/16",
+  "e2e_checks_passed": "11/12",
+  "selftests_passed": "12/12",
+  "build_seconds": 101.2
+ }
+}

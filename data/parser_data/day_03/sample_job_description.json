@@ -1,0 +1,10 @@
+{
+  "job_id": "JOB-1001",
+  "title": "Backend Software Engineer",
+  "department": "Engineering",
+  "required_skills": ["Python", "SQL", "REST APIs", "Docker"],
+  "preferred_skills": ["Machine Learning", "AWS", "Kubernetes"],
+  "min_experience_years": 2,
+  "education_requirement": "B.Sc. in Computer Science or related field",
+  "description": "We are looking for a Backend Software Engineer to design and maintain scalable APIs and data pipelines."
+}

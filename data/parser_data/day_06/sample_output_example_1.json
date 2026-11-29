@@ -1,0 +1,51 @@
+{
+  "role": {
+    "role_name": "Backend Engineer",
+    "seniority_level": "Senior",
+    "role_variants": [
+      "Backend Developer",
+      "Software Engineer - Backend"
+    ]
+  },
+  "skills": {
+    "required_skills": [
+      "Java",
+      "Spring Boot"
+    ],
+    "preferred_skills": [
+      "AWS"
+    ],
+    "skill_synonyms": {
+      "Spring Boot": [
+        "SpringBoot",
+        "Spring-Boot"
+      ]
+    }
+  },
+  "experience": {
+    "min_years": 5,
+    "max_years": null,
+    "domain_experience": [
+      "backend development"
+    ]
+  },
+  "education": {
+    "degree_level": "Bachelor's",
+    "field_of_study": "Computer Science",
+    "certifications": [
+      "AWS Certified (preferred)"
+    ]
+  },
+  "metadata": {
+    "source_id": "jd_00231",
+    "parsed_timestamp": "2026-08-17T10:42:00Z",
+    "confidence_score": 0.94,
+    "field_confidence": {
+      "role": 0.95,
+      "skills": 0.95,
+      "experience": 0.95,
+      "education": 0.9
+    },
+    "ai_profile_version": "1.0"
+  }
+}

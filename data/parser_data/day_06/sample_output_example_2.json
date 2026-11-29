@@ -1,0 +1,43 @@
+{
+  "role": {
+    "role_name": "Data Analyst",
+    "seniority_level": "Entry-level",
+    "role_variants": []
+  },
+  "skills": {
+    "required_skills": [
+      "SQL",
+      "Excel"
+    ],
+    "preferred_skills": [],
+    "skill_synonyms": {
+      "SQL": [
+        "Structured Query Language"
+      ]
+    }
+  },
+  "experience": {
+    "min_years": 0,
+    "max_years": 2,
+    "domain_experience": [
+      "data analysis"
+    ]
+  },
+  "education": {
+    "degree_level": "Associate's / Equivalent experience",
+    "field_of_study": null,
+    "certifications": []
+  },
+  "metadata": {
+    "source_id": "jd_00232",
+    "parsed_timestamp": "2026-08-17T10:44:00Z",
+    "confidence_score": 0.88,
+    "field_confidence": {
+      "role": 0.95,
+      "skills": 0.95,
+      "experience": 0.85,
+      "education": 0.75
+    },
+    "ai_profile_version": "1.0"
+  }
+}

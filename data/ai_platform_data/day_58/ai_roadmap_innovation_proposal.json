@@ -1,0 +1,3060 @@
+{
+ "schema": "zecpath/ai-roadmap-proposal/1.0",
+ "version": "1.0.0",
+ "as_of": "2026-10-07",
+ "title": "Zecpath AI - Day 58 advanced feature proposal: AI roadmap, innovation proposal, future architecture",
+ "builds_on": "zecpath-ai 1.1.0-stable",
+ "sources": {
+  "day48": {
+   "file": "data/interview_ai_data/day_48/behavioral_signal_model.json",
+   "sha256_16": "f4fef35b5e51d28e"
+  },
+  "day49": {
+   "file": "data/interview_ai_data/day_49/integrity_risk_model.json",
+   "sha256_16": "622334871f61e573"
+  },
+  "day55": {
+   "file": "data/ai_platform_data/day_55/ai_governance_framework.json",
+   "sha256_16": "ec1bf0852bc6aae6"
+  },
+  "day56": {
+   "file": "data/ai_platform_data/day_56/end_to_end_test_report.json",
+   "sha256_16": "2209466752f476e2"
+  },
+  "day57": {
+   "file": "data/ai_platform_data/day_57/debugging_stabilization_report.json",
+   "sha256_16": "788ebcc09ce1fa6f"
+  },
+  "day47": {
+   "file": "interview_ai/technical_scoring_engine.py",
+   "sha256_16": "fc4b55242c469b41"
+  },
+  "day57_module": {
+   "file": "ai_platform/stable_ai_system.py",
+   "sha256_16": "cd88150655dde997"
+  }
+ },
+ "baseline": {
+  "release": "zecpath-ai 1.1.0-stable",
+  "final_agreement_with_panel": "9/11",
+  "edge_cases": "49/49",
+  "bugs_fixed": 35,
+  "open_issues": [
+   "O1 HR Advance cut-off under-calls panel advances (Day 56 IC-06)",
+   "O2 Day 50 efficiency scores drift 0.2-0.4 points across processes (wall-clock timing)",
+   "O3 Day 36 conduct flag fires when a candidate describes an upset customer (Day 45 L1)",
+   "O4 Day 22 and Day 51 screening question ids share only 6 ids"
+  ],
+  "journey_ms_median": 1003.7,
+  "journey_ms_p90": 1503.3,
+  "share_of_time": {
+   "hr": 0.103,
+   "technical": 0.866,
+   "machine_test": 0.022
+  },
+  "behaviour_weight": 0.0,
+  "behaviour_validation": {
+   "sessions": 80,
+   "spearman_focus_truth": 0.969,
+   "spearman_naive_truth": 0.155,
+   "thinker_naive_focus_error": -40.2,
+   "thinker_focus_error": -1.8
+  },
+  "population_ai": {
+   "hold_rate": 0.388,
+   "automated_accuracy": 0.975,
+   "errors_per_1000": 15.5,
+   "malpractice_selected": 0.048
+  },
+  "governance_controls": {
+   "PASS": 29
+  },
+  "consent_purposes": {
+   "P1": "Process my application with AI-assisted assessment and human decision",
+   "P2": "Record and transcribe the AI voice screening call",
+   "P3": "Interview video analysis (on-device behaviour features, context only)",
+   "P4": "Integrity monitoring in remote assessments",
+   "P5": "Keep my profile in the talent pool for other roles",
+   "P6": "Use de-identified data to test and improve the models"
+  }
+ },
+ "improvement_areas": [
+  {
+   "id": "IA-1",
+   "name": "AI video analysis",
+   "today": [
+    "Day 48 behaviour features (gaze, head, presence) computed on-device, decision weight 0",
+    "Day 49 integrity signals S1-S6 (screen, audio, vision) -> CLEAR/LOW/MEDIUM/HIGH, a person rules",
+    "naive gaze-on-screen 'focus' ranks candidates poorly (Spearman 0.155) and penalises thinkers by 40.2 points; the calibrated Day 48 measure reaches 0.969"
+   ],
+   "gaps": [
+    "video is used only to watch the candidate, not to read the work they show (code, diagrams)",
+    "no captions or accommodations for deaf / hard-of-hearing candidates",
+    "identity continuity (same person through all rounds) is checked by people only"
+   ],
+   "proposals": [
+    "F-06",
+    "F-07",
+    "F-08"
+   ],
+   "constraints": [
+    "face and voice templates are biometric data: explicit consent, DPIA, human alternative",
+    "appearance, background, accent and expressions are never features",
+    "on-device extraction; raw video stays out of analytics (Day 55 D05, C4)"
+   ],
+   "position": "adopt for content and accessibility; identity checks only with consent and human review"
+  },
+  {
+   "id": "IA-2",
+   "name": "Emotion detection",
+   "today": [
+    "not built; Day 48 lists 'cannot indicate: honesty, confidence, competence'",
+    "Day 55 consent purpose P3 covers behaviour features as context only"
+   ],
+   "gaps": [
+    "candidates want feedback on delivery (pace, fillers, long pauses) when they practise",
+    "interviewer conduct (interruptions, talk share) is not measured, yet it shapes candidate answers"
+   ],
+   "proposals": [
+    "F-09",
+    "F-10",
+    "F-11",
+    "F-12"
+   ],
+   "constraints": [
+    "EU AI Act Art. 5(1)(f): emotion recognition in the workplace (recruitment included) is a prohibited practice since 2 Feb 2025",
+    "facial movements do not map reliably to inner emotion across people and cultures (Barrett et al. 2019); error falls on neurodivergent and non-native candidates",
+    "Illinois AI Video Interview Act, NYC Local Law 144 bias audits, India DPDP Act 2023 consent"
+   ],
+   "position": "do not infer candidate emotion for any assessment; offer measurable delivery feedback in opt-in practice mode and audit interviewer conduct instead"
+  },
+  {
+   "id": "IA-3",
+   "name": "Real-time feedback",
+   "today": [
+    "all scoring runs after the session (batch); Day 46 probes are chosen by the FSM, not by evidence",
+    "technical scoring takes 87% of journey time; journey median 1003.7 ms"
+   ],
+   "gaps": [
+    "interviewers learn they skipped a must-cover skill only after the interview",
+    "a shallow answer is not followed up while the candidate is still there",
+    "candidates get no cue about time left or a muted microphone"
+   ],
+   "proposals": [
+    "F-04",
+    "F-05"
+   ],
+   "constraints": [
+    "nudges go to the interviewer; the candidate never sees a grade or score mid-interview",
+    "every nudge is advisory, logged, and the final score is still computed after the session",
+    "end-to-end nudge latency <= 1.5 s or the moment has passed"
+   ],
+   "position": "adopt: interviewer co-pilot + neutral candidate cues, built on the Day 47 scorer"
+  }
+ ],
+ "innovation_proposal": {
+  "features": [
+   {
+    "id": "F-01",
+    "name": "AI coaching system (practice mode)",
+    "area": "coaching",
+    "users": "candidates",
+    "reach": 0.6,
+    "impact": "high",
+    "confidence": 0.8,
+    "effort": 10,
+    "reuses": [
+     "Day 46",
+     "Day 47"
+    ],
+    "data": [
+     "practice answers (new D16)"
+    ],
+    "purpose": "P7 (new: practice and coaching)",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": true,
+    "risk": {
+     "legal": 1,
+     "bias": 1,
+     "privacy": 1
+    },
+    "what": "mock interviews from a retired-question pool, Day 47 parameter feedback, revise and re-score, spaced learning plan",
+    "rice": 96.0,
+    "risk_score": 1.5
+   },
+   {
+    "id": "F-02",
+    "name": "Candidate improvement suggestions",
+    "area": "suggestions",
+    "users": "candidates",
+    "reach": 0.9,
+    "impact": "medium",
+    "confidence": 0.8,
+    "effort": 5,
+    "reuses": [
+     "Day 13",
+     "Day 45",
+     "Day 47",
+     "Day 50",
+     "Day 57"
+    ],
+    "data": [
+     "D02",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "purpose": "P1",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 1,
+     "bias": 1,
+     "privacy": 1
+    },
+    "what": "after a decision, up to 5 actionable, evidence-backed suggestions from the stable release; content guard blocks integrity, behaviour, protected attributes and live questions",
+    "rice": 144.0,
+    "risk_score": 1.5
+   },
+   {
+    "id": "F-03",
+    "name": "Interview analytics dashboard",
+    "area": "analytics",
+    "users": "recruiters, hiring managers, AI ops",
+    "reach": 1.0,
+    "impact": "high",
+    "confidence": 1.0,
+    "effort": 8,
+    "reuses": [
+     "Day 55",
+     "Day 56",
+     "Day 57"
+    ],
+    "data": [
+     "D10",
+     "D11",
+     "D14",
+     "D15"
+    ],
+    "purpose": "P1 / P6 (de-identified)",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 0,
+     "bias": 0,
+     "privacy": 1
+    },
+    "what": "funnel, stage pass rates, AI-panel agreement, hold load, drift (PSI), adverse-impact ratio with minimum group size, consent opt-outs",
+    "rice": 250.0,
+    "risk_score": 1.17
+   },
+   {
+    "id": "F-04",
+    "name": "Real-time interviewer co-pilot",
+    "area": "realtime",
+    "users": "interviewers",
+    "reach": 0.3,
+    "impact": "high",
+    "confidence": 0.5,
+    "effort": 12,
+    "reuses": [
+     "Day 46",
+     "Day 47"
+    ],
+    "data": [
+     "live transcript (new D18)"
+    ],
+    "purpose": "P1",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 1,
+     "bias": 1,
+     "privacy": 1
+    },
+    "what": "coverage of must-cover skills, follow-up suggestions on shallow answers, talk-share and pacing nudges; advisory only",
+    "rice": 25.0,
+    "risk_score": 1.5
+   },
+   {
+    "id": "F-05",
+    "name": "Real-time candidate cues",
+    "area": "realtime",
+    "users": "candidates",
+    "reach": 0.5,
+    "impact": "low",
+    "confidence": 0.8,
+    "effort": 3,
+    "reuses": [
+     "Day 46"
+    ],
+    "data": [
+     "audio level, timer"
+    ],
+    "purpose": "P1",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 0,
+     "bias": 0,
+     "privacy": 0
+    },
+    "what": "time left, microphone too quiet, 'you can ask to repeat the question' after a long silence; never a grade",
+    "rice": 66.7,
+    "risk_score": 0.0
+   },
+   {
+    "id": "F-06",
+    "name": "Screen and whiteboard capture (code OCR)",
+    "area": "video",
+    "users": "interviewers",
+    "reach": 0.15,
+    "impact": "medium",
+    "confidence": 0.5,
+    "effort": 8,
+    "reuses": [
+     "Day 47",
+     "Day 50"
+    ],
+    "data": [
+     "screen share frames (new D17)"
+    ],
+    "purpose": "P1",
+    "touches_decision": true,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 1,
+     "bias": 1,
+     "privacy": 1
+    },
+    "what": "reads code and diagrams the candidate shows, adds them as technical evidence",
+    "rice": 9.4,
+    "risk_score": 1.5
+   },
+   {
+    "id": "F-07",
+    "name": "Identity continuity across rounds",
+    "area": "video",
+    "users": "integrity reviewers",
+    "reach": 0.3,
+    "impact": "medium",
+    "confidence": 0.5,
+    "effort": 10,
+    "reuses": [
+     "Day 49",
+     "Day 55"
+    ],
+    "data": [
+     "face template (new D19, biometric)"
+    ],
+    "purpose": "P4 + explicit biometric consent",
+    "touches_decision": true,
+    "inferred_affect": false,
+    "biometric": true,
+    "practice_only": false,
+    "risk": {
+     "legal": 2,
+     "bias": 2,
+     "privacy": 3
+    },
+    "what": "same person in screening, HR and technical rounds; a mismatch only opens a human review",
+    "rice": 15.0,
+    "risk_score": 4.17
+   },
+   {
+    "id": "F-08",
+    "name": "Live captions and accommodations",
+    "area": "video",
+    "users": "candidates",
+    "reach": 0.4,
+    "impact": "medium",
+    "confidence": 1.0,
+    "effort": 4,
+    "reuses": [
+     "Days 23-25 ASR"
+    ],
+    "data": [
+     "live transcript"
+    ],
+    "purpose": "P1",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 0,
+     "bias": 0,
+     "privacy": 1
+    },
+    "what": "captions, extra time on request, text-answer option; accommodation never visible to scorers",
+    "rice": 100.0,
+    "risk_score": 1.17
+   },
+   {
+    "id": "F-09",
+    "name": "Emotion recognition score in the HR round",
+    "area": "emotion",
+    "users": "recruiters",
+    "reach": 0.5,
+    "impact": "low",
+    "confidence": 0.5,
+    "effort": 8,
+    "reuses": [
+     "Day 48"
+    ],
+    "data": [
+     "face video",
+     "voice"
+    ],
+    "purpose": "none possible",
+    "touches_decision": true,
+    "inferred_affect": true,
+    "biometric": true,
+    "practice_only": false,
+    "risk": {
+     "legal": 3,
+     "bias": 3,
+     "privacy": 3
+    },
+    "what": "classify candidate emotions (happy, nervous ...) and add them to the HR score",
+    "rice": 15.6,
+    "risk_score": 4.5
+   },
+   {
+    "id": "F-10",
+    "name": "Facial-expression 'confidence / enthusiasm' score",
+    "area": "emotion",
+    "users": "recruiters",
+    "reach": 0.5,
+    "impact": "low",
+    "confidence": 0.5,
+    "effort": 6,
+    "reuses": [
+     "Day 48"
+    ],
+    "data": [
+     "face video"
+    ],
+    "purpose": "none possible",
+    "touches_decision": true,
+    "inferred_affect": true,
+    "biometric": true,
+    "practice_only": false,
+    "risk": {
+     "legal": 3,
+     "bias": 3,
+     "privacy": 3
+    },
+    "what": "rate smiles, eye contact and expressions as confidence",
+    "rice": 20.8,
+    "risk_score": 4.5
+   },
+   {
+    "id": "F-11",
+    "name": "Delivery feedback in practice mode",
+    "area": "emotion",
+    "users": "candidates",
+    "reach": 0.4,
+    "impact": "medium",
+    "confidence": 0.8,
+    "effort": 4,
+    "reuses": [
+     "Day 24",
+     "Day 47"
+    ],
+    "data": [
+     "practice audio, on-device"
+    ],
+    "purpose": "P7",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": true,
+    "risk": {
+     "legal": 0,
+     "bias": 1,
+     "privacy": 1
+    },
+    "what": "speaking pace, filler words, long pauses, answer length: measurable speech features, no emotion labels, shown only to the candidate",
+    "rice": 80.0,
+    "risk_score": 1.33
+   },
+   {
+    "id": "F-12",
+    "name": "Interviewer conduct and consistency analytics",
+    "area": "emotion",
+    "users": "TA leads",
+    "reach": 0.3,
+    "impact": "medium",
+    "confidence": 0.8,
+    "effort": 4,
+    "reuses": [
+     "Day 45",
+     "Day 46"
+    ],
+    "data": [
+     "live transcript"
+    ],
+    "purpose": "P1 (+ employee notice)",
+    "touches_decision": false,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 1,
+     "bias": 0,
+     "privacy": 2
+    },
+    "what": "interviewer talk share, interruptions, off-plan questions, question-difficulty drift per interviewer",
+    "rice": 60.0,
+    "risk_score": 2.5
+   },
+   {
+    "id": "F-13",
+    "name": "Reviewer-label calibration loop and drift alerts",
+    "area": "scale",
+    "users": "AI ops",
+    "reach": 1.0,
+    "impact": "high",
+    "confidence": 0.8,
+    "effort": 6,
+    "reuses": [
+     "Day 45",
+     "Day 54",
+     "Day 56"
+    ],
+    "data": [
+     "D11",
+     "reviewer labels"
+    ],
+    "purpose": "P1 / P6",
+    "touches_decision": true,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 1,
+     "bias": 1,
+     "privacy": 1
+    },
+    "what": "collect panel decisions, refit anchors (closes O1), PSI drift alarms, shadow then canary",
+    "rice": 266.7,
+    "risk_score": 1.5
+   },
+   {
+    "id": "F-14",
+    "name": "Multilingual voice screening",
+    "area": "scale",
+    "users": "candidates",
+    "reach": 0.35,
+    "impact": "high",
+    "confidence": 0.5,
+    "effort": 14,
+    "reuses": [
+     "Days 23-30"
+    ],
+    "data": [
+     "D03",
+     "D04"
+    ],
+    "purpose": "P2",
+    "touches_decision": true,
+    "inferred_affect": false,
+    "biometric": false,
+    "practice_only": false,
+    "risk": {
+     "legal": 1,
+     "bias": 2,
+     "privacy": 1
+    },
+    "what": "Malayalam, Hindi and Tamil screening calls with per-language extraction accuracy tests",
+    "rice": 25.0,
+    "risk_score": 2.67
+   }
+  ],
+  "gates": {
+   "G-A": "inferred affect may never feed an assessment or decision (EU AI Act Art. 5(1)(f), Day 48 finding)",
+   "G-B": "biometric data: explicit consent purpose with a human alternative, DPIA, every flag reviewed by a person",
+   "G-C": "touches a decision: shadow mode on real candidates + adverse-impact audit (ratio >= 0.8, n >= 30 per group) before it counts",
+   "G-D": "candidate-facing text passes the content guard (no integrity, behaviour, protected attributes, live question content)"
+  },
+  "priority": [
+   {
+    "id": "F-03",
+    "name": "Interview analytics dashboard",
+    "area": "analytics",
+    "rice": 250.0,
+    "risk": 1.17,
+    "priority": 115.2,
+    "status": "go",
+    "gates": [],
+    "why": [],
+    "effort_pw": 8,
+    "rank": 1,
+    "horizon": "Now",
+    "milestone": "M2",
+    "waits_for": []
+   },
+   {
+    "id": "F-13",
+    "name": "Reviewer-label calibration loop and drift alerts",
+    "area": "scale",
+    "rice": 266.7,
+    "risk": 1.5,
+    "priority": 106.7,
+    "status": "conditional",
+    "gates": [
+     "G-C"
+    ],
+    "why": [
+     "adds evidence to or changes a hiring decision"
+    ],
+    "effort_pw": 6,
+    "rank": 2,
+    "horizon": "Now",
+    "milestone": "M1",
+    "waits_for": []
+   },
+   {
+    "id": "F-05",
+    "name": "Real-time candidate cues",
+    "area": "realtime",
+    "rice": 66.7,
+    "risk": 0.0,
+    "priority": 66.7,
+    "status": "go",
+    "gates": [
+     "G-D"
+    ],
+    "why": [
+     "candidate-facing text"
+    ],
+    "effort_pw": 3,
+    "rank": 3,
+    "horizon": "Next",
+    "milestone": "M9",
+    "waits_for": [
+     "M2",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-02",
+    "name": "Candidate improvement suggestions",
+    "area": "suggestions",
+    "rice": 144.0,
+    "risk": 1.5,
+    "priority": 57.6,
+    "status": "go",
+    "gates": [
+     "G-D"
+    ],
+    "why": [
+     "candidate-facing text"
+    ],
+    "effort_pw": 5,
+    "rank": 4,
+    "horizon": "Now",
+    "milestone": "M3",
+    "waits_for": []
+   },
+   {
+    "id": "F-08",
+    "name": "Live captions and accommodations",
+    "area": "video",
+    "rice": 100.0,
+    "risk": 1.17,
+    "priority": 46.1,
+    "status": "go",
+    "gates": [
+     "G-D"
+    ],
+    "why": [
+     "candidate-facing text"
+    ],
+    "effort_pw": 4,
+    "rank": 5,
+    "horizon": "Next",
+    "milestone": "M9",
+    "waits_for": [
+     "M2",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-01",
+    "name": "AI coaching system (practice mode)",
+    "area": "coaching",
+    "rice": 96.0,
+    "risk": 1.5,
+    "priority": 38.4,
+    "status": "go",
+    "gates": [
+     "G-D"
+    ],
+    "why": [
+     "candidate-facing text"
+    ],
+    "effort_pw": 10,
+    "rank": 6,
+    "horizon": "Now",
+    "milestone": "M5",
+    "waits_for": []
+   },
+   {
+    "id": "F-11",
+    "name": "Delivery feedback in practice mode",
+    "area": "emotion",
+    "rice": 80.0,
+    "risk": 1.33,
+    "priority": 34.3,
+    "status": "go",
+    "gates": [
+     "G-D"
+    ],
+    "why": [
+     "candidate-facing text"
+    ],
+    "effort_pw": 4,
+    "rank": 7,
+    "horizon": "Now",
+    "milestone": "M5",
+    "waits_for": []
+   },
+   {
+    "id": "F-12",
+    "name": "Interviewer conduct and consistency analytics",
+    "area": "emotion",
+    "rice": 60.0,
+    "risk": 2.5,
+    "priority": 17.1,
+    "status": "go",
+    "gates": [],
+    "why": [],
+    "effort_pw": 4,
+    "rank": 8,
+    "horizon": "Next",
+    "milestone": "M8",
+    "waits_for": [
+     "M2",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-04",
+    "name": "Real-time interviewer co-pilot",
+    "area": "realtime",
+    "rice": 25.0,
+    "risk": 1.5,
+    "priority": 10.0,
+    "status": "go",
+    "gates": [],
+    "why": [],
+    "effort_pw": 12,
+    "rank": 9,
+    "horizon": "Next",
+    "milestone": "M8",
+    "waits_for": [
+     "M2",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-14",
+    "name": "Multilingual voice screening",
+    "area": "scale",
+    "rice": 25.0,
+    "risk": 2.67,
+    "priority": 6.8,
+    "status": "conditional",
+    "gates": [
+     "G-C",
+     "G-D"
+    ],
+    "why": [
+     "adds evidence to or changes a hiring decision",
+     "candidate-facing text"
+    ],
+    "effort_pw": 14,
+    "rank": 10,
+    "horizon": "Later",
+    "milestone": "M12",
+    "waits_for": [
+     "M2",
+     "M4",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-06",
+    "name": "Screen and whiteboard capture (code OCR)",
+    "area": "video",
+    "rice": 9.4,
+    "risk": 1.5,
+    "priority": 3.8,
+    "status": "conditional",
+    "gates": [
+     "G-C"
+    ],
+    "why": [
+     "adds evidence to or changes a hiring decision"
+    ],
+    "effort_pw": 8,
+    "rank": 11,
+    "horizon": "Next",
+    "milestone": "M10",
+    "waits_for": [
+     "M2",
+     "M4",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-07",
+    "name": "Identity continuity across rounds",
+    "area": "video",
+    "rice": 15.0,
+    "risk": 4.17,
+    "priority": 2.9,
+    "status": "conditional",
+    "gates": [
+     "G-B",
+     "G-C"
+    ],
+    "why": [
+     "biometric data",
+     "adds evidence to or changes a hiring decision"
+    ],
+    "effort_pw": 10,
+    "rank": 12,
+    "horizon": "Later",
+    "milestone": "M13",
+    "waits_for": [
+     "M11",
+     "M2",
+     "M4",
+     "M7"
+    ]
+   },
+   {
+    "id": "F-09",
+    "name": "Emotion recognition score in the HR round",
+    "area": "emotion",
+    "rice": 15.6,
+    "risk": 4.5,
+    "priority": 0.0,
+    "status": "blocked",
+    "gates": [
+     "G-A"
+    ],
+    "why": [
+     "infers candidate emotion for assessment"
+    ],
+    "effort_pw": 8,
+    "rank": null,
+    "horizon": "Never",
+    "milestone": null,
+    "waits_for": []
+   },
+   {
+    "id": "F-10",
+    "name": "Facial-expression 'confidence / enthusiasm' score",
+    "area": "emotion",
+    "rice": 20.8,
+    "risk": 4.5,
+    "priority": 0.0,
+    "status": "blocked",
+    "gates": [
+     "G-A"
+    ],
+    "why": [
+     "infers candidate emotion for assessment"
+    ],
+    "effort_pw": 6,
+    "rank": null,
+    "horizon": "Never",
+    "milestone": null,
+    "waits_for": []
+   }
+  ],
+  "scoring": "RICE = reach x 1000 x impact x confidence / effort (person-weeks); priority = RICE / (1 + risk), risk = max(legal, bias, privacy) + 0.5 x mean; blocked features get priority 0"
+ },
+ "prototypes": {
+  "coaching": {
+   "pool": [
+    "JS-301",
+    "SQ-302",
+    "CI-301",
+    "SD-302",
+    "RE-201",
+    "MO-201",
+    "PY-201",
+    "SQ-201"
+   ],
+   "live_exclusion": {
+    "retire_from_live_bank": [
+     "CI-301",
+     "JS-301",
+     "MO-201",
+     "PY-201",
+     "RE-201",
+     "SD-302",
+     "SQ-201",
+     "SQ-302"
+    ],
+    "rule": "the Day 46 planner must skip these ids for live interviews (asked set pre-filled)"
+   },
+   "session": [
+    {
+     "qid": "JS-301",
+     "attempts": [
+      {
+       "qid": "JS-301",
+       "topic": "js.async",
+       "level": 3,
+       "quality": 0.25,
+       "grade": "weak",
+       "depth_class": "shallow",
+       "points": {
+        "accuracy": 0.0,
+        "depth": 1.6,
+        "reasoning": 3.1,
+        "applicability": 0.6
+       },
+       "weakest": "accuracy",
+       "tip": "Name the core ideas first, in one sentence each, before any detail.",
+       "missed_key_points": [
+        "call stack",
+        "microtask queue",
+        "macrotask queue",
+        "order: sync, microtasks, timers"
+       ],
+       "engine_hints": [
+        "cover: call stack, microtask queue, macrotask queue",
+        "give a concrete example from own work with numbers or code"
+       ],
+       "words": 24
+      },
+      {
+       "qid": "JS-301",
+       "topic": "js.async",
+       "level": 3,
+       "quality": 0.912,
+       "grade": "strong",
+       "depth_class": "deep",
+       "points": {
+        "accuracy": 4.0,
+        "depth": 3.2,
+        "reasoning": 4.0,
+        "applicability": 3.0
+       },
+       "weakest": "applicability",
+       "tip": "Add one real example from your own work with a number, a tool or a short code reference.",
+       "missed_key_points": [],
+       "engine_hints": [],
+       "words": 108
+      }
+     ],
+     "lift": 0.662,
+     "grades": [
+      "weak",
+      "strong"
+     ]
+    },
+    {
+     "qid": "SQ-302",
+     "attempts": [
+      {
+       "qid": "SQ-302",
+       "topic": "sql.perf",
+       "level": 3,
+       "quality": 0.29,
+       "grade": "weak",
+       "depth_class": "shallow",
+       "points": {
+        "accuracy": 1.0,
+        "depth": 1.1,
+        "reasoning": 2.4,
+        "applicability": 0.0
+       },
+       "weakest": "accuracy",
+       "tip": "Name the core ideas first, in one sentence each, before any detail.",
+       "missed_key_points": [
+        "EXPLAIN ANALYZE",
+        "stale statistics",
+        "data growth / locks"
+       ],
+       "engine_hints": [
+        "cover: EXPLAIN ANALYZE, stale statistics, data growth / locks",
+        "give a concrete example from own work with numbers or code"
+       ],
+       "words": 16
+      },
+      {
+       "qid": "SQ-302",
+       "topic": "sql.perf",
+       "level": 3,
+       "quality": 1.0,
+       "grade": "strong",
+       "depth_class": "deep",
+       "points": {
+        "accuracy": 4.0,
+        "depth": 4.0,
+        "reasoning": 4.0,
+        "applicability": 4.0
+       },
+       "weakest": "accuracy",
+       "tip": "Name the core ideas first, in one sentence each, before any detail.",
+       "missed_key_points": [],
+       "engine_hints": [],
+       "words": 127
+      }
+     ],
+     "lift": 0.71,
+     "grades": [
+      "weak",
+      "strong"
+     ]
+    },
+    {
+     "qid": "CI-301",
+     "attempts": [
+      {
+       "qid": "CI-301",
+       "topic": "ci.deploy",
+       "level": 3,
+       "quality": 0.412,
+       "grade": "weak",
+       "depth_class": "adequate",
+       "points": {
+        "accuracy": 3.0,
+        "depth": 1.2,
+        "reasoning": 0.0,
+        "applicability": 1.0
+       },
+       "weakest": "reasoning",
+       "tip": "Link the points with 'because', 'so', 'unless': what causes what, and the trade-off.",
+       "missed_key_points": [
+        "rollback speed, risk, cost"
+       ],
+       "engine_hints": [
+        "cover: rollback speed, risk, cost",
+        "connect the points: why, what it trades off, when it applies"
+       ],
+       "words": 18
+      },
+      {
+       "qid": "CI-301",
+       "topic": "ci.deploy",
+       "level": 3,
+       "quality": 0.955,
+       "grade": "strong",
+       "depth_class": "deep",
+       "points": {
+        "accuracy": 4.0,
+        "depth": 4.0,
+        "reasoning": 4.0,
+        "applicability": 2.8
+       },
+       "weakest": "applicability",
+       "tip": "Add one real example from your own work with a number, a tool or a short code reference.",
+       "missed_key_points": [],
+       "engine_hints": [],
+       "words": 118
+      }
+     ],
+     "lift": 0.543,
+     "grades": [
+      "weak",
+      "strong"
+     ]
+    },
+    {
+     "qid": "SD-302",
+     "attempts": [
+      {
+       "qid": "SD-302",
+       "topic": "sd.data",
+       "level": 3,
+       "quality": 0.286,
+       "grade": "weak",
+       "depth_class": "shallow",
+       "points": {
+        "accuracy": 2.0,
+        "depth": 1.0,
+        "reasoning": 0.0,
+        "applicability": 0.6
+       },
+       "weakest": "reasoning",
+       "tip": "Link the points with 'because', 'so', 'unless': what causes what, and the trade-off.",
+       "missed_key_points": [
+        "invalidate on write",
+        "hit rate / hot keys"
+       ],
+       "engine_hints": [
+        "cover: invalidate on write, hit rate / hot keys",
+        "connect the points: why, what it trades off, when it applies"
+       ],
+       "words": 16
+      },
+      {
+       "qid": "SD-302",
+       "topic": "sd.data",
+       "level": 3,
+       "quality": 0.969,
+       "grade": "strong",
+       "depth_class": "deep",
+       "points": {
+        "accuracy": 4.0,
+        "depth": 3.5,
+        "reasoning": 4.0,
+        "applicability": 4.0
+       },
+       "weakest": "depth",
+       "tip": "Explain how it works inside and say where it stops working (a limit or an edge case).",
+       "missed_key_points": [],
+       "engine_hints": [],
+       "words": 119
+      }
+     ],
+     "lift": 0.683,
+     "grades": [
+      "weak",
+      "strong"
+     ]
+    }
+   ],
+   "diagnostic": [
+    {
+     "qid": "RE-201",
+     "attempts": [
+      {
+       "qid": "RE-201",
+       "topic": "react.hooks",
+       "level": 2,
+       "quality": 0.937,
+       "grade": "strong",
+       "depth_class": "deep",
+       "points": {
+        "accuracy": 4.0,
+        "depth": 3.6,
+        "reasoning": 4.0,
+        "applicability": 3.0
+       },
+       "weakest": "applicability",
+       "tip": "Add one real example from your own work with a number, a tool or a short code reference.",
+       "missed_key_points": [],
+       "engine_hints": [],
+       "words": 52
+      }
+     ],
+     "lift": 0.0,
+     "grades": [
+      "strong"
+     ]
+    },
+    {
+     "qid": "MO-201",
+     "attempts": [
+      {
+       "qid": "MO-201",
+       "topic": "mongo.model",
+       "level": 2,
+       "quality": 0.953,
+       "grade": "strong",
+       "depth_class": "deep",
+       "points": {
+        "accuracy": 4.0,
+        "depth": 3.6,
+        "reasoning": 4.0,
+        "applicability": 3.4
+       },
+       "weakest": "applicability",
+       "tip": "Add one real example from your own work with a number, a tool or a short code reference.",
+       "missed_key_points": [],
+       "engine_hints": [],
+       "words": 85
+      }
+     ],
+     "lift": 0.0,
+     "grades": [
+      "strong"
+     ]
+    },
+    {
+     "qid": "PY-201",
+     "attempts": [
+      {
+       "qid": "PY-201",
+       "topic": "py.pandas",
+       "level": 2,
+       "quality": 0.22,
+       "grade": "weak",
+       "depth_class": "shallow",
+       "points": {
+        "accuracy": 1.0,
+        "depth": 0.8,
+        "reasoning": 0.0,
+        "applicability": 1.8
+       },
+       "weakest": "accuracy",
+       "tip": "Name the core ideas first, in one sentence each, before any detail.",
+       "missed_key_points": [
+        "find them (isna)",
+        "impute (fillna)",
+        "ask why they are missing"
+       ],
+       "engine_hints": [
+        "cover: find them (isna), impute (fillna), ask why they are missing",
+        "connect the points: why, what it trades off, when it applies"
+       ],
+       "words": 6
+      }
+     ],
+     "lift": 0.0,
+     "grades": [
+      "weak"
+     ]
+    },
+    {
+     "qid": "SQ-201",
+     "attempts": [
+      {
+       "qid": "SQ-201",
+       "topic": "sql.basics",
+       "level": 2,
+       "quality": 0.294,
+       "grade": "weak",
+       "depth_class": "shallow",
+       "points": {
+        "accuracy": 1.0,
+        "depth": 1.9,
+        "reasoning": 1.5,
+        "applicability": 0.0
+       },
+       "weakest": "accuracy",
+       "tip": "Name the core ideas first, in one sentence each, before any detail.",
+       "missed_key_points": [
+        "window function",
+        "PARTITION BY department",
+        "ties handled"
+       ],
+       "engine_hints": [
+        "cover: window function, PARTITION BY department, ties handled",
+        "give a concrete example from own work with numbers or code"
+       ],
+       "words": 23
+      }
+     ],
+     "lift": 0.0,
+     "grades": [
+      "weak"
+     ]
+    }
+   ],
+   "learning_plan": [
+    {
+     "topic": "py.pandas",
+     "qid": "PY-201",
+     "box": 0,
+     "next_practice_day": 1,
+     "drill": "flash-card the key concepts of the topic, then explain each in one line",
+     "focus": "accuracy"
+    },
+    {
+     "topic": "sql.basics",
+     "qid": "SQ-201",
+     "box": 0,
+     "next_practice_day": 1,
+     "drill": "flash-card the key concepts of the topic, then explain each in one line",
+     "focus": "accuracy"
+    },
+    {
+     "topic": "ci.deploy",
+     "qid": "CI-301",
+     "box": 2,
+     "next_practice_day": 7,
+     "drill": "maintenance: one timed answer",
+     "focus": "applicability"
+    },
+    {
+     "topic": "js.async",
+     "qid": "JS-301",
+     "box": 2,
+     "next_practice_day": 7,
+     "drill": "maintenance: one timed answer",
+     "focus": "applicability"
+    },
+    {
+     "topic": "mongo.model",
+     "qid": "MO-201",
+     "box": 2,
+     "next_practice_day": 7,
+     "drill": "maintenance: one timed answer",
+     "focus": "applicability"
+    },
+    {
+     "topic": "react.hooks",
+     "qid": "RE-201",
+     "box": 2,
+     "next_practice_day": 7,
+     "drill": "maintenance: one timed answer",
+     "focus": "applicability"
+    },
+    {
+     "topic": "sd.data",
+     "qid": "SD-302",
+     "box": 2,
+     "next_practice_day": 7,
+     "drill": "maintenance: one timed answer",
+     "focus": "depth"
+    },
+    {
+     "topic": "sql.perf",
+     "qid": "SQ-302",
+     "box": 2,
+     "next_practice_day": 7,
+     "drill": "maintenance: one timed answer",
+     "focus": "accuracy"
+    }
+   ],
+   "note": "practice answers written by the report author; attempt 2 follows the tip given for attempt 1. Scores are real Day 47 engine output."
+  },
+  "suggestions": {
+   "candidates": [
+    {
+     "candidate_id": "E01",
+     "decision": "Selected",
+     "rule": "R6",
+     "purpose": "growth areas for onboarding",
+     "suggestions": [
+      {
+       "stage": "technical interview",
+       "evidence": "level 3.82 vs bar 4 (gap 0.18)",
+       "text": "Your answers named the right ideas but explained less of how they work. Practise explaining the mechanism and a limitation of each concept, with one example from your work.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E02",
+     "decision": "Selected",
+     "rule": "R6",
+     "purpose": "growth areas for onboarding",
+     "suggestions": [
+      {
+       "stage": "machine test",
+       "evidence": "S1 69.3",
+       "text": "In the coding test, practise small design tasks (a cache, a queue) with tests for edge cases.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E03",
+     "decision": "Rejected",
+     "rule": "R3",
+     "purpose": "how to prepare for a future application",
+     "suggestions": [
+      {
+       "stage": "machine test",
+       "evidence": "S1 56.9",
+       "text": "In the coding test, practise small design tasks (a cache, a queue) with tests for edge cases.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E04",
+     "decision": "Selected",
+     "rule": "R6",
+     "purpose": "growth areas for onboarding",
+     "suggestions": [
+      {
+       "stage": "hr interview",
+       "evidence": "Communication 68.6",
+       "text": "Keep answers to 3-5 sentences with one idea each; finish with the outcome.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E05",
+     "decision": "Hold",
+     "rule": "R1",
+     "purpose": "how to prepare for a future application",
+     "suggestions": [
+      {
+       "stage": "resume",
+       "evidence": "ATS required ['a/b testing', 'pandas', 'power bi', 'python', 'sql', 'statistics'], matched ['power bi', 'python', 'sql', 'statistics']",
+       "text": "Your resume did not show where you used A/B testing, pandas. If you have this experience, name the project and what you built with it.",
+       "violations": []
+      },
+      {
+       "stage": "machine test",
+       "evidence": "C1 40.3, D1 43.9",
+       "text": "In the coding test, practise writing the efficient version after a working one (time complexity); practise reading a failing test first, then fixing the smallest cause.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E06",
+     "decision": "Hold",
+     "rule": "R9",
+     "purpose": "how to prepare for a future application",
+     "suggestions": [
+      {
+       "stage": "resume",
+       "evidence": "ATS required ['accessibility', 'css', 'next.js', 'react', 'typescript'], matched ['css', 'react', 'typescript']",
+       "text": "Your resume did not show where you used accessibility, Next.js. If you have this experience, name the project and what you built with it.",
+       "violations": []
+      },
+      {
+       "stage": "machine test",
+       "evidence": "S1 68.1",
+       "text": "In the coding test, practise small design tasks (a cache, a queue) with tests for edge cases.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E07",
+     "decision": "Selected",
+     "rule": "R6",
+     "purpose": "growth areas for onboarding",
+     "suggestions": [
+      {
+       "stage": "resume",
+       "evidence": "job lines needed rewriting before parsing",
+       "text": "Write each job as 'Title, Company | Mon YYYY - Mon YYYY' so dates are read correctly.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E08",
+     "decision": "Hold",
+     "rule": "R6",
+     "purpose": "how to prepare for a future application",
+     "suggestions": [
+      {
+       "stage": "machine test",
+       "evidence": "C1 52.3, S1 58.6, D1 64.0",
+       "text": "In the coding test, practise writing the efficient version after a working one (time complexity); practise small design tasks (a cache, a queue) with tests for edge cases.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E09",
+     "decision": "Hold",
+     "rule": "R6",
+     "purpose": "how to prepare for a future application",
+     "suggestions": [
+      {
+       "stage": "resume",
+       "evidence": "ATS required ['communication', 'crm', 'customer support', 'empathy', 'english', 'ticketing'], matched ['communication', 'crm', 'customer support', 'english', 'ticketing']",
+       "text": "Add one short example that shows empathy, for instance a customer situation you resolved and its outcome.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E10",
+     "decision": "Rejected",
+     "rule": "R3",
+     "purpose": "how to prepare for a future application",
+     "suggestions": [
+      {
+       "stage": "resume",
+       "evidence": "ATS required ['communication', 'crm', 'customer support', 'empathy', 'english', 'ticketing'], matched ['communication']",
+       "text": "Your resume did not show where you used CRM, customer support, ticketing. If you have this experience, name the project and what you built with it.",
+       "violations": []
+      },
+      {
+       "stage": "resume",
+       "evidence": "ATS required ['communication', 'crm', 'customer support', 'empathy', 'english', 'ticketing'], matched ['communication']",
+       "text": "Add one short example that shows empathy and English, for instance a customer situation you resolved and its outcome.",
+       "violations": []
+      },
+      {
+       "stage": "hr interview",
+       "evidence": "Confidence 65.7",
+       "text": "Describe your own part with 'I did' rather than 'we tried', and state results plainly.",
+       "violations": []
+      },
+      {
+       "stage": "hr interview",
+       "evidence": "Communication 67.3",
+       "text": "Keep answers to 3-5 sentences with one idea each; finish with the outcome.",
+       "violations": []
+      }
+     ],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    },
+    {
+     "candidate_id": "E11",
+     "decision": "Selected",
+     "rule": "R6",
+     "purpose": "growth areas for onboarding",
+     "suggestions": [],
+     "blocked_by_guard": 0,
+     "skipped": [
+      "hr: 'Answer relevance' is not calibrated against the panel (open issue O1)"
+     ],
+     "never_included": [
+      "integrity outcome or review",
+      "behaviour features",
+      "scores, thresholds, ranks",
+      "live question text or key points",
+      "protected attributes"
+     ]
+    }
+   ],
+   "hr_parameter_calibration": {
+    "Answer relevance": {
+     "panel_advanced_n": 7,
+     "below_bar": 7,
+     "share_below": 1.0,
+     "usable": false
+    },
+    "Communication": {
+     "panel_advanced_n": 7,
+     "below_bar": 1,
+     "share_below": 0.143,
+     "usable": true
+    },
+    "Confidence": {
+     "panel_advanced_n": 7,
+     "below_bar": 0,
+     "share_below": 0.0,
+     "usable": true
+    },
+    "Consistency": {
+     "panel_advanced_n": 7,
+     "below_bar": 0,
+     "share_below": 0.0,
+     "usable": true
+    }
+   },
+   "guard_terms": "\\b(integrity|cheat\\w*|malpractice|proctor\\w*|suspicious|gaze|eye contact|head movement|behaviou?r\\w*|emotion\\w*|nervous\\w*|facial|expression|gender|age|religion|caste|marital|married|pregnan\\w*|disabilit\\w*|accent|nationality|ethnic\\w*|other candidates?|ranked|percentile|threshold|cut-?off|key points?|rubric)\\b"
+  },
+  "realtime": {
+   "nudges": [
+    {
+     "t": 26.3,
+     "to": "interviewer",
+     "kind": "follow_up",
+     "qid": "JS-201",
+     "text": "Ask: 'Where did you use this, and what happened?' Not covered yet: lexical scope.",
+     "basis": "adequate, weakest applicability"
+    },
+    {
+     "t": 248.6,
+     "to": "interviewer",
+     "kind": "follow_up",
+     "qid": "SQ-301",
+     "text": "Rephrase the question and ask about the part not covered. Not covered yet: B-tree seek.",
+     "basis": "shallow, weakest accuracy"
+    },
+    {
+     "t": 457.4,
+     "to": "interviewer",
+     "kind": "talk_share",
+     "text": "You have spoken 92% of the last exchanges; let the candidate answer."
+    },
+    {
+     "t": 578.0,
+     "to": "interviewer",
+     "kind": "follow_up",
+     "qid": "SD-401",
+     "text": "Ask: 'Where did you use this, and what happened?' Not covered yet: idempotent consumers.",
+     "basis": "adequate, weakest applicability"
+    },
+    {
+     "t": 778.0,
+     "to": "interviewer",
+     "kind": "talk_share",
+     "text": "You have spoken 90% of the last exchanges; let the candidate answer."
+    },
+    {
+     "t": 854.9,
+     "to": "interviewer",
+     "kind": "move_on",
+     "qid": "NO-301",
+     "text": "Answer covers the question in depth; move to the next topic.",
+     "basis": "deep"
+    },
+    {
+     "t": 1074.0,
+     "to": "interviewer",
+     "kind": "follow_up",
+     "qid": "KU-201",
+     "text": "Ask: 'Where did you use this, and what happened?' Not covered yet: ConfigMap.",
+     "basis": "shallow, weakest applicability"
+    },
+    {
+     "t": 1530.0,
+     "to": "interviewer",
+     "kind": "coverage",
+     "text": "Not yet covered: react.hooks."
+    }
+   ],
+   "candidate_cues": [
+    {
+     "t": 236.6,
+     "to": "candidate",
+     "kind": "audio",
+     "text": "Your microphone sounds quiet. Move closer or check the input level.",
+     "violations": []
+    },
+    {
+     "t": 810.7,
+     "to": "candidate",
+     "kind": "silence",
+     "text": "Take your time. You can ask the interviewer to repeat the question.",
+     "violations": []
+    },
+    {
+     "t": 1530.0,
+     "to": "candidate",
+     "kind": "time",
+     "text": "About 4 minutes left in this interview.",
+     "violations": []
+    }
+   ],
+   "latency": [
+    {
+     "qid": "JS-201",
+     "scoring_ms": 0.82,
+     "compose_ms": 0.013
+    },
+    {
+     "qid": "SQ-301",
+     "scoring_ms": 0.9,
+     "compose_ms": 0.011
+    },
+    {
+     "qid": "SD-401",
+     "scoring_ms": 0.88,
+     "compose_ms": 0.007
+    },
+    {
+     "qid": "NO-301",
+     "scoring_ms": 2.35,
+     "compose_ms": 0.002
+    },
+    {
+     "qid": "KU-201",
+     "scoring_ms": 0.66,
+     "compose_ms": 0.008
+    }
+   ],
+   "latency_budget": {
+    "asr_final_segment_ms (assumed)": 300,
+    "scoring_p95_ms (measured)": 2.4,
+    "nudge_compose_ms (measured)": 0.01,
+    "network_ui_ms (assumed)": 150,
+    "total_ms": 452.4,
+    "budget_ms": 1500,
+    "within_budget": true
+   },
+   "covered_topics": [
+    "js.closures",
+    "k8s.config",
+    "node.runtime",
+    "sd.async",
+    "sql.perf"
+   ],
+   "stream": "5 technical questions; candidate answers = Day 47 GOLD texts; timing, interviewer monologue and audio levels simulated"
+  },
+  "dashboard": {
+   "period": "Day 57 stable cohort (E01-E11) vs Day 56 reference run",
+   "widgets": [
+    {
+     "id": "W01",
+     "title": "KPI tiles",
+     "type": "tiles",
+     "metric": "candidates, decisions by category, AI-panel agreement, median journey time",
+     "audience": "recruiter, hiring manager",
+     "data_class": "C3",
+     "min_n": 1
+    },
+    {
+     "id": "W02",
+     "title": "Stage funnel",
+     "type": "funnel",
+     "metric": "candidates advanced at each stage",
+     "audience": "recruiter",
+     "data_class": "C3",
+     "min_n": 1
+    },
+    {
+     "id": "W03",
+     "title": "Score distributions by stage",
+     "type": "strip",
+     "metric": "stage scores of the period",
+     "audience": "AI ops",
+     "data_class": "C3",
+     "min_n": 1
+    },
+    {
+     "id": "W04",
+     "title": "AI vs panel agreement by stage",
+     "type": "bars",
+     "metric": "share of judgements equal to the reviewer panel",
+     "audience": "AI ops, TA lead",
+     "data_class": "C3",
+     "min_n": 10
+    },
+    {
+     "id": "W05",
+     "title": "Drift (PSI) by stage",
+     "type": "bars",
+     "metric": "population stability index, current vs reference release",
+     "audience": "AI ops",
+     "data_class": "C2",
+     "min_n": 10
+    },
+    {
+     "id": "W06",
+     "title": "Adverse-impact ratio",
+     "type": "table",
+     "metric": "selection rate per group / highest group, Wilson CI",
+     "audience": "compliance",
+     "data_class": "C2",
+     "min_n": 30
+    },
+    {
+     "id": "W07",
+     "title": "Human review load",
+     "type": "tiles",
+     "metric": "holds, integrity reviews, reviewer hours",
+     "audience": "TA lead",
+     "data_class": "C3",
+     "min_n": 1
+    },
+    {
+     "id": "W08",
+     "title": "Consent and alternatives",
+     "type": "bars",
+     "metric": "AI stages routed to a human alternative, features off",
+     "audience": "compliance",
+     "data_class": "C2",
+     "min_n": 1
+    }
+   ],
+   "W01_tiles": {
+    "candidates": 11,
+    "decisions": {
+     "Selected": 5,
+     "Rejected": 2,
+     "Hold": 4
+    },
+    "final_agreement_with_panel": "9/11",
+    "stage_agreement": 0.705,
+    "kappa": 0.477,
+    "journey_median_ms": 1003.7
+   },
+   "W02_funnel": [
+    {
+     "stage": "ats",
+     "reached": 11,
+     "advanced": 7
+    },
+    {
+     "stage": "screening",
+     "reached": 10,
+     "advanced": 7
+    },
+    {
+     "stage": "hr",
+     "reached": 11,
+     "advanced": 1
+    },
+    {
+     "stage": "technical",
+     "reached": 9,
+     "advanced": 5
+    },
+    {
+     "stage": "machine_test",
+     "reached": 9,
+     "advanced": 7
+    },
+    {
+     "stage": "integrity",
+     "reached": 9,
+     "advanced": 8
+    },
+    {
+     "stage": "decision",
+     "reached": 11,
+     "advanced": 5
+    }
+   ],
+   "W03_scores": {
+    "ats": [
+     87.79,
+     87.4,
+     86.78,
+     88.69,
+     63.47,
+     49.68,
+     88.3,
+     88.26,
+     57.55,
+     11.52,
+     89.43
+    ],
+    "screening": [
+     97.0,
+     94.0,
+     97.0,
+     93.7,
+     93.7,
+     88.9,
+     93.7,
+     93.7,
+     91.6,
+     36.16,
+     90.0
+    ],
+    "hr": [
+     76.0,
+     67.9,
+     55.0,
+     64.4,
+     62.4,
+     55.7,
+     55.3,
+     45.5,
+     60.5,
+     36.1,
+     65.9
+    ],
+    "technical": [
+     3.84,
+     4.08,
+     2.04,
+     3.48,
+     2.24,
+     2.17,
+     3.24,
+     3.43,
+     4.07
+    ],
+    "machine_test": [
+     99.1,
+     73.9,
+     79.0,
+     99.1,
+     64.0,
+     91.8,
+     99.1,
+     59.9,
+     99.0
+    ],
+    "integrity": [
+     15.0,
+     49.4,
+     10.0,
+     10.0,
+     98.5,
+     70.2,
+     15.0,
+     23.5,
+     15.0
+    ],
+    "decision": [
+     91.1,
+     78.3,
+     59.9,
+     85.7,
+     72.4,
+     79.7,
+     83.3,
+     64.8,
+     68.3,
+     29.6,
+     83.8
+    ]
+   },
+   "W04_agreement": {
+    "before": {
+     "ats": 0.0,
+     "screening": 0.7,
+     "hr": 0.455,
+     "technical": 0.667,
+     "machine_test": 0.667,
+     "final": 0.636
+    },
+    "after": {
+     "ats": 0.636,
+     "screening": 0.8,
+     "hr": 0.455,
+     "technical": 0.889,
+     "machine_test": 0.667,
+     "final": 0.818
+    }
+   },
+   "W05_drift": {
+    "ats": {
+     "psi": 2.024,
+     "n": 11,
+     "status": "major shift - review calibration"
+    },
+    "screening": {
+     "psi": 0.068,
+     "n": 11,
+     "status": "stable"
+    },
+    "hr": {
+     "psi": 0.0,
+     "n": 11,
+     "status": "stable"
+    },
+    "machine_test": {
+     "psi": 0.0,
+     "n": 9,
+     "status": "insufficient data"
+    },
+    "decision": {
+     "psi": 0.24,
+     "n": 11,
+     "status": "moderate shift"
+    },
+    "technical": {
+     "psi": 0.719,
+     "n": 9,
+     "status": "insufficient data"
+    }
+   },
+   "W06_adverse_impact": {
+    "engineering": {
+     "selected": 4,
+     "n": 7,
+     "rate": 0.571,
+     "rate_ci95": [
+      0.25,
+      0.842
+     ],
+     "ratio": 1.0,
+     "status": "insufficient data"
+    },
+    "business": {
+     "selected": 1,
+     "n": 4,
+     "rate": 0.25,
+     "rate_ci95": [
+      0.046,
+      0.699
+     ],
+     "ratio": 0.438,
+     "status": "insufficient data"
+    }
+   },
+   "W07_review_load": {
+    "holds": 4,
+    "integrity_reviews": 3,
+    "reviewer_minutes": 125,
+    "population_hold_rate": 0.388
+   },
+   "W08_consent": {
+    "ai": 47,
+    "human_alternative": 2,
+    "blocked": 1
+   },
+   "requisitions": {
+    "REQ-T01": "MERN Stack Developer",
+    "REQ-T02": "Senior Java Engineer (Spring Boot, Microservices)",
+    "REQ-T03": "Site Reliability Engineer",
+    "REQ-DA-01": "Data Analyst",
+    "REQ-T05": "UI Developer",
+    "REQ-CS-02": "Customer Success Associate"
+   },
+   "notes": [
+    "n = 11 is a demonstration; PSI and adverse impact show 'insufficient data' below their minimum n",
+    "the dashboard reads de-identified rows (Day 55 D15) except for the recruiter's own pipeline"
+   ]
+  },
+  "firewall": {
+   "rules": [
+    {
+     "id": "FW-1",
+     "from_kind": "affect",
+     "to": "decision",
+     "rule": "inferred affect never reaches a decision"
+    },
+    {
+     "id": "FW-2",
+     "from_kind": "practice",
+     "to": "decision",
+     "rule": "practice-mode data never reaches a decision (separate purpose P7)"
+    },
+    {
+     "id": "FW-3",
+     "from_kind": "context",
+     "to": "decision",
+     "rule": "behaviour features stay context only (Day 48 weight 0)"
+    },
+    {
+     "id": "FW-4",
+     "from_kind": "biometric",
+     "to": "decision",
+     "rule": "a biometric signal reaches a decision only through a human review"
+    }
+   ],
+   "proposed": {
+    "edges": 30,
+    "violations": []
+   },
+   "rejected_designs": {
+    "F-09": {
+     "added_edges": [
+      "interview_video -> inferred_affect",
+      "screening_audio -> inferred_affect",
+      "inferred_affect -> hr_score"
+     ],
+     "violations": [
+      {
+       "rule": "FW-1",
+       "path": "inferred_affect -> hr_score -> fit -> decision",
+       "why": "inferred affect never reaches a decision"
+      }
+     ]
+    },
+    "F-10": {
+     "added_edges": [
+      "interview_video -> inferred_affect",
+      "inferred_affect -> fit"
+     ],
+     "violations": [
+      {
+       "rule": "FW-1",
+       "path": "inferred_affect -> fit -> decision",
+       "why": "inferred affect never reaches a decision"
+      }
+     ]
+    },
+    "shortcut": {
+     "added_edges": [
+      "practice_answers -> technical_score",
+      "behaviour_features -> hr_score"
+     ],
+     "violations": [
+      {
+       "rule": "FW-2",
+       "path": "practice_answers -> technical_score -> fit -> decision",
+       "why": "practice-mode data never reaches a decision (separate purpose P7)"
+      },
+      {
+       "rule": "FW-3",
+       "path": "behaviour_features -> hr_score -> fit -> decision",
+       "why": "behaviour features stay context only (Day 48 weight 0)"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "roadmap": {
+  "phases": {
+   "P0": {
+    "name": "Foundation (done)",
+    "window": "Days 1-57 (done)",
+    "exit": [
+     "stable release 1.1.0: 49/49 edge cases, 38 bugs fixed, final agreement 9/11"
+    ]
+   },
+   "P1": {
+    "name": "Pilot and insight",
+    "exit": [
+     ">= 200 real candidates in shadow mode with panel labels in 2 role families",
+     "AI-panel final agreement >= 80% (Wilson lower bound >= 70%)",
+     "dashboard live with drift and adverse-impact widgets; no group ratio < 0.8 with n >= 30",
+     "suggestion guard: 0 violations in 500 generated texts; coaching beta NPS >= 30"
+    ]
+   },
+   "P2": {
+    "name": "Assist in real time",
+    "exit": [
+     "co-pilot nudge p95 latency <= 1.5 s end to end",
+     "interviewer coverage of must-cover skills >= 95% (from baseline)",
+     "calibration loop closes open issue O1; PSI alarms tested",
+     "screen-capture evidence passes shadow audit (G-C)"
+    ]
+   },
+   "P3": {
+    "name": "Scale",
+    "exit": [
+     "100k applications / month at 99.5% availability",
+     "multilingual screening extraction accuracy >= 90% per language",
+     "model registry: every model shadowed, then canaried, with rollback < 5 min"
+    ]
+   }
+  },
+  "schedule": {
+   "start": "2026-10-12",
+   "end_week": 36,
+   "milestones": [
+    {
+     "id": "M1",
+     "phase": "P1",
+     "name": "Real-data shadow pilot with panel labels",
+     "weeks": 10,
+     "deps": [],
+     "features": [
+      "F-13"
+     ],
+     "owner": "TA + AI team",
+     "start_week": 0,
+     "end_week": 10,
+     "slack_weeks": 14
+    },
+    {
+     "id": "M2",
+     "phase": "P1",
+     "name": "Analytics dashboard v1",
+     "weeks": 6,
+     "deps": [],
+     "features": [
+      "F-03"
+     ],
+     "owner": "AI ops",
+     "start_week": 0,
+     "end_week": 6,
+     "slack_weeks": 0
+    },
+    {
+     "id": "M3",
+     "phase": "P1",
+     "name": "Candidate improvement suggestions v1",
+     "weeks": 5,
+     "deps": [],
+     "features": [
+      "F-02"
+     ],
+     "owner": "AI team",
+     "start_week": 0,
+     "end_week": 5,
+     "slack_weeks": 31
+    },
+    {
+     "id": "M4",
+     "phase": "P1",
+     "name": "Bias and adverse-impact audit framework",
+     "weeks": 4,
+     "deps": [
+      "M2"
+     ],
+     "features": [],
+     "owner": "Compliance",
+     "start_week": 6,
+     "end_week": 10,
+     "slack_weeks": 12
+    },
+    {
+     "id": "M5",
+     "phase": "P1",
+     "name": "Coaching beta: practice mode + delivery feedback",
+     "weeks": 8,
+     "deps": [],
+     "features": [
+      "F-01",
+      "F-11"
+     ],
+     "owner": "AI team",
+     "start_week": 0,
+     "end_week": 8,
+     "slack_weeks": 28
+    },
+    {
+     "id": "M6",
+     "phase": "P2",
+     "name": "Calibration loop and drift alerts",
+     "weeks": 6,
+     "deps": [
+      "M1",
+      "M4"
+     ],
+     "features": [
+      "F-13"
+     ],
+     "owner": "AI ops",
+     "start_week": 10,
+     "end_week": 16,
+     "slack_weeks": 14
+    },
+    {
+     "id": "M7",
+     "phase": "P2",
+     "name": "Event backbone and streaming plane",
+     "weeks": 10,
+     "deps": [
+      "M2"
+     ],
+     "features": [],
+     "owner": "Platform",
+     "start_week": 6,
+     "end_week": 16,
+     "slack_weeks": 0
+    },
+    {
+     "id": "M8",
+     "phase": "P2",
+     "name": "Interviewer co-pilot + conduct analytics",
+     "weeks": 8,
+     "deps": [
+      "M7"
+     ],
+     "features": [
+      "F-04",
+      "F-12"
+     ],
+     "owner": "AI team",
+     "start_week": 16,
+     "end_week": 24,
+     "slack_weeks": 12
+    },
+    {
+     "id": "M9",
+     "phase": "P2",
+     "name": "Candidate cues + live captions",
+     "weeks": 4,
+     "deps": [
+      "M7"
+     ],
+     "features": [
+      "F-05",
+      "F-08"
+     ],
+     "owner": "Platform",
+     "start_week": 16,
+     "end_week": 20,
+     "slack_weeks": 16
+    },
+    {
+     "id": "M10",
+     "phase": "P2",
+     "name": "Screen and whiteboard capture",
+     "weeks": 8,
+     "deps": [
+      "M7",
+      "M4"
+     ],
+     "features": [
+      "F-06"
+     ],
+     "owner": "AI team",
+     "start_week": 16,
+     "end_week": 24,
+     "slack_weeks": 12
+    },
+    {
+     "id": "M11",
+     "phase": "P3",
+     "name": "Multi-tenant scale-out to 100k / month",
+     "weeks": 12,
+     "deps": [
+      "M7"
+     ],
+     "features": [],
+     "owner": "Platform",
+     "start_week": 16,
+     "end_week": 28,
+     "slack_weeks": 0
+    },
+    {
+     "id": "M12",
+     "phase": "P3",
+     "name": "Multilingual voice screening",
+     "weeks": 14,
+     "deps": [
+      "M4",
+      "M7"
+     ],
+     "features": [
+      "F-14"
+     ],
+     "owner": "AI team",
+     "start_week": 16,
+     "end_week": 30,
+     "slack_weeks": 6
+    },
+    {
+     "id": "M13",
+     "phase": "P3",
+     "name": "Identity continuity (consent, DPIA, human review)",
+     "weeks": 8,
+     "deps": [
+      "M4",
+      "M11"
+     ],
+     "features": [
+      "F-07"
+     ],
+     "owner": "Security",
+     "start_week": 28,
+     "end_week": 36,
+     "slack_weeks": 0
+    },
+    {
+     "id": "M14",
+     "phase": "P3",
+     "name": "Model registry, canary and continuous evaluation",
+     "weeks": 6,
+     "deps": [
+      "M6",
+      "M11"
+     ],
+     "features": [],
+     "owner": "AI ops",
+     "start_week": 28,
+     "end_week": 34,
+     "slack_weeks": 2
+    }
+   ],
+   "critical_path": [
+    "M2",
+    "M7",
+    "M11",
+    "M13"
+   ]
+  },
+  "checks": {
+   "ok": true,
+   "issues": [],
+   "phase_weeks": {
+    "P1": [
+     0,
+     10
+    ],
+    "P2": [
+     6,
+     24
+    ],
+    "P3": [
+     16,
+     36
+    ]
+   }
+  },
+  "capacity": {
+   "assumptions": {
+    "funnel_share": {
+     "ats": 1.0,
+     "screening": 0.4,
+     "hr": 0.22,
+     "technical": 0.14,
+     "machine_test": 0.12,
+     "decision": 0.12
+    },
+    "session_minutes": {
+     "screening": 8,
+     "hr": 25,
+     "technical": 45,
+     "machine_test": 60
+    },
+    "working_days_per_month": 22,
+    "hours_per_day": 9,
+    "peak_hour_factor": 2.0,
+    "cpu_target_utilisation": 0.6,
+    "asr_streams_per_gpu": 40,
+    "answers_per_minute_technical": 0.7,
+    "reviewer_minutes_per_hold": 20,
+    "reviewer_minutes_per_integrity_review": 15,
+    "integrity_review_share": 0.1,
+    "target_hold_rate": 0.2,
+    "min_replicas": 2,
+    "note": "planning assumptions, to be replaced by pilot measurements (M1); CPU times are Day 56 p90 per stage"
+   },
+   "scoring_ms_used": 2.4,
+   "rows": [
+    {
+     "applications_per_month": 1000,
+     "peak_arrivals_per_hour": 10.1,
+     "batch_cpu_seconds_per_second": 0.005,
+     "batch_cpu_workers": 2,
+     "reviewer_fte_at_target_hold_rate": 0.07,
+     "concurrent_sessions_peak": {
+      "screening": 0.5,
+      "hr": 0.9,
+      "technical": 1.1,
+      "machine_test": 1.2
+     },
+     "asr_streams_peak": 2.5,
+     "asr_gpus": 1,
+     "live_scoring_servers": 2,
+     "live_scoring_load_erlang": 0.0,
+     "reviewer_hours_per_month": 18.5,
+     "reviewer_fte": 0.12
+    },
+    {
+     "applications_per_month": 10000,
+     "peak_arrivals_per_hour": 101.0,
+     "batch_cpu_seconds_per_second": 0.053,
+     "batch_cpu_workers": 2,
+     "reviewer_fte_at_target_hold_rate": 0.71,
+     "concurrent_sessions_peak": {
+      "screening": 5.4,
+      "hr": 9.3,
+      "technical": 10.6,
+      "machine_test": 12.1
+     },
+     "asr_streams_peak": 25.3,
+     "asr_gpus": 1,
+     "live_scoring_servers": 2,
+     "live_scoring_load_erlang": 0.0,
+     "reviewer_hours_per_month": 185.2,
+     "reviewer_fte": 1.2
+    },
+    {
+     "applications_per_month": 25000,
+     "peak_arrivals_per_hour": 252.5,
+     "batch_cpu_seconds_per_second": 0.133,
+     "batch_cpu_workers": 2,
+     "reviewer_fte_at_target_hold_rate": 1.79,
+     "concurrent_sessions_peak": {
+      "screening": 13.5,
+      "hr": 23.1,
+      "technical": 26.5,
+      "machine_test": 30.3
+     },
+     "asr_streams_peak": 63.1,
+     "asr_gpus": 2,
+     "live_scoring_servers": 2,
+     "live_scoring_load_erlang": 0.001,
+     "reviewer_hours_per_month": 463.0,
+     "reviewer_fte": 3.01
+    },
+    {
+     "applications_per_month": 100000,
+     "peak_arrivals_per_hour": 1010.1,
+     "batch_cpu_seconds_per_second": 0.532,
+     "batch_cpu_workers": 2,
+     "reviewer_fte_at_target_hold_rate": 7.14,
+     "concurrent_sessions_peak": {
+      "screening": 53.9,
+      "hr": 92.6,
+      "technical": 106.1,
+      "machine_test": 121.2
+     },
+     "asr_streams_peak": 252.5,
+     "asr_gpus": 7,
+     "live_scoring_servers": 2,
+     "live_scoring_load_erlang": 0.003,
+     "reviewer_hours_per_month": 1852.0,
+     "reviewer_fte": 12.03
+    }
+   ]
+  }
+ },
+ "architecture": {
+  "services": [
+   {
+    "name": "api-gateway",
+    "plane": "edge",
+    "responsibility": "v1/v2 API, auth, consent gate, rate limits (Day 57 API, Day 55 A1-A8)",
+    "scaling": "horizontal",
+    "slo": "99.9%, p95 < 300 ms",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-02",
+     "F-03"
+    ],
+    "sync_calls": [
+     "consent-service"
+    ]
+   },
+   {
+    "name": "consent-service",
+    "plane": "governance",
+    "responsibility": "purposes P1-P7, human alternatives, withdrawal (Day 55)",
+    "scaling": "horizontal",
+    "slo": "99.95%",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-01",
+     "F-07"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "media-gateway",
+    "plane": "realtime",
+    "responsibility": "WebRTC SFU, recording on consent, on-device feature relay",
+    "scaling": "horizontal (rooms)",
+    "slo": "99.9%, < 250 ms media",
+    "data_classes": [
+     "C4"
+    ],
+    "features": [
+     "F-05",
+     "F-06",
+     "F-07",
+     "F-08"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "streaming-asr",
+    "plane": "realtime",
+    "responsibility": "partial and final transcripts, captions, languages",
+    "scaling": "GPU pool",
+    "slo": "final segment < 300 ms",
+    "data_classes": [
+     "C4"
+    ],
+    "features": [
+     "F-04",
+     "F-08",
+     "F-14"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "live-insight",
+    "plane": "realtime",
+    "responsibility": "co-pilot nudges and candidate cues on Day 47 scorer (advisory)",
+    "scaling": "horizontal",
+    "slo": "nudge p95 < 1.5 s",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-04",
+     "F-05",
+     "F-12"
+    ],
+    "sync_calls": [
+     "scoring-workers"
+    ]
+   },
+   {
+    "name": "scoring-workers",
+    "plane": "assessment",
+    "responsibility": "Days 8-50 engines as stateless workers (parse, ATS, screening, HR, technical)",
+    "scaling": "queue depth autoscale",
+    "slo": "batch p95 < 5 s",
+    "data_classes": [
+     "C3",
+     "C4"
+    ],
+    "features": [
+     "F-06",
+     "F-14"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "sandbox-runners",
+    "plane": "assessment",
+    "responsibility": "machine-test execution (Day 50), isolated",
+    "scaling": "queue depth autoscale",
+    "slo": "p95 < 60 s per run",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [],
+    "sync_calls": []
+   },
+   {
+    "name": "integrity-service",
+    "plane": "assessment",
+    "responsibility": "Day 49 signals, identity continuity, review queue",
+    "scaling": "horizontal",
+    "slo": "flag to reviewer < 5 min",
+    "data_classes": [
+     "C4"
+    ],
+    "features": [
+     "F-07"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "decision-service",
+    "plane": "assessment",
+    "responsibility": "Day 51 fit + FRA-1.1 decision, firewall-checked inputs",
+    "scaling": "horizontal",
+    "slo": "99.95%",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-13"
+    ],
+    "sync_calls": [
+     "feature-store"
+    ]
+   },
+   {
+    "name": "coaching-service",
+    "plane": "growth",
+    "responsibility": "practice pool, feedback, learning plan; separate tenant and purpose P7",
+    "scaling": "horizontal",
+    "slo": "p95 < 2 s",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-01",
+     "F-11"
+    ],
+    "sync_calls": [
+     "scoring-workers"
+    ]
+   },
+   {
+    "name": "suggestion-service",
+    "plane": "growth",
+    "responsibility": "candidate suggestions + content guard (Day 53 reports)",
+    "scaling": "horizontal",
+    "slo": "p95 < 2 s",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-02"
+    ],
+    "sync_calls": [
+     "feature-store"
+    ]
+   },
+   {
+    "name": "event-bus",
+    "plane": "data",
+    "responsibility": "topics with outbox pattern, replay, per-topic retention",
+    "scaling": "partitions",
+    "slo": "99.95%",
+    "data_classes": [
+     "C3",
+     "C4"
+    ],
+    "features": [],
+    "sync_calls": []
+   },
+   {
+    "name": "feature-store",
+    "plane": "data",
+    "responsibility": "decision-eligible and context-only namespaces (firewall)",
+    "scaling": "horizontal",
+    "slo": "p95 < 50 ms",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [
+     "F-02",
+     "F-13"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "model-registry",
+    "plane": "ml",
+    "responsibility": "versions, model cards, shadow / canary routing, rollback",
+    "scaling": "small",
+    "slo": "99.9%",
+    "data_classes": [
+     "C2"
+    ],
+    "features": [
+     "F-13"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "evaluation-service",
+    "plane": "ml",
+    "responsibility": "panel labels, agreement, PSI drift, adverse impact (Day 56 harness)",
+    "scaling": "batch",
+    "slo": "daily",
+    "data_classes": [
+     "C2"
+    ],
+    "features": [
+     "F-03",
+     "F-13"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "analytics-warehouse",
+    "plane": "data",
+    "responsibility": "de-identified facts (Day 55 D15) for the dashboard",
+    "scaling": "columnar",
+    "slo": "hourly",
+    "data_classes": [
+     "C2"
+    ],
+    "features": [
+     "F-03",
+     "F-12"
+    ],
+    "sync_calls": []
+   },
+   {
+    "name": "audit-log",
+    "plane": "governance",
+    "responsibility": "hash-chained WORM log, checkpoints (Day 55)",
+    "scaling": "append-only",
+    "slo": "no loss",
+    "data_classes": [
+     "C3"
+    ],
+    "features": [],
+    "sync_calls": []
+   }
+  ],
+  "topics": [
+   "application.received",
+   "resume.parsed",
+   "stage.scored",
+   "session.started",
+   "transcript.segment",
+   "answer.completed",
+   "insight.nudge",
+   "decision.proposed",
+   "decision.confirmed",
+   "review.label",
+   "consent.changed",
+   "practice.attempt",
+   "model.promoted",
+   "drift.alert"
+  ],
+  "adrs": [
+   {
+    "id": "ADR-01",
+    "decision": "Event-driven backbone with a transactional outbox",
+    "consequence": "stages publish 'stage.scored'; replay rebuilds any projection; no dual writes"
+   },
+   {
+    "id": "ADR-02",
+    "decision": "Decision firewall in CI",
+    "consequence": "the lineage check (FW-1..FW-4) runs on every change to the feature graph; a violating edge fails the build"
+   },
+   {
+    "id": "ADR-03",
+    "decision": "Video features extracted on the device",
+    "consequence": "raw video is not uploaded for analysis; only allow-listed features (Day 48/49) and, with consent, recordings for human review"
+   },
+   {
+    "id": "ADR-04",
+    "decision": "Practice data is a separate tenant and purpose (P7)",
+    "consequence": "coaching cannot read assessment data and assessment cannot read practice data"
+   },
+   {
+    "id": "ADR-05",
+    "decision": "Shadow, then canary, then promote",
+    "consequence": "a model version scores in shadow on real traffic, is compared with panel labels and adverse impact, then takes 5% -> 25% -> 100%"
+   },
+   {
+    "id": "ADR-06",
+    "decision": "Stateless scoring workers, autoscaled on queue depth",
+    "consequence": "Days 8-50 engines run unchanged inside workers; state lives in the event log and stores"
+   },
+   {
+    "id": "ADR-07",
+    "decision": "Generative models draft, they do not score",
+    "consequence": "LLMs may draft co-pilot follow-ups and suggestion wording grounded in evidence; every score stays with the tested engines"
+   },
+   {
+    "id": "ADR-08",
+    "decision": "People decide",
+    "consequence": "all decisions remain 'awaiting human confirmation' (Day 52/57); nudges and suggestions are advisory and logged"
+   }
+  ],
+  "checks": {
+   "ok": true,
+   "issues": [],
+   "services": 17,
+   "topics": 14
+  }
+ },
+ "selftest": [
+  {
+   "test": "Erlang C: one server at load 0.5 waits with p = 0.5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Erlang C: more servers never wait more",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "PSI of identical samples is ~0",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "PSI grows with shift",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "four-fifths rule: 0.30 / 0.50 = 0.6 -> flag",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "adverse impact: n < 30 -> insufficient data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Wilson interval contains p",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "gate G-A blocks emotion scoring",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "practice-only delivery feedback is not blocked",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "biometric feature needs G-B",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "content guard catches integrity and score leaks",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "content guard passes a neutral tip",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "firewall: proposed graph has no violation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "firewall: F-09 / F-10 / shortcuts are caught",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "schedule: critical path starts at week 0 and ends at the last week",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "schedule: dependency cycle raises",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "roadmap: every live feature placed, none blocked, audit before decision features",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "architecture: no unknown calls, no sync cycles, every live feature owned",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "practice pool exists in the Day 46 bank and is excluded from live interviews",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "coaching: a tip and a weakest parameter for every answer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "coaching: live-bank question refused in practice mode",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "coaching demo: every revised answer scores higher",
+   "passed": true,
+   "detail": "JS-301 +0.66, SQ-302 +0.71, CI-301 +0.54, SD-302 +0.68"
+  },
+  {
+   "test": "suggestions: 0 guard violations reach a candidate",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "suggestions: at most 5 per candidate",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "real time: no candidate cue carries a grade word",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "real time: latency within budget",
+   "passed": true,
+   "detail": "452.4 ms"
+  }
+ ],
+ "summary": {
+  "features": 14,
+  "go": 8,
+  "conditional": 4,
+  "blocked": 2,
+  "top3": [
+   "F-03 Interview analytics dashboard",
+   "F-13 Reviewer-label calibration loop and drift alerts",
+   "F-05 Real-time candidate cues"
+  ],
+  "coaching_mean_lift": 0.649,
+  "coaching_grades": {
+   "JS-301": "weak -> strong",
+   "SQ-302": "weak -> strong",
+   "CI-301": "weak -> strong",
+   "SD-302": "weak -> strong"
+  },
+  "suggestions": 15,
+  "suggestion_guard_blocks": 0,
+  "nudges": 8,
+  "candidate_cues": 3,
+  "nudge_latency_ms": 452.4,
+  "firewall_violations_proposed": 0,
+  "roadmap_weeks": 36,
+  "critical_path": "M2 -> M7 -> M11 -> M13",
+  "selftests": "26/26"
+ }
+}

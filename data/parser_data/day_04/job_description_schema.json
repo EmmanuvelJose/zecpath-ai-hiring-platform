@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zecser.ai/schemas/job_description_schema.json",
+  "title": "Job Description Schema",
+  "description": "Structured, AI-ready representation of a job description, covering both technical and non-technical roles.",
+  "$comment": "Cross-field rules that JSON Schema draft-07 cannot express; check them in code: max_experience_years >= min_experience_years, salary_range.max >= salary_range.min.",
+  "type": "object",
+  "required": ["job_id", "title", "required_skills", "min_experience_years"],
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^JOB-[0-9]{4,}$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Job title / designation, e.g. Backend Software Engineer, Financial Analyst."
+    },
+    "department": { "type": "string" },
+    "employment_type": {
+      "type": "string",
+      "description": "Type of employment. Where the work is done is recorded separately in work_mode.",
+      "enum": ["Full-time", "Part-time", "Contract", "Internship"]
+    },
+    "work_mode": {
+      "type": "string",
+      "description": "Where the work is done, independent of employment_type (e.g. a Full-time role can be Remote).",
+      "enum": ["On-site", "Hybrid", "Remote"]
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "Software Engineering", "Data Science", "Finance", "Marketing",
+        "Human Resources", "Sales", "Healthcare", "Operations", "Design", "Other"
+      ]
+    },
+    "seniority_level": {
+      "type": "string",
+      "enum": ["Entry", "Mid", "Senior", "Lead", "Executive"]
+    },
+    "required_skills": {
+      "type": "array",
+      "description": "List of Skill Objects that are mandatory for the role.",
+      "minItems": 1,
+      "items": {
+        "allOf": [
+          { "$ref": "#/definitions/skillRequirement" },
+          { "properties": { "importance": { "const": "Must-have" } } }
+        ]
+      }
+    },
+    "preferred_skills": {
+      "type": "array",
+      "description": "List of Skill Objects that are nice-to-have.",
+      "items": {
+        "allOf": [
+          { "$ref": "#/definitions/skillRequirement" },
+          { "properties": { "importance": { "const": "Nice-to-have" } } }
+        ]
+      }
+    },
+    "min_experience_years": { "type": "number", "minimum": 0 },
+    "max_experience_years": { "type": "number", "minimum": 0 },
+    "education_requirement": {
+      "type": "object",
+      "properties": {
+        "min_degree": {
+          "type": "string",
+          "enum": ["High School", "Associate", "Bachelor's", "Master's", "Doctorate", "Not Required"]
+        },
+        "preferred_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "certifications_required": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "responsibilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "location": { "type": "string" },
+    "salary_range": {
+      "type": "object",
+      "description": "Offered pay: at least one of min / max, plus the currency and the pay period.",
+      "required": ["currency", "period"],
+      "anyOf": [
+        { "required": ["min"] },
+        { "required": ["max"] }
+      ],
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code, e.g. INR, USD.",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "period": {
+          "type": "string",
+          "description": "Period the amounts cover, e.g. Annual for a CTC quoted in LPA, Monthly for an internship stipend.",
+          "enum": ["Hourly", "Monthly", "Annual"]
+        }
+      }
+    },
+    "description_raw_text_reference": {
+      "type": "string",
+      "description": "Path or ID pointing to the original unstructured job description text/file."
+    }
+  },
+  "definitions": {
+    "skillRequirement": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["Technical", "Soft Skill", "Tool", "Language", "Domain Knowledge"]
+        },
+        "min_years": { "type": "number", "minimum": 0 },
+        "importance": {
+          "type": "string",
+          "description": "Must match the list the skill is in: Must-have in required_skills, Nice-to-have in preferred_skills.",
+          "enum": ["Must-have", "Nice-to-have"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,246 @@
+[
+  {
+    "skill": "AWS",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "AWS Cloud",
+      "AWS",
+      "AWS."
+    ]
+  },
+  {
+    "skill": "Deep Learning",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "Deep Learning"
+    ]
+  },
+  {
+    "skill": "Docker",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "Docker"
+    ]
+  },
+  {
+    "skill": "Figma",
+    "category": "Creative",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "Figma"
+    ]
+  },
+  {
+    "skill": "Git",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "Git"
+    ]
+  },
+  {
+    "skill": "Machine Learning",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "Machine Learning"
+    ]
+  },
+  {
+    "skill": "MongoDB",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "MongoDB",
+      "MERN (stack \u2192 MERN)"
+    ]
+  },
+  {
+    "skill": "React",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "React js",
+      "React",
+      "MERN (stack \u2192 MERN)"
+    ]
+  },
+  {
+    "skill": "SQL",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "SQL"
+    ]
+  },
+  {
+    "skill": "TensorFlow",
+    "category": "Technical",
+    "confidence": 1.0,
+    "method": "exact",
+    "evidence": [
+      "TensorFlow"
+    ]
+  },
+  {
+    "skill": "Adobe Photoshop",
+    "category": "Creative",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "Photshop"
+    ]
+  },
+  {
+    "skill": "Agile Methodology",
+    "category": "Business",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "Agail"
+    ]
+  },
+  {
+    "skill": "Brand Strategy",
+    "category": "Creative",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "branding"
+    ]
+  },
+  {
+    "skill": "Content Writing",
+    "category": "Creative",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "content wrting"
+    ]
+  },
+  {
+    "skill": "Express.js",
+    "category": "Technical",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "Expressjs",
+      "MERN (stack \u2192 MERN)"
+    ]
+  },
+  {
+    "skill": "JavaScript",
+    "category": "Technical",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "Javscript",
+      "js"
+    ]
+  },
+  {
+    "skill": "Natural Language Processing",
+    "category": "Technical",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "NLP"
+    ]
+  },
+  {
+    "skill": "Negotiation",
+    "category": "Business",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "negotiaton"
+    ]
+  },
+  {
+    "skill": "Node.js",
+    "category": "Technical",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "Node js",
+      "Node",
+      "MERN (stack \u2192 MERN)"
+    ]
+  },
+  {
+    "skill": "Project Management",
+    "category": "Business",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "project managment",
+      "Agail project managment"
+    ]
+  },
+  {
+    "skill": "Python",
+    "category": "Technical",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "Pyhton"
+    ]
+  },
+  {
+    "skill": "REST API",
+    "category": "Technical",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "REST APIs"
+    ]
+  },
+  {
+    "skill": "Stakeholder Management",
+    "category": "Business",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "stakeholder mgmt"
+    ]
+  },
+  {
+    "skill": "Strategic Planning",
+    "category": "Business",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "strategic plannig"
+    ]
+  },
+  {
+    "skill": "UI/UX Design",
+    "category": "Creative",
+    "confidence": 0.95,
+    "method": "synonym",
+    "evidence": [
+      "UX design"
+    ]
+  },
+  {
+    "skill": "Kubernetes",
+    "category": "Technical",
+    "confidence": 0.86,
+    "method": "fuzzy",
+    "evidence": [
+      "Kubernnetes"
+    ]
+  }
+]

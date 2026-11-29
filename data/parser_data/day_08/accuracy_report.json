@@ -1,0 +1,83 @@
+{
+  "overall_accuracy": 92.31,
+  "total_lines_evaluated": 26,
+  "per_section_accuracy": {
+    "Skills": 80.0,
+    "Work Experience": 100.0,
+    "Education": 100.0,
+    "Certifications": 100.0,
+    "Projects": 80.0
+  },
+  "per_resume_accuracy": [
+    [
+      "Resume_01_Standard",
+      6,
+      6,
+      100.0
+    ],
+    [
+      "Resume_02_Synonym_Headings",
+      5,
+      5,
+      100.0
+    ],
+    [
+      "Resume_03_Missing_Headings",
+      5,
+      6,
+      83.3
+    ],
+    [
+      "Resume_04_Mixed_Order",
+      5,
+      5,
+      100.0
+    ],
+    [
+      "Resume_05_Sparse",
+      3,
+      4,
+      75.0
+    ]
+  ],
+  "confusion_matrix": {
+    "Skills": {
+      "Skills": 4,
+      "Other": 1
+    },
+    "Work Experience": {
+      "Work Experience": 7
+    },
+    "Education": {
+      "Education": 5
+    },
+    "Certifications": {
+      "Certifications": 4
+    },
+    "Projects": {
+      "Education": 1,
+      "Projects": 4
+    }
+  },
+  "heading_detection": {
+    "headings": 18,
+    "detected": 18,
+    "false_headings": 0
+  },
+  "misclassified": [
+    {
+      "resume": "Resume_03_Missing_Headings",
+      "line": "Proficient in Python, TensorFlow, Keras, and cloud deployment",
+      "expected": "Skills",
+      "predicted": "Other",
+      "method": "fallback"
+    },
+    {
+      "resume": "Resume_05_Sparse",
+      "line": "Built a low power IoT sensor node as a personal project",
+      "expected": "Projects",
+      "predicted": "Education",
+      "method": "rule-context"
+    }
+  ]
+}

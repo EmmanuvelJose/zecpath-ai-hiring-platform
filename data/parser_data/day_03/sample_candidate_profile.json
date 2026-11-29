@@ -1,0 +1,13 @@
+{
+  "name": "Anu Thomas",
+  "email": "anu.thomas@example.com",
+  "skills": [
+    "Python",
+    "SQL",
+    "Machine Learning",
+    "Pandas"
+  ],
+  "experience_years": 2,
+  "education": "B.Tech Computer Science",
+  "summary": "Data science engineer with experience building machine learning pipelines and analytics solutions."
+}

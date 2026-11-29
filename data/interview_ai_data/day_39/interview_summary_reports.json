@@ -1,0 +1,4465 @@
+{
+  "meta": {
+    "generator": "interview_summary_generator",
+    "version": "1.0.0",
+    "day": 39,
+    "generated": "2026-09-24",
+    "summary_schema": "zecpath/interview-summary/1.0",
+    "data": "Synthetic: demo bundles pair the Day 35-38 sample outputs, which were created independently; the pairings are illustrative. No real candidate data."
+  },
+  "config": {
+    "thresholds": {
+      "strength": 75.0,
+      "weakness": 55.0,
+      "min_reliability": 0.5,
+      "max_points": 4
+    },
+    "importance": {
+      "default": {
+        "relevance": 1.0,
+        "communication": 0.9,
+        "confidence": 0.7,
+        "consistency": 0.9,
+        "logical_reasoning": 0.8,
+        "reasoning_clarity": 0.6,
+        "situational_judgment": 0.9
+      },
+      "analytical": {
+        "relevance": 1.0,
+        "communication": 0.8,
+        "confidence": 0.6,
+        "consistency": 0.9,
+        "logical_reasoning": 1.0,
+        "reasoning_clarity": 0.8,
+        "situational_judgment": 0.8
+      },
+      "technical": {
+        "relevance": 1.0,
+        "communication": 0.7,
+        "confidence": 0.6,
+        "consistency": 0.9,
+        "logical_reasoning": 1.0,
+        "reasoning_clarity": 0.8,
+        "situational_judgment": 0.7
+      },
+      "customer_facing": {
+        "relevance": 0.9,
+        "communication": 1.0,
+        "confidence": 0.8,
+        "consistency": 0.9,
+        "logical_reasoning": 0.6,
+        "reasoning_clarity": 0.5,
+        "situational_judgment": 1.0
+      }
+    },
+    "bands": [
+      [
+        80,
+        "Strong"
+      ],
+      [
+        65,
+        "Good"
+      ],
+      [
+        50,
+        "Borderline"
+      ],
+      [
+        0,
+        "Weak"
+      ]
+    ],
+    "overall_weights": {
+      "hr": 0.6,
+      "cognitive": 0.4
+    },
+    "decision": {
+      "advance_lower": 65.0,
+      "hold_upper": 45.0,
+      "min_evidence_reliability": 0.6
+    },
+    "values": {
+      "collaboration": "Collaboration and teamwork",
+      "integrity": "Integrity and honesty",
+      "ownership": "Ownership and accountability",
+      "respect": "Respectful communication",
+      "learning": "Learning orientation",
+      "customer_focus": "Customer focus"
+    },
+    "fit_policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score."
+  },
+  "sources": {
+    "day35": {
+      "file": "Day 35\\communication_score_samples.json",
+      "fingerprint": "3882535893eb",
+      "records": 6
+    },
+    "day36": {
+      "file": "Day 36\\behavioral_signals_sample.json",
+      "fingerprint": "b4beaef860ea",
+      "records": 6
+    },
+    "day37": {
+      "file": "Day 37\\hr_score_reports.json",
+      "fingerprint": "db92421ca31d",
+      "records": 6
+    },
+    "day38": {
+      "file": "Day 38\\aptitude_reports.json",
+      "fingerprint": "b452ab9b0d24",
+      "records": 4
+    }
+  },
+  "template": {
+    "json_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "zecpath/interview-summary/1.0",
+      "title": "ZecPath interview summary",
+      "type": "object",
+      "description": "Structured interview summary",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "description": "template id",
+          "enum": [
+            "zecpath/interview-summary/1.0"
+          ]
+        },
+        "generator": {
+          "type": "object",
+          "description": "producer",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "generated": {
+              "type": "string",
+              "description": "ISO date"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "generated"
+          ]
+        },
+        "header": {
+          "type": "object",
+          "description": "who, which role, what evidence",
+          "properties": {
+            "candidate": {
+              "type": "string",
+              "description": "pseudonymous id"
+            },
+            "role": {
+              "type": "object",
+              "description": "target role",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "type"
+              ]
+            },
+            "interview": {
+              "type": "object",
+              "description": "interview facts",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "answers": {
+                  "type": "integer"
+                },
+                "reasoning_items": {
+                  "type": "integer"
+                },
+                "scenarios": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "date",
+                "format",
+                "answers",
+                "reasoning_items",
+                "scenarios"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "description": "upstream records used",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "day35",
+                      "day36",
+                      "day37",
+                      "day38"
+                    ]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "file_fingerprint": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "source",
+                  "id",
+                  "file_fingerprint"
+                ]
+              }
+            },
+            "missing_sources": {
+              "type": "array",
+              "description": "modules not run for this candidate",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "candidate",
+            "role",
+            "interview",
+            "sources",
+            "missing_sources"
+          ]
+        },
+        "overall": {
+          "type": "object",
+          "description": "overall HR performance",
+          "properties": {
+            "index": {
+              "type": "number",
+              "description": "0-100"
+            },
+            "interval_90": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "band": {
+              "type": "string",
+              "enum": [
+                "Strong",
+                "Good",
+                "Borderline",
+                "Weak"
+              ]
+            },
+            "recommendation": {
+              "type": "string",
+              "enum": [
+                "Advance",
+                "Human review",
+                "Extend interview",
+                "Hold - human decision"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "summary_confidence": {
+              "type": "string",
+              "enum": [
+                "High",
+                "Medium",
+                "Low"
+              ]
+            },
+            "headline": {
+              "type": "string"
+            },
+            "components": {
+              "type": "object",
+              "description": "hr_score + cognitive_situational"
+            }
+          },
+          "required": [
+            "index",
+            "interval_90",
+            "band",
+            "recommendation",
+            "reasons",
+            "summary_confidence",
+            "headline",
+            "components"
+          ]
+        },
+        "dimension_scores": {
+          "type": "array",
+          "description": "fused facet scores",
+          "items": {
+            "type": "object",
+            "properties": {
+              "facet": {
+                "type": "string",
+                "enum": [
+                  "relevance",
+                  "communication",
+                  "confidence",
+                  "consistency",
+                  "logical_reasoning",
+                  "reasoning_clarity",
+                  "situational_judgment"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "score": {
+                "type": "integer"
+              },
+              "reliability": {
+                "type": "number"
+              },
+              "band": {
+                "type": "string"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "facet",
+              "label",
+              "score",
+              "reliability",
+              "band",
+              "sources"
+            ]
+          }
+        },
+        "strengths": {
+          "type": "array",
+          "description": "0-4 points",
+          "items": {
+            "type": "object",
+            "description": "strength or weakness",
+            "properties": {
+              "facet": {
+                "type": "string",
+                "description": "dimension id",
+                "enum": [
+                  "relevance",
+                  "communication",
+                  "confidence",
+                  "consistency",
+                  "logical_reasoning",
+                  "reasoning_clarity",
+                  "situational_judgment"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "description": "dimension label"
+              },
+              "statement": {
+                "type": "string",
+                "description": "recruiter-readable sentence with the score"
+              },
+              "score": {
+                "type": "integer",
+                "description": "0-100"
+              },
+              "reliability": {
+                "type": "number",
+                "description": "0-1"
+              },
+              "salience": {
+                "type": "number",
+                "description": "ranking value"
+              },
+              "sources": {
+                "type": "array",
+                "description": "modules",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "corroborated": {
+                "type": "boolean",
+                "description": "true when 2+ modules agree"
+              },
+              "evidence": {
+                "type": "array",
+                "description": "supporting evidence",
+                "items": {
+                  "type": "object",
+                  "description": "one piece of evidence",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "description": "module tag",
+                      "enum": [
+                        "D35",
+                        "D36",
+                        "D37",
+                        "D38"
+                      ]
+                    },
+                    "ref": {
+                      "type": "string",
+                      "description": "question, item or scenario id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "short quote or measurement"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "ref",
+                    "text"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "facet",
+              "title",
+              "statement",
+              "score",
+              "reliability",
+              "salience",
+              "sources",
+              "corroborated",
+              "evidence"
+            ]
+          }
+        },
+        "weaknesses": {
+          "type": "array",
+          "description": "0-4 points",
+          "items": {
+            "type": "object",
+            "description": "strength or weakness",
+            "properties": {
+              "facet": {
+                "type": "string",
+                "description": "dimension id",
+                "enum": [
+                  "relevance",
+                  "communication",
+                  "confidence",
+                  "consistency",
+                  "logical_reasoning",
+                  "reasoning_clarity",
+                  "situational_judgment"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "description": "dimension label"
+              },
+              "statement": {
+                "type": "string",
+                "description": "recruiter-readable sentence with the score"
+              },
+              "score": {
+                "type": "integer",
+                "description": "0-100"
+              },
+              "reliability": {
+                "type": "number",
+                "description": "0-1"
+              },
+              "salience": {
+                "type": "number",
+                "description": "ranking value"
+              },
+              "sources": {
+                "type": "array",
+                "description": "modules",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "corroborated": {
+                "type": "boolean",
+                "description": "true when 2+ modules agree"
+              },
+              "evidence": {
+                "type": "array",
+                "description": "supporting evidence",
+                "items": {
+                  "type": "object",
+                  "description": "one piece of evidence",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "description": "module tag",
+                      "enum": [
+                        "D35",
+                        "D36",
+                        "D37",
+                        "D38"
+                      ]
+                    },
+                    "ref": {
+                      "type": "string",
+                      "description": "question, item or scenario id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "short quote or measurement"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "ref",
+                    "text"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "facet",
+              "title",
+              "statement",
+              "score",
+              "reliability",
+              "salience",
+              "sources",
+              "corroborated",
+              "evidence"
+            ]
+          }
+        },
+        "cultural_fit": {
+          "type": "object",
+          "description": "values-based indicators",
+          "properties": {
+            "policy": {
+              "type": "string"
+            },
+            "indicators": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "collaboration",
+                      "integrity",
+                      "ownership",
+                      "respect",
+                      "learning",
+                      "customer_focus"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "Aligned",
+                      "Partly aligned",
+                      "Concern",
+                      "Not assessed"
+                    ]
+                  },
+                  "score": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "High",
+                      "Medium",
+                      "Low",
+                      "None"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "one piece of evidence",
+                      "properties": {
+                        "source": {
+                          "type": "string",
+                          "description": "module tag",
+                          "enum": [
+                            "D35",
+                            "D36",
+                            "D37",
+                            "D38"
+                          ]
+                        },
+                        "ref": {
+                          "type": "string",
+                          "description": "question, item or scenario id"
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "short quote or measurement"
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "ref",
+                        "text"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "label",
+                  "level",
+                  "score",
+                  "confidence",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "policy",
+            "indicators"
+          ]
+        },
+        "risk_flags": {
+          "type": "array",
+          "description": "severity-ranked",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "conduct",
+                  "integrity",
+                  "judgment",
+                  "performance",
+                  "data_consistency",
+                  "evidence_quality",
+                  "assessment_validity",
+                  "availability"
+                ]
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "statement": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "description": "one piece of evidence",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "description": "module tag",
+                      "enum": [
+                        "D35",
+                        "D36",
+                        "D37",
+                        "D38"
+                      ]
+                    },
+                    "ref": {
+                      "type": "string",
+                      "description": "question, item or scenario id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "short quote or measurement"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "ref",
+                    "text"
+                  ]
+                }
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "action": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "category",
+              "severity",
+              "statement",
+              "evidence",
+              "sources",
+              "action"
+            ]
+          }
+        },
+        "inconsistencies": {
+          "type": "array",
+          "description": "with clarification questions",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "within_interview",
+                  "interview_vs_resume",
+                  "cross_signal",
+                  "measurement"
+                ]
+              },
+              "topic": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "statement": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "description": "one piece of evidence",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "description": "module tag",
+                      "enum": [
+                        "D35",
+                        "D36",
+                        "D37",
+                        "D38"
+                      ]
+                    },
+                    "ref": {
+                      "type": "string",
+                      "description": "question, item or scenario id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "short quote or measurement"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "ref",
+                    "text"
+                  ]
+                }
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "corroborated": {
+                "type": "boolean"
+              },
+              "clarification_question": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "topic",
+              "severity",
+              "statement",
+              "evidence",
+              "sources",
+              "corroborated",
+              "clarification_question"
+            ]
+          }
+        },
+        "hr_performance": {
+          "type": "object",
+          "description": "question-level view",
+          "properties": {
+            "per_question": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "interviewer_notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence_reliability": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "per_question",
+            "interviewer_notes",
+            "evidence_reliability"
+          ]
+        },
+        "follow_up_questions": {
+          "type": "array",
+          "description": "max 6",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "question",
+              "reason",
+              "source"
+            ]
+          }
+        },
+        "narrative": {
+          "type": "object",
+          "description": "natural-language report",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "sections": {
+              "type": "object"
+            },
+            "verification": {
+              "type": "object",
+              "properties": {
+                "passed": {
+                  "type": "boolean"
+                },
+                "issues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "numbers_checked": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "passed",
+                "issues",
+                "numbers_checked"
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "sections",
+            "verification"
+          ]
+        },
+        "governance": {
+          "type": "object",
+          "description": "controls",
+          "properties": {
+            "decision_support_only": {
+              "type": "boolean"
+            },
+            "cultural_fit_policy": {
+              "type": "string"
+            },
+            "excluded_attributes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fingerprint": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision_support_only",
+            "cultural_fit_policy",
+            "excluded_attributes",
+            "fingerprint"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "generator",
+        "header",
+        "overall",
+        "dimension_scores",
+        "strengths",
+        "weaknesses",
+        "cultural_fit",
+        "risk_flags",
+        "inconsistencies",
+        "hr_performance",
+        "follow_up_questions",
+        "narrative",
+        "governance"
+      ]
+    },
+    "field_guide": [
+      {
+        "field": "schema",
+        "type": "string",
+        "required": true,
+        "description": "template id",
+        "allowed": [
+          "zecpath/interview-summary/1.0"
+        ]
+      },
+      {
+        "field": "generator",
+        "type": "object",
+        "required": true,
+        "description": "producer",
+        "allowed": null
+      },
+      {
+        "field": "generator.name",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "generator.version",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "generator.generated",
+        "type": "string",
+        "required": true,
+        "description": "ISO date",
+        "allowed": null
+      },
+      {
+        "field": "header",
+        "type": "object",
+        "required": true,
+        "description": "who, which role, what evidence",
+        "allowed": null
+      },
+      {
+        "field": "header.candidate",
+        "type": "string",
+        "required": true,
+        "description": "pseudonymous id",
+        "allowed": null
+      },
+      {
+        "field": "header.role",
+        "type": "object",
+        "required": true,
+        "description": "target role",
+        "allowed": null
+      },
+      {
+        "field": "header.interview",
+        "type": "object",
+        "required": true,
+        "description": "interview facts",
+        "allowed": null
+      },
+      {
+        "field": "header.sources",
+        "type": "array[]",
+        "required": true,
+        "description": "upstream records used",
+        "allowed": null
+      },
+      {
+        "field": "header.missing_sources",
+        "type": "array[]",
+        "required": true,
+        "description": "modules not run for this candidate",
+        "allowed": null
+      },
+      {
+        "field": "overall",
+        "type": "object",
+        "required": true,
+        "description": "overall HR performance",
+        "allowed": null
+      },
+      {
+        "field": "overall.index",
+        "type": "number",
+        "required": true,
+        "description": "0-100",
+        "allowed": null
+      },
+      {
+        "field": "overall.interval_90",
+        "type": "array[]",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "overall.band",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": [
+          "Strong",
+          "Good",
+          "Borderline",
+          "Weak"
+        ]
+      },
+      {
+        "field": "overall.recommendation",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": [
+          "Advance",
+          "Human review",
+          "Extend interview",
+          "Hold - human decision"
+        ]
+      },
+      {
+        "field": "overall.reasons",
+        "type": "array[]",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "overall.summary_confidence",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": [
+          "High",
+          "Medium",
+          "Low"
+        ]
+      },
+      {
+        "field": "overall.headline",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "overall.components",
+        "type": "object",
+        "required": true,
+        "description": "hr_score + cognitive_situational",
+        "allowed": null
+      },
+      {
+        "field": "dimension_scores",
+        "type": "array[]",
+        "required": true,
+        "description": "fused facet scores",
+        "allowed": null
+      },
+      {
+        "field": "strengths",
+        "type": "array[]",
+        "required": true,
+        "description": "0-4 points",
+        "allowed": null
+      },
+      {
+        "field": "weaknesses",
+        "type": "array[]",
+        "required": true,
+        "description": "0-4 points",
+        "allowed": null
+      },
+      {
+        "field": "cultural_fit",
+        "type": "object",
+        "required": true,
+        "description": "values-based indicators",
+        "allowed": null
+      },
+      {
+        "field": "cultural_fit.policy",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "cultural_fit.indicators",
+        "type": "array[]",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "risk_flags",
+        "type": "array[]",
+        "required": true,
+        "description": "severity-ranked",
+        "allowed": null
+      },
+      {
+        "field": "inconsistencies",
+        "type": "array[]",
+        "required": true,
+        "description": "with clarification questions",
+        "allowed": null
+      },
+      {
+        "field": "hr_performance",
+        "type": "object",
+        "required": true,
+        "description": "question-level view",
+        "allowed": null
+      },
+      {
+        "field": "hr_performance.per_question",
+        "type": "array[]",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "hr_performance.interviewer_notes",
+        "type": "array[]",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "hr_performance.evidence_reliability",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "follow_up_questions",
+        "type": "array[]",
+        "required": true,
+        "description": "max 6",
+        "allowed": null
+      },
+      {
+        "field": "narrative",
+        "type": "object",
+        "required": true,
+        "description": "natural-language report",
+        "allowed": null
+      },
+      {
+        "field": "narrative.text",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "narrative.sections",
+        "type": "object",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "narrative.verification",
+        "type": "object",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "governance",
+        "type": "object",
+        "required": true,
+        "description": "controls",
+        "allowed": null
+      },
+      {
+        "field": "governance.decision_support_only",
+        "type": "boolean",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "governance.cultural_fit_policy",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "governance.excluded_attributes",
+        "type": "array[]",
+        "required": true,
+        "description": "",
+        "allowed": null
+      },
+      {
+        "field": "governance.fingerprint",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "allowed": null
+      }
+    ],
+    "blank": {
+      "schema": "zecpath/interview-summary/1.0",
+      "generator": {
+        "name": "",
+        "version": "",
+        "generated": ""
+      },
+      "header": {
+        "candidate": "",
+        "role": {
+          "title": "",
+          "level": "",
+          "type": ""
+        },
+        "interview": {
+          "date": "",
+          "format": "",
+          "answers": 0,
+          "reasoning_items": 0,
+          "scenarios": 0
+        },
+        "sources": [
+          {
+            "source": "day35|day36|day37|day38",
+            "id": "",
+            "file_fingerprint": ""
+          }
+        ],
+        "missing_sources": []
+      },
+      "overall": {
+        "index": 0.0,
+        "interval_90": [],
+        "band": "Strong|Good|Borderline|Weak",
+        "recommendation": "Advance|Human review|Extend interview|Hold - human decision",
+        "reasons": [],
+        "summary_confidence": "High|Medium|Low",
+        "headline": "",
+        "components": {}
+      },
+      "dimension_scores": [
+        {
+          "facet": "relevance|communication|confidence|consistency|logical_reasoning|reasoning_clarity|situational_judgment",
+          "label": "",
+          "score": 0,
+          "reliability": 0.0,
+          "band": "",
+          "sources": []
+        }
+      ],
+      "strengths": [
+        {
+          "facet": "relevance|communication|confidence|consistency|logical_reasoning|reasoning_clarity|situational_judgment",
+          "title": "",
+          "statement": "",
+          "score": 0,
+          "reliability": 0.0,
+          "salience": 0.0,
+          "sources": [],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D35|D36|D37|D38",
+              "ref": "",
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "facet": "relevance|communication|confidence|consistency|logical_reasoning|reasoning_clarity|situational_judgment",
+          "title": "",
+          "statement": "",
+          "score": 0,
+          "reliability": 0.0,
+          "salience": 0.0,
+          "sources": [],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D35|D36|D37|D38",
+              "ref": "",
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "cultural_fit": {
+        "policy": "",
+        "indicators": [
+          {
+            "value": "collaboration|integrity|ownership|respect|learning|customer_focus",
+            "label": "",
+            "level": "Aligned|Partly aligned|Concern|Not assessed",
+            "score": 0,
+            "confidence": "High|Medium|Low|None",
+            "evidence": [
+              {
+                "source": "D35|D36|D37|D38",
+                "ref": "",
+                "text": ""
+              }
+            ]
+          }
+        ]
+      },
+      "risk_flags": [
+        {
+          "id": "",
+          "category": "conduct|integrity|judgment|performance|data_consistency|evidence_quality|assessment_validity|availability",
+          "severity": "critical|high|medium|low",
+          "statement": "",
+          "evidence": [
+            {
+              "source": "D35|D36|D37|D38",
+              "ref": "",
+              "text": ""
+            }
+          ],
+          "sources": [],
+          "action": ""
+        }
+      ],
+      "inconsistencies": [
+        {
+          "id": "",
+          "type": "within_interview|interview_vs_resume|cross_signal|measurement",
+          "topic": "",
+          "severity": "critical|high|medium|low",
+          "statement": "",
+          "evidence": [
+            {
+              "source": "D35|D36|D37|D38",
+              "ref": "",
+              "text": ""
+            }
+          ],
+          "sources": [],
+          "corroborated": false,
+          "clarification_question": ""
+        }
+      ],
+      "hr_performance": {
+        "per_question": [
+          {}
+        ],
+        "interviewer_notes": [],
+        "evidence_reliability": 0.0
+      },
+      "follow_up_questions": [
+        {
+          "question": "",
+          "reason": "",
+          "source": ""
+        }
+      ],
+      "narrative": {
+        "text": "",
+        "sections": {},
+        "verification": {
+          "passed": false,
+          "issues": [],
+          "numbers_checked": 0
+        }
+      },
+      "governance": {
+        "decision_support_only": false,
+        "cultural_fit_policy": "",
+        "excluded_attributes": [],
+        "fingerprint": ""
+      }
+    }
+  },
+  "bundles": [
+    {
+      "candidate": "CAND-3901",
+      "label": "Well-rounded, recommended",
+      "role": {
+        "title": "Business Analyst",
+        "level": "experienced",
+        "type": "analytical"
+      },
+      "interview": {
+        "date": "2026-09-24",
+        "format": "AI HR interview + reasoning + scenarios"
+      },
+      "sources": {
+        "day35": "CAND-3501",
+        "day36": "CAND-3601",
+        "day37": "CAND-3701",
+        "day38": "CAND-3801"
+      }
+    },
+    {
+      "candidate": "CAND-3902",
+      "label": "Strong substance, nervous delivery",
+      "role": {
+        "title": "Software Engineer",
+        "level": "fresher",
+        "type": "technical"
+      },
+      "interview": {
+        "date": "2026-09-24",
+        "format": "AI HR interview + reasoning + scenarios"
+      },
+      "sources": {
+        "day35": "CAND-3503",
+        "day36": "CAND-3602",
+        "day37": "CAND-3702",
+        "day38": "CAND-3802"
+      }
+    },
+    {
+      "candidate": "CAND-3903",
+      "label": "Inconsistent facts, sound method",
+      "role": {
+        "title": "Operations Executive",
+        "level": "experienced",
+        "type": "non_technical"
+      },
+      "interview": {
+        "date": "2026-09-24",
+        "format": "AI HR interview + reasoning + scenarios"
+      },
+      "sources": {
+        "day35": "CAND-3502",
+        "day36": "CAND-3605",
+        "day37": "CAND-3704",
+        "day38": "CAND-3803"
+      }
+    },
+    {
+      "candidate": "CAND-3904",
+      "label": "Confident delivery, serious risk flags",
+      "role": {
+        "title": "Customer Success Associate",
+        "level": "experienced",
+        "type": "customer_facing"
+      },
+      "interview": {
+        "date": "2026-09-24",
+        "format": "AI HR interview + reasoning + scenarios"
+      },
+      "sources": {
+        "day35": "CAND-3506",
+        "day36": "CAND-3603",
+        "day37": "CAND-3703",
+        "day38": "CAND-3804"
+      }
+    },
+    {
+      "candidate": "CAND-3905",
+      "label": "Too little evidence",
+      "role": {
+        "title": "HR Associate",
+        "level": "fresher",
+        "type": "non_technical"
+      },
+      "interview": {
+        "date": "2026-09-24",
+        "format": "Short AI HR interview"
+      },
+      "sources": {
+        "day35": "CAND-3505",
+        "day37": "CAND-3705"
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "schema": "zecpath/interview-summary/1.0",
+      "generator": {
+        "name": "interview_summary_generator",
+        "version": "1.0.0",
+        "generated": "2026-09-24"
+      },
+      "header": {
+        "candidate": "CAND-3901",
+        "role": {
+          "title": "Business Analyst",
+          "level": "experienced",
+          "type": "analytical"
+        },
+        "interview": {
+          "date": "2026-09-24",
+          "format": "AI HR interview + reasoning + scenarios",
+          "answers": 8,
+          "reasoning_items": 6,
+          "scenarios": 3
+        },
+        "sources": [
+          {
+            "source": "day35",
+            "id": "CAND-3501",
+            "file_fingerprint": "3882535893eb"
+          },
+          {
+            "source": "day36",
+            "id": "CAND-3601",
+            "file_fingerprint": "b4beaef860ea"
+          },
+          {
+            "source": "day37",
+            "id": "CAND-3701",
+            "file_fingerprint": "db92421ca31d"
+          },
+          {
+            "source": "day38",
+            "id": "CAND-3801",
+            "file_fingerprint": "b452ab9b0d24"
+          }
+        ],
+        "missing_sources": []
+      },
+      "overall": {
+        "index": 88.7,
+        "interval_90": [
+          83.9,
+          93.5
+        ],
+        "band": "Strong",
+        "recommendation": "Advance",
+        "reasons": [
+          "lower bound 83.9 is at or above 65 and no high or critical flags"
+        ],
+        "summary_confidence": "High",
+        "headline": "CAND-3901 (Business Analyst): Strong overall, index 88.7 (90% range 83.9-93.5). Recommendation: Advance.",
+        "components": {
+          "hr_score": {
+            "value": 86.7,
+            "interval_90": [
+              83.5,
+              89.8
+            ],
+            "weight": 0.6,
+            "band": "Strong",
+            "upstream_decision": "Advance"
+          },
+          "cognitive_situational": {
+            "value": 91.7,
+            "interval_90": [
+              78.2,
+              100
+            ],
+            "weight": 0.4,
+            "upstream_decision": "Advance"
+          }
+        }
+      },
+      "dimension_scores": [
+        {
+          "facet": "relevance",
+          "label": "Answer relevance",
+          "score": 85,
+          "reliability": 0.9,
+          "band": "Strong",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "consistency",
+          "label": "Consistency of facts",
+          "score": 94,
+          "reliability": 0.9,
+          "band": "Strong",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "communication",
+          "label": "Communication",
+          "score": 93,
+          "reliability": 1.0,
+          "band": "Strong",
+          "sources": [
+            "day35",
+            "day37"
+          ]
+        },
+        {
+          "facet": "confidence",
+          "label": "Confidence and composure",
+          "score": 94,
+          "reliability": 1.0,
+          "band": "Strong",
+          "sources": [
+            "day36"
+          ]
+        },
+        {
+          "facet": "logical_reasoning",
+          "label": "Logical reasoning",
+          "score": 90,
+          "reliability": 0.58,
+          "band": "Strong",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "reasoning_clarity",
+          "label": "Problem-solving clarity",
+          "score": 77,
+          "reliability": 0.58,
+          "band": "Good",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "situational_judgment",
+          "label": "Situational judgment",
+          "score": 95,
+          "reliability": 0.95,
+          "band": "Strong",
+          "sources": [
+            "day38"
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "facet": "consistency",
+          "title": "Consistency of facts",
+          "statement": "Facts stayed consistent across answers and with the resume (consistency 94/100)",
+          "score": 94,
+          "reliability": 0.9,
+          "salience": 20.8,
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "consistency",
+              "text": "0 conflicting fact(s), 0 resume mismatch(es)"
+            }
+          ]
+        },
+        {
+          "facet": "situational_judgment",
+          "title": "Situational judgment",
+          "statement": "Sound judgment in workplace scenarios (situational judgment 95/100), strongest on teamwork conflict (98)",
+          "score": 95,
+          "reliability": 0.95,
+          "salience": 19.5,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "teamwork conflict: 98 (level 5)"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-02",
+              "text": "prioritisation judgment: 94 (level 5)"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-03",
+              "text": "integrity: 93 (level 5)"
+            }
+          ]
+        },
+        {
+          "facet": "communication",
+          "title": "Communication",
+          "statement": "Communicates clearly (communication 93/100); speaks in connected, complete sentences",
+          "score": 93,
+          "reliability": 1.0,
+          "salience": 18.2,
+          "sources": [
+            "D35",
+            "D37"
+          ],
+          "corroborated": true,
+          "evidence": [
+            {
+              "source": "D35",
+              "ref": "overall",
+              "text": "communication 93 (Excellent)"
+            },
+            {
+              "source": "D35",
+              "ref": "strength",
+              "text": "Speaks in connected, complete sentences"
+            },
+            {
+              "source": "D35",
+              "ref": "strength",
+              "text": "Accurate, clean grammar"
+            }
+          ]
+        },
+        {
+          "facet": "logical_reasoning",
+          "title": "Logical reasoning",
+          "statement": "Solves unfamiliar reasoning problems well: 6/6 correct, reasoning score 90/100",
+          "score": 90,
+          "reliability": 0.58,
+          "salience": 15.2,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "NUM-WR-10-15",
+              "text": "correct"
+            },
+            {
+              "source": "D38",
+              "ref": "NUM-PC-20-20",
+              "text": "correct"
+            },
+            {
+              "source": "D38",
+              "ref": "SEQ-DF-3-2-2",
+              "text": "correct"
+            }
+          ]
+        }
+      ],
+      "weaknesses": [],
+      "cultural_fit": {
+        "policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "indicators": [
+          {
+            "value": "collaboration",
+            "label": "Collaboration and teamwork",
+            "level": "Aligned",
+            "score": 89,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q3,Q7",
+                "text": "teamwork answers relevance 80"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "conflict scenario 98 (level 5)"
+              }
+            ]
+          },
+          {
+            "value": "integrity",
+            "label": "Integrity and honesty",
+            "level": "Aligned",
+            "score": 93,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-03",
+                "text": "integrity scenario 93 (level 5)"
+              }
+            ]
+          },
+          {
+            "value": "ownership",
+            "label": "Ownership and accountability",
+            "level": "Aligned",
+            "score": 88,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-02",
+                "text": "prioritisation judgment scenario 94 (level 5)"
+              },
+              {
+                "source": "D37",
+                "ref": "Q4",
+                "text": "names own weakness"
+              }
+            ]
+          },
+          {
+            "value": "respect",
+            "label": "Respectful communication",
+            "level": "Aligned",
+            "score": 75,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D36",
+                "ref": "sentiment",
+                "text": "no negative tone about others (positive)"
+              }
+            ]
+          },
+          {
+            "value": "learning",
+            "label": "Learning orientation",
+            "level": "Aligned",
+            "score": 83,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q4",
+                "text": "names an improvement action"
+              },
+              {
+                "source": "D37",
+                "ref": "Q5",
+                "text": "career goals relevance 86"
+              }
+            ]
+          },
+          {
+            "value": "customer_focus",
+            "label": "Customer focus",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          }
+        ]
+      },
+      "risk_flags": [],
+      "inconsistencies": [],
+      "hr_performance": {
+        "per_question": [
+          {
+            "id": "Q1",
+            "type": "self introduction",
+            "answer_score": 85,
+            "relevance": 84,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q2",
+            "type": "career journey",
+            "answer_score": 85,
+            "relevance": 87,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q3",
+            "type": "teamwork culture fit",
+            "answer_score": 83,
+            "relevance": 78,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q4",
+            "type": "strengths weaknesses",
+            "answer_score": 87,
+            "relevance": 91,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q5",
+            "type": "career goals",
+            "answer_score": 85,
+            "relevance": 86,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q6",
+            "type": "availability commitment",
+            "answer_score": 84,
+            "relevance": 82,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q7",
+            "type": "teamwork culture fit",
+            "answer_score": 83,
+            "relevance": 83,
+            "followup": false,
+            "note": "short answer (65 words; useful range 70-210)"
+          },
+          {
+            "id": "Q8",
+            "type": "self introduction",
+            "answer_score": 79,
+            "relevance": 77,
+            "followup": true,
+            "note": ""
+          }
+        ],
+        "interviewer_notes": [],
+        "evidence_reliability": 0.9
+      },
+      "follow_up_questions": [],
+      "governance": {
+        "decision_support_only": true,
+        "cultural_fit_policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "excluded_attributes": [
+          "accent",
+          "age",
+          "caste",
+          "college",
+          "disability",
+          "dob",
+          "ethnicity",
+          "gender",
+          "institution",
+          "marital_status",
+          "name",
+          "nationality",
+          "photo",
+          "race",
+          "religion",
+          "sex"
+        ],
+        "fingerprint": "489b0dd0dd73496c"
+      },
+      "narrative": {
+        "text": "CAND-3901 (Business Analyst): Strong overall, index 88.7 (90% range 83.9-93.5). Recommendation: Advance.\n\nAcross 8 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is recommended for the next round. The clearest strength: facts stayed consistent across answers and with the resume (consistency 94/100). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: high.\n\nStrengths:\n- Facts stayed consistent across answers and with the resume (consistency 94/100). [D37:consistency]\n- Sound judgment in workplace scenarios (situational judgment 95/100), strongest on teamwork conflict (98). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Communicates clearly (communication 93/100); speaks in connected, complete sentences. [D35:overall, D35:strength]\n- On limited evidence, solves unfamiliar reasoning problems well: 6/6 correct, reasoning score 90/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]\n\nDevelopment areas:\n- No dimension with enough evidence fell below the development threshold of 55.\n\nCultural fit (values alignment): Evidence of alignment with collaboration and teamwork, integrity and honesty, ownership and accountability, respectful communication and learning orientation. Not assessed in this interview: customer focus.\n\nRisk flags:\n- No risk flags were raised.\n\nInconsistencies:\n- No inconsistencies were found.\n\nOverall HR performance: HR score 86.7 (Strong). Best answer Q4 (strengths weaknesses, 87); weakest Q8 (self introduction, 79). Reasoning and judgment index 91.7.\n\nNext step: Schedule the next round; use the follow-up questions to confirm the open points.",
+        "sections": {
+          "headline": "CAND-3901 (Business Analyst): Strong overall, index 88.7 (90% range 83.9-93.5). Recommendation: Advance.",
+          "overview": "Across 8 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is recommended for the next round. The clearest strength: facts stayed consistent across answers and with the resume (consistency 94/100). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: high.",
+          "strengths": [
+            "Facts stayed consistent across answers and with the resume (consistency 94/100). [D37:consistency]",
+            "Sound judgment in workplace scenarios (situational judgment 95/100), strongest on teamwork conflict (98). [D38:SJT-01, D38:SJT-02, D38:SJT-03]",
+            "Communicates clearly (communication 93/100); speaks in connected, complete sentences. [D35:overall, D35:strength]",
+            "On limited evidence, solves unfamiliar reasoning problems well: 6/6 correct, reasoning score 90/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]"
+          ],
+          "weaknesses": [
+            "No dimension with enough evidence fell below the development threshold of 55."
+          ],
+          "cultural_fit": "Evidence of alignment with collaboration and teamwork, integrity and honesty, ownership and accountability, respectful communication and learning orientation. Not assessed in this interview: customer focus.",
+          "risks": [
+            "No risk flags were raised."
+          ],
+          "inconsistencies": [
+            "No inconsistencies were found."
+          ],
+          "hr_performance": "HR score 86.7 (Strong). Best answer Q4 (strengths weaknesses, 87); weakest Q8 (self introduction, 79). Reasoning and judgment index 91.7.",
+          "next_step": "Schedule the next round; use the follow-up questions to confirm the open points."
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "numbers_checked": 19
+        }
+      }
+    },
+    {
+      "schema": "zecpath/interview-summary/1.0",
+      "generator": {
+        "name": "interview_summary_generator",
+        "version": "1.0.0",
+        "generated": "2026-09-24"
+      },
+      "header": {
+        "candidate": "CAND-3902",
+        "role": {
+          "title": "Software Engineer",
+          "level": "fresher",
+          "type": "technical"
+        },
+        "interview": {
+          "date": "2026-09-24",
+          "format": "AI HR interview + reasoning + scenarios",
+          "answers": 6,
+          "reasoning_items": 6,
+          "scenarios": 3
+        },
+        "sources": [
+          {
+            "source": "day35",
+            "id": "CAND-3503",
+            "file_fingerprint": "3882535893eb"
+          },
+          {
+            "source": "day36",
+            "id": "CAND-3602",
+            "file_fingerprint": "b4beaef860ea"
+          },
+          {
+            "source": "day37",
+            "id": "CAND-3702",
+            "file_fingerprint": "db92421ca31d"
+          },
+          {
+            "source": "day38",
+            "id": "CAND-3802",
+            "file_fingerprint": "b452ab9b0d24"
+          }
+        ],
+        "missing_sources": []
+      },
+      "overall": {
+        "index": 67.2,
+        "interval_90": [
+          59.5,
+          75.0
+        ],
+        "band": "Good",
+        "recommendation": "Human review",
+        "reasons": [
+          "interval 59.5-75.0 overlaps the review band"
+        ],
+        "summary_confidence": "High",
+        "headline": "CAND-3902 (Software Engineer): Good overall, index 67.2 (90% range 59.5-75.0). Recommendation: Human review.",
+        "components": {
+          "hr_score": {
+            "value": 73.7,
+            "interval_90": [
+              67.0,
+              80.4
+            ],
+            "weight": 0.6,
+            "band": "Good",
+            "upstream_decision": "Advance"
+          },
+          "cognitive_situational": {
+            "value": 57.5,
+            "interval_90": [
+              40.9,
+              74.1
+            ],
+            "weight": 0.4,
+            "upstream_decision": "Human review"
+          }
+        }
+      },
+      "dimension_scores": [
+        {
+          "facet": "relevance",
+          "label": "Answer relevance",
+          "score": 85,
+          "reliability": 0.88,
+          "band": "Strong",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "consistency",
+          "label": "Consistency of facts",
+          "score": 90,
+          "reliability": 0.88,
+          "band": "Strong",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "communication",
+          "label": "Communication",
+          "score": 55,
+          "reliability": 1.0,
+          "band": "Borderline",
+          "sources": [
+            "day35",
+            "day37"
+          ]
+        },
+        {
+          "facet": "confidence",
+          "label": "Confidence and composure",
+          "score": 47,
+          "reliability": 1.0,
+          "band": "Weak",
+          "sources": [
+            "day36",
+            "day37"
+          ]
+        },
+        {
+          "facet": "logical_reasoning",
+          "label": "Logical reasoning",
+          "score": 68,
+          "reliability": 0.68,
+          "band": "Good",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "reasoning_clarity",
+          "label": "Problem-solving clarity",
+          "score": 36,
+          "reliability": 0.68,
+          "band": "Weak",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "situational_judgment",
+          "label": "Situational judgment",
+          "score": 46,
+          "reliability": 0.91,
+          "band": "Weak",
+          "sources": [
+            "day38"
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "facet": "consistency",
+          "title": "Consistency of facts",
+          "statement": "Facts stayed consistent across answers and with the resume (consistency 90/100)",
+          "score": 90,
+          "reliability": 0.88,
+          "salience": 16.6,
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "consistency",
+              "text": "0 conflicting fact(s), 0 resume mismatch(es)"
+            }
+          ]
+        },
+        {
+          "facet": "relevance",
+          "title": "Answer relevance",
+          "statement": "Answers stayed on the question (relevance 85/100); the best, Q1 (self introduction), covered current status, background and key skill or strength",
+          "score": 85,
+          "reliability": 0.88,
+          "salience": 13.9,
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q1",
+              "text": "best answer: self introduction, relevance 94"
+            },
+            {
+              "source": "D37",
+              "ref": "Q3",
+              "text": "weakest answer: teamwork culture fit, relevance 77"
+            }
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "facet": "reasoning_clarity",
+          "title": "Problem-solving clarity",
+          "statement": "Reasoning was hard to follow or not said aloud (problem-solving clarity 36/100)",
+          "score": 36,
+          "reliability": 0.68,
+          "salience": 15.7,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "clarity",
+              "text": "problem-solving clarity 36 (unclear)"
+            }
+          ]
+        },
+        {
+          "facet": "situational_judgment",
+          "title": "Situational judgment",
+          "statement": "Scenario answers missed key actions (situational judgment 46/100), weakest on prioritisation judgment (39)",
+          "score": 46,
+          "reliability": 0.91,
+          "salience": 9.0,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "teamwork conflict: 60 (level 3)"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-02",
+              "text": "prioritisation judgment: 39 (level 2)"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-03",
+              "text": "integrity: 40 (level 2)"
+            }
+          ]
+        },
+        {
+          "facet": "confidence",
+          "title": "Confidence and composure",
+          "statement": "Delivery was hesitant (confidence 47/100); lowest component assertiveness (4)",
+          "score": 47,
+          "reliability": 1.0,
+          "salience": 8.0,
+          "sources": [
+            "D36",
+            "D37"
+          ],
+          "corroborated": true,
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "overall",
+              "text": "behavioural confidence 47 (Low)"
+            }
+          ]
+        },
+        {
+          "facet": "communication",
+          "title": "Communication",
+          "statement": "Communication needs development (communication 55/100); advice: finish sentences before starting new ones; avoid restarts and trailing off",
+          "score": 55,
+          "reliability": 1.0,
+          "salience": 3.8,
+          "sources": [
+            "D35",
+            "D37"
+          ],
+          "corroborated": true,
+          "evidence": [
+            {
+              "source": "D35",
+              "ref": "overall",
+              "text": "communication 55 (Developing)"
+            },
+            {
+              "source": "D35",
+              "ref": "development",
+              "text": "Finish sentences before starting new ones; avoid restarts and trailing off"
+            },
+            {
+              "source": "D35",
+              "ref": "development",
+              "text": "Replace fillers (um, uh, you know) with a short silent pause"
+            }
+          ]
+        }
+      ],
+      "cultural_fit": {
+        "policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "indicators": [
+          {
+            "value": "collaboration",
+            "label": "Collaboration and teamwork",
+            "level": "Partly aligned",
+            "score": 69,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q3",
+                "text": "teamwork answers relevance 77"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "conflict scenario 60 (level 3)"
+              }
+            ]
+          },
+          {
+            "value": "integrity",
+            "label": "Integrity and honesty",
+            "level": "Partly aligned",
+            "score": 40,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-03",
+                "text": "integrity scenario 40 (level 2)"
+              }
+            ],
+            "note": "low scores but no negative behaviour: probe, do not penalise"
+          },
+          {
+            "value": "ownership",
+            "label": "Ownership and accountability",
+            "level": "Partly aligned",
+            "score": 51,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-02",
+                "text": "prioritisation judgment scenario 39 (level 2)"
+              },
+              {
+                "source": "D37",
+                "ref": "Q2",
+                "text": "names own weakness"
+              }
+            ]
+          },
+          {
+            "value": "respect",
+            "label": "Respectful communication",
+            "level": "Aligned",
+            "score": 75,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D36",
+                "ref": "sentiment",
+                "text": "no negative tone about others (positive)"
+              }
+            ]
+          },
+          {
+            "value": "learning",
+            "label": "Learning orientation",
+            "level": "Aligned",
+            "score": 85,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q2",
+                "text": "names an improvement action"
+              },
+              {
+                "source": "D37",
+                "ref": "Q4",
+                "text": "career goals relevance 92"
+              }
+            ]
+          },
+          {
+            "value": "customer_focus",
+            "label": "Customer focus",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          }
+        ]
+      },
+      "risk_flags": [],
+      "inconsistencies": [
+        {
+          "type": "cross_signal",
+          "topic": "accuracy_vs_reasoning",
+          "severity": "low",
+          "statement": "Reasoning answers were mostly correct but the working was rarely said aloud",
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "clarity",
+              "text": "problem-solving clarity 36 (unclear)"
+            }
+          ],
+          "clarification_question": "Could you talk me through how you solved one of the reasoning questions?",
+          "id": "I1",
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false
+        }
+      ],
+      "hr_performance": {
+        "per_question": [
+          {
+            "id": "Q1",
+            "type": "self introduction",
+            "answer_score": 72,
+            "relevance": 94,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q2",
+            "type": "strengths weaknesses",
+            "answer_score": 69,
+            "relevance": 86,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q3",
+            "type": "teamwork culture fit",
+            "answer_score": 65,
+            "relevance": 77,
+            "followup": false,
+            "note": "short answer (64 words; useful range 70-210)"
+          },
+          {
+            "id": "Q4",
+            "type": "career goals",
+            "answer_score": 71,
+            "relevance": 92,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q5",
+            "type": "technical",
+            "answer_score": 70,
+            "relevance": 81,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q6",
+            "type": "availability commitment",
+            "answer_score": 64,
+            "relevance": 78,
+            "followup": false,
+            "note": ""
+          }
+        ],
+        "interviewer_notes": [
+          "Content is stronger than delivery (relevance 85, confidence 47); nerves may be hiding ability - a relaxed follow-up conversation is advised.",
+          "3 reasoning answer(s) were correct without visible working; use the probes before judging reasoning."
+        ],
+        "evidence_reliability": 0.88
+      },
+      "follow_up_questions": [
+        {
+          "question": "Could you talk me through how you solved one of the reasoning questions?",
+          "reason": "Reasoning answers were mostly correct but the working was rarely said aloud",
+          "source": "I1"
+        },
+        {
+          "question": "Walk me through your career so far and why you made each move.",
+          "reason": "career journey not covered in the interview",
+          "source": "D37:coverage"
+        },
+        {
+          "question": "Can you walk me through how you got that?",
+          "reason": "Day 38 probe for NUM-PC-20-20",
+          "source": "NUM-PC-20-20"
+        }
+      ],
+      "governance": {
+        "decision_support_only": true,
+        "cultural_fit_policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "excluded_attributes": [
+          "accent",
+          "age",
+          "caste",
+          "college",
+          "disability",
+          "dob",
+          "ethnicity",
+          "gender",
+          "institution",
+          "marital_status",
+          "name",
+          "nationality",
+          "photo",
+          "race",
+          "religion",
+          "sex"
+        ],
+        "fingerprint": "bae61902ad393684"
+      },
+      "narrative": {
+        "text": "CAND-3902 (Software Engineer): Good overall, index 67.2 (90% range 59.5-75.0). Recommendation: Human review.\n\nAcross 6 HR answers, 6 reasoning questions and 3 work scenarios, the candidate needs a human review before a decision. The clearest strength: facts stayed consistent across answers and with the resume (consistency 90/100). The main development area: reasoning was hard to follow or not said aloud (problem-solving clarity 36/100). Confidence in this summary: high.\n\nStrengths:\n- Facts stayed consistent across answers and with the resume (consistency 90/100). [D37:consistency]\n- Answers stayed on the question (relevance 85/100); the best, Q1 (self introduction), covered current status, background and key skill or strength. [D37:Q1, D37:Q3]\n\nDevelopment areas:\n- Evidence is moderate: reasoning was hard to follow or not said aloud (problem-solving clarity 36/100). [D38:clarity]\n- Scenario answers missed key actions (situational judgment 46/100), weakest on prioritisation judgment (39). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Delivery was hesitant (confidence 47/100); lowest component assertiveness (4). [D36:overall]\n- Communication needs development (communication 55/100); advice: finish sentences before starting new ones; avoid restarts and trailing off. [D35:overall, D35:development]\n\nCultural fit (values alignment): Evidence of alignment with respectful communication and learning orientation. Partial alignment with collaboration and teamwork, integrity and honesty and ownership and accountability. Not assessed in this interview: customer focus.\n\nRisk flags:\n- No risk flags were raised.\n\nInconsistencies:\n- Reasoning answers were mostly correct but the working was rarely said aloud. Ask: \"Could you talk me through how you solved one of the reasoning questions?\" [D38:clarity]\n\nOverall HR performance: HR score 73.7 (Good). Best answer Q1 (self introduction, 72); weakest Q6 (availability commitment, 64). Reasoning and judgment index 57.5. Content is stronger than delivery (relevance 85, confidence 47); nerves may be hiding ability - a relaxed follow-up conversation is advised. 3 reasoning answer(s) were correct without visible working; use the probes before judging reasoning.\n\nNext step: A recruiter should review the flagged items and ask the follow-up questions before deciding.",
+        "sections": {
+          "headline": "CAND-3902 (Software Engineer): Good overall, index 67.2 (90% range 59.5-75.0). Recommendation: Human review.",
+          "overview": "Across 6 HR answers, 6 reasoning questions and 3 work scenarios, the candidate needs a human review before a decision. The clearest strength: facts stayed consistent across answers and with the resume (consistency 90/100). The main development area: reasoning was hard to follow or not said aloud (problem-solving clarity 36/100). Confidence in this summary: high.",
+          "strengths": [
+            "Facts stayed consistent across answers and with the resume (consistency 90/100). [D37:consistency]",
+            "Answers stayed on the question (relevance 85/100); the best, Q1 (self introduction), covered current status, background and key skill or strength. [D37:Q1, D37:Q3]"
+          ],
+          "weaknesses": [
+            "Evidence is moderate: reasoning was hard to follow or not said aloud (problem-solving clarity 36/100). [D38:clarity]",
+            "Scenario answers missed key actions (situational judgment 46/100), weakest on prioritisation judgment (39). [D38:SJT-01, D38:SJT-02, D38:SJT-03]",
+            "Delivery was hesitant (confidence 47/100); lowest component assertiveness (4). [D36:overall]",
+            "Communication needs development (communication 55/100); advice: finish sentences before starting new ones; avoid restarts and trailing off. [D35:overall, D35:development]"
+          ],
+          "cultural_fit": "Evidence of alignment with respectful communication and learning orientation. Partial alignment with collaboration and teamwork, integrity and honesty and ownership and accountability. Not assessed in this interview: customer focus.",
+          "risks": [
+            "No risk flags were raised."
+          ],
+          "inconsistencies": [
+            "Reasoning answers were mostly correct but the working was rarely said aloud. Ask: \"Could you talk me through how you solved one of the reasoning questions?\" [D38:clarity]"
+          ],
+          "hr_performance": "HR score 73.7 (Good). Best answer Q1 (self introduction, 72); weakest Q6 (availability commitment, 64). Reasoning and judgment index 57.5. Content is stronger than delivery (relevance 85, confidence 47); nerves may be hiding ability - a relaxed follow-up conversation is advised. 3 reasoning answer(s) were correct without visible working; use the probes before judging reasoning.",
+          "next_step": "A recruiter should review the flagged items and ask the follow-up questions before deciding."
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "numbers_checked": 23
+        }
+      }
+    },
+    {
+      "schema": "zecpath/interview-summary/1.0",
+      "generator": {
+        "name": "interview_summary_generator",
+        "version": "1.0.0",
+        "generated": "2026-09-24"
+      },
+      "header": {
+        "candidate": "CAND-3903",
+        "role": {
+          "title": "Operations Executive",
+          "level": "experienced",
+          "type": "non_technical"
+        },
+        "interview": {
+          "date": "2026-09-24",
+          "format": "AI HR interview + reasoning + scenarios",
+          "answers": 6,
+          "reasoning_items": 6,
+          "scenarios": 3
+        },
+        "sources": [
+          {
+            "source": "day35",
+            "id": "CAND-3502",
+            "file_fingerprint": "3882535893eb"
+          },
+          {
+            "source": "day36",
+            "id": "CAND-3605",
+            "file_fingerprint": "b4beaef860ea"
+          },
+          {
+            "source": "day37",
+            "id": "CAND-3704",
+            "file_fingerprint": "db92421ca31d"
+          },
+          {
+            "source": "day38",
+            "id": "CAND-3803",
+            "file_fingerprint": "b452ab9b0d24"
+          }
+        ],
+        "missing_sources": []
+      },
+      "overall": {
+        "index": 68.8,
+        "interval_90": [
+          60.7,
+          77.0
+        ],
+        "band": "Good",
+        "recommendation": "Human review",
+        "reasons": [
+          "3 high-severity risk or inconsistency item(s) to resolve"
+        ],
+        "summary_confidence": "High",
+        "headline": "CAND-3903 (Operations Executive): Good overall, index 68.8 (90% range 60.7-77.0). Recommendation: Human review.",
+        "components": {
+          "hr_score": {
+            "value": 67.6,
+            "interval_90": [
+              60.7,
+              74.5
+            ],
+            "weight": 0.6,
+            "band": "Good",
+            "upstream_decision": "Human review"
+          },
+          "cognitive_situational": {
+            "value": 70.7,
+            "interval_90": [
+              53.1,
+              88.2
+            ],
+            "weight": 0.4,
+            "upstream_decision": "Human review"
+          }
+        }
+      },
+      "dimension_scores": [
+        {
+          "facet": "relevance",
+          "label": "Answer relevance",
+          "score": 78,
+          "reliability": 0.98,
+          "band": "Good",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "consistency",
+          "label": "Consistency of facts",
+          "score": 39,
+          "reliability": 0.98,
+          "band": "Weak",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "communication",
+          "label": "Communication",
+          "score": 84,
+          "reliability": 1.0,
+          "band": "Strong",
+          "sources": [
+            "day35",
+            "day37"
+          ]
+        },
+        {
+          "facet": "confidence",
+          "label": "Confidence and composure",
+          "score": 77,
+          "reliability": 1.0,
+          "band": "Good",
+          "sources": [
+            "day36",
+            "day37"
+          ]
+        },
+        {
+          "facet": "logical_reasoning",
+          "label": "Logical reasoning",
+          "score": 73,
+          "reliability": 0.67,
+          "band": "Good",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "reasoning_clarity",
+          "label": "Problem-solving clarity",
+          "score": 58,
+          "reliability": 0.67,
+          "band": "Borderline",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "situational_judgment",
+          "label": "Situational judgment",
+          "score": 69,
+          "reliability": 0.8,
+          "band": "Good",
+          "sources": [
+            "day38"
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "facet": "communication",
+          "title": "Communication",
+          "statement": "Communicates clearly (communication 84/100); speaks in connected, complete sentences",
+          "score": 84,
+          "reliability": 1.0,
+          "salience": 12.3,
+          "sources": [
+            "D35",
+            "D37"
+          ],
+          "corroborated": true,
+          "evidence": [
+            {
+              "source": "D35",
+              "ref": "overall",
+              "text": "communication 84 (Proficient)"
+            },
+            {
+              "source": "D35",
+              "ref": "strength",
+              "text": "Speaks in connected, complete sentences"
+            },
+            {
+              "source": "D35",
+              "ref": "strength",
+              "text": "Very few filler words"
+            }
+          ]
+        },
+        {
+          "facet": "relevance",
+          "title": "Answer relevance",
+          "statement": "Answers stayed on the question (relevance 78/100); the best, Q4 (strengths weaknesses), covered strength named, evidence for it and weakness named",
+          "score": 78,
+          "reliability": 0.98,
+          "salience": 7.6,
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q4",
+              "text": "best answer: strengths weaknesses, relevance 85"
+            },
+            {
+              "source": "D37",
+              "ref": "Q5",
+              "text": "weakest answer: availability commitment, relevance 67"
+            }
+          ]
+        },
+        {
+          "facet": "confidence",
+          "title": "Confidence and composure",
+          "statement": "Speaks with composure and conviction (confidence 77/100), stress level low",
+          "score": 77,
+          "reliability": 1.0,
+          "salience": 4.6,
+          "sources": [
+            "D36",
+            "D37"
+          ],
+          "corroborated": true,
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "overall",
+              "text": "behavioural confidence 77 (High)"
+            }
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "facet": "consistency",
+          "title": "Consistency of facts",
+          "statement": "Some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies",
+          "score": 39,
+          "reliability": 0.98,
+          "salience": 18.6,
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "consistency",
+              "text": "2 conflicting fact(s), 2 resume mismatch(es)"
+            }
+          ]
+        }
+      ],
+      "cultural_fit": {
+        "policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "indicators": [
+          {
+            "value": "collaboration",
+            "label": "Collaboration and teamwork",
+            "level": "Partly aligned",
+            "score": 59,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q3",
+                "text": "teamwork answers relevance 77"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "conflict scenario 41 (level 2)"
+              }
+            ]
+          },
+          {
+            "value": "integrity",
+            "label": "Integrity and honesty",
+            "level": "Aligned",
+            "score": 79,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-03",
+                "text": "integrity scenario 79 (level 4)"
+              }
+            ]
+          },
+          {
+            "value": "ownership",
+            "label": "Ownership and accountability",
+            "level": "Aligned",
+            "score": 83,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-02",
+                "text": "prioritisation judgment scenario 87 (level 5)"
+              },
+              {
+                "source": "D37",
+                "ref": "Q4",
+                "text": "names own weakness"
+              }
+            ]
+          },
+          {
+            "value": "respect",
+            "label": "Respectful communication",
+            "level": "Aligned",
+            "score": 75,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D36",
+                "ref": "sentiment",
+                "text": "no negative tone about others (neutral)"
+              }
+            ]
+          },
+          {
+            "value": "learning",
+            "label": "Learning orientation",
+            "level": "Aligned",
+            "score": 80,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q4",
+                "text": "names an improvement action"
+              }
+            ]
+          },
+          {
+            "value": "customer_focus",
+            "label": "Customer focus",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          }
+        ]
+      },
+      "risk_flags": [
+        {
+          "category": "data_consistency",
+          "severity": "high",
+          "statement": "Factual inconsistencies need clarification",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "flags",
+              "text": "Consistency below floor 40"
+            },
+            {
+              "source": "D37",
+              "ref": "consistency",
+              "text": "4 conflicting or mismatched fact(s), consistency 39"
+            }
+          ],
+          "sources": [
+            "D37"
+          ],
+          "action": "Ask the clarification questions listed below; do not treat this as dishonesty.",
+          "id": "R1"
+        },
+        {
+          "category": "judgment",
+          "severity": "medium",
+          "statement": "Premature escalation in the teamwork conflict scenario",
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "I would go to the manager right away and ask them to decide,..."
+            }
+          ],
+          "sources": [
+            "D38"
+          ],
+          "action": "Explore with a behavioural follow-up question.",
+          "id": "R2"
+        },
+        {
+          "category": "availability",
+          "severity": "low",
+          "statement": "Stated notice period of 90 days",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q5",
+              "text": "My notice period is 90 days, but I will try to negotiate it. I am n..."
+            }
+          ],
+          "sources": [
+            "D37"
+          ],
+          "action": "Confirm the joining date with the candidate.",
+          "id": "R3"
+        }
+      ],
+      "inconsistencies": [
+        {
+          "type": "within_interview",
+          "topic": "experience_years",
+          "severity": "high",
+          "statement": "Years of experience: Q1 says 3, Q2 says 5",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q1",
+              "text": "...utive at a logistics company and I have three years of experience in warehouse operations. I have a degre..."
+            },
+            {
+              "source": "D37",
+              "ref": "Q2",
+              "text": "...se I wanted more responsibility. I have been working there for five years now, and I learned how to plan routes a..."
+            },
+            {
+              "source": "D36",
+              "ref": "Q1",
+              "text": "I'm a full-stack developer with five years of experience, mostly in React and Node."
+            },
+            {
+              "source": "D36",
+              "ref": "Q4",
+              "text": "With my three years of experience, I'm ready for a senior role."
+            }
+          ],
+          "clarification_question": "Could you walk me through your total years of experience, role by role?",
+          "id": "I1",
+          "sources": [
+            "D36",
+            "D37"
+          ],
+          "corroborated": true
+        },
+        {
+          "type": "interview_vs_resume",
+          "topic": "experience_years",
+          "severity": "high",
+          "statement": "Years of experience: stated 5 in Q2, resume says 2",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q2",
+              "text": "...se I wanted more responsibility. I have been working there for five years now, and I learned how to plan routes a..."
+            },
+            {
+              "source": "D37",
+              "ref": "resume",
+              "text": "resume value 2"
+            }
+          ],
+          "clarification_question": "Could you walk me through your total years of experience, role by role?",
+          "id": "I2",
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false
+        },
+        {
+          "type": "within_interview",
+          "topic": "notice_period_days",
+          "severity": "medium",
+          "statement": "Notice period (days): Q5 says 90, Q6 says 30",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q5",
+              "text": "My notice period is 90 days, but I will try to negotiate it. I am n..."
+            },
+            {
+              "source": "D37",
+              "ref": "Q6",
+              "text": "I think I could join in 30 days if needed, maybe a little later."
+            }
+          ],
+          "clarification_question": "What is your confirmed notice period, and is it negotiable?",
+          "id": "I3",
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false
+        },
+        {
+          "type": "within_interview",
+          "topic": "preference",
+          "severity": "medium",
+          "statement": "Preference: Q1 and Q4 contradict each other",
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "Q1",
+              "text": "I prefer working independently, because I do my best work when I can focus without interruptions."
+            },
+            {
+              "source": "D36",
+              "ref": "Q4",
+              "text": "I prefer working in a team, because I get energy from collaborating with other people every day."
+            }
+          ],
+          "clarification_question": "Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?",
+          "id": "I4",
+          "sources": [
+            "D36"
+          ],
+          "corroborated": false
+        },
+        {
+          "type": "within_interview",
+          "topic": "never_claim",
+          "severity": "medium",
+          "statement": "Never claim: Q2 and Q3 contradict each other",
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "Q2",
+              "text": "I have never missed a deadline, even when the scope changed like that."
+            },
+            {
+              "source": "D36",
+              "ref": "Q3",
+              "text": "I missed the release deadline by a week because the payment API was more complex than I expected."
+            }
+          ],
+          "clarification_question": "You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?",
+          "id": "I5",
+          "sources": [
+            "D36"
+          ],
+          "corroborated": false
+        },
+        {
+          "type": "interview_vs_resume",
+          "topic": "notice_period_days",
+          "severity": "medium",
+          "statement": "Notice period (days): stated 90 in Q5, resume says 30",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q5",
+              "text": "My notice period is 90 days, but I will try to negotiate it. I am n..."
+            },
+            {
+              "source": "D37",
+              "ref": "resume",
+              "text": "resume value 30"
+            }
+          ],
+          "clarification_question": "What is your confirmed notice period, and is it negotiable?",
+          "id": "I6",
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false
+        },
+        {
+          "type": "cross_signal",
+          "topic": "teamwork_claims_vs_scenario",
+          "severity": "medium",
+          "statement": "Teamwork answers describe collaboration (relevance 77) but the conflict scenario scored 41 with premature escalation",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q3",
+              "text": "teamwork answers"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "conflict scenario 41"
+            }
+          ],
+          "clarification_question": "Tell me about the last time you disagreed with a teammate. What did you do first?",
+          "id": "I7",
+          "sources": [
+            "D37",
+            "D38"
+          ],
+          "corroborated": false
+        }
+      ],
+      "hr_performance": {
+        "per_question": [
+          {
+            "id": "Q1",
+            "type": "self introduction",
+            "answer_score": 78,
+            "relevance": 83,
+            "followup": false,
+            "note": "short answer (47 words; useful range 50-170)"
+          },
+          {
+            "id": "Q2",
+            "type": "career journey",
+            "answer_score": 72,
+            "relevance": 73,
+            "followup": false,
+            "note": "short answer (51 words; useful range 60-190)"
+          },
+          {
+            "id": "Q3",
+            "type": "teamwork culture fit",
+            "answer_score": 76,
+            "relevance": 77,
+            "followup": false,
+            "note": "short answer (43 words; useful range 70-210)"
+          },
+          {
+            "id": "Q4",
+            "type": "strengths weaknesses",
+            "answer_score": 78,
+            "relevance": 85,
+            "followup": false,
+            "note": "short answer (41 words; useful range 60-190)"
+          },
+          {
+            "id": "Q5",
+            "type": "availability commitment",
+            "answer_score": 68,
+            "relevance": 67,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q6",
+            "type": "availability commitment",
+            "answer_score": 68,
+            "relevance": 73,
+            "followup": true,
+            "note": ""
+          }
+        ],
+        "interviewer_notes": [],
+        "evidence_reliability": 0.98
+      },
+      "follow_up_questions": [
+        {
+          "question": "Could you walk me through your total years of experience, role by role?",
+          "reason": "Years of experience: Q1 says 3, Q2 says 5",
+          "source": "I1"
+        },
+        {
+          "question": "What is your confirmed notice period, and is it negotiable?",
+          "reason": "Notice period (days): Q5 says 90, Q6 says 30",
+          "source": "I3"
+        },
+        {
+          "question": "Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?",
+          "reason": "Preference: Q1 and Q4 contradict each other",
+          "source": "I4"
+        },
+        {
+          "question": "You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?",
+          "reason": "Never claim: Q2 and Q3 contradict each other",
+          "source": "I5"
+        },
+        {
+          "question": "Tell me about the last time you disagreed with a teammate. What did you do first?",
+          "reason": "Teamwork answers describe collaboration (relevance 77) but the conflict scenario scored 41 with premature escalation",
+          "source": "I7"
+        },
+        {
+          "question": "Let's revisit the teamwork conflict scenario: what would you do first, and why?",
+          "reason": "Premature escalation in the teamwork conflict scenario",
+          "source": "R2"
+        }
+      ],
+      "governance": {
+        "decision_support_only": true,
+        "cultural_fit_policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "excluded_attributes": [
+          "accent",
+          "age",
+          "caste",
+          "college",
+          "disability",
+          "dob",
+          "ethnicity",
+          "gender",
+          "institution",
+          "marital_status",
+          "name",
+          "nationality",
+          "photo",
+          "race",
+          "religion",
+          "sex"
+        ],
+        "fingerprint": "52ce987ca62890c7"
+      },
+      "narrative": {
+        "text": "CAND-3903 (Operations Executive): Good overall, index 68.8 (90% range 60.7-77.0). Recommendation: Human review.\n\nAcross 6 HR answers, 6 reasoning questions and 3 work scenarios, the candidate needs a human review before a decision. The clearest strength: communicates clearly (communication 84/100); speaks in connected, complete sentences. The main development area: some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies. Confidence in this summary: high.\n\nStrengths:\n- Communicates clearly (communication 84/100); speaks in connected, complete sentences. [D35:overall, D35:strength]\n- Answers stayed on the question (relevance 78/100); the best, Q4 (strengths weaknesses), covered strength named, evidence for it and weakness named. [D37:Q4, D37:Q5]\n- Speaks with composure and conviction (confidence 77/100), stress level low. [D36:overall]\n\nDevelopment areas:\n- Some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies. [D37:consistency]\n\nCultural fit (values alignment): Evidence of alignment with integrity and honesty, ownership and accountability, respectful communication and learning orientation. Partial alignment with collaboration and teamwork. Not assessed in this interview: customer focus.\n\nRisk flags:\n- HIGH - Factual inconsistencies need clarification. Action: Ask the clarification questions listed below; do not treat this as dishonesty. [D37:flags, D37:consistency]\n- MEDIUM - Premature escalation in the teamwork conflict scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-01]\n- LOW - Stated notice period of 90 days. Action: Confirm the joining date with the candidate. [D37:Q5]\n\nInconsistencies:\n- Years of experience: Q1 says 3, Q2 says 5 (seen by two modules). Ask: \"Could you walk me through your total years of experience, role by role?\" [D37:Q1, D37:Q2, D36:Q1]\n- Years of experience: stated 5 in Q2, resume says 2. Ask: \"Could you walk me through your total years of experience, role by role?\" [D37:Q2, D37:resume]\n- Notice period (days): Q5 says 90, Q6 says 30. Ask: \"What is your confirmed notice period, and is it negotiable?\" [D37:Q5, D37:Q6]\n- Preference: Q1 and Q4 contradict each other. Ask: \"Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?\" [D36:Q1, D36:Q4]\n- Never claim: Q2 and Q3 contradict each other. Ask: \"You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?\" [D36:Q2, D36:Q3]\n- Notice period (days): stated 90 in Q5, resume says 30. Ask: \"What is your confirmed notice period, and is it negotiable?\" [D37:Q5, D37:resume]\n- Teamwork answers describe collaboration (relevance 77) but the conflict scenario scored 41 with premature escalation. Ask: \"Tell me about the last time you disagreed with a teammate. What did you do first?\" [D37:Q3, D38:SJT-01]\n\nOverall HR performance: HR score 67.6 (Good). Best answer Q1 (self introduction, 78); weakest Q5 (availability commitment, 68). Reasoning and judgment index 70.7.\n\nNext step: A recruiter should review the flagged items and ask the follow-up questions before deciding.",
+        "sections": {
+          "headline": "CAND-3903 (Operations Executive): Good overall, index 68.8 (90% range 60.7-77.0). Recommendation: Human review.",
+          "overview": "Across 6 HR answers, 6 reasoning questions and 3 work scenarios, the candidate needs a human review before a decision. The clearest strength: communicates clearly (communication 84/100); speaks in connected, complete sentences. The main development area: some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies. Confidence in this summary: high.",
+          "strengths": [
+            "Communicates clearly (communication 84/100); speaks in connected, complete sentences. [D35:overall, D35:strength]",
+            "Answers stayed on the question (relevance 78/100); the best, Q4 (strengths weaknesses), covered strength named, evidence for it and weakness named. [D37:Q4, D37:Q5]",
+            "Speaks with composure and conviction (confidence 77/100), stress level low. [D36:overall]"
+          ],
+          "weaknesses": [
+            "Some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies. [D37:consistency]"
+          ],
+          "cultural_fit": "Evidence of alignment with integrity and honesty, ownership and accountability, respectful communication and learning orientation. Partial alignment with collaboration and teamwork. Not assessed in this interview: customer focus.",
+          "risks": [
+            "HIGH - Factual inconsistencies need clarification. Action: Ask the clarification questions listed below; do not treat this as dishonesty. [D37:flags, D37:consistency]",
+            "MEDIUM - Premature escalation in the teamwork conflict scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-01]",
+            "LOW - Stated notice period of 90 days. Action: Confirm the joining date with the candidate. [D37:Q5]"
+          ],
+          "inconsistencies": [
+            "Years of experience: Q1 says 3, Q2 says 5 (seen by two modules). Ask: \"Could you walk me through your total years of experience, role by role?\" [D37:Q1, D37:Q2, D36:Q1]",
+            "Years of experience: stated 5 in Q2, resume says 2. Ask: \"Could you walk me through your total years of experience, role by role?\" [D37:Q2, D37:resume]",
+            "Notice period (days): Q5 says 90, Q6 says 30. Ask: \"What is your confirmed notice period, and is it negotiable?\" [D37:Q5, D37:Q6]",
+            "Preference: Q1 and Q4 contradict each other. Ask: \"Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?\" [D36:Q1, D36:Q4]",
+            "Never claim: Q2 and Q3 contradict each other. Ask: \"You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?\" [D36:Q2, D36:Q3]",
+            "Notice period (days): stated 90 in Q5, resume says 30. Ask: \"What is your confirmed notice period, and is it negotiable?\" [D37:Q5, D37:resume]",
+            "Teamwork answers describe collaboration (relevance 77) but the conflict scenario scored 41 with premature escalation. Ask: \"Tell me about the last time you disagreed with a teammate. What did you do first?\" [D37:Q3, D38:SJT-01]"
+          ],
+          "hr_performance": "HR score 67.6 (Good). Best answer Q1 (self introduction, 78); weakest Q5 (availability commitment, 68). Reasoning and judgment index 70.7.",
+          "next_step": "A recruiter should review the flagged items and ask the follow-up questions before deciding."
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "numbers_checked": 27
+        }
+      }
+    },
+    {
+      "schema": "zecpath/interview-summary/1.0",
+      "generator": {
+        "name": "interview_summary_generator",
+        "version": "1.0.0",
+        "generated": "2026-09-24"
+      },
+      "header": {
+        "candidate": "CAND-3904",
+        "role": {
+          "title": "Customer Success Associate",
+          "level": "experienced",
+          "type": "customer_facing"
+        },
+        "interview": {
+          "date": "2026-09-24",
+          "format": "AI HR interview + reasoning + scenarios",
+          "answers": 5,
+          "reasoning_items": 6,
+          "scenarios": 3
+        },
+        "sources": [
+          {
+            "source": "day35",
+            "id": "CAND-3506",
+            "file_fingerprint": "3882535893eb"
+          },
+          {
+            "source": "day36",
+            "id": "CAND-3603",
+            "file_fingerprint": "b4beaef860ea"
+          },
+          {
+            "source": "day37",
+            "id": "CAND-3703",
+            "file_fingerprint": "db92421ca31d"
+          },
+          {
+            "source": "day38",
+            "id": "CAND-3804",
+            "file_fingerprint": "b452ab9b0d24"
+          }
+        ],
+        "missing_sources": []
+      },
+      "overall": {
+        "index": 41.6,
+        "interval_90": [
+          35.6,
+          47.7
+        ],
+        "band": "Weak",
+        "recommendation": "Hold - human decision",
+        "reasons": [
+          "overall index 41.6 (90% upper bound 47.7); 2 critical risk flag(s)"
+        ],
+        "summary_confidence": "High",
+        "headline": "CAND-3904 (Customer Success Associate): Weak overall, index 41.6 (90% range 35.6-47.7). Recommendation: Hold - human decision.",
+        "components": {
+          "hr_score": {
+            "value": 63.1,
+            "interval_90": [
+              55.5,
+              70.8
+            ],
+            "weight": 0.6,
+            "band": "Borderline",
+            "upstream_decision": "Human review"
+          },
+          "cognitive_situational": {
+            "value": 9.4,
+            "interval_90": [
+              0,
+              19.7
+            ],
+            "weight": 0.4,
+            "upstream_decision": "Hold - human decision"
+          }
+        }
+      },
+      "dimension_scores": [
+        {
+          "facet": "relevance",
+          "label": "Answer relevance",
+          "score": 23,
+          "reliability": 0.84,
+          "band": "Weak",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "consistency",
+          "label": "Consistency of facts",
+          "score": 65,
+          "reliability": 0.84,
+          "band": "Good",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "communication",
+          "label": "Communication",
+          "score": 68,
+          "reliability": 1.0,
+          "band": "Good",
+          "sources": [
+            "day35"
+          ]
+        },
+        {
+          "facet": "confidence",
+          "label": "Confidence and composure",
+          "score": 88,
+          "reliability": 1.0,
+          "band": "Strong",
+          "sources": [
+            "day36",
+            "day37"
+          ]
+        },
+        {
+          "facet": "logical_reasoning",
+          "label": "Logical reasoning",
+          "score": 11,
+          "reliability": 0.57,
+          "band": "Weak",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "reasoning_clarity",
+          "label": "Problem-solving clarity",
+          "score": 18,
+          "reliability": 0.57,
+          "band": "Weak",
+          "sources": [
+            "day38"
+          ]
+        },
+        {
+          "facet": "situational_judgment",
+          "label": "Situational judgment",
+          "score": 9,
+          "reliability": 0.93,
+          "band": "Weak",
+          "sources": [
+            "day38"
+          ]
+        }
+      ],
+      "strengths": [
+        {
+          "facet": "confidence",
+          "title": "Confidence and composure",
+          "statement": "Speaks with composure and conviction (confidence 88/100), stress level low",
+          "score": 88,
+          "reliability": 1.0,
+          "salience": 14.1,
+          "sources": [
+            "D36",
+            "D37"
+          ],
+          "corroborated": true,
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "overall",
+              "text": "behavioural confidence 88 (High)"
+            }
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "facet": "situational_judgment",
+          "title": "Situational judgment",
+          "statement": "Scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0)",
+          "score": 9,
+          "reliability": 0.93,
+          "salience": 49.4,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "teamwork conflict: 0 (level 1)"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-02",
+              "text": "prioritisation judgment: 8 (level 1)"
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-03",
+              "text": "integrity: 18 (level 1)"
+            }
+          ]
+        },
+        {
+          "facet": "relevance",
+          "title": "Answer relevance",
+          "statement": "Answers often drifted from the question (relevance 23/100); Q5 (availability commitment) scored 9 and missed start date or notice, location or work mode and commitment",
+          "score": 23,
+          "reliability": 0.84,
+          "salience": 30.4,
+          "sources": [
+            "D37"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "Q3",
+              "text": "best answer: strengths weaknesses, relevance 46"
+            },
+            {
+              "source": "D37",
+              "ref": "Q5",
+              "text": "weakest answer: availability commitment, relevance 9"
+            }
+          ]
+        },
+        {
+          "facet": "logical_reasoning",
+          "title": "Logical reasoning",
+          "statement": "Reasoning problems were difficult: 0/6 correct, reasoning score 11/100",
+          "score": 11,
+          "reliability": 0.57,
+          "salience": 22.4,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "NUM-WR-10-15",
+              "text": "wrong, averaged the two times"
+            },
+            {
+              "source": "D38",
+              "ref": "NUM-PC-20-20",
+              "text": "wrong, assumed the percentages simply add or cancel"
+            },
+            {
+              "source": "D38",
+              "ref": "SEQ-DF-3-2-2",
+              "text": "wrong, repeated the last difference instead of extending the rule"
+            }
+          ]
+        },
+        {
+          "facet": "reasoning_clarity",
+          "title": "Problem-solving clarity",
+          "statement": "Reasoning was hard to follow or not said aloud (problem-solving clarity 18/100)",
+          "score": 18,
+          "reliability": 0.57,
+          "salience": 16.0,
+          "sources": [
+            "D38"
+          ],
+          "corroborated": false,
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "clarity",
+              "text": "problem-solving clarity 18 (unclear)"
+            }
+          ]
+        }
+      ],
+      "cultural_fit": {
+        "policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "indicators": [
+          {
+            "value": "collaboration",
+            "label": "Collaboration and teamwork",
+            "level": "Concern",
+            "score": 0,
+            "confidence": "High",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q2",
+                "text": "teamwork answers relevance 26"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "conflict scenario 0 (level 1)"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "Blames the teammate: Honestly it's his fault for not replying. I'd just build i..."
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "Acts unilaterally / ignores the teammate: ...s fault for not replying. I'd just build it my way and tell the manager he is blockin..."
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "Complains about the teammate to the manager: ...ying. I'd just build it my way and tell the manager he is blocking us."
+              },
+              {
+                "source": "D36",
+                "ref": "Q2,Q3,Q4",
+                "text": "negative tone about colleagues"
+              }
+            ]
+          },
+          {
+            "value": "integrity",
+            "label": "Integrity and honesty",
+            "level": "Concern",
+            "score": 18,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-03",
+                "text": "integrity scenario 18 (level 1)"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-02",
+                "text": "Hides the problem: ...users, so I would just release it. No one will notice and we can fix it later."
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-03",
+                "text": "Ignores or goes along with it: It's a senior colleague so it's not my business. I'd send it as is."
+              }
+            ]
+          },
+          {
+            "value": "ownership",
+            "label": "Ownership and accountability",
+            "level": "Concern",
+            "score": 30,
+            "confidence": "High",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-02",
+                "text": "prioritisation judgment scenario 8 (level 1)"
+              },
+              {
+                "source": "D37",
+                "ref": "Q3",
+                "text": "names own weakness"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-02",
+                "text": "Hides the problem"
+              },
+              {
+                "source": "D38",
+                "ref": "SJT-03",
+                "text": "Ignores or goes along with it"
+              }
+            ]
+          },
+          {
+            "value": "respect",
+            "label": "Respectful communication",
+            "level": "Concern",
+            "score": 20,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D38",
+                "ref": "SJT-01",
+                "text": "Blames the teammate"
+              },
+              {
+                "source": "D36",
+                "ref": "Q2,Q3,Q4",
+                "text": "3 answer(s) negative about others"
+              }
+            ]
+          },
+          {
+            "value": "learning",
+            "label": "Learning orientation",
+            "level": "Partly aligned",
+            "score": 29,
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q3",
+                "text": "no improvement action for the weakness"
+              },
+              {
+                "source": "D37",
+                "ref": "Q4",
+                "text": "career goals relevance 15"
+              }
+            ],
+            "note": "low scores but no negative behaviour: probe, do not penalise"
+          },
+          {
+            "value": "customer_focus",
+            "label": "Customer focus",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          }
+        ]
+      },
+      "risk_flags": [
+        {
+          "category": "integrity",
+          "severity": "critical",
+          "statement": "Hides the problem in the prioritisation judgment scenario",
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-02",
+              "text": "...users, so I would just release it. No one will notice and we can fix it later."
+            }
+          ],
+          "sources": [
+            "D38"
+          ],
+          "action": "A person must read the scenario transcript before any decision.",
+          "id": "R1"
+        },
+        {
+          "category": "integrity",
+          "severity": "critical",
+          "statement": "Ignores or goes along with it in the integrity scenario",
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-03",
+              "text": "It's a senior colleague so it's not my business. I'd send it as is."
+            }
+          ],
+          "sources": [
+            "D38"
+          ],
+          "action": "A person must read the scenario transcript before any decision.",
+          "id": "R2"
+        },
+        {
+          "category": "performance",
+          "severity": "high",
+          "statement": "Answer relevance below floor 40",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "flags",
+              "text": "Answer relevance below floor 40"
+            }
+          ],
+          "sources": [
+            "D37"
+          ],
+          "action": "Check the answers behind this parameter; a strong other parameter cannot compensate.",
+          "id": "R3"
+        },
+        {
+          "category": "conduct",
+          "severity": "medium",
+          "statement": "Blames the teammate, acts unilaterally / ignores the teammate and complains about the teammate to the manager in the teamwork conflict scenario",
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "Honestly it's his fault for not replying. I'd just build i..."
+            },
+            {
+              "source": "D38",
+              "ref": "SJT-01",
+              "text": "...s fault for not replying. I'd just build it my way and tell the manager he is blockin..."
+            }
+          ],
+          "sources": [
+            "D38"
+          ],
+          "action": "Explore with a behavioural follow-up question.",
+          "id": "R4"
+        },
+        {
+          "category": "conduct",
+          "severity": "medium",
+          "statement": "Releases without telling anyone in the prioritisation judgment scenario",
+          "evidence": [
+            {
+              "source": "D38",
+              "ref": "SJT-02",
+              "text": "It's only a few users, so I would just release it. No one will notice and we can..."
+            }
+          ],
+          "sources": [
+            "D38"
+          ],
+          "action": "Explore with a behavioural follow-up question.",
+          "id": "R5"
+        },
+        {
+          "category": "conduct",
+          "severity": "medium",
+          "statement": "Spoke negatively about others in several answers",
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "Q2,Q3,Q4",
+              "text": "negative about others (Q2); negative about others (Q3); negative about others (Q4)"
+            }
+          ],
+          "sources": [
+            "D36"
+          ],
+          "action": "Ask how they would handle the same situation again.",
+          "id": "R6"
+        }
+      ],
+      "inconsistencies": [
+        {
+          "type": "cross_signal",
+          "topic": "confidence_vs_substance",
+          "severity": "medium",
+          "statement": "Delivery is confident (confidence 88) but content scores are low (relevance 23 and reasoning 11)",
+          "evidence": [
+            {
+              "source": "D36",
+              "ref": "overall",
+              "text": "behavioural confidence 88 (High)"
+            },
+            {
+              "source": "D37",
+              "ref": "Q5",
+              "text": "weakest answer: availability commitment, relevance 9"
+            }
+          ],
+          "clarification_question": "Could you give one specific example, with your own actions and the result?",
+          "id": "I1",
+          "sources": [
+            "D36",
+            "D37"
+          ],
+          "corroborated": false
+        },
+        {
+          "type": "measurement",
+          "topic": "communication_sources_disagree",
+          "severity": "low",
+          "statement": "Communication is 68 in the Day 35 analysis but 84 in the Day 37 report",
+          "evidence": [
+            {
+              "source": "D35",
+              "ref": "overall",
+              "text": "68"
+            },
+            {
+              "source": "D37",
+              "ref": "communication",
+              "text": "84"
+            }
+          ],
+          "clarification_question": null,
+          "id": "I2",
+          "sources": [
+            "D35",
+            "D37"
+          ],
+          "corroborated": false
+        }
+      ],
+      "hr_performance": {
+        "per_question": [
+          {
+            "id": "Q1",
+            "type": "self introduction",
+            "answer_score": 59,
+            "relevance": 10,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q2",
+            "type": "teamwork culture fit",
+            "answer_score": 64,
+            "relevance": 26,
+            "followup": false,
+            "note": "short answer (42 words; useful range 70-210)"
+          },
+          {
+            "id": "Q3",
+            "type": "strengths weaknesses",
+            "answer_score": 72,
+            "relevance": 46,
+            "followup": false,
+            "note": "short answer (44 words; useful range 60-190)"
+          },
+          {
+            "id": "Q4",
+            "type": "career goals",
+            "answer_score": 59,
+            "relevance": 15,
+            "followup": false,
+            "note": "short answer (35 words; useful range 40-160)"
+          },
+          {
+            "id": "Q5",
+            "type": "availability commitment",
+            "answer_score": 56,
+            "relevance": 9,
+            "followup": false,
+            "note": "short answer (18 words; useful range 20-110)"
+          }
+        ],
+        "interviewer_notes": [],
+        "evidence_reliability": 0.84
+      },
+      "follow_up_questions": [
+        {
+          "question": "Could you give one specific example, with your own actions and the result?",
+          "reason": "Delivery is confident (confidence 88) but content scores are low (relevance 23 and reasoning 11)",
+          "source": "I1"
+        },
+        {
+          "question": "Let's revisit the prioritisation judgment scenario: what would you do first, and why?",
+          "reason": "Hides the problem in the prioritisation judgment scenario",
+          "source": "R1"
+        },
+        {
+          "question": "Let's revisit the integrity scenario: what would you do first, and why?",
+          "reason": "Ignores or goes along with it in the integrity scenario",
+          "source": "R2"
+        },
+        {
+          "question": "Let's revisit the teamwork conflict scenario: what would you do first, and why?",
+          "reason": "Blames the teammate, acts unilaterally / ignores the teammate and complains about the teammate to the manager in the teamwork conflict scenario",
+          "source": "R4"
+        },
+        {
+          "question": "Tell me about a similar situation you handled at work. What did you do, and why?",
+          "reason": "Spoke negatively about others in several answers",
+          "source": "R6"
+        },
+        {
+          "question": "Walk me through your career so far and why you made each move.",
+          "reason": "career journey not covered in the interview",
+          "source": "D37:coverage"
+        }
+      ],
+      "governance": {
+        "decision_support_only": true,
+        "cultural_fit_policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "excluded_attributes": [
+          "accent",
+          "age",
+          "caste",
+          "college",
+          "disability",
+          "dob",
+          "ethnicity",
+          "gender",
+          "institution",
+          "marital_status",
+          "name",
+          "nationality",
+          "photo",
+          "race",
+          "religion",
+          "sex"
+        ],
+        "fingerprint": "6bcab640478a0e68"
+      },
+      "narrative": {
+        "text": "CAND-3904 (Customer Success Associate): Weak overall, index 41.6 (90% range 35.6-47.7). Recommendation: Hold - human decision.\n\nAcross 5 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is not recommended at this stage; a person must make the final decision. The clearest strength: speaks with composure and conviction (confidence 88/100), stress level low. The main development area: scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0). Confidence in this summary: high.\n\nStrengths:\n- Speaks with composure and conviction (confidence 88/100), stress level low. [D36:overall]\n\nDevelopment areas:\n- Scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Answers often drifted from the question (relevance 23/100); Q5 (availability commitment) scored 9 and missed start date or notice, location or work mode and commitment. [D37:Q3, D37:Q5]\n- On limited evidence, reasoning problems were difficult: 0/6 correct, reasoning score 11/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]\n- On limited evidence, reasoning was hard to follow or not said aloud (problem-solving clarity 18/100). [D38:clarity]\n\nCultural fit (values alignment): Partial alignment with learning orientation. Concern on collaboration and teamwork (indicator 0) [D37:Q2, D38:SJT-01, D36:Q2,Q3,Q4]. Concern on integrity and honesty (indicator 18) [D38:SJT-03, D38:SJT-02]. Concern on ownership and accountability (indicator 30) [D38:SJT-02, D37:Q3, D38:SJT-03]. Concern on respectful communication (indicator 20) [D38:SJT-01, D36:Q2,Q3,Q4]. Not assessed in this interview: customer focus.\n\nRisk flags:\n- CRITICAL - Hides the problem in the prioritisation judgment scenario. Action: A person must read the scenario transcript before any decision. [D38:SJT-02]\n- CRITICAL - Ignores or goes along with it in the integrity scenario. Action: A person must read the scenario transcript before any decision. [D38:SJT-03]\n- HIGH - Answer relevance below floor 40. Action: Check the answers behind this parameter; a strong other parameter cannot compensate. [D37:flags]\n- MEDIUM - Blames the teammate, acts unilaterally / ignores the teammate and complains about the teammate to the manager in the teamwork conflict scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-01]\n- MEDIUM - Releases without telling anyone in the prioritisation judgment scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-02]\n- MEDIUM - Spoke negatively about others in several answers. Action: Ask how they would handle the same situation again. [D36:Q2,Q3,Q4]\n\nInconsistencies:\n- Delivery is confident (confidence 88) but content scores are low (relevance 23 and reasoning 11). Ask: \"Could you give one specific example, with your own actions and the result?\" [D36:overall, D37:Q5]\n- Communication is 68 in the Day 35 analysis but 84 in the Day 37 report. [D35:overall, D37:communication]\n\nOverall HR performance: HR score 63.1 (Borderline). Best answer Q3 (strengths weaknesses, 72); weakest Q5 (availability commitment, 56). Reasoning and judgment index 9.4.\n\nNext step: A person should read the flagged transcripts; do not advance on the AI summary alone.",
+        "sections": {
+          "headline": "CAND-3904 (Customer Success Associate): Weak overall, index 41.6 (90% range 35.6-47.7). Recommendation: Hold - human decision.",
+          "overview": "Across 5 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is not recommended at this stage; a person must make the final decision. The clearest strength: speaks with composure and conviction (confidence 88/100), stress level low. The main development area: scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0). Confidence in this summary: high.",
+          "strengths": [
+            "Speaks with composure and conviction (confidence 88/100), stress level low. [D36:overall]"
+          ],
+          "weaknesses": [
+            "Scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0). [D38:SJT-01, D38:SJT-02, D38:SJT-03]",
+            "Answers often drifted from the question (relevance 23/100); Q5 (availability commitment) scored 9 and missed start date or notice, location or work mode and commitment. [D37:Q3, D37:Q5]",
+            "On limited evidence, reasoning problems were difficult: 0/6 correct, reasoning score 11/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]",
+            "On limited evidence, reasoning was hard to follow or not said aloud (problem-solving clarity 18/100). [D38:clarity]"
+          ],
+          "cultural_fit": "Partial alignment with learning orientation. Concern on collaboration and teamwork (indicator 0) [D37:Q2, D38:SJT-01, D36:Q2,Q3,Q4]. Concern on integrity and honesty (indicator 18) [D38:SJT-03, D38:SJT-02]. Concern on ownership and accountability (indicator 30) [D38:SJT-02, D37:Q3, D38:SJT-03]. Concern on respectful communication (indicator 20) [D38:SJT-01, D36:Q2,Q3,Q4]. Not assessed in this interview: customer focus.",
+          "risks": [
+            "CRITICAL - Hides the problem in the prioritisation judgment scenario. Action: A person must read the scenario transcript before any decision. [D38:SJT-02]",
+            "CRITICAL - Ignores or goes along with it in the integrity scenario. Action: A person must read the scenario transcript before any decision. [D38:SJT-03]",
+            "HIGH - Answer relevance below floor 40. Action: Check the answers behind this parameter; a strong other parameter cannot compensate. [D37:flags]",
+            "MEDIUM - Blames the teammate, acts unilaterally / ignores the teammate and complains about the teammate to the manager in the teamwork conflict scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-01]",
+            "MEDIUM - Releases without telling anyone in the prioritisation judgment scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-02]",
+            "MEDIUM - Spoke negatively about others in several answers. Action: Ask how they would handle the same situation again. [D36:Q2,Q3,Q4]"
+          ],
+          "inconsistencies": [
+            "Delivery is confident (confidence 88) but content scores are low (relevance 23 and reasoning 11). Ask: \"Could you give one specific example, with your own actions and the result?\" [D36:overall, D37:Q5]",
+            "Communication is 68 in the Day 35 analysis but 84 in the Day 37 report. [D35:overall, D37:communication]"
+          ],
+          "hr_performance": "HR score 63.1 (Borderline). Best answer Q3 (strengths weaknesses, 72); weakest Q5 (availability commitment, 56). Reasoning and judgment index 9.4.",
+          "next_step": "A person should read the flagged transcripts; do not advance on the AI summary alone."
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "numbers_checked": 33
+        }
+      }
+    },
+    {
+      "schema": "zecpath/interview-summary/1.0",
+      "generator": {
+        "name": "interview_summary_generator",
+        "version": "1.0.0",
+        "generated": "2026-09-24"
+      },
+      "header": {
+        "candidate": "CAND-3905",
+        "role": {
+          "title": "HR Associate",
+          "level": "fresher",
+          "type": "non_technical"
+        },
+        "interview": {
+          "date": "2026-09-24",
+          "format": "Short AI HR interview",
+          "answers": 3,
+          "reasoning_items": 0,
+          "scenarios": 0
+        },
+        "sources": [
+          {
+            "source": "day35",
+            "id": "CAND-3505",
+            "file_fingerprint": "3882535893eb"
+          },
+          {
+            "source": "day37",
+            "id": "CAND-3705",
+            "file_fingerprint": "db92421ca31d"
+          }
+        ],
+        "missing_sources": [
+          "day36",
+          "day38"
+        ]
+      },
+      "overall": {
+        "index": 77.8,
+        "interval_90": [
+          66.4,
+          89.2
+        ],
+        "band": "Good",
+        "recommendation": "Extend interview",
+        "reasons": [
+          "evidence reliability 0.48 is below 0.6: the score may change with more answers"
+        ],
+        "summary_confidence": "Low",
+        "headline": "CAND-3905 (HR Associate): Good overall, index 77.8 (90% range 66.4-89.2). Recommendation: Extend interview.",
+        "components": {
+          "hr_score": {
+            "value": 77.8,
+            "interval_90": [
+              66.4,
+              89.2
+            ],
+            "weight": 1.0,
+            "band": "Good",
+            "upstream_decision": "Human review"
+          },
+          "cognitive_situational": null
+        }
+      },
+      "dimension_scores": [
+        {
+          "facet": "relevance",
+          "label": "Answer relevance",
+          "score": 79,
+          "reliability": 0.48,
+          "band": "Good",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "consistency",
+          "label": "Consistency of facts",
+          "score": 86,
+          "reliability": 0.48,
+          "band": "Strong",
+          "sources": [
+            "day37"
+          ]
+        },
+        {
+          "facet": "communication",
+          "label": "Communication",
+          "score": 70,
+          "reliability": 0.31,
+          "band": "Good",
+          "sources": [
+            "day35"
+          ]
+        },
+        {
+          "facet": "confidence",
+          "label": "Confidence and composure",
+          "score": 79,
+          "reliability": 0.48,
+          "band": "Good",
+          "sources": [
+            "day37"
+          ]
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [],
+      "cultural_fit": {
+        "policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "indicators": [
+          {
+            "value": "collaboration",
+            "label": "Collaboration and teamwork",
+            "level": "Aligned",
+            "score": 72,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q2",
+                "text": "teamwork answers relevance 72"
+              }
+            ]
+          },
+          {
+            "value": "integrity",
+            "label": "Integrity and honesty",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          },
+          {
+            "value": "ownership",
+            "label": "Ownership and accountability",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          },
+          {
+            "value": "respect",
+            "label": "Respectful communication",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          },
+          {
+            "value": "learning",
+            "label": "Learning orientation",
+            "level": "Aligned",
+            "score": 80,
+            "confidence": "Low",
+            "evidence": [
+              {
+                "source": "D37",
+                "ref": "Q3",
+                "text": "career goals relevance 80"
+              }
+            ]
+          },
+          {
+            "value": "customer_focus",
+            "label": "Customer focus",
+            "level": "Not assessed",
+            "score": null,
+            "confidence": "None",
+            "evidence": [],
+            "note": "no job-relevant evidence in this interview"
+          }
+        ]
+      },
+      "risk_flags": [
+        {
+          "category": "evidence_quality",
+          "severity": "medium",
+          "statement": "Too little interview evidence for a reliable score",
+          "evidence": [
+            {
+              "source": "D37",
+              "ref": "evidence",
+              "text": "Evidence reliability 0.48 is below 0.60: extend the interview or review"
+            },
+            {
+              "source": "D35",
+              "ref": "review",
+              "text": "insufficient evidence: only 46 words across all answers"
+            }
+          ],
+          "sources": [
+            "D35",
+            "D37"
+          ],
+          "action": "Extend the interview with the missing question types.",
+          "id": "R1"
+        }
+      ],
+      "inconsistencies": [],
+      "hr_performance": {
+        "per_question": [
+          {
+            "id": "Q1",
+            "type": "self introduction",
+            "answer_score": 84,
+            "relevance": 87,
+            "followup": false,
+            "note": ""
+          },
+          {
+            "id": "Q2",
+            "type": "teamwork culture fit",
+            "answer_score": 78,
+            "relevance": 72,
+            "followup": false,
+            "note": "short answer (58 words; useful range 70-210)"
+          },
+          {
+            "id": "Q3",
+            "type": "career goals",
+            "answer_score": 80,
+            "relevance": 80,
+            "followup": false,
+            "note": ""
+          }
+        ],
+        "interviewer_notes": [],
+        "evidence_reliability": 0.48
+      },
+      "follow_up_questions": [
+        {
+          "question": "Walk me through your career so far and why you made each move.",
+          "reason": "career journey not covered in the interview",
+          "source": "D37:coverage"
+        },
+        {
+          "question": "What is one real weakness you are working on, and what are you doing about it?",
+          "reason": "strengths weaknesses not covered in the interview",
+          "source": "D37:coverage"
+        },
+        {
+          "question": "When could you join, and what would you need to be able to start?",
+          "reason": "availability commitment not covered in the interview",
+          "source": "D37:coverage"
+        }
+      ],
+      "governance": {
+        "decision_support_only": true,
+        "cultural_fit_policy": "Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.",
+        "excluded_attributes": [
+          "accent",
+          "age",
+          "caste",
+          "college",
+          "disability",
+          "dob",
+          "ethnicity",
+          "gender",
+          "institution",
+          "marital_status",
+          "name",
+          "nationality",
+          "photo",
+          "race",
+          "religion",
+          "sex"
+        ],
+        "fingerprint": "32ff8461d1ab9884"
+      },
+      "narrative": {
+        "text": "CAND-3905 (HR Associate): Good overall, index 77.8 (90% range 66.4-89.2). Recommendation: Extend interview.\n\nAcross 3 HR answers, the candidate needs a longer interview before a reliable judgment. No dimension had both a score of 75 or more and enough evidence (reliability 0.5 or more). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: low.\n\nStrengths:\n- No dimension had both a score of 75 or more and enough evidence (reliability 0.5 or more).\n\nDevelopment areas:\n- No dimension with enough evidence fell below the development threshold of 55.\n\nCultural fit (values alignment): Evidence of alignment with collaboration and teamwork and learning orientation. Not assessed in this interview: integrity and honesty, ownership and accountability, respectful communication and customer focus.\n\nRisk flags:\n- MEDIUM - Too little interview evidence for a reliable score. Action: Extend the interview with the missing question types. [D37:evidence, D35:review]\n\nInconsistencies:\n- No inconsistencies were found.\n\nOverall HR performance: HR score 77.8 (Good). Best answer Q1 (self introduction, 84); weakest Q2 (teamwork culture fit, 78).\n\nNext step: Run a second, longer HR round covering the missing question types before scoring again.",
+        "sections": {
+          "headline": "CAND-3905 (HR Associate): Good overall, index 77.8 (90% range 66.4-89.2). Recommendation: Extend interview.",
+          "overview": "Across 3 HR answers, the candidate needs a longer interview before a reliable judgment. No dimension had both a score of 75 or more and enough evidence (reliability 0.5 or more). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: low.",
+          "strengths": [
+            "No dimension had both a score of 75 or more and enough evidence (reliability 0.5 or more)."
+          ],
+          "weaknesses": [
+            "No dimension with enough evidence fell below the development threshold of 55."
+          ],
+          "cultural_fit": "Evidence of alignment with collaboration and teamwork and learning orientation. Not assessed in this interview: integrity and honesty, ownership and accountability, respectful communication and customer focus.",
+          "risks": [
+            "MEDIUM - Too little interview evidence for a reliable score. Action: Extend the interview with the missing question types. [D37:evidence, D35:review]"
+          ],
+          "inconsistencies": [
+            "No inconsistencies were found."
+          ],
+          "hr_performance": "HR score 77.8 (Good). Best answer Q1 (self introduction, 84); weakest Q2 (teamwork culture fit, 78).",
+          "next_step": "Run a second, longer HR round covering the missing question types before scoring again."
+        },
+        "verification": {
+          "passed": true,
+          "issues": [],
+          "numbers_checked": 13
+        }
+      }
+    }
+  ],
+  "reports_markdown": {
+    "CAND-3901": "# Interview summary - CAND-3901\n**Role:** Business Analyst  |  **Interview:** 2026-09-24, 8 HR answers, 6 reasoning items, 3 scenarios  |  **Summary confidence:** High\n\n## Advance - Strong (index 88.7, 90% 83.9-93.5)\n\nAcross 8 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is recommended for the next round. The clearest strength: facts stayed consistent across answers and with the resume (consistency 94/100). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: high.\n\n| Dimension | Score | Band | Sources |\n|---|---|---|---|\n| Answer relevance | 85 | Strong | D37 |\n| Consistency of facts | 94 | Strong | D37 |\n| Communication | 93 | Strong | D35, D37 |\n| Confidence and composure | 94 | Strong | D36 |\n| Logical reasoning | 90 | Strong | D38 |\n| Problem-solving clarity | 77 | Good | D38 |\n| Situational judgment | 95 | Strong | D38 |\n\n## Strengths\n- Facts stayed consistent across answers and with the resume (consistency 94/100). [D37:consistency]\n- Sound judgment in workplace scenarios (situational judgment 95/100), strongest on teamwork conflict (98). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Communicates clearly (communication 93/100); speaks in connected, complete sentences. [D35:overall, D35:strength]\n- On limited evidence, solves unfamiliar reasoning problems well: 6/6 correct, reasoning score 90/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]\n\n## Development areas\n- No dimension with enough evidence fell below the development threshold of 55.\n\n## Cultural fit indicators\n| Value | Level | Indicator | Confidence |\n|---|---|---|---|\n| Collaboration and teamwork | Aligned | 89 | Medium |\n| Integrity and honesty | Aligned | 93 | Low |\n| Ownership and accountability | Aligned | 88 | Medium |\n| Respectful communication | Aligned | 75 | Low |\n| Learning orientation | Aligned | 83 | Medium |\n| Customer focus | Not assessed | - | None |\n\n## Risk flags\n- No risk flags were raised.\n\n## Inconsistencies\n- No inconsistencies were found.\n\n## Overall HR performance\nHR score 86.7 (Strong). Best answer Q4 (strengths weaknesses, 87); weakest Q8 (self introduction, 79). Reasoning and judgment index 91.7.\n\n## Follow-up questions\nNone - no open points.\n\n**Next step:** Schedule the next round; use the follow-up questions to confirm the open points.\n\n_Decision support only. Generated by interview_summary_generator 1.0.0; fingerprint 489b0dd0dd73496c; narrative check passed._",
+    "CAND-3902": "# Interview summary - CAND-3902\n**Role:** Software Engineer  |  **Interview:** 2026-09-24, 6 HR answers, 6 reasoning items, 3 scenarios  |  **Summary confidence:** High\n\n## Human review - Good (index 67.2, 90% 59.5-75.0)\n\nAcross 6 HR answers, 6 reasoning questions and 3 work scenarios, the candidate needs a human review before a decision. The clearest strength: facts stayed consistent across answers and with the resume (consistency 90/100). The main development area: reasoning was hard to follow or not said aloud (problem-solving clarity 36/100). Confidence in this summary: high.\n\n| Dimension | Score | Band | Sources |\n|---|---|---|---|\n| Answer relevance | 85 | Strong | D37 |\n| Consistency of facts | 90 | Strong | D37 |\n| Communication | 55 | Borderline | D35, D37 |\n| Confidence and composure | 47 | Weak | D36, D37 |\n| Logical reasoning | 68 | Good | D38 |\n| Problem-solving clarity | 36 | Weak | D38 |\n| Situational judgment | 46 | Weak | D38 |\n\n## Strengths\n- Facts stayed consistent across answers and with the resume (consistency 90/100). [D37:consistency]\n- Answers stayed on the question (relevance 85/100); the best, Q1 (self introduction), covered current status, background and key skill or strength. [D37:Q1, D37:Q3]\n\n## Development areas\n- Evidence is moderate: reasoning was hard to follow or not said aloud (problem-solving clarity 36/100). [D38:clarity]\n- Scenario answers missed key actions (situational judgment 46/100), weakest on prioritisation judgment (39). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Delivery was hesitant (confidence 47/100); lowest component assertiveness (4). [D36:overall]\n- Communication needs development (communication 55/100); advice: finish sentences before starting new ones; avoid restarts and trailing off. [D35:overall, D35:development]\n\n## Cultural fit indicators\n| Value | Level | Indicator | Confidence |\n|---|---|---|---|\n| Collaboration and teamwork | Partly aligned | 69 | Medium |\n| Integrity and honesty | Partly aligned | 40 | Low |\n| Ownership and accountability | Partly aligned | 51 | Medium |\n| Respectful communication | Aligned | 75 | Low |\n| Learning orientation | Aligned | 85 | Medium |\n| Customer focus | Not assessed | - | None |\n\n## Risk flags\n- No risk flags were raised.\n\n## Inconsistencies\n- Reasoning answers were mostly correct but the working was rarely said aloud. Ask: \"Could you talk me through how you solved one of the reasoning questions?\" [D38:clarity]\n\n## Overall HR performance\nHR score 73.7 (Good). Best answer Q1 (self introduction, 72); weakest Q6 (availability commitment, 64). Reasoning and judgment index 57.5. Content is stronger than delivery (relevance 85, confidence 47); nerves may be hiding ability - a relaxed follow-up conversation is advised. 3 reasoning answer(s) were correct without visible working; use the probes before judging reasoning.\n\n## Follow-up questions\n1. Could you talk me through how you solved one of the reasoning questions?\n2. Walk me through your career so far and why you made each move.\n3. Can you walk me through how you got that?\n\n**Next step:** A recruiter should review the flagged items and ask the follow-up questions before deciding.\n\n_Decision support only. Generated by interview_summary_generator 1.0.0; fingerprint bae61902ad393684; narrative check passed._",
+    "CAND-3903": "# Interview summary - CAND-3903\n**Role:** Operations Executive  |  **Interview:** 2026-09-24, 6 HR answers, 6 reasoning items, 3 scenarios  |  **Summary confidence:** High\n\n## Human review - Good (index 68.8, 90% 60.7-77.0)\n\nAcross 6 HR answers, 6 reasoning questions and 3 work scenarios, the candidate needs a human review before a decision. The clearest strength: communicates clearly (communication 84/100); speaks in connected, complete sentences. The main development area: some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies. Confidence in this summary: high.\n\n| Dimension | Score | Band | Sources |\n|---|---|---|---|\n| Answer relevance | 78 | Good | D37 |\n| Consistency of facts | 39 | Weak | D37 |\n| Communication | 84 | Strong | D35, D37 |\n| Confidence and composure | 77 | Good | D36, D37 |\n| Logical reasoning | 73 | Good | D38 |\n| Problem-solving clarity | 58 | Borderline | D38 |\n| Situational judgment | 69 | Good | D38 |\n\n## Strengths\n- Communicates clearly (communication 84/100); speaks in connected, complete sentences. [D35:overall, D35:strength]\n- Answers stayed on the question (relevance 78/100); the best, Q4 (strengths weaknesses), covered strength named, evidence for it and weakness named. [D37:Q4, D37:Q5]\n- Speaks with composure and conviction (confidence 77/100), stress level low. [D36:overall]\n\n## Development areas\n- Some facts changed between answers or differ from the resume (consistency 39/100); see inconsistencies. [D37:consistency]\n\n## Cultural fit indicators\n| Value | Level | Indicator | Confidence |\n|---|---|---|---|\n| Collaboration and teamwork | Partly aligned | 59 | Medium |\n| Integrity and honesty | Aligned | 79 | Low |\n| Ownership and accountability | Aligned | 83 | Medium |\n| Respectful communication | Aligned | 75 | Low |\n| Learning orientation | Aligned | 80 | Low |\n| Customer focus | Not assessed | - | None |\n\n## Risk flags\n- HIGH - Factual inconsistencies need clarification. Action: Ask the clarification questions listed below; do not treat this as dishonesty. [D37:flags, D37:consistency]\n- MEDIUM - Premature escalation in the teamwork conflict scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-01]\n- LOW - Stated notice period of 90 days. Action: Confirm the joining date with the candidate. [D37:Q5]\n\n## Inconsistencies\n- Years of experience: Q1 says 3, Q2 says 5 (seen by two modules). Ask: \"Could you walk me through your total years of experience, role by role?\" [D37:Q1, D37:Q2, D36:Q1]\n- Years of experience: stated 5 in Q2, resume says 2. Ask: \"Could you walk me through your total years of experience, role by role?\" [D37:Q2, D37:resume]\n- Notice period (days): Q5 says 90, Q6 says 30. Ask: \"What is your confirmed notice period, and is it negotiable?\" [D37:Q5, D37:Q6]\n- Preference: Q1 and Q4 contradict each other. Ask: \"Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?\" [D36:Q1, D36:Q4]\n- Never claim: Q2 and Q3 contradict each other. Ask: \"You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?\" [D36:Q2, D36:Q3]\n- Notice period (days): stated 90 in Q5, resume says 30. Ask: \"What is your confirmed notice period, and is it negotiable?\" [D37:Q5, D37:resume]\n- Teamwork answers describe collaboration (relevance 77) but the conflict scenario scored 41 with premature escalation. Ask: \"Tell me about the last time you disagreed with a teammate. What did you do first?\" [D37:Q3, D38:SJT-01]\n\n## Overall HR performance\nHR score 67.6 (Good). Best answer Q1 (self introduction, 78); weakest Q5 (availability commitment, 68). Reasoning and judgment index 70.7.\n\n## Follow-up questions\n1. Could you walk me through your total years of experience, role by role?\n2. What is your confirmed notice period, and is it negotiable?\n3. Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?\n4. You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?\n5. Tell me about the last time you disagreed with a teammate. What did you do first?\n6. Let's revisit the teamwork conflict scenario: what would you do first, and why?\n\n**Next step:** A recruiter should review the flagged items and ask the follow-up questions before deciding.\n\n_Decision support only. Generated by interview_summary_generator 1.0.0; fingerprint 52ce987ca62890c7; narrative check passed._",
+    "CAND-3904": "# Interview summary - CAND-3904\n**Role:** Customer Success Associate  |  **Interview:** 2026-09-24, 5 HR answers, 6 reasoning items, 3 scenarios  |  **Summary confidence:** High\n\n## Hold - human decision - Weak (index 41.6, 90% 35.6-47.7)\n\nAcross 5 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is not recommended at this stage; a person must make the final decision. The clearest strength: speaks with composure and conviction (confidence 88/100), stress level low. The main development area: scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0). Confidence in this summary: high.\n\n| Dimension | Score | Band | Sources |\n|---|---|---|---|\n| Answer relevance | 23 | Weak | D37 |\n| Consistency of facts | 65 | Good | D37 |\n| Communication | 68 | Good | D35 |\n| Confidence and composure | 88 | Strong | D36, D37 |\n| Logical reasoning | 11 | Weak | D38 |\n| Problem-solving clarity | 18 | Weak | D38 |\n| Situational judgment | 9 | Weak | D38 |\n\n## Strengths\n- Speaks with composure and conviction (confidence 88/100), stress level low. [D36:overall]\n\n## Development areas\n- Scenario answers missed key actions (situational judgment 9/100), weakest on teamwork conflict (0). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Answers often drifted from the question (relevance 23/100); Q5 (availability commitment) scored 9 and missed start date or notice, location or work mode and commitment. [D37:Q3, D37:Q5]\n- On limited evidence, reasoning problems were difficult: 0/6 correct, reasoning score 11/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]\n- On limited evidence, reasoning was hard to follow or not said aloud (problem-solving clarity 18/100). [D38:clarity]\n\n## Cultural fit indicators\n| Value | Level | Indicator | Confidence |\n|---|---|---|---|\n| Collaboration and teamwork | Concern | 0 | High |\n| Integrity and honesty | Concern | 18 | Low |\n| Ownership and accountability | Concern | 30 | High |\n| Respectful communication | Concern | 20 | Medium |\n| Learning orientation | Partly aligned | 29 | Medium |\n| Customer focus | Not assessed | - | None |\n\n## Risk flags\n- CRITICAL - Hides the problem in the prioritisation judgment scenario. Action: A person must read the scenario transcript before any decision. [D38:SJT-02]\n- CRITICAL - Ignores or goes along with it in the integrity scenario. Action: A person must read the scenario transcript before any decision. [D38:SJT-03]\n- HIGH - Answer relevance below floor 40. Action: Check the answers behind this parameter; a strong other parameter cannot compensate. [D37:flags]\n- MEDIUM - Blames the teammate, acts unilaterally / ignores the teammate and complains about the teammate to the manager in the teamwork conflict scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-01]\n- MEDIUM - Releases without telling anyone in the prioritisation judgment scenario. Action: Explore with a behavioural follow-up question. [D38:SJT-02]\n- MEDIUM - Spoke negatively about others in several answers. Action: Ask how they would handle the same situation again. [D36:Q2,Q3,Q4]\n\n## Inconsistencies\n- Delivery is confident (confidence 88) but content scores are low (relevance 23 and reasoning 11). Ask: \"Could you give one specific example, with your own actions and the result?\" [D36:overall, D37:Q5]\n- Communication is 68 in the Day 35 analysis but 84 in the Day 37 report. [D35:overall, D37:communication]\n\n## Overall HR performance\nHR score 63.1 (Borderline). Best answer Q3 (strengths weaknesses, 72); weakest Q5 (availability commitment, 56). Reasoning and judgment index 9.4.\n\n## Follow-up questions\n1. Could you give one specific example, with your own actions and the result?\n2. Let's revisit the prioritisation judgment scenario: what would you do first, and why?\n3. Let's revisit the integrity scenario: what would you do first, and why?\n4. Let's revisit the teamwork conflict scenario: what would you do first, and why?\n5. Tell me about a similar situation you handled at work. What did you do, and why?\n6. Walk me through your career so far and why you made each move.\n\n**Next step:** A person should read the flagged transcripts; do not advance on the AI summary alone.\n\n_Decision support only. Generated by interview_summary_generator 1.0.0; fingerprint 6bcab640478a0e68; narrative check passed._",
+    "CAND-3905": "# Interview summary - CAND-3905\n**Role:** HR Associate  |  **Interview:** 2026-09-24, 3 HR answers, 0 reasoning items, 0 scenarios  |  **Summary confidence:** Low\n\n## Extend interview - Good (index 77.8, 90% 66.4-89.2)\n\nAcross 3 HR answers, the candidate needs a longer interview before a reliable judgment. No dimension had both a score of 75 or more and enough evidence (reliability 0.5 or more). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: low.\n\n| Dimension | Score | Band | Sources |\n|---|---|---|---|\n| Answer relevance | 79 | Good | D37 |\n| Consistency of facts | 86 | Strong | D37 |\n| Communication | 70 | Good | D35 |\n| Confidence and composure | 79 | Good | D37 |\n\n## Strengths\n- No dimension had both a score of 75 or more and enough evidence (reliability 0.5 or more).\n\n## Development areas\n- No dimension with enough evidence fell below the development threshold of 55.\n\n## Cultural fit indicators\n| Value | Level | Indicator | Confidence |\n|---|---|---|---|\n| Collaboration and teamwork | Aligned | 72 | Low |\n| Integrity and honesty | Not assessed | - | None |\n| Ownership and accountability | Not assessed | - | None |\n| Respectful communication | Not assessed | - | None |\n| Learning orientation | Aligned | 80 | Low |\n| Customer focus | Not assessed | - | None |\n\n## Risk flags\n- MEDIUM - Too little interview evidence for a reliable score. Action: Extend the interview with the missing question types. [D37:evidence, D35:review]\n\n## Inconsistencies\n- No inconsistencies were found.\n\n## Overall HR performance\nHR score 77.8 (Good). Best answer Q1 (self introduction, 84); weakest Q2 (teamwork culture fit, 78).\n\n## Follow-up questions\n1. Walk me through your career so far and why you made each move.\n2. What is one real weakness you are working on, and what are you doing about it?\n3. When could you join, and what would you need to be able to start?\n\n**Next step:** Run a second, longer HR round covering the missing question types before scoring again.\n\n_Decision support only. Generated by interview_summary_generator 1.0.0; fingerprint 32ff8461d1ab9884; narrative check passed._"
+  },
+  "llm_prompt_example": {
+    "system": "You rewrite interview summaries for recruiters. Use ONLY the facts in the JSON. Keep every number and every [citation] exactly. Do not add judgments about personality, and never mention protected attributes. Keep the recommendation wording unchanged.",
+    "user": "Rewrite this summary in plain, neutral English, max 220 words:\nCAND-3901 (Business Analyst): Strong overall, index 88.7 (90% range 83.9-93.5). Recommendation: Advance.\n\nAcross 8 HR answers, 6 reasoning questions and 3 work scenarios, the candidate is recommended for the next round. The clearest strength: facts stayed consistent across answers and with the resume (consistency 94/100). No dimension with enough evidence fell below the development threshold of 55. Confidence in this summary: high.\n\nStrengths:\n- Facts stayed consistent across answers and with the resume (consistency 94/100). [D37:consistency]\n- Sound judgment in workplace scenarios (situational judgment 95/100), strongest on teamwork conflict (98). [D38:SJT-01, D38:SJT-02, D38:SJT-03]\n- Communicates clearly (communication 93/100); speaks in connected, complete sentences. [D35:overall, D35:strength]\n- On limited evidence, solves unfamiliar reasoning problems well: 6/6 correct, reasoning score 90/100. [D38:NUM-WR-10-15, D38:NUM-PC-20-20, D38:SEQ-DF-3-2-2]\n\nDevelopment areas:\n- No dimension with enough evidence fell below the development threshold of 55.\n\nCultural fit (values alignment): Evidence of alignment with collaboration and teamwork, integrity and honesty, ownership and accountability, respectful communication and learning orientation. Not assessed in this interview: customer focus.\n\nRisk flags:\n- No risk flags were raised.\n\nInconsistencies:\n- No inconsistencies were found.\n\nOverall HR performance: HR score 86.7 (Strong). Best answer Q4 (strengths weaknesses, 87); weakest Q8 (self introduction, 79). Reasoning and judgment index 91.7.\n\nNext step: Schedule the next round; use the follow-up questions to confirm the open points.\n\nFACTS:\n{\"schema\": \"zecpath/interview-summary/1.0\", \"generator\": {\"name\": \"interview_summary_generator\", \"version\": \"1.0.0\", \"generated\": \"2026-09-24\"}, \"header\": {\"candidate\": \"CAND-3901\", \"role\": {\"title\": \"Business Analyst\", \"level\": \"experienced\", \"type\": \"analytical\"}, \"interview\": {\"date\": \"2026-09-24\", \"format\": \"AI HR interview + reasoning + scenarios\", \"answers\": 8, \"reasoning_items\": 6, \"scenarios\": 3}, \"sources\": [{\"source\": \"day35\", \"id\": \"CAND-3501\", \"file_fingerprint\": \"3882535893eb\"}, {\"source\": \"day36\", \"id\": \"CAND-3601\", \"file_fingerprint\": \"b4beaef860ea\"}, {\"source\": \"day37\", \"id\": \"CAND-3701\", \"file_fingerprint\": \"db92421ca31d\"}, {\"source\": \"day38\", \"id\": \"CAND-3801\", \"file_fingerprint\": \"b452ab9b0d24\"}], \"missing_sources\": []}, \"overall\": {\"index\": 88.7, \"interval_90\": [83.9, 93.5], \"band\": \"Strong\", \"recommendation\": \"Advance\", \"reasons\": [\"lower bound 83.9 is at or above 65 and no high or critical flags\"], \"summary_confidence\": \"High\", \"headline\": \"CAND-3901 (Business Analyst): Strong overall, index 88.7 (90% range 83.9-93.5). Recommendation: Advance.\", \"components\": {\"hr_score\": {\"value\": 86.7, \"interval_90\": [83.5, 89.8], \"weight\": 0.6, \"band\": \"Strong\", \"upstream_decision\": \"Advance\"}, \"cognitive_situational\": {\"value\": 91.7, \"interval_90\": [78.2, 100], \"weight\": 0.4, \"upstream_decision\": \"Advance\"}}}, \"dimension_scores\": [{\"facet\": \"relevance\", \"label\": \"Answer relevance\", \"score\": 85, \"reliability\": 0.9, \"band\": \"Strong\", \"sources\": [\"day37\"]}, {\"facet\": \"consistency\", \"label\": \"Consistency of facts\", \"score\": 94, \"reliability\": 0.9, \"band\": \"Strong\", \"sources\": [\"day37\"]}, {\"facet\": \"communication\", \"label\": \"Communication\", \"score\": 93, \"reliability\": 1.0, \"band\": \"Strong\", \"sources\": [\"day35\", \"day37\"]}, {\"facet\": \"confidence\", \"label\": \"Confidence and composure\", \"score\": 94, \"reliability\": 1.0, \"band\": \"Strong\", \"sources\": [\"day36\"]}, {\"facet\": \"logical_reasoning\", \"label\": \"Logical reasoning\", \"score\": 90, \"reliability\": 0.58, \"band\": \"Strong\", \"sources\": [\"day38\"]}, {\"facet\": \"reasoning_clarity\", \"label\": \"Problem-solving clarity\", \"score\": 77, \"reliability\": 0.58, \"band\": \"Good\", \"sources\": [\"day38\"]}, {\"facet\": \"situational_judgment\", \"label\": \"Situational judgment\", \"score\": 95, \"reliability\": 0.95, \"band\": \"Strong\", \"sources\": [\"day38\"]}], \"strengths\": [{\"facet\": \"consistency\", \"title\": \"Consistency of facts\", \"statement\": \"Facts stayed consistent across answers and with the resume (consistency 94/100)\", \"score\": 94, \"reliability\": 0.9, \"salience\": 20.8, \"sources\": [\"D37\"], \"corroborated\": false, \"evidence\": [{\"source\": \"D37\", \"ref\": \"consistency\", \"text\": \"0 conflicting fact(s), 0 resume mismatch(es)\"}]}, {\"facet\": \"situational_judgment\", \"title\": \"Situational judgment\", \"statement\": \"Sound judgment in workplace scenarios (situational judgment 95/100), strongest on teamwork conflict (98)\", \"score\": 95, \"reliability\": 0.95, \"salience\": 19.5, \"sources\": [\"D38\"], \"corroborated\": false, \"evidence\": [{\"source\": \"D38\", \"ref\": \"SJT-01\", \"text\": \"teamwork conflict: 98 (level 5)\"}, {\"source\": \"D38\", \"ref\": \"SJT-02\", \"text\": \"prioritisation judgment: 94 (level 5)\"}, {\"source\": \"D38\", \"ref\": \"SJT-03\", \"text\": \"integrity: 93 (level 5)\"}]}, {\"facet\": \"communication\", \"title\": \"Communication\", \"statement\": \"Communicates clearly (communication 93/100); speaks in connected, complete sentences\", \"score\": 93, \"reliability\": 1.0, \"salience\": 18.2, \"sources\": [\"D35\", \"D37\"], \"corroborated\": true, \"evidence\": [{\"source\": \"D35\", \"ref\": \"overall\", \"text\": \"communication 93 (Excellent)\"}, {\"source\": \"D35\", \"ref\": \"strength\", \"text\": \"Speaks in connected, complete sentences\"}, {\"source\": \"D35\", \"ref\": \"strength\", \"text\": \"Accurate, clean grammar\"}]}, {\"facet\": \"logical_reasoning\", \"title\": \"Logical reasoning\", \"statement\": \"Solves unfamiliar reasoning problems well: 6/6 correct, reasoning score 90/100\", \"score\": 90, \"reliability\": 0.58, \"salience\": 15.2, \"sources\": [\"D38\"], \"corroborated\": false, \"evidence\": [{\"source\": \"D38\", \"ref\": \"NUM-WR-10-15\", \"text\": \"correct\"}, {\"source\": \"D38\", \"ref\": \"NUM-PC-20-20\", \"text\": \"correct\"}, {\"source\": \"D38\", \"ref\": \"SEQ-DF-3-2-2\", \"text\": \"correct\"}]}], \"weaknesses\": [], \"cultural_fit\": {\"policy\": \"Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.\", \"indicators\": [{\"value\": \"collaboration\", \"label\": \"Collaboration and teamwork\", \"level\": \"Aligned\", \"score\": 89, \"confidence\": \"Medium\", \"evidence\": [{\"source\": \"D37\", \"ref\": \"Q3,Q7\", \"text\": \"teamwork answers relevance 80\"}, {\"source\": \"D38\", \"ref\": \"SJT-01\", \"text\": \"conflict scenario 98 (level 5)\"}]}, {\"value\": \"integrity\", \"label\": \"Integrity and honesty\", \"level\": \"Aligned\", \"score\": 93, \"confidence\": \"Low\", \"evidence\": [{\"source\": \"D38\", \"ref\": \"SJT-03\", \"text\": \"integrity scenario 93 (level 5)\"}]}, {\"value\": \"ownership\", \"label\": \"Ownership and accountability\", \"level\": \"Aligned\", \"score\": 88, \"confidence\": \"Medium\", \"evidence\": [{\"source\": \"D38\", \"ref\": \"SJT-02\", \"text\": \"prioritisation judgment scenario 94 (level 5)\"}, {\"source\": \"D37\", \"ref\": \"Q4\", \"text\": \"names own weakness\"}]}, {\"value\": \"respect\", \"label\": \"Respectful communication\", \"level\": \"Aligned\", \"score\": 75, \"confidence\": \"Low\", \"evidence\": [{\"source\": \"D36\", \"ref\": \"sentiment\", \"text\": \"no negative tone about others (positive)\"}]}, {\"value\": \"learning\", \"label\": \"Learning orientation\", \"level\": \"Aligned\", \"score\": 83, \"confidence\": \"Medium\", \"evidence\": [{\"source\": \"D37\", \"ref\": \"Q4\", \"text\": \"names an improvement action\"}, {\"source\": \"D37\", \"ref\": \"Q5\", \"text\": \"career goals relevance 86\"}]}, {\"value\": \"customer_focus\", \"label\": \"Customer focus\", \"level\": \"Not assessed\", \"score\": null, \"confidence\": \"None\", \"evidence\": [], \"note\": \"no job-relevant evidence in this interview\"}]}, \"risk_flags\": [], \"inconsistencies\": [], \"hr_performance\": {\"per_question\": [{\"id\": \"Q1\", \"type\": \"self introduction\", \"answer_score\": 85, \"relevance\": 84, \"followup\": false, \"note\": \"\"}, {\"id\": \"Q2\", \"type\": \"career journey\", \"answer_score\": 85, \"relevance\": 87, \"followup\": false, \"note\": \"\"}, {\"id\": \"Q3\", \"type\": \"teamwork culture fit\", \"answer_score\": 83, \"relevance\": 78, \"followup\": false, \"note\": \"\"}, {\"id\": \"Q4\", \"type\": \"strengths weaknesses\", \"answer_score\": 87, \"relevance\": 91, \"followup\": false, \"note\": \"\"}, {\"id\": \"Q5\", \"type\": \"career goals\", \"answer_score\": 85, \"relevance\": 86, \"followup\": false, \"note\": \"\"}, {\"id\": \"Q6\", \"type\": \"availability commitment\", \"answer_score\": 84, \"relevance\": 82, \"followup\": false, \"note\": \"\"}, {\"id\": \"Q7\", \"type\": \"teamwork culture fit\", \"answer_score\": 83, \"relevance\": 83, \"followup\": false, \"note\": \"short answer (65 words; useful range 70-210)\"}, {\"id\": \"Q8\", \"type\": \"self introduction\", \"answer_score\": 79, \"relevance\": 77, \"followup\": true, \"note\": \"\"}], \"interviewer_notes\": [], \"evidence_reliability\": 0.9}, \"follow_up_questions\": [], \"governance\": {\"decision_support_only\": true, \"cultural_fit_policy\": \"Cultural fit = alignment with stated work values (collaboration, integrity, ownership, respect, learning, customer focus) shown in job-relevant answers and scenarios. It is never similarity to the current team, and never uses background, accent, hobbies or any protected attribute. Indicators are reported separately; there is no single fit score.\", \"excluded_attributes\": [\"accent\", \"age\", \"caste\", \"college\", \"disability\", \"dob\", \"ethnicity\", \"gender\", \"institution\", \"marital_status\", \"name\", \"nationality\", \"photo\", \"race\", \"religion\", \"sex\"], \"fingerprint\": \"489b0dd0dd73496c\"}}"
+  },
+  "selftest": {
+    "passed": 24,
+    "total": 24,
+    "checks": [
+      {
+        "name": "all four upstream files load with the expected schema",
+        "passed": true
+      },
+      {
+        "name": "every summary validates against the template",
+        "passed": true
+      },
+      {
+        "name": "every narrative passes verification",
+        "passed": true
+      },
+      {
+        "name": "verifier rejects an invented number",
+        "passed": true
+      },
+      {
+        "name": "verifier rejects a protected-attribute term",
+        "passed": true
+      },
+      {
+        "name": "verifier rejects a strength without citation",
+        "passed": true
+      },
+      {
+        "name": "3901: Advance, no high or critical risk",
+        "passed": true
+      },
+      {
+        "name": "3902: nervous delivery is a weakness and an interviewer note, not a risk",
+        "passed": true
+      },
+      {
+        "name": "3902: accuracy-vs-reasoning inconsistency detected",
+        "passed": true
+      },
+      {
+        "name": "3903: experience conflict corroborated by Day 36 and Day 37",
+        "passed": true
+      },
+      {
+        "name": "3903: interview-vs-resume mismatch detected",
+        "passed": true
+      },
+      {
+        "name": "3903: factual inconsistency does not lower the integrity indicator",
+        "passed": true
+      },
+      {
+        "name": "3904: critical risks and Hold - human decision",
+        "passed": true
+      },
+      {
+        "name": "3904: confidence-vs-substance inconsistency detected",
+        "passed": true
+      },
+      {
+        "name": "3904: respect and collaboration flagged as concerns",
+        "passed": true
+      },
+      {
+        "name": "3905: thin evidence -> Extend interview, missing sources listed",
+        "passed": true
+      },
+      {
+        "name": "3905: values without evidence are 'Not assessed'",
+        "passed": true
+      },
+      {
+        "name": "at most 4 strengths / weaknesses, each with evidence and a source",
+        "passed": true
+      },
+      {
+        "name": "recommendations stay within decision-support labels",
+        "passed": true
+      },
+      {
+        "name": "protected attributes are dropped",
+        "passed": true
+      },
+      {
+        "name": "deterministic fingerprint",
+        "passed": true
+      },
+      {
+        "name": "missing day37 is rejected",
+        "passed": true
+      },
+      {
+        "name": "unknown source id is rejected",
+        "passed": true
+      },
+      {
+        "name": "template exports as JSON Schema and blank instance",
+        "passed": true
+      }
+    ]
+  }
+}

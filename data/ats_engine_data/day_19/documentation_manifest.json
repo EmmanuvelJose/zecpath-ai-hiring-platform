@@ -1,0 +1,280 @@
+{
+  "document": "Day 19 - ATS Documentation & Knowledge Transfer",
+  "version": "1.0.0",
+  "generated": "2026-08-31",
+  "modules": [
+    {
+      "key": "api",
+      "title": "API Layer",
+      "layer": "Interface",
+      "depends_on": [
+        "parsers",
+        "scoring",
+        "screening_ai"
+      ],
+      "inputs": [
+        "multipart upload"
+      ],
+      "outputs": [
+        "RawDocument",
+        "ScoreCard",
+        "Decision"
+      ],
+      "entry_points": [
+        "POST /api/v1/resumes",
+        "GET  /api/v1/resumes/{job_id}/status",
+        "POST /api/v1/resumes/{job_id}/score",
+        "POST /api/v1/shortlist"
+      ]
+    },
+    {
+      "key": "parsers",
+      "title": "Resume & JD Parsers",
+      "layer": "Ingestion",
+      "depends_on": [
+        "utils"
+      ],
+      "inputs": [
+        "RawDocument"
+      ],
+      "outputs": [
+        "ParsedResume",
+        "ParsedJD"
+      ],
+      "entry_points": [
+        "parse_resume(text) -> ParsedResume",
+        "parse_jd(text) -> ParsedJD"
+      ]
+    },
+    {
+      "key": "ats_engine",
+      "title": "Matching Engine",
+      "layer": "Intelligence",
+      "depends_on": [
+        "parsers",
+        "utils"
+      ],
+      "inputs": [
+        "ParsedResume",
+        "ParsedJD"
+      ],
+      "outputs": [
+        "MatchResult"
+      ],
+      "entry_points": [
+        "match(resume, jd) -> MatchResult"
+      ]
+    },
+    {
+      "key": "scoring",
+      "title": "Scoring Engine",
+      "layer": "Intelligence",
+      "depends_on": [
+        "ats_engine",
+        "utils"
+      ],
+      "inputs": [
+        "MatchResult",
+        "ParsedResume",
+        "ParsedJD"
+      ],
+      "outputs": [
+        "ScoreCard"
+      ],
+      "entry_points": [
+        "ExplainableScorer.score(...) -> ScoreCard"
+      ]
+    },
+    {
+      "key": "screening_ai",
+      "title": "Screening & Shortlisting",
+      "layer": "Decision",
+      "depends_on": [
+        "scoring"
+      ],
+      "inputs": [
+        "ScoreCard"
+      ],
+      "outputs": [
+        "Decision"
+      ],
+      "entry_points": [
+        "screen(scorecard) -> Decision"
+      ]
+    },
+    {
+      "key": "interview_ai",
+      "title": "Interview Question Generator",
+      "layer": "Decision",
+      "depends_on": [
+        "ats_engine"
+      ],
+      "inputs": [
+        "MatchResult",
+        "ParsedJD"
+      ],
+      "outputs": [
+        "Question list"
+      ],
+      "entry_points": [
+        "generate_questions(match, jd) -> list[Question]"
+      ]
+    },
+    {
+      "key": "utils",
+      "title": "Shared Utilities",
+      "layer": "Ingestion",
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [],
+      "entry_points": [
+        "get_logger(__name__)",
+        "config.PROJECT_ROOT"
+      ]
+    }
+  ],
+  "data_contracts": [
+    {
+      "name": "RawDocument",
+      "produced_by": "api",
+      "consumed_by": [
+        "parsers"
+      ],
+      "field_count": 4
+    },
+    {
+      "name": "ParsedResume",
+      "produced_by": "parsers",
+      "consumed_by": [
+        "ats_engine",
+        "screening_ai",
+        "scoring"
+      ],
+      "field_count": 6
+    },
+    {
+      "name": "ParsedJD",
+      "produced_by": "parsers",
+      "consumed_by": [
+        "ats_engine",
+        "interview_ai",
+        "scoring"
+      ],
+      "field_count": 6
+    },
+    {
+      "name": "MatchResult",
+      "produced_by": "ats_engine",
+      "consumed_by": [
+        "screening_ai",
+        "scoring",
+        "interview_ai"
+      ],
+      "field_count": 4
+    },
+    {
+      "name": "ScoreCard",
+      "produced_by": "scoring",
+      "consumed_by": [
+        "screening_ai",
+        "api"
+      ],
+      "field_count": 5
+    },
+    {
+      "name": "Decision",
+      "produced_by": "screening_ai",
+      "consumed_by": [
+        "api"
+      ],
+      "field_count": 3
+    }
+  ],
+  "scoring": {
+    "formula": "total = 100 * SUM(weight_p * component_p)",
+    "parameters": [
+      {
+        "key": "skill_match",
+        "label": "Skill Match",
+        "default_weight": 0.4
+      },
+      {
+        "key": "experience_relevance",
+        "label": "Experience Relevance",
+        "default_weight": 0.25
+      },
+      {
+        "key": "education_alignment",
+        "label": "Education Alignment",
+        "default_weight": 0.15
+      },
+      {
+        "key": "semantic_similarity",
+        "label": "Semantic Similarity",
+        "default_weight": 0.2
+      }
+    ],
+    "neutral_value_for_missing_data": 0.5,
+    "worked_example": {
+      "inputs": {
+        "matched_skills": [
+          "python",
+          "sql",
+          "fastapi",
+          "docker"
+        ],
+        "required_skills": [
+          "python",
+          "sql",
+          "fastapi",
+          "docker",
+          "kubernetes"
+        ],
+        "preferred_skills": [
+          "aws",
+          "terraform"
+        ],
+        "matched_preferred": [
+          "aws"
+        ],
+        "years_experience": 4.5,
+        "min_years": 3.0,
+        "candidate_degree": "bachelor",
+        "required_degree": "bachelor",
+        "cosine": 0.71
+      },
+      "components": {
+        "skill_match": 0.875,
+        "experience_relevance": 0.9249999999999999,
+        "education_alignment": 1.0,
+        "semantic_similarity": 0.71
+      },
+      "contributions": {
+        "skill_match": 35.0,
+        "experience_relevance": 23.12,
+        "education_alignment": 15.0,
+        "semantic_similarity": 14.2
+      },
+      "total": 87.33,
+      "by_role_profile": {
+        "default": 87.33,
+        "fresher": 88.2,
+        "senior": 86.83,
+        "non_tech": 85.92
+      }
+    }
+  },
+  "troubleshooting_entries": 10,
+  "figures": [
+    "fig1_system_context.png",
+    "fig2_pipeline_dataflow.png",
+    "fig3_module_dependencies.png",
+    "fig4_scoring_waterfall.png",
+    "fig5_request_sequence.png",
+    "fig6_deployment_topology.png"
+  ],
+  "artifacts": [
+    "DEVELOPER_GUIDE.md",
+    "documentation_manifest.json"
+  ]
+}

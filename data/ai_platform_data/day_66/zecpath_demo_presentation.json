@@ -1,0 +1,4115 @@
+{
+ "schema": "zecpath/demo-presentation/1.0",
+ "version": "1.0.0",
+ "as_of": "2026-10-26",
+ "release": "zecpath-ai 1.2.0-rc1",
+ "generated_by": "demo_presentation_kit.py",
+ "builds_on": {
+  "day65_module": "ai_platform/production_ai_system.py",
+  "day62_module": "ai_platform/zecpath_handbook_builder.py",
+  "artefacts": {
+   "d65": {
+    "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+    "sha256": "b6f7c3098d64443e",
+    "bytes": 246778,
+    "schema": "zecpath/feature-enhancement-report/1.0",
+    "as_of": "2026-10-24"
+   },
+   "d64": {
+    "file": "data/ai_platform_data/day_64/internal_review_action_plan.json",
+    "sha256": "cef50d9d9eaa2d7f",
+    "bytes": 128830,
+    "schema": "zecpath/internal-review/1.0",
+    "as_of": "2026-10-24"
+   },
+   "d63": {
+    "file": "data/ai_platform_data/day_63/zecpath_demo_dataset.json",
+    "sha256": "2ab265654ee8db2e",
+    "bytes": 766808,
+    "schema": "zecpath/demo-dataset/1.0",
+    "as_of": "2026-10-23"
+   },
+   "d62": {
+    "file": "data/ai_platform_data/day_62/zecpath_technical_handbook.json",
+    "sha256": "e5a222cd771ac1ed",
+    "bytes": 502192,
+    "schema": "zecpath/technical-handbook/1.0",
+    "as_of": "2026-10-22"
+   },
+   "d61": {
+    "file": "data/ai_platform_data/day_61/ai_observability_spec.json",
+    "sha256": "dd24436f238ac4ba",
+    "bytes": 299781,
+    "schema": "zecpath/observability/1.0",
+    "as_of": "2026-10-22"
+   },
+   "d60": {
+    "file": "data/ai_platform_data/day_60/performance_benchmark_report.json",
+    "sha256": "b7fda51604fc2341",
+    "bytes": 63192,
+    "schema": "zecpath/performance-scaling/1.0",
+    "as_of": "2026-10-07"
+   },
+   "d59": {
+    "file": "data/ai_platform_data/day_59/ai_api_integration_spec.json",
+    "sha256": "b2973676e544d11a",
+    "bytes": 240451,
+    "schema": "zecpath/ai-integration-spec/1.0",
+    "as_of": "2026-10-07"
+   },
+   "d54": {
+    "file": "data/scoring_data/day_54/optimization_refinement_report.json",
+    "sha256": "0f4b6017a7bdfb59",
+    "bytes": 163780,
+    "schema": "zecpath/optimization-report/1.0",
+    "as_of": "2026-10-05"
+   }
+  },
+  "presenter": {
+   "name": "Emmanuvel Jose",
+   "role": "Data Science Engineer (Intern)",
+   "org": "Zecser Business LLP",
+   "product": "ZecPath AI"
+  }
+ },
+ "summary": {
+  "slides": 15,
+  "talk_seconds": 1070,
+  "slot_minutes": 25,
+  "facts": 77,
+  "facts_from_artefacts": 52,
+  "facts_verified": "52/52",
+  "lint": "9/9",
+  "diagrams": 4,
+  "diagram_checks": "9/9",
+  "scenes": 7,
+  "rehearsal": "5/5",
+  "live_equals_stored": "5/5",
+  "failure_drill": "4/4",
+  "presenter_load_s": 12.0,
+  "presenter_warm_s": 16.1,
+  "scene_max_s": 0.32,
+  "cold_cli_s": 21.1,
+  "release_restored": true,
+  "qa": 10,
+  "impact_hours_saved_month": "640",
+  "impact_range_p10_p90": "520-1,160",
+  "impact_net_lakh_month": "4.5",
+  "selftests": "8/8"
+ },
+ "deliverables": {
+  "presentation_deck": "presentation_deck: 15 slides with notes, facts, lint, impact model",
+  "flowcharts_diagrams": "flowcharts_diagrams: pipeline, modules, architecture, demo flow (nodes, edges, checks, Mermaid)",
+  "demo_script": "demo_script: run of show, scenes, rehearsal, failure drill, Q&A, fallback"
+ },
+ "presentation_deck": {
+  "rules": {
+   "headline_words": 14,
+   "body_bullets": 4,
+   "body_words": 60,
+   "notes_overrun": 1.0
+  },
+  "topics": {
+   "problem statement": "S02",
+   "AI solution": "S03",
+   "hiring pipeline": "S04",
+   "AI modules": "S05",
+   "system architecture": "S06",
+   "demo flow": "S07",
+   "business impact": "S13"
+  },
+  "visuals": {
+   "title": "title layout (no figure)",
+   "fig_problem": "bar chart: manual minutes per 100 applications by stage (impact model, base case)",
+   "fig_solution": "strip: five AI rounds -> decision layer -> a person confirms",
+   "fig_pipeline": "diagram 'pipeline' (hiring pipeline flowchart)",
+   "fig_modules": "diagram 'modules' (AI modules map)",
+   "fig_architecture": "diagram 'architecture' (system architecture)",
+   "fig_demoflow": "diagram 'demo_flow' (slides and live scenes)",
+   "fig_terminal": "presenter-mode output of scene D2 (from the rehearsal)",
+   "fig_results": "bars: agreement with the panel per round and final, before / after",
+   "fig_card": "recruiter text for DS07, before / after",
+   "fig_impact": "business impact: hours per 100 applications and the net-saving range",
+   "tiles": "stat tiles drawn on the slide",
+   "list": "text only"
+  },
+  "slides": [
+   {
+    "id": "S01",
+    "section": "Opening",
+    "layout": "title",
+    "visual": "title",
+    "seconds": 30,
+    "title": "ZecPath AI",
+    "headline": "Hiring decisions you can explain: live demo of zecpath-ai 1.2.0-rc1",
+    "body": [
+     "Emmanuvel Jose · Data Science Engineer (Intern)",
+     "Zecser Business LLP"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "Good morning. I am Emmanuvel. Over the past weeks I have built ZecPath AI, a system that runs the early rounds of hiring and explains every recommendation it makes. In the next minutes I will show the problem, the solution and how it is built, run it live on demo candidates, and finish with the business impact and what is still open.",
+    "notes_words": 62,
+    "covers": [],
+    "facts": [
+     "F-RELEASE"
+    ]
+   },
+   {
+    "id": "S02",
+    "section": "Problem",
+    "layout": "split",
+    "visual": "fig_problem",
+    "seconds": 75,
+    "title": "Problem statement",
+    "headline": "Hiring by hand is slow, uneven and hard to explain",
+    "body": [
+     "About 38 hours of recruiter and engineer time per 100 applications",
+     "A shortlist takes about 12 days; strong candidates accept other offers",
+     "Each screen depends on who runs it, and the reason is rarely written down",
+     "Remote interviews make cheating easier and harder to prove"
+    ],
+    "footnote": "Hours and days: business-impact model with stated assumptions (see Business impact)",
+    "tiles": [],
+    "notes": "Start with how hiring works today. A recruiter reads every resume, phones about a third of the applicants and books HR interviews, and an engineer gives up an hour for each technical interview. In our model that is about 38 hours of people's time for every hundred applications, and about 12 days before a hiring manager sees a shortlist. Speed is only half of it. Two recruiters can judge the same candidate differently, the reason for a rejection is rarely written down, and remote interviews make cheating easier. When a candidate or an auditor asks why, there is often no good answer.",
+    "notes_words": 102,
+    "covers": [
+     "problem statement"
+    ],
+    "facts": [
+     "F-IMP-DAYS-B",
+     "F-IMP-MAN-HRS"
+    ]
+   },
+   {
+    "id": "S03",
+    "section": "Solution",
+    "layout": "split",
+    "visual": "fig_solution",
+    "seconds": 60,
+    "title": "The AI solution",
+    "headline": "5 AI rounds, one decision layer, and a person confirms",
+    "body": [
+     "Resume match, screening call, HR interview, technical interview, machine test",
+     "Every round scores on one 0-100 scale and says why",
+     "The decision layer recommends Selected, Hold or Rejected and names the deciding rule",
+     "Integrity findings and unread resumes always go to a person"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "ZecPath replaces the repetitive work, not the people. 5 AI rounds run in order: a resume match against the job description, a voice screening call, an HR interview, a technical interview and a machine test where the candidate's code really runs. Every round reports a score on the same scale and the reason for it. A decision layer combines the rounds into one fit score and recommends Selected, Hold or Rejected, naming the rule that decided. Two things always go to a person: an integrity finding and a resume whose job history could not be read. Nothing reaches a candidate until a person confirms.",
+    "notes_words": 104,
+    "covers": [
+     "AI solution"
+    ],
+    "facts": [
+     "F-ROUNDS"
+    ]
+   },
+   {
+    "id": "S04",
+    "section": "Solution",
+    "layout": "full",
+    "visual": "fig_pipeline",
+    "seconds": 60,
+    "title": "Hiring pipeline",
+    "headline": "The candidate journey: 12 stages from upload to a confirmed outcome",
+    "body": [
+     "AI rounds in blue, the decision layer in orange, people in green; every step writes to the audit log"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "This is the candidate journey. Left to right: upload, parsing, then the AI rounds in blue. During the technical interview an integrity monitor watches for malpractice signals; behaviour is kept as context and never scores. The decision layer in orange computes the fit and applies the rules: R6 compares the fit with the select and reject lines, R1 sends any integrity finding to a person, R3 protects must-pass rounds. Everything ends on the green side: a recruiter card with the reason and the next step, a person who confirms or changes it, and only then a message to the candidate.",
+    "notes_words": 100,
+    "covers": [
+     "hiring pipeline"
+    ],
+    "facts": [
+     "F-STAGES"
+    ]
+   },
+   {
+    "id": "S05",
+    "section": "Solution",
+    "layout": "full",
+    "visual": "fig_modules",
+    "seconds": 45,
+    "title": "AI modules",
+    "headline": "68 Python modules in 7 layers, written on 59 build days",
+    "body": [
+     "75,195 lines of code and 138 load-by-path links; every module runs and tests on its own"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "Under the hood there are 68 Python modules in 7 layers, one per stage of the journey plus a platform layer. Each day's module loads the earlier ones by path and never edits them, so any step can be re-run and tested on its own. The arrows count the links that cross between layers: decision intelligence depends on every assessment layer, and the platform layer wraps all of it.",
+    "notes_words": 69,
+    "covers": [
+     "AI modules"
+    ],
+    "facts": [
+     "F-DAYS",
+     "F-EDGES",
+     "F-LAYERS",
+     "F-LINES",
+     "F-MODULES"
+    ]
+   },
+   {
+    "id": "S06",
+    "section": "Solution",
+    "layout": "full",
+    "visual": "fig_architecture",
+    "seconds": 45,
+    "title": "System architecture",
+    "headline": "One gateway, 5 AI services, encrypted and audited stores",
+    "body": [
+     "18 v1 endpoints for integrators and 7 v2 routes for the recruiter console"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "At run time everything goes through one API gateway: authentication, rate limits, schema checks, idempotency and an audit record for every request. Behind it sit 5 AI services for resumes, ATS scoring, screening, interviews and decisions. Long jobs such as resume parsing run on a queue with retries. Resumes and transcripts are encrypted per object, events leave as signed webhooks, and logs, metrics and alerts feed the monitoring dashboards.",
+    "notes_words": 69,
+    "covers": [
+     "system architecture"
+    ],
+    "facts": [
+     "F-SERVICES",
+     "F-V1",
+     "F-V2"
+    ]
+   },
+   {
+    "id": "S07",
+    "section": "Demo",
+    "layout": "full",
+    "visual": "fig_demoflow",
+    "seconds": 30,
+    "title": "Demo flow",
+    "headline": "What you will see live",
+    "body": [
+     "A strong candidate end to end · the AI holds back · before and after calibration · a shortlist and the API"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "Here is what you will see live, in short scenes: a strong candidate end to end, a case where the AI holds back, one candidate before and after calibration, and a requisition shortlist with the API that a recruiter console calls.",
+    "notes_words": 41,
+    "covers": [
+     "demo flow"
+    ],
+    "facts": []
+   },
+   {
+    "id": "S08",
+    "section": "Demo",
+    "layout": "split",
+    "visual": "fig_terminal",
+    "seconds": 360,
+    "title": "Live demo",
+    "headline": "Live demo: every scene answers in under 1 s",
+    "body": [
+     "Presenter mode loads the release once (12 s) instead of 21 s for every command",
+     "If a live call fails, the stored output of the same build is shown and said to be stored"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "Switch to the terminal and follow the demo script, scenes D1 to D6. The release is already loaded in presenter mode.",
+    "notes_words": 21,
+    "covers": [],
+    "facts": [
+     "F-COLD-S",
+     "F-LOAD-S",
+     "F-SCENE-MAX"
+    ]
+   },
+   {
+    "id": "S09",
+    "section": "Results",
+    "layout": "split",
+    "visual": "fig_results",
+    "seconds": 60,
+    "title": "Results: agreement with people",
+    "headline": "Final decisions match the hiring panel for 15/18 candidates",
+    "body": [
+     "Before the final polish: 9/18 (kappa 0.23 → 0.72)",
+     "HR round 7/18 → 13/18; screening 10/17 → 15/18",
+     "Hold-out cohort kept at 9/11; gold technical answers 31/32",
+     "Release gates passed: 8/8"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "Does it agree with people? We wrote panel decisions for 18 demo candidates before running the system. Before the final polish the AI matched the panel for 9/18; now it matches 15/18, and Cohen's kappa rose from 0.23 to 0.72. Most of the gain comes from recalibrating the HR round on a separate cohort, which moved HR agreement from 7/18 to 13/18. On that hold-out cohort it stays at 9/11, the technical gold answers still grade 31/32, and the release gates pass 8/8.",
+    "notes_words": 83,
+    "covers": [],
+    "facts": [
+     "F-CANDS",
+     "F-FINAL-A",
+     "F-FINAL-B",
+     "F-GATES",
+     "F-GOLD",
+     "F-HOLDOUT",
+     "F-HR-A",
+     "F-HR-B",
+     "F-KAPPA-A",
+     "F-KAPPA-B",
+     "F-SCR-A",
+     "F-SCR-B"
+    ]
+   },
+   {
+    "id": "S10",
+    "section": "Results",
+    "layout": "split",
+    "visual": "fig_card",
+    "seconds": 45,
+    "title": "Recruiter experience",
+    "headline": "Recruiters read a card in plain words, not a formula",
+    "body": [
+     "Internal codes in recruiter text: 18/18 → 0/18",
+     "Reading ease (Flesch) 69.1 → 83.8",
+     "Holds without a next step: 2/6 → 0/5",
+     "Error codes with a next step: 27/27"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "Accuracy is not enough if a recruiter cannot read the result. Before, every explanation contained internal codes and formulas; now none do, and the summary scores 83.8 on the Flesch reading scale. Every Hold names its owner, the next step and a due time, and every error code tells the reader what to do next. You saw the card in the demo; this is the same candidate before and after.",
+    "notes_words": 70,
+    "covers": [],
+    "facts": [
+     "F-ERRGUIDE",
+     "F-FLESCH-A",
+     "F-FLESCH-B",
+     "F-HOLDNEXT-A",
+     "F-HOLDNEXT-B",
+     "F-JARGON-A",
+     "F-JARGON-B"
+    ]
+   },
+   {
+    "id": "S11",
+    "section": "Results",
+    "layout": "tiles",
+    "visual": "tiles",
+    "seconds": 60,
+    "title": "Trust and governance",
+    "headline": "The AI recommends; a person decides",
+    "body": [
+     "An integrity finding never ends in an automatic rejection (release gate RG-6 passed)",
+     "Every decision is written to a hash-chained, signed audit log",
+     "Personal data masked in logs; resumes and transcripts encrypted"
+    ],
+    "footnote": "",
+    "tiles": [
+     {
+      "value": "6/6",
+      "label": "tampering tests caught"
+     },
+     {
+      "value": "0",
+      "label": "PII leaks in the logs"
+     },
+     {
+      "value": "22/22",
+      "label": "API security tests passed"
+     },
+     {
+      "value": "8.0% → 4.8%",
+      "label": "malpractice selected (simulated)"
+     }
+    ],
+    "notes": "Trust is built in, not added later. The AI never rejects anyone because of an integrity finding; it puts the case on hold with the evidence for a person, and a release gate checks that on every build. Every decision is written to a hash-chained, signed audit log, and in tests it caught 6/6 tampering attempts. Personal data is masked in logs, with 0 leaks found, and resumes and transcripts are encrypted. In a simulated population, the share of malpractice candidates who got selected fell from 8.0 to 4.8 percent.",
+    "notes_words": 90,
+    "covers": [],
+    "facts": [
+     "F-MALP-A",
+     "F-MALP-B",
+     "F-PII",
+     "F-RG6",
+     "F-SEC",
+     "F-TAMPER"
+    ]
+   },
+   {
+    "id": "S12",
+    "section": "Results",
+    "layout": "tiles",
+    "visual": "tiles",
+    "seconds": 40,
+    "title": "Scale and reliability",
+    "headline": "Fast enough for live interviews, quiet for the on-call team",
+    "body": [],
+    "footnote": "",
+    "tiles": [
+     {
+      "value": "13.0 → 24.9",
+      "label": "applications per minute"
+     },
+     {
+      "value": "4.2 ms",
+      "label": "p95 live answer scoring at peak test load"
+     },
+     {
+      "value": "0 vs 585",
+      "label": "false pages in a simulated week"
+     },
+     {
+      "value": "335 vs 611",
+      "label": "replica-hours: autoscaled vs sized for peak"
+     }
+    ],
+    "notes": "It is also fast and quiet to run. Optimisation raised throughput from 13.0 to 24.9 applications a minute on four workers, live answer scoring has a p95 of 4.2 milliseconds under peak test load, and the designed alerts raised 0 false pages in a simulated production week where naive thresholds raised 585.",
+    "notes_words": 52,
+    "covers": [],
+    "facts": [
+     "F-P95",
+     "F-PAGES-D",
+     "F-PAGES-N",
+     "F-REPLICA",
+     "F-TPUT-A",
+     "F-TPUT-B"
+    ]
+   },
+   {
+    "id": "S13",
+    "section": "Impact",
+    "layout": "split",
+    "visual": "fig_impact",
+    "seconds": 75,
+    "title": "Business impact",
+    "headline": "About 640 hours of people's time saved per month",
+    "body": [
+     "Per 100 applications: 38 h by hand → 5.8 h with the AI (85% less)",
+     "Shortlist in about 4 days instead of 12",
+     "Net saving about ₹4.5 lakh a month at 2,000 applications",
+     "Positive in 100% of simulated cases; break-even at ₹247 AI cost per application"
+    ],
+    "footnote": "Model, not a measurement: review workload measured on the release; volumes, times and costs are assumptions A-01..A-15. Range P10-P90: 520-1,160 h a month",
+    "tiles": [],
+    "notes": "What does this mean for the business? We combine what the release measured, the review work left for people, with stated assumptions for volumes, times and costs. For every hundred applications, people spend about 38 hours by hand and about 5.8 hours with the AI, confirming outcomes and reading the holds. At 2,000 applications a month that is about 640 hours saved, roughly 4.5 lakh rupees net of the AI's own running cost, and a shortlist in about 4 days instead of 12. Across the simulated range of assumptions the saving stays positive in 100% of cases; the AI would have to cost more than 247 rupees per application before it stops paying. These are model numbers; the pilot is how we measure real ones.",
+    "notes_words": 126,
+    "covers": [
+     "business impact"
+    ],
+    "facts": [
+     "F-IMP-AI-HRS",
+     "F-IMP-BE",
+     "F-IMP-DAYS-A",
+     "F-IMP-DAYS-B",
+     "F-IMP-HRS",
+     "F-IMP-HRS-P10",
+     "F-IMP-HRS-P90",
+     "F-IMP-MAN-HRS",
+     "F-IMP-NET",
+     "F-IMP-PCT",
+     "F-IMP-POS",
+     "F-IMP-VOL"
+    ]
+   },
+   {
+    "id": "S14",
+    "section": "Close",
+    "layout": "list",
+    "visual": "list",
+    "seconds": 45,
+    "title": "Limitations and next steps",
+    "headline": "What is not done yet",
+    "body": [
+     "The technical round agrees with the panel for only 5/13 candidates",
+     "3 of 18 demo candidates still differ from the panel (DS05, DS13, DS18)",
+     "All results come from simulated candidates (18 profiles, 240 generated applicants)",
+     "Next: re-fit the decision lines on the new HR scale, fix the resume layouts the parser misses"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "To be clear about limits: the technical round agrees with the panel for only 5/13 candidates, and 3 demo candidates still differ from the panel. All results come from simulated candidates written for testing, not real applicants. The next steps are to re-fit the decision lines on the new HR scale, fix the resume layouts the parser misses, and then test on real data.",
+    "notes_words": 64,
+    "covers": [],
+    "facts": [
+     "F-CANDS",
+     "F-POP",
+     "F-RESIDUAL",
+     "F-RESIDUAL-N",
+     "F-TECH"
+    ]
+   },
+   {
+    "id": "S15",
+    "section": "Close",
+    "layout": "list",
+    "visual": "list",
+    "seconds": 40,
+    "title": "The ask",
+    "headline": "Proposal: a supervised pilot on one role family",
+    "body": [
+     "Run the AI next to the current process for 4 weeks; people make every decision",
+     "Success: agreement with the panel of at least 80%, no automatic rejection on integrity",
+     "Measure the real hours and days, and replace the model's assumptions"
+    ],
+    "footnote": "",
+    "tiles": [],
+    "notes": "So the ask is a supervised pilot: one role family, 4 weeks, the AI running next to the current process while people make every decision. We count it a success if the AI agrees with the panel on at least 80% of decisions with no automatic rejection on integrity, and we measure the real hours and days. Thank you; I am happy to take questions.",
+    "notes_words": 65,
+    "covers": [],
+    "facts": [
+     "F-PILOT-W",
+     "F-SLO5"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "id": "F-CANDS",
+    "label": "demo candidates with panel labels (Day 63)",
+    "text": "18",
+    "format": "int",
+    "value": 18,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_63/zecpath_demo_dataset.json",
+     "path": "summary.test_candidates",
+     "sha256": "2ab265654ee8db2e"
+    }
+   },
+   {
+    "id": "F-CARD-MS",
+    "label": "recruiter card build time p50 / p95 (ms)",
+    "text": "2.9 / 3.1",
+    "format": "raw",
+    "value": "2.9 / 3.1",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Recruiter card build time per candidate (p50 / p95 ms)].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-CHECKS-B",
+    "label": "Day 64 reviewer checks passed",
+    "text": "153/223",
+    "format": "raw",
+    "value": "153/223",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_64/internal_review_action_plan.json",
+     "path": "summary.checks_passed",
+     "sha256": "cef50d9d9eaa2d7f"
+    }
+   },
+   {
+    "id": "F-COLD-S",
+    "label": "a fresh CLI process per command (s)",
+    "text": "21",
+    "value": 21.1,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "time_cold_cli (subprocess)"
+    }
+   },
+   {
+    "id": "F-DAYS",
+    "label": "days with code",
+    "text": "59",
+    "value": 59,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Day 62 Repo scan"
+    }
+   },
+   {
+    "id": "F-EDGES",
+    "label": "load-by-path and artefact dependencies",
+    "text": "138",
+    "value": 138,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Day 62 Repo scan"
+    }
+   },
+   {
+    "id": "F-ENH",
+    "label": "Day 65 enhancements",
+    "text": "14",
+    "format": "int",
+    "value": 14,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.enhancements",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-ERRGUIDE",
+    "label": "error codes with a user message and next step",
+    "text": "27/27",
+    "format": "raw",
+    "value": "27/27",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.error_codes_guided",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-FAILT",
+    "label": "API failure tests passed (Day 59)",
+    "text": "13/13",
+    "format": "raw",
+    "value": "13/13",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_59/ai_api_integration_spec.json",
+     "path": "summary.failure_tests",
+     "sha256": "b2973676e544d11a"
+    }
+   },
+   {
+    "id": "F-FINAL-A",
+    "label": "final decision = panel, release 1.2.0-rc1",
+    "text": "15/18",
+    "format": "raw",
+    "value": "15/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.final_after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-FINAL-B",
+    "label": "final decision = panel, release 1.1.0",
+    "text": "9/18",
+    "format": "raw",
+    "value": "9/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.final_before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-FLESCH-A",
+    "label": "Flesch reading ease of the summary, after",
+    "text": "83.8",
+    "format": "f1",
+    "value": 83.8,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Flesch reading ease of the summary (median)].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-FLESCH-B",
+    "label": "Flesch reading ease of the summary, before",
+    "text": "69.1",
+    "format": "f1",
+    "value": 69.1,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Flesch reading ease of the summary (median)].before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-GATES",
+    "label": "release gates passed",
+    "text": "8/8",
+    "format": "raw",
+    "value": "8/8",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.gates_passed",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-GOLD",
+    "label": "Day 47 gold answers graded like the reviewer",
+    "text": "31/32",
+    "format": "ratio",
+    "value": {
+     "agree": 31,
+     "n": 32
+    },
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.gold47",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-HOLDNEXT-A",
+    "label": "holds without a next step, after",
+    "text": "0/5",
+    "format": "raw",
+    "value": "0/5",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Holds without a next step].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-HOLDNEXT-B",
+    "label": "holds without a next step, before",
+    "text": "2/6",
+    "format": "raw",
+    "value": "2/6",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Holds without a next step].before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-HOLDOUT",
+    "label": "Day 56 hold-out cohort = panel",
+    "text": "9/11",
+    "format": "raw",
+    "value": "9/11",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.day56_after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-HR-A",
+    "label": "HR round = panel, after",
+    "text": "13/18",
+    "format": "raw",
+    "value": "13/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.hr_after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-HR-B",
+    "label": "HR round = panel, before",
+    "text": "7/18",
+    "format": "raw",
+    "value": "7/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.hr_before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-IMP-AI-HRS",
+    "label": "people hours per 100 applications with the AI (model)",
+    "text": "5.8",
+    "value": 5.835,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "ImpactModel.compute (A-10 + measured review minutes)"
+    }
+   },
+   {
+    "id": "F-IMP-BE",
+    "label": "break-even AI cost per application (INR)",
+    "text": "247",
+    "value": 246.99,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "ImpactModel.compute"
+    }
+   },
+   {
+    "id": "F-IMP-DAYS-A",
+    "label": "days to a shortlist with the AI",
+    "text": "4",
+    "value": 4.0,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "A-15 + longest due time on a Day 65 card"
+    }
+   },
+   {
+    "id": "F-IMP-DAYS-B",
+    "label": "days to a shortlist by hand (A-14)",
+    "text": "12",
+    "value": 12,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "assumption A-14"
+    }
+   },
+   {
+    "id": "F-IMP-HRS",
+    "label": "people hours saved per month, base case",
+    "text": "640",
+    "value": 643.3,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "ImpactModel.compute x A-01"
+    }
+   },
+   {
+    "id": "F-IMP-HRS-P10",
+    "label": "hours saved per month, P10",
+    "text": "520",
+    "value": 523.632459926893,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Monte Carlo, 20000 draws, seed 6606"
+    }
+   },
+   {
+    "id": "F-IMP-HRS-P90",
+    "label": "hours saved per month, P90",
+    "text": "1,160",
+    "value": 1162.078487161284,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Monte Carlo, 20000 draws, seed 6606"
+    }
+   },
+   {
+    "id": "F-IMP-MAN-HRS",
+    "label": "people hours per 100 applications by hand (model)",
+    "text": "38",
+    "value": 38.0,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "ImpactModel.compute (A-02..A-09)"
+    }
+   },
+   {
+    "id": "F-IMP-NET",
+    "label": "net saving per month, base case (INR lakh)",
+    "text": "4.5",
+    "value": 453980.0,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "ImpactModel.compute (after A-13 AI running cost)"
+    }
+   },
+   {
+    "id": "F-IMP-NET-P10",
+    "label": "net saving per month, P10 (INR lakh)",
+    "text": "3.9",
+    "value": 390547.0285273246,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Monte Carlo"
+    }
+   },
+   {
+    "id": "F-IMP-NET-P90",
+    "label": "net saving per month, P90 (INR lakh)",
+    "text": "9.4",
+    "value": 938510.7790817032,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Monte Carlo"
+    }
+   },
+   {
+    "id": "F-IMP-PCT",
+    "label": "less people time (model)",
+    "text": "85%",
+    "value": 0.8464473684210526,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "ImpactModel.compute"
+    }
+   },
+   {
+    "id": "F-IMP-POS",
+    "label": "simulated cases with a positive net saving",
+    "text": "100%",
+    "value": 1.0,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Monte Carlo"
+    }
+   },
+   {
+    "id": "F-IMP-REVIEW",
+    "label": "review minutes per finalist (measured)",
+    "text": "6.7",
+    "value": 6.67,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Day 65 metrics / 100"
+    }
+   },
+   {
+    "id": "F-IMP-VOL",
+    "label": "applications per month (A-01)",
+    "text": "2,000",
+    "value": 2000,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "assumption A-01"
+    }
+   },
+   {
+    "id": "F-INCID",
+    "label": "incidents caught by the designed alerts (Day 61)",
+    "text": "7",
+    "format": "int",
+    "value": 7,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_61/ai_observability_spec.json",
+     "path": "summary.designed_alerts.incidents_detected",
+     "sha256": "dd24436f238ac4ba"
+    }
+   },
+   {
+    "id": "F-JARGON-A",
+    "label": "recruiter texts with internal codes, after",
+    "text": "0/18",
+    "format": "raw",
+    "value": "0/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Recruiter texts with internal codes].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-JARGON-B",
+    "label": "recruiter texts with internal codes, before",
+    "text": "18/18",
+    "format": "raw",
+    "value": "18/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Recruiter texts with internal codes].before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-JDS",
+    "label": "job descriptions in the demo dataset",
+    "text": "8",
+    "format": "int",
+    "value": 8,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_63/zecpath_demo_dataset.json",
+     "path": "summary.job_descriptions",
+     "sha256": "2ab265654ee8db2e"
+    }
+   },
+   {
+    "id": "F-KAPPA-A",
+    "label": "Cohen's kappa vs panel, after",
+    "text": "0.72",
+    "format": "f2",
+    "value": 0.719,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.kappa_after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-KAPPA-B",
+    "label": "Cohen's kappa vs panel, before",
+    "text": "0.23",
+    "format": "f2",
+    "value": 0.232,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.kappa_before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-LAYERS",
+    "label": "architecture layers",
+    "text": "7",
+    "value": 7,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Day 62 LAYERS"
+    }
+   },
+   {
+    "id": "F-LINES",
+    "label": "lines of Python code (Days 1-65)",
+    "text": "75,195",
+    "value": 75195,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Day 62 Repo scan"
+    }
+   },
+   {
+    "id": "F-LOAD-S",
+    "label": "one-time release load in presenter mode (s)",
+    "text": "12",
+    "value": 12.0,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "rehearsal"
+    }
+   },
+   {
+    "id": "F-MALP-A",
+    "label": "malpractice candidates selected %, FRA-1.1 (simulated)",
+    "text": "4.8",
+    "format": "f1",
+    "value": 4.8,
+    "source": {
+     "kind": "artefact",
+     "file": "data/scoring_data/day_54/optimization_refinement_report.json",
+     "path": "headline.rows[metric=malpractice candidates selected %].fra11",
+     "sha256": "0f4b6017a7bdfb59"
+    }
+   },
+   {
+    "id": "F-MALP-B",
+    "label": "malpractice candidates selected %, FRA-1.0 (simulated)",
+    "text": "8.0",
+    "format": "f1",
+    "value": 8.0,
+    "source": {
+     "kind": "artefact",
+     "file": "data/scoring_data/day_54/optimization_refinement_report.json",
+     "path": "headline.rows[metric=malpractice candidates selected %].fra10",
+     "sha256": "0f4b6017a7bdfb59"
+    }
+   },
+   {
+    "id": "F-MIN-A",
+    "label": "recruiter minutes per 100 applications (holds + overrides), after",
+    "text": "667",
+    "format": "int",
+    "value": 667,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Recruiter minutes per 100 applications (holds + overrides)].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-MIN-B",
+    "label": "recruiter minutes per 100 applications (holds + overrides), before",
+    "text": "1,400",
+    "format": "int",
+    "value": 1400,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Recruiter minutes per 100 applications (holds + overrides)].before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-MODULES",
+    "label": "Python modules in Days 1-65",
+    "text": "68",
+    "value": 68,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "Day 62 Repo scan (by path)"
+    }
+   },
+   {
+    "id": "F-P95",
+    "label": "real-time answer scoring p95 ms, 4 replicas at peak test load",
+    "text": "4.2",
+    "format": "f1",
+    "value": 4.17,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_60/performance_benchmark_report.json",
+     "path": "summary.realtime_p95_ms_at_600rps.4_replicas",
+     "sha256": "b7fda51604fc2341"
+    }
+   },
+   {
+    "id": "F-PAGES-D",
+    "label": "false pages, designed alerts, simulated week (Day 61)",
+    "text": "0",
+    "format": "int",
+    "value": 0,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_61/ai_observability_spec.json",
+     "path": "summary.designed_alerts.false_pages",
+     "sha256": "dd24436f238ac4ba"
+    }
+   },
+   {
+    "id": "F-PAGES-N",
+    "label": "false pages, naive thresholds, simulated week (Day 61)",
+    "text": "585",
+    "format": "int",
+    "value": 585,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_61/ai_observability_spec.json",
+     "path": "summary.naive_alerts.false_pages",
+     "sha256": "dd24436f238ac4ba"
+    }
+   },
+   {
+    "id": "F-PII",
+    "label": "PII leaks found in the logs (Day 61)",
+    "text": "0",
+    "format": "int",
+    "value": 0,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_61/ai_observability_spec.json",
+     "path": "summary.pii_leaks",
+     "sha256": "dd24436f238ac4ba"
+    }
+   },
+   {
+    "id": "F-PILOT-W",
+    "label": "pilot length in weeks (proposal)",
+    "text": "4",
+    "value": 4,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "PILOT (proposal)"
+    }
+   },
+   {
+    "id": "F-POP",
+    "label": "generated applicants for population checks",
+    "text": "240",
+    "format": "int",
+    "value": 240,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_63/zecpath_demo_dataset.json",
+     "path": "summary.population",
+     "sha256": "2ab265654ee8db2e"
+    }
+   },
+   {
+    "id": "F-REH",
+    "label": "scenes rehearsed live with every marker",
+    "text": "5/5",
+    "value": 5,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "rehearse()"
+    }
+   },
+   {
+    "id": "F-RELEASE",
+    "label": "release presented",
+    "text": "zecpath-ai 1.2.0-rc1",
+    "format": "raw",
+    "value": "zecpath-ai 1.2.0-rc1",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "release",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-REPLICA",
+    "label": "replica-hours, autoscaled vs sized for peak",
+    "text": "335 vs 611",
+    "format": "raw",
+    "value": "335 vs 611",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_60/performance_benchmark_report.json",
+     "path": "summary.autoscaled_vs_peak_replica_hours",
+     "sha256": "b7fda51604fc2341"
+    }
+   },
+   {
+    "id": "F-RESIDUAL",
+    "label": "demo candidates whose final still differs from the panel",
+    "text": "DS05, DS13, DS18",
+    "format": "disagree_ids",
+    "value": "18 rows",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.decisions",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-RESIDUAL-N",
+    "label": "how many still differ",
+    "text": "3",
+    "format": "disagree_n",
+    "value": "18 rows",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.decisions",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-RG6",
+    "label": "gate RG-6: no Rejected with an integrity finding",
+    "text": "passed",
+    "format": "pass",
+    "value": true,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.gates[id=RG-6].ok",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-ROUNDS",
+    "label": "AI rounds judged per candidate",
+    "text": "5",
+    "format": "len",
+    "value": {
+     "ats": {
+      "n": 18,
+      "agree": 11,
+      "agreement": 0.611,
+      "kappa": 0.311
+     },
+     "screening": {
+      "n": 18,
+      "agree": 15,
+      "agreement": 0.833,
+      "kappa": 0.546
+     },
+     "hr": {
+      "n": 18,
+      "agree": 13,
+      "agreement": 0.722,
+      "kappa": 0.474
+     },
+     "technical": {
+      "n": 13,
+      "agree": 5,
+      "agreement": 0.385,
+      "kappa": -0.02
+     },
+     "machine_test": {
+      "n": 13,
+      "agree": 10,
+      "agreement": 0.769,
+      "kappa": 0.557
+     }
+    },
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.accuracy_after.stages",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-SCEN",
+    "label": "Day 63 scenarios passed",
+    "text": "11/11",
+    "format": "frac",
+    "value": [
+     11,
+     11
+    ],
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_63/zecpath_demo_dataset.json",
+     "path": "summary.scenarios_passed | summary.scenarios",
+     "sha256": "2ab265654ee8db2e"
+    }
+   },
+   {
+    "id": "F-SCENE-MAX",
+    "label": "slowest live scene in presenter mode (s)",
+    "text": "1",
+    "value": 0.32,
+    "format": "live",
+    "source": {
+     "kind": "live",
+     "computed_by": "rehearsal on the live release"
+    }
+   },
+   {
+    "id": "F-SCR-A",
+    "label": "screening round = panel, after",
+    "text": "15/18",
+    "format": "raw",
+    "value": "15/18",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Screening agreement].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-SCR-B",
+    "label": "screening round = panel, before",
+    "text": "10/17",
+    "format": "raw",
+    "value": "10/17",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Screening agreement].before",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-SEC",
+    "label": "API security tests passed (Day 59)",
+    "text": "22/22",
+    "format": "raw",
+    "value": "22/22",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_59/ai_api_integration_spec.json",
+     "path": "summary.security_tests",
+     "sha256": "b2973676e544d11a"
+    }
+   },
+   {
+    "id": "F-SELFTESTS",
+    "label": "Day 65 self-tests",
+    "text": "10/10",
+    "format": "raw",
+    "value": "10/10",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "summary.selftests",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-SERVICES",
+    "label": "AI services behind the gateway",
+    "text": "5",
+    "format": "int",
+    "value": 5,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_59/ai_api_integration_spec.json",
+     "path": "summary.ai_apis",
+     "sha256": "b2973676e544d11a"
+    }
+   },
+   {
+    "id": "F-SLO5",
+    "label": "SLO-5 agreement objective (Day 64)",
+    "text": "80%",
+    "format": "pct0",
+    "value": 0.8,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_64/internal_review_action_plan.json",
+     "path": "summary.slo5_objective",
+     "sha256": "cef50d9d9eaa2d7f"
+    }
+   },
+   {
+    "id": "F-STAGES",
+    "label": "candidate journey stages (Day 62 workflow)",
+    "text": "12",
+    "format": "len",
+    "value": "12 rows",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_62/zecpath_technical_handbook.json",
+     "path": "architecture.workflow",
+     "sha256": "e5a222cd771ac1ed"
+    }
+   },
+   {
+    "id": "F-TAMPER",
+    "label": "audit-log tampering tests detected (Day 61)",
+    "text": "6/6",
+    "format": "raw",
+    "value": "6/6",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_61/ai_observability_spec.json",
+     "path": "summary.tamper_detected",
+     "sha256": "dd24436f238ac4ba"
+    }
+   },
+   {
+    "id": "F-TECH",
+    "label": "technical round = panel",
+    "text": "5/13",
+    "format": "raw",
+    "value": "5/13",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "enhancement_report.metrics[metric=Technical agreement].after",
+     "sha256": "b6f7c3098d64443e"
+    }
+   },
+   {
+    "id": "F-TPUT-A",
+    "label": "applications per minute, optimised 4 workers (Day 60)",
+    "text": "24.9",
+    "format": "f1",
+    "value": 24.95,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_60/performance_benchmark_report.json",
+     "path": "summary.throughput_apps_per_min.opt x4",
+     "sha256": "b7fda51604fc2341"
+    }
+   },
+   {
+    "id": "F-TPUT-B",
+    "label": "applications per minute, baseline 1 worker (Day 60)",
+    "text": "13.0",
+    "format": "f1",
+    "value": 12.99,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_60/performance_benchmark_report.json",
+     "path": "summary.throughput_apps_per_min.baseline x1",
+     "sha256": "b7fda51604fc2341"
+    }
+   },
+   {
+    "id": "F-V1",
+    "label": "v1 API endpoints",
+    "text": "18",
+    "format": "int",
+    "value": 18,
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_59/ai_api_integration_spec.json",
+     "path": "summary.endpoints",
+     "sha256": "b2973676e544d11a"
+    }
+   },
+   {
+    "id": "F-V2",
+    "label": "v2 recruiter routes",
+    "text": "7",
+    "format": "len",
+    "value": "7 rows",
+    "source": {
+     "kind": "artefact",
+     "file": "data/ai_platform_data/day_65/feature_enhancement_report.json",
+     "path": "production_system.api_v2.routes",
+     "sha256": "b6f7c3098d64443e"
+    }
+   }
+  ],
+  "facts_unused": [
+   "F-CARD-MS",
+   "F-CHECKS-B",
+   "F-ENH",
+   "F-FAILT",
+   "F-IMP-NET-P10",
+   "F-IMP-NET-P90",
+   "F-IMP-REVIEW",
+   "F-MIN-A",
+   "F-MIN-B",
+   "F-REH",
+   "F-SCEN",
+   "F-SELFTESTS"
+  ],
+  "lint": [
+   {
+    "id": "L1",
+    "check": "every placeholder resolves to a fact, an assumption or a stored Day 65 output",
+    "ok": true,
+    "result": "129/129 ok"
+   },
+   {
+    "id": "L2",
+    "check": "no number is typed into a slide, note, scene or answer; all come from facts",
+    "ok": true,
+    "result": "129/129 ok"
+   },
+   {
+    "id": "L3",
+    "check": "one message per slide: headline <= 14 words, body <= 4 bullets / 60 words",
+    "ok": true,
+    "result": "15/15 ok"
+   },
+   {
+    "id": "L4",
+    "check": "every Day 66 topic has a slide (problem, solution, architecture, demo flow, pipeline, modules, impact)",
+    "ok": true,
+    "result": "7/7 ok"
+   },
+   {
+    "id": "L5",
+    "check": "time: notes fit each slide at 140 wpm; deck <= 18 min; scenes fit the demo slide",
+    "ok": true,
+    "result": "17/17 ok"
+   },
+   {
+    "id": "L6",
+    "check": "every slide's visual is a known figure, diagram or layout",
+    "ok": true,
+    "result": "15/15 ok"
+   },
+   {
+    "id": "L7",
+    "check": "modelled numbers only on slides that say they are a model (S02, S13)",
+    "ok": true,
+    "result": "1/1 ok"
+   },
+   {
+    "id": "L8",
+    "check": "every demo scene ran live on the release and showed every expected marker",
+    "ok": true,
+    "result": "5/5 ok"
+   },
+   {
+    "id": "L9",
+    "check": "every scene fits its budget (speech + pointing + measured compute)",
+    "ok": true,
+    "result": "7/7 ok"
+   }
+  ],
+  "impact_model": {
+   "method": "Per 100 applications: people's minutes by hand vs with the AI; scaled to a month by A-01.  Manual  = resume screen (all) + phone screen (A-03) + HR interview and scheduling (A-05) + technical interview (A-08). AI flow = a person confirms every outcome (A-10) + reads the holds and overrides of the applicants who complete     the AI rounds (A-03 of them). That last term is measured on the release: Day 65 counts holds and     overrides per 100 finalists (Day 64 minutes per hold / override).",
+   "assumptions": [
+    {
+     "id": "A-01",
+     "key": "volume",
+     "label": "Applications per month",
+     "low": 1000,
+     "base": 2000,
+     "high": 4000,
+     "unit": "applications"
+    },
+    {
+     "id": "A-02",
+     "key": "screen_min",
+     "label": "Manual resume screen per application",
+     "low": 3,
+     "base": 6,
+     "high": 10,
+     "unit": "min"
+    },
+    {
+     "id": "A-03",
+     "key": "phone_share",
+     "label": "Share of applicants who reach a phone screen",
+     "low": 0.2,
+     "base": 0.3,
+     "high": 0.4,
+     "unit": "share"
+    },
+    {
+     "id": "A-04",
+     "key": "phone_min",
+     "label": "Phone screen incl. notes",
+     "low": 15,
+     "base": 20,
+     "high": 30,
+     "unit": "min"
+    },
+    {
+     "id": "A-05",
+     "key": "hr_share",
+     "label": "Share who reach an HR interview",
+     "low": 0.08,
+     "base": 0.12,
+     "high": 0.18,
+     "unit": "share"
+    },
+    {
+     "id": "A-06",
+     "key": "hr_min",
+     "label": "HR interview incl. write-up",
+     "low": 30,
+     "base": 45,
+     "high": 60,
+     "unit": "min"
+    },
+    {
+     "id": "A-07",
+     "key": "sched_min",
+     "label": "Scheduling per HR interview",
+     "low": 10,
+     "base": 15,
+     "high": 25,
+     "unit": "min"
+    },
+    {
+     "id": "A-08",
+     "key": "tech_share",
+     "label": "Share who reach a technical interview",
+     "low": 0.04,
+     "base": 0.06,
+     "high": 0.1,
+     "unit": "share"
+    },
+    {
+     "id": "A-09",
+     "key": "tech_min",
+     "label": "Technical interview (engineer time)",
+     "low": 45,
+     "base": 60,
+     "high": 90,
+     "unit": "min"
+    },
+    {
+     "id": "A-10",
+     "key": "confirm_min",
+     "label": "Recruiter confirms one AI outcome",
+     "low": 1.0,
+     "base": 1.5,
+     "high": 3.0,
+     "unit": "min"
+    },
+    {
+     "id": "A-11",
+     "key": "rec_rate",
+     "label": "Recruiter cost per hour",
+     "low": 400,
+     "base": 600,
+     "high": 900,
+     "unit": "INR"
+    },
+    {
+     "id": "A-12",
+     "key": "eng_rate",
+     "label": "Engineer interviewer cost per hour",
+     "low": 1000,
+     "base": 1500,
+     "high": 2500,
+     "unit": "INR"
+    },
+    {
+     "id": "A-13",
+     "key": "ai_cost",
+     "label": "AI running cost per application (voice, ASR, compute)",
+     "low": 8,
+     "base": 20,
+     "high": 40,
+     "unit": "INR"
+    },
+    {
+     "id": "A-14",
+     "key": "days_manual",
+     "label": "Days to a shortlist by hand",
+     "low": 7,
+     "base": 12,
+     "high": 21,
+     "unit": "days"
+    },
+    {
+     "id": "A-15",
+     "key": "days_candidate",
+     "label": "Days for candidates to finish the AI rounds",
+     "low": 1,
+     "base": 2,
+     "high": 4,
+     "unit": "days"
+    }
+   ],
+   "measured": {
+    "review_min_per_finalist": 6.67,
+    "review_days": 2.0,
+    "hold_share": 0.2777777777777778,
+    "source": {
+     "review_min": "Day 65 metrics: recruiter minutes per 100 applications (holds + overrides), after",
+     "review_days": "longest due time on a Day 65 recruiter card (hours / 24)"
+    }
+   },
+   "base": {
+    "manual_min_by_stage": {
+     "Resume screen": 600,
+     "Phone screen": 600.0,
+     "HR interview + scheduling": 720.0,
+     "Technical interview": 360.0
+    },
+    "ai_min_by_part": {
+     "Confirm each outcome": 150.0,
+     "Review holds and overrides": 200.1
+    },
+    "manual_hours_per_100": 38.0,
+    "ai_hours_per_100": 5.835,
+    "pct_less": 0.846,
+    "hours_saved_month": 643.3,
+    "cost_manual_per_100": 28200.0,
+    "cost_ai_per_100": 5501.0,
+    "net_saving_month": 453980.0,
+    "break_even_ai_cost": 246.99,
+    "days_manual": 12,
+    "days_ai": 4.0
+   },
+   "monte_carlo": {
+    "draws": 20000,
+    "seed": 6606,
+    "hours_saved_month": {
+     "p10": 523.632459926893,
+     "p50": 792.8824739459811,
+     "p90": 1162.078487161284
+    },
+    "net_saving_month_inr": {
+     "p10": 390547.0285273246,
+     "p50": 613026.2730101323,
+     "p90": 938510.7790817032
+    },
+    "share_positive": 1.0,
+    "histogram_lakh": {
+     "edges": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0
+     ],
+     "counts": [
+      6,
+      2252,
+      7205,
+      6214,
+      2986,
+      1057,
+      242,
+      34,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "above": 0
+    }
+   },
+   "tornado": {
+    "base_net_saving_month": 453980,
+    "rows": [
+     {
+      "id": "A-01",
+      "label": "Applications per month",
+      "low_value": 1000,
+      "high_value": 4000,
+      "unit": "applications",
+      "at_low": 226990,
+      "at_high": 907960,
+      "swing": 680970
+     },
+     {
+      "id": "A-11",
+      "label": "Recruiter cost per hour",
+      "low_value": 400,
+      "high_value": 900,
+      "unit": "INR",
+      "at_low": 349320,
+      "at_high": 610970,
+      "swing": 261650
+     },
+     {
+      "id": "A-08",
+      "label": "Share who reach a technical interview",
+      "low_value": 0.04,
+      "high_value": 0.1,
+      "unit": "share",
+      "at_low": 393980,
+      "at_high": 573980,
+      "swing": 180000
+     },
+     {
+      "id": "A-12",
+      "label": "Engineer interviewer cost per hour",
+      "low_value": 1000,
+      "high_value": 2500,
+      "unit": "INR",
+      "at_low": 393980,
+      "at_high": 573980,
+      "swing": 180000
+     },
+     {
+      "id": "A-02",
+      "label": "Manual resume screen per application",
+      "low_value": 3,
+      "high_value": 10,
+      "unit": "min",
+      "at_low": 393980,
+      "at_high": 533980,
+      "swing": 140000
+     },
+     {
+      "id": "A-09",
+      "label": "Technical interview (engineer time)",
+      "low_value": 45,
+      "high_value": 90,
+      "unit": "min",
+      "at_low": 408980,
+      "at_high": 543980,
+      "swing": 135000
+     },
+     {
+      "id": "A-05",
+      "label": "Share who reach an HR interview",
+      "low_value": 0.08,
+      "high_value": 0.18,
+      "unit": "share",
+      "at_low": 405980,
+      "at_high": 525980,
+      "swing": 120000
+     },
+     {
+      "id": "A-04",
+      "label": "Phone screen incl. notes",
+      "low_value": 15,
+      "high_value": 30,
+      "unit": "min",
+      "at_low": 423980,
+      "at_high": 513980,
+      "swing": 90000
+     },
+     {
+      "id": "A-06",
+      "label": "HR interview incl. write-up",
+      "low_value": 30,
+      "high_value": 60,
+      "unit": "min",
+      "at_low": 417980,
+      "at_high": 489980,
+      "swing": 72000
+     },
+     {
+      "id": "A-13",
+      "label": "AI running cost per application (voice, ASR, compute)",
+      "low_value": 8,
+      "high_value": 40,
+      "unit": "INR",
+      "at_low": 477980,
+      "at_high": 413980,
+      "swing": 64000
+     },
+     {
+      "id": "A-03",
+      "label": "Share of applicants who reach a phone screen",
+      "low_value": 0.2,
+      "high_value": 0.4,
+      "unit": "share",
+      "at_low": 427320,
+      "at_high": 480640,
+      "swing": 53320
+     },
+     {
+      "id": "A-10",
+      "label": "Recruiter confirms one AI outcome",
+      "low_value": 1.0,
+      "high_value": 3.0,
+      "unit": "min",
+      "at_low": 463980,
+      "at_high": 423980,
+      "swing": 40000
+     },
+     {
+      "id": "A-07",
+      "label": "Scheduling per HR interview",
+      "low_value": 10,
+      "high_value": 25,
+      "unit": "min",
+      "at_low": 441980,
+      "at_high": 477980,
+      "swing": 36000
+     },
+     {
+      "id": "A-14",
+      "label": "Days to a shortlist by hand",
+      "low_value": 7,
+      "high_value": 21,
+      "unit": "days",
+      "at_low": 453980,
+      "at_high": 453980,
+      "swing": 0
+     },
+     {
+      "id": "A-15",
+      "label": "Days for candidates to finish the AI rounds",
+      "low_value": 1,
+      "high_value": 4,
+      "unit": "days",
+      "at_low": 453980,
+      "at_high": 453980,
+      "swing": 0
+     }
+    ]
+   },
+   "quality_impact": {
+    "final_agreement": "9/18 -> 15/18",
+    "recruiter_minutes_per_100": "1,400 -> 667",
+    "integrity_rejects": "none (gate RG-6 passed)"
+   },
+   "caveat": "Model, not a measurement: only the review workload is measured on the release (on simulated candidates); volumes, minutes, costs and days are assumptions to be replaced by pilot data."
+  }
+ },
+ "flowcharts_diagrams": {
+  "diagrams": {
+   "pipeline": {
+    "id": "pipeline",
+    "title": "Hiring pipeline: candidate journey through release zecpath-ai 1.2.0-rc1",
+    "direction": "LR",
+    "groups": [
+     "Candidate",
+     "AI rounds",
+     "Decision layer",
+     "People"
+    ],
+    "nodes": [
+     {
+      "id": "apply",
+      "label": "Apply + upload resume",
+      "kind": "step",
+      "group": "Candidate",
+      "stage": "Apply and upload resume",
+      "api": "RP-1 POST /v1/resumes (async, 202 + job)",
+      "refs": [
+       {
+        "day": 57,
+        "symbol": "ResumeIntake",
+        "module": "57:stable_ai_system"
+       },
+       {
+        "day": 59,
+        "symbol": "Gateway",
+        "module": "59:ai_integration_gateway"
+       }
+      ],
+      "days": "Days 57-59"
+     },
+     {
+      "id": "parse",
+      "label": "Parse resume\nsections, skills, years",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "Parse resume",
+      "api": "resume.process job",
+      "refs": [
+       {
+        "day": 8,
+        "symbol": "ResumeSectionClassifier",
+        "module": "8:resume_classifier"
+       },
+       {
+        "day": 9,
+        "symbol": "SkillExtractionEngine",
+        "module": "9:skill_extraction_engine"
+       },
+       {
+        "day": 10,
+        "symbol": "parse_experience",
+        "module": "10:experience_engine"
+       },
+       {
+        "day": 11,
+        "symbol": "build_academic_profile",
+        "module": "11:education_certification_parser"
+       },
+       {
+        "day": 46,
+        "symbol": "experience_band",
+        "module": "46:technical_interview_blueprint"
+       }
+      ],
+      "days": "Days 8-46"
+     },
+     {
+      "id": "ats",
+      "label": "Resume match (ATS)\n0-100 vs the JD",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "ATS match",
+      "api": "ATS-1 POST /v1/ats/scores",
+      "refs": [
+       {
+        "day": 13,
+        "symbol": "ATSScoringEngine",
+        "module": "13:ats_scoring_engine"
+       },
+       {
+        "day": 15,
+        "symbol": "mask_personal_attributes",
+        "module": "15:resume_fairness"
+       },
+       {
+        "day": 51,
+        "symbol": "ats_round",
+        "module": "51:cross_round_aggregation_engine"
+       }
+      ],
+      "days": "Days 13-51"
+     },
+     {
+      "id": "scr",
+      "label": "AI voice screening\nanswers, intent, entities",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "AI voice screening",
+      "api": "SCR-1 / SCR-2 (real time)",
+      "refs": [
+       {
+        "day": 23,
+        "symbol": "VoiceTranscript",
+        "module": "23:transcript_data_architecture"
+       },
+       {
+        "day": 24,
+        "symbol": "clean_text",
+        "module": "24:transcript_normalization_module"
+       },
+       {
+        "day": 25,
+        "symbol": "AnswerUnderstandingEngine",
+        "module": "25:answer_understanding_engine"
+       },
+       {
+        "day": 26,
+        "symbol": "score_question",
+        "module": "26:screening_scoring_engine"
+       },
+       {
+        "day": 51,
+        "symbol": "screening_round",
+        "module": "51:cross_round_aggregation_engine"
+       }
+      ],
+      "days": "Days 23-51"
+     },
+     {
+      "id": "hr",
+      "label": "AI HR interview\ncommunication, fit",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "HR interview",
+      "api": "INT-1..INT-3",
+      "refs": [
+       {
+        "day": 33,
+        "symbol": "InterviewFlowController",
+        "module": "33:hr_interview_engine"
+       },
+       {
+        "day": 34,
+        "symbol": "FollowUpGenerator",
+        "module": "34:dynamic_followup_engine"
+       },
+       {
+        "day": 35,
+        "symbol": "CommunicationScorer",
+        "module": "35:communication_scoring_model"
+       },
+       {
+        "day": 36,
+        "symbol": "BehavioralAnalyzer",
+        "module": "36:confidence_stress_analyzer"
+       },
+       {
+        "day": 37,
+        "symbol": "HRScoringEngine",
+        "module": "37:hr_interview_scoring_engine"
+       },
+       {
+        "day": 39,
+        "symbol": "SummaryGenerator",
+        "module": "39:interview_summary_generator"
+       },
+       {
+        "day": 45,
+        "symbol": "HRInterviewModule",
+        "module": "45:hr_interview_module"
+       },
+       {
+        "day": 65,
+        "symbol": "HRLineFit",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Days 33-65"
+     },
+     {
+      "id": "tech",
+      "label": "AI technical interview\nlevel vs requisition bar",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "Technical interview",
+      "api": "INT-2 per answer (p95 300 ms)",
+      "refs": [
+       {
+        "day": 46,
+        "symbol": "TechnicalInterviewSession",
+        "module": "46:technical_interview_blueprint"
+       },
+       {
+        "day": 46,
+        "symbol": "Staircase",
+        "module": "46:technical_interview_blueprint"
+       },
+       {
+        "day": 47,
+        "symbol": "TechnicalScorer",
+        "module": "47:technical_scoring_engine"
+       },
+       {
+        "day": 65,
+        "symbol": "requisition_band",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Days 46-65"
+     },
+     {
+      "id": "integ",
+      "label": "Integrity monitor\n(behaviour = context only)",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "Behaviour and integrity",
+      "api": "interview rounds job",
+      "refs": [
+       {
+        "day": 48,
+        "symbol": "BehaviorAnalyzer",
+        "module": "48:behavioral_analysis_framework"
+       },
+       {
+        "day": 49,
+        "symbol": "LiveMonitor",
+        "module": "49:integrity_detection_engine"
+       },
+       {
+        "day": 49,
+        "symbol": "detect",
+        "module": "49:integrity_detection_engine"
+       }
+      ],
+      "days": "Days 48-49"
+     },
+     {
+      "id": "mt",
+      "label": "Machine test\nreal code execution",
+      "kind": "ai",
+      "group": "AI rounds",
+      "stage": "Machine test",
+      "api": "INT-3 rounds job",
+      "refs": [
+       {
+        "day": 50,
+        "symbol": "Sandbox",
+        "module": "50:machine_test_engine"
+       },
+       {
+        "day": 50,
+        "symbol": "evaluate_correctness",
+        "module": "50:machine_test_engine"
+       }
+      ],
+      "days": "Day 50"
+     },
+     {
+      "id": "agg",
+      "label": "Cross-round fit\n0-100, one scale",
+      "kind": "decision",
+      "group": "Decision layer",
+      "stage": "Cross-round aggregation",
+      "api": "DEC-1 POST /v1/decisions",
+      "refs": [
+       {
+        "day": 51,
+        "symbol": "normalize",
+        "module": "51:cross_round_aggregation_engine"
+       },
+       {
+        "day": 51,
+        "symbol": "CrossRoundAggregator",
+        "module": "51:cross_round_aggregation_engine"
+       },
+       {
+        "day": 51,
+        "symbol": "HiringFitCalculator",
+        "module": "51:cross_round_aggregation_engine"
+       },
+       {
+        "day": 65,
+        "symbol": "label_consistency",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Days 51-65"
+     },
+     {
+      "id": "rules",
+      "label": "Decision rules\nR1-R9 + guards",
+      "kind": "decision",
+      "group": "Decision layer",
+      "stage": "Final recommendation",
+      "api": "DEC-1 / DEC-2",
+      "refs": [
+       {
+        "day": 52,
+        "symbol": "DecisionEngine",
+        "module": "52:final_recommendation_engine"
+       },
+       {
+        "day": 52,
+        "symbol": "RiskAssessor",
+        "module": "52:final_recommendation_engine"
+       },
+       {
+        "day": 54,
+        "symbol": "RefinedDecisionEngine",
+        "module": "54:optimization_refinement_engine"
+       },
+       {
+        "day": 65,
+        "symbol": "guard_integrity",
+        "module": "65:production_ai_system"
+       },
+       {
+        "day": 65,
+        "symbol": "guard_data_quality",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Days 52-65"
+     },
+     {
+      "id": "sel",
+      "label": "Selected",
+      "kind": "outcome",
+      "group": "Decision layer",
+      "stage": null,
+      "api": null,
+      "refs": [],
+      "days": null
+     },
+     {
+      "id": "hold",
+      "label": "Hold\n(a person decides)",
+      "kind": "outcome",
+      "group": "Decision layer",
+      "stage": null,
+      "api": null,
+      "refs": [],
+      "days": null
+     },
+     {
+      "id": "rej",
+      "label": "Rejected",
+      "kind": "outcome",
+      "group": "Decision layer",
+      "stage": null,
+      "api": null,
+      "refs": [],
+      "days": null
+     },
+     {
+      "id": "card",
+      "label": "Recruiter card\nwhy, next step, owner, due",
+      "kind": "human",
+      "group": "People",
+      "stage": "Hiring report",
+      "api": "recruiter / panel views",
+      "refs": [
+       {
+        "day": 53,
+        "symbol": "HiringReportGenerator",
+        "module": "53:hiring_report_generator"
+       },
+       {
+        "day": 65,
+        "symbol": "RecruiterView",
+        "module": "65:production_ai_system"
+       },
+       {
+        "day": 65,
+        "symbol": "render_card",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Days 53-65"
+     },
+     {
+      "id": "human",
+      "label": "Person confirms\nor changes (API v2)",
+      "kind": "human",
+      "group": "People",
+      "stage": null,
+      "api": null,
+      "refs": [
+       {
+        "day": 65,
+        "symbol": "api_class",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Day 65"
+     },
+     {
+      "id": "msg",
+      "label": "Candidate message",
+      "kind": "human",
+      "group": "People",
+      "stage": null,
+      "api": null,
+      "refs": [
+       {
+        "day": 65,
+        "symbol": "CARD_SCHEMA",
+        "module": "65:production_ai_system"
+       }
+      ],
+      "days": "Day 65"
+     },
+     {
+      "id": "audit",
+      "label": "Audit log\nhash chain + HMAC",
+      "kind": "store",
+      "group": null,
+      "stage": "Human review, audit and monitoring",
+      "api": "DEC-3 POST /v1/decisions/{id}/review",
+      "refs": [
+       {
+        "day": 55,
+        "symbol": "ConsentGate",
+        "module": "55:ai_governance_security"
+       },
+       {
+        "day": 55,
+        "symbol": "AuditLog",
+        "module": "55:ai_governance_security"
+       },
+       {
+        "day": 61,
+        "symbol": "DecisionAuditLog",
+        "module": "61:ai_observability_system"
+       },
+       {
+        "day": 61,
+        "symbol": "ObservedGateway",
+        "module": "61:ai_observability_system"
+       }
+      ],
+      "days": "Days 55-61"
+     }
+    ],
+    "edges": [
+     {
+      "from": "apply",
+      "to": "parse",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "parse",
+      "to": "ats",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "ats",
+      "to": "scr",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "scr",
+      "to": "hr",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "hr",
+      "to": "tech",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "tech",
+      "to": "mt",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "tech",
+      "to": "integ",
+      "label": "live signals",
+      "style": "dashed"
+     },
+     {
+      "from": "mt",
+      "to": "agg",
+      "label": "round scores",
+      "style": "solid"
+     },
+     {
+      "from": "integ",
+      "to": "rules",
+      "label": "integrity level",
+      "style": "dashed"
+     },
+     {
+      "from": "agg",
+      "to": "rules",
+      "label": "fit + labels",
+      "style": "solid"
+     },
+     {
+      "from": "rules",
+      "to": "sel",
+      "label": "R6 fit >= select line",
+      "style": "solid"
+     },
+     {
+      "from": "rules",
+      "to": "hold",
+      "label": "R1 integrity / R2 unread data / R3 near a must-pass / R6 between lines",
+      "style": "solid"
+     },
+     {
+      "from": "rules",
+      "to": "rej",
+      "label": "R3 must-pass missed / R6 below reject line",
+      "style": "solid"
+     },
+     {
+      "from": "sel",
+      "to": "card",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "hold",
+      "to": "card",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "rej",
+      "to": "card",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "card",
+      "to": "human",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "human",
+      "to": "msg",
+      "label": "only after confirmation",
+      "style": "solid"
+     },
+     {
+      "from": "human",
+      "to": "audit",
+      "label": "decision_reviewed",
+      "style": "dashed"
+     }
+    ],
+    "mermaid": "%% Hiring pipeline: candidate journey through release zecpath-ai 1.2.0-rc1\nflowchart LR\n  subgraph G0[\"Candidate\"]\n    apply[\"Apply + upload resume\"]\n  end\n  subgraph G1[\"AI rounds\"]\n    parse[\"Parse resume<br/>sections, skills, years\"]\n    ats[\"Resume match (ATS)<br/>0-100 vs the JD\"]\n    scr[\"AI voice screening<br/>answers, intent, entities\"]\n    hr[\"AI HR interview<br/>communication, fit\"]\n    tech[\"AI technical interview<br/>level vs requisition bar\"]\n    integ[\"Integrity monitor<br/>(behaviour = context only)\"]\n    mt[\"Machine test<br/>real code execution\"]\n  end\n  subgraph G2[\"Decision layer\"]\n    agg{\"Cross-round fit<br/>0-100, one scale\"}\n    rules{\"Decision rules<br/>R1-R9 + guards\"}\n    sel([\"Selected\"])\n    hold([\"Hold<br/>(a person decides)\"])\n    rej([\"Rejected\"])\n  end\n  subgraph G3[\"People\"]\n    card([\"Recruiter card<br/>why, next step, owner, due\"])\n    human([\"Person confirms<br/>or changes (API v2)\"])\n    msg([\"Candidate message\"])\n  end\n  audit[(\"Audit log<br/>hash chain + HMAC\")]\n  apply --> parse\n  parse --> ats\n  ats --> scr\n  scr --> hr\n  hr --> tech\n  tech --> mt\n  tech -.->|\"live signals\"| integ\n  mt -->|\"round scores\"| agg\n  integ -.->|\"integrity level\"| rules\n  agg -->|\"fit + labels\"| rules\n  rules -->|\"R6 fit >= select line\"| sel\n  rules -->|\"R1 integrity / R2 unread data / R3 near a must-pass / R6 between lines\"| hold\n  rules -->|\"R3 must-pass missed / R6 below reject line\"| rej\n  sel --> card\n  hold --> card\n  rej --> card\n  card --> human\n  human -->|\"only after confirmation\"| msg\n  human -.->|\"decision_reviewed\"| audit\n  classDef ai fill:#dbe9fb,stroke:#2a78d6\n  class parse,ats,scr,hr,tech,integ,mt ai\n  classDef decision fill:#fde4d9,stroke:#eb6834\n  class agg,rules decision\n  classDef human fill:#d6f2e7,stroke:#1baf7a\n  class card,human,msg human\n  classDef outcome fill:#f1efe8,stroke:#8a877d\n  class sel,hold,rej outcome\n  classDef store fill:#f1efe8,stroke:#8a877d\n  class audit store",
+    "checks": [
+     {
+      "id": "DG-1",
+      "check": "every pipeline node's implementing symbols exist in the Day 1-65 code",
+      "result": "50/50 symbols found",
+      "ok": true
+     },
+     {
+      "id": "DG-2",
+      "check": "every rule named on an edge exists in the Day 65 next-step table",
+      "result": "R1, R2, R3, R6 vs 11 rule keys",
+      "ok": true
+     },
+     {
+      "id": "DG-6a",
+      "check": "no dangling edges; every node reachable from 'apply'",
+      "result": "ok",
+      "ok": true
+     }
+    ]
+   },
+   "modules": {
+    "id": "modules",
+    "title": "AI modules: layers of the Day 1-65 code (fresh Day 62 scan)",
+    "direction": "TB",
+    "groups": [],
+    "nodes": [
+     {
+      "id": "L1",
+      "label": "L1 Resume & job intelligence\nDays 6-12 · 8 modules · 2,508 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "6-12",
+      "modules": 8,
+      "code_lines": 2508,
+      "key_modules": [
+       "job_description_parser",
+       "eval_dataset",
+       "resume_classifier"
+      ],
+      "role": "resume / JD parsing, section classification, skills, experience, education, semantic matching",
+      "module_ids": [
+       "6:job_description_parser",
+       "8:eval_dataset",
+       "8:resume_classifier",
+       "9:skill_dictionary",
+       "9:skill_extraction_engine",
+       "10:experience_engine",
+       "11:education_certification_parser",
+       "12:semantic_matching_engine"
+      ]
+     },
+     {
+      "id": "L2",
+      "label": "L2 ATS scoring & ranking\nDays 13-20 · 9 modules · 4,952 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "13-20",
+      "modules": 9,
+      "code_lines": 4952,
+      "key_modules": [
+       "candidate_ranking_system",
+       "resume_fairness",
+       "ats_testing"
+      ],
+      "role": "configurable ATS score, ranking and shortlisting, fairness normalisation, ATS API and tests",
+      "module_ids": [
+       "13:ats_scoring_engine",
+       "14:candidate_ranking_system",
+       "15:resume_fairness",
+       "16:ats_api",
+       "17:ats_testing",
+       "18:ats_engine_optimized",
+       "19:ats_documentation",
+       "20:ats_production_system",
+       "20:ATS_AI_System"
+      ]
+     },
+     {
+      "id": "L3",
+      "label": "L3 AI voice screening\nDays 21-32 · 18 modules · 7,145 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "21-32",
+      "modules": 18,
+      "code_lines": 7145,
+      "key_modules": [
+       "eligibility_engine",
+       "confidence_sentiment_analyzer",
+       "screening_report_builder"
+      ],
+      "role": "eligibility, question sets, transcripts, cleaning, answer understanding, screening score, reports",
+      "module_ids": [
+       "21:eligibility_engine",
+       "22:hr_screening_dataset",
+       "23:transcript_data_architecture",
+       "24:clean_transcript_processor",
+       "24:stt_accuracy_test_report",
+       "24:transcript_normalization_module",
+       "25:answer_understanding_engine",
+       "25:intent_classifier",
+       "25:structured_answer_format",
+       "26:final_screening_score_object",
+       "26:per_question_score_breakdown",
+       "26:screening_scoring_engine",
+       "27:confidence_sentiment_analyzer",
+       "28:screening_report_builder",
+       "29:conversation_flow_engine",
+       "30:screening_optimization_suite",
+       "31:edge_case_failure_handling",
+       "32:ai_screening_system"
+      ]
+     },
+     {
+      "id": "L4",
+      "label": "L4 HR interview AI\nDays 33-45 · 13 modules · 23,583 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "33-45",
+      "modules": 13,
+      "code_lines": 23583,
+      "key_modules": [
+       "dynamic_followup_engine",
+       "communication_scoring_model",
+       "confidence_stress_analyzer"
+      ],
+      "role": "interview flow, follow-ups, communication / confidence, HR score, summaries, unified HR module",
+      "module_ids": [
+       "33:hr_interview_engine",
+       "34:dynamic_followup_engine",
+       "35:communication_scoring_model",
+       "36:confidence_stress_analyzer",
+       "37:hr_interview_scoring_engine",
+       "38:aptitude_logic_engine",
+       "39:interview_summary_generator",
+       "40:hr_interview_simulation",
+       "41:unified_scoring_engine",
+       "42:stable_hr_interview_aii",
+       "43:ethics_compliance_review",
+       "44:hr_interview_api",
+       "45:hr_interview_module"
+      ]
+     },
+     {
+      "id": "L5",
+      "label": "L5 Technical assessment\nDays 46-50 · 5 modules · 9,762 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "46-50",
+      "modules": 5,
+      "code_lines": 9762,
+      "key_modules": [
+       "technical_interview_blueprint",
+       "technical_scoring_engine",
+       "behavioral_analysis_framework"
+      ],
+      "role": "technical interview, answer scoring, behaviour (context only), integrity, machine test",
+      "module_ids": [
+       "46:technical_interview_blueprint",
+       "47:technical_scoring_engine",
+       "48:behavioral_analysis_framework",
+       "49:integrity_detection_engine",
+       "50:machine_test_engine"
+      ]
+     },
+     {
+      "id": "L6",
+      "label": "L6 Decision intelligence\nDays 51-54 · 4 modules · 5,317 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "51-54",
+      "modules": 4,
+      "code_lines": 5317,
+      "key_modules": [
+       "cross_round_aggregation_engine",
+       "final_recommendation_engine",
+       "hiring_report_generator"
+      ],
+      "role": "cross-round aggregation, final recommendation, hiring reports, threshold optimisation",
+      "module_ids": [
+       "51:cross_round_aggregation_engine",
+       "52:final_recommendation_engine",
+       "53:hiring_report_generator",
+       "54:optimization_refinement_engine"
+      ]
+     },
+     {
+      "id": "L7",
+      "label": "L7 Platform & operations\nDays 55-65 · 11 modules · 21,928 lines",
+      "kind": "layer",
+      "group": null,
+      "days": "55-65",
+      "modules": 11,
+      "code_lines": 21928,
+      "key_modules": [
+       "ai_governance_security",
+       "full_system_simulation",
+       "stable_ai_system"
+      ],
+      "role": "governance and security, system tests, stabilisation, roadmap, API gateway, performance, observability",
+      "module_ids": [
+       "55:ai_governance_security",
+       "56:full_system_simulation",
+       "57:stable_ai_system",
+       "58:advanced_feature_proposal",
+       "59:ai_integration_gateway",
+       "60:performance_scaling_engine",
+       "61:ai_observability_system",
+       "62:zecpath_handbook_builder",
+       "63:demo_simulation_environment",
+       "64:internal_review_engine",
+       "65:production_ai_system"
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "L4",
+      "to": "L2",
+      "label": "3",
+      "style": "solid",
+      "count": 3
+     },
+     {
+      "from": "L4",
+      "to": "L3",
+      "label": "3",
+      "style": "solid",
+      "count": 3
+     },
+     {
+      "from": "L5",
+      "to": "L1",
+      "label": "2",
+      "style": "solid",
+      "count": 2
+     },
+     {
+      "from": "L5",
+      "to": "L4",
+      "label": "1",
+      "style": "solid",
+      "count": 1
+     },
+     {
+      "from": "L6",
+      "to": "L2",
+      "label": "1",
+      "style": "solid",
+      "count": 1
+     },
+     {
+      "from": "L6",
+      "to": "L3",
+      "label": "2",
+      "style": "solid",
+      "count": 2
+     },
+     {
+      "from": "L6",
+      "to": "L4",
+      "label": "1",
+      "style": "solid",
+      "count": 1
+     },
+     {
+      "from": "L6",
+      "to": "L5",
+      "label": "5",
+      "style": "solid",
+      "count": 5
+     },
+     {
+      "from": "L7",
+      "to": "L1",
+      "label": "5",
+      "style": "solid",
+      "count": 5
+     },
+     {
+      "from": "L7",
+      "to": "L2",
+      "label": "2",
+      "style": "solid",
+      "count": 2
+     },
+     {
+      "from": "L7",
+      "to": "L3",
+      "label": "8",
+      "style": "solid",
+      "count": 8
+     },
+     {
+      "from": "L7",
+      "to": "L4",
+      "label": "4",
+      "style": "solid",
+      "count": 4
+     },
+     {
+      "from": "L7",
+      "to": "L5",
+      "label": "13",
+      "style": "solid",
+      "count": 13
+     },
+     {
+      "from": "L7",
+      "to": "L6",
+      "label": "14",
+      "style": "solid",
+      "count": 14
+     }
+    ],
+    "mermaid": "%% AI modules: layers of the Day 1-65 code (fresh Day 62 scan)\nflowchart TB\n  L1[\"L1 Resume & job intelligence<br/>Days 6-12 · 8 modules · 2,508 lines\"]\n  L2[\"L2 ATS scoring & ranking<br/>Days 13-20 · 9 modules · 4,952 lines\"]\n  L3[\"L3 AI voice screening<br/>Days 21-32 · 18 modules · 7,145 lines\"]\n  L4[\"L4 HR interview AI<br/>Days 33-45 · 13 modules · 23,583 lines\"]\n  L5[\"L5 Technical assessment<br/>Days 46-50 · 5 modules · 9,762 lines\"]\n  L6[\"L6 Decision intelligence<br/>Days 51-54 · 4 modules · 5,317 lines\"]\n  L7[\"L7 Platform & operations<br/>Days 55-65 · 11 modules · 21,928 lines\"]\n  L4 -->|\"3\"| L2\n  L4 -->|\"3\"| L3\n  L5 -->|\"2\"| L1\n  L5 -->|\"1\"| L4\n  L6 -->|\"1\"| L2\n  L6 -->|\"2\"| L3\n  L6 -->|\"1\"| L4\n  L6 -->|\"5\"| L5\n  L7 -->|\"5\"| L1\n  L7 -->|\"2\"| L2\n  L7 -->|\"8\"| L3\n  L7 -->|\"4\"| L4\n  L7 -->|\"13\"| L5\n  L7 -->|\"14\"| L6\n  classDef layer fill:#dbe9fb,stroke:#2a78d6\n  class L1,L2,L3,L4,L5,L6,L7 layer",
+    "checks": [
+     {
+      "id": "DG-3",
+      "check": "layer module counts add up to the modules found in the scan",
+      "result": "68 = 68",
+      "ok": true
+     },
+     {
+      "id": "DG-6b",
+      "check": "no dangling edges",
+      "result": "ok",
+      "ok": true
+     }
+    ]
+   },
+   "architecture": {
+    "id": "architecture",
+    "title": "System architecture at run time",
+    "direction": "LR",
+    "groups": [
+     "Clients",
+     "Gateway",
+     "AI services",
+     "Stores"
+    ],
+    "nodes": [
+     {
+      "id": "console",
+      "label": "Recruiter console\n(API v2)",
+      "kind": "client",
+      "group": "Clients"
+     },
+     {
+      "id": "ats_client",
+      "label": "ATS / HRIS integrator\n(API v1)",
+      "kind": "client",
+      "group": "Clients"
+     },
+     {
+      "id": "candidate",
+      "label": "Candidate app\nresume, calls, interviews",
+      "kind": "client",
+      "group": "Clients"
+     },
+     {
+      "id": "gateway",
+      "label": "API gateway\nauth → rate limit → route → scope → schema\n→ idempotency → handler → response schema → envelope → audit",
+      "kind": "step",
+      "group": "Gateway",
+      "steps": [
+       "auth",
+       "rate limit",
+       "route",
+       "scope",
+       "schema",
+       "idempotency",
+       "handler",
+       "response schema",
+       "envelope",
+       "audit"
+      ]
+     },
+     {
+      "id": "svc_resume_parsing",
+      "label": "Resume Parsing\n(async)",
+      "kind": "ai",
+      "group": "AI services",
+      "days": "8-11, 46, 57",
+      "engines": [
+       "Day 57 ResumeIntake (types, size, encodings, protected lines)",
+       "Day 8 ResumeSectionClassifier",
+       "Day 9 SkillExtractionEngine",
+       "Day 10 parse_experience",
+       "Day 11 build_academic_profile",
+       "Day 46 effective_experience / experience_band"
+      ]
+     },
+     {
+      "id": "svc_ats_scoring",
+      "label": "ATS Scoring\n(sync)",
+      "kind": "ai",
+      "group": "AI services",
+      "days": "13, 51",
+      "engines": [
+       "Day 13 ATSScoringEngine + WeightRegistry",
+       "Day 51 RoundResult (normalisation)"
+      ]
+     },
+     {
+      "id": "svc_screening",
+      "label": "Screening\n(sync (real time))",
+      "kind": "ai",
+      "group": "AI services",
+      "days": "23-26, 51, 55",
+      "engines": [
+       "Day 24 clean_text (refined RM-01)",
+       "Day 25 AnswerUnderstandingEngine (RM-02)",
+       "Day 26 screening score via Day 51 screening_round",
+       "Day 55 ConsentGate (P2)"
+      ]
+     },
+     {
+      "id": "svc_interview",
+      "label": "Interview\n(sync real-time answers + async rounds)",
+      "kind": "ai",
+      "group": "AI services",
+      "days": "44-50",
+      "engines": [
+       "Day 47 TechnicalScorer (per answer, real time)",
+       "Day 45 HR interview system",
+       "Day 46/47 technical interview + report",
+       "Day 48 behaviour (weight 0)",
+       "Day 49 integrity",
+       "Day 50 machine test (real code execution)"
+      ]
+     },
+     {
+      "id": "svc_decision",
+      "label": "Decision\n(sync)",
+      "kind": "ai",
+      "group": "AI services",
+      "days": "51-55, 57",
+      "engines": [
+       "Day 51 CrossRoundAggregator",
+       "Day 54 RefinedDecisionEngine (FRA-1.1)",
+       "Day 57 integrity review + fail-safe Hold",
+       "Day 55 audit trail"
+      ]
+     },
+     {
+      "id": "db",
+      "label": "Database\n18 tables",
+      "kind": "store",
+      "group": "Stores"
+     },
+     {
+      "id": "vault",
+      "label": "Secure vault\nper-object keys",
+      "kind": "store",
+      "group": "Stores"
+     },
+     {
+      "id": "queue",
+      "label": "Job queue\nretries + DLQ",
+      "kind": "store",
+      "group": "Stores"
+     },
+     {
+      "id": "events",
+      "label": "Outbox → signed webhooks",
+      "kind": "store",
+      "group": "Stores"
+     },
+     {
+      "id": "auditlog",
+      "label": "Audit log\nhash chain + Merkle",
+      "kind": "store",
+      "group": "Stores"
+     },
+     {
+      "id": "obs",
+      "label": "Observability\n5 log streams · 30 metrics · 14 alert rules",
+      "kind": "human",
+      "group": null
+     }
+    ],
+    "edges": [
+     {
+      "from": "console",
+      "to": "gateway",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "ats_client",
+      "to": "gateway",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "candidate",
+      "to": "gateway",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "gateway",
+      "to": "svc_resume_parsing",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "gateway",
+      "to": "svc_ats_scoring",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "gateway",
+      "to": "svc_screening",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "gateway",
+      "to": "svc_interview",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "gateway",
+      "to": "svc_decision",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "svc_resume_parsing",
+      "to": "queue",
+      "label": "async jobs",
+      "style": "dashed"
+     },
+     {
+      "from": "svc_resume_parsing",
+      "to": "vault",
+      "label": "resume file",
+      "style": "dashed"
+     },
+     {
+      "from": "svc_interview",
+      "to": "vault",
+      "label": "transcripts",
+      "style": "dashed"
+     },
+     {
+      "from": "svc_decision",
+      "to": "db",
+      "label": "decisions",
+      "style": "dashed"
+     },
+     {
+      "from": "svc_decision",
+      "to": "auditlog",
+      "label": "every decision",
+      "style": "dashed"
+     },
+     {
+      "from": "db",
+      "to": "events",
+      "label": "outbox",
+      "style": "dashed"
+     },
+     {
+      "from": "gateway",
+      "to": "obs",
+      "label": "logs, traces, metrics",
+      "style": "dashed"
+     }
+    ],
+    "mermaid": "%% System architecture at run time\nflowchart LR\n  subgraph G0[\"Clients\"]\n    console[\"Recruiter console<br/>(API v2)\"]\n    ats_client[\"ATS / HRIS integrator<br/>(API v1)\"]\n    candidate[\"Candidate app<br/>resume, calls, interviews\"]\n  end\n  subgraph G1[\"Gateway\"]\n    gateway[\"API gateway<br/>auth → rate limit → route → scope → schema<br/>→ idempotency → handler → response schema → envelope → audit\"]\n  end\n  subgraph G2[\"AI services\"]\n    svc_resume_parsing[\"Resume Parsing<br/>(async)\"]\n    svc_ats_scoring[\"ATS Scoring<br/>(sync)\"]\n    svc_screening[\"Screening<br/>(sync (real time))\"]\n    svc_interview[\"Interview<br/>(sync real-time answers + async rounds)\"]\n    svc_decision[\"Decision<br/>(sync)\"]\n  end\n  subgraph G3[\"Stores\"]\n    db[(\"Database<br/>18 tables\")]\n    vault[(\"Secure vault<br/>per-object keys\")]\n    queue[(\"Job queue<br/>retries + DLQ\")]\n    events[(\"Outbox → signed webhooks\")]\n    auditlog[(\"Audit log<br/>hash chain + Merkle\")]\n  end\n  obs([\"Observability<br/>5 log streams · 30 metrics · 14 alert rules\"])\n  console --> gateway\n  ats_client --> gateway\n  candidate --> gateway\n  gateway --> svc_resume_parsing\n  gateway --> svc_ats_scoring\n  gateway --> svc_screening\n  gateway --> svc_interview\n  gateway --> svc_decision\n  svc_resume_parsing -.->|\"async jobs\"| queue\n  svc_resume_parsing -.->|\"resume file\"| vault\n  svc_interview -.->|\"transcripts\"| vault\n  svc_decision -.->|\"decisions\"| db\n  svc_decision -.->|\"every decision\"| auditlog\n  db -.->|\"outbox\"| events\n  gateway -.->|\"logs, traces, metrics\"| obs\n  classDef ai fill:#dbe9fb,stroke:#2a78d6\n  class svc_resume_parsing,svc_ats_scoring,svc_screening,svc_interview,svc_decision ai\n  classDef human fill:#d6f2e7,stroke:#1baf7a\n  class obs human\n  classDef store fill:#f1efe8,stroke:#8a877d\n  class db,vault,queue,events,auditlog store",
+    "checks": [
+     {
+      "id": "DG-4",
+      "check": "every AI service drawn exists in the Day 59 API spec, and the count matches",
+      "result": "5/5 drawn; spec has 5",
+      "ok": true
+     },
+     {
+      "id": "DG-6c",
+      "check": "no dangling edges",
+      "result": "ok",
+      "ok": true
+     }
+    ]
+   },
+   "demo_flow": {
+    "id": "demo_flow",
+    "title": "Demo flow: slides and live scenes with their time budgets",
+    "direction": "LR",
+    "groups": [
+     "Before",
+     "Slides: problem to demo flow",
+     "Live demo (S08)",
+     "Slides: results to the ask"
+    ],
+    "nodes": [
+     {
+      "id": "D0",
+      "label": "D0 setup\n(before the talk)",
+      "kind": "scene",
+      "group": "Before"
+     },
+     {
+      "id": "S01",
+      "label": "S01 ZecPath AI\n30 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "S02",
+      "label": "S02 Problem statement\n75 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "S03",
+      "label": "S03 The AI solution\n60 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "S04",
+      "label": "S04 Hiring pipeline\n60 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "S05",
+      "label": "S05 AI modules\n45 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "S06",
+      "label": "S06 System architecture\n45 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "S07",
+      "label": "S07 Demo flow\n30 s",
+      "kind": "slide",
+      "group": "Slides: problem to demo flow"
+     },
+     {
+      "id": "D1",
+      "label": "D1 A strong candidate, end to end\n75 s",
+      "kind": "scene",
+      "group": "Live demo (S08)"
+     },
+     {
+      "id": "D2",
+      "label": "D2 The AI holds back: an integrity finding\n75 s",
+      "kind": "scene",
+      "group": "Live demo (S08)"
+     },
+     {
+      "id": "D3",
+      "label": "D3 Calibrated to people: before and after\n75 s",
+      "kind": "scene",
+      "group": "Live demo (S08)"
+     },
+     {
+      "id": "D4",
+      "label": "D4 A requisition shortlist\n45 s",
+      "kind": "scene",
+      "group": "Live demo (S08)"
+     },
+     {
+      "id": "D5",
+      "label": "D5 The API and the human decision\n60 s",
+      "kind": "scene",
+      "group": "Live demo (S08)"
+     },
+     {
+      "id": "D6",
+      "label": "D6 Back to the slides\n10 s",
+      "kind": "scene",
+      "group": "Live demo (S08)"
+     },
+     {
+      "id": "S09",
+      "label": "S09 Results: agreement with people\n60 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "S10",
+      "label": "S10 Recruiter experience\n45 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "S11",
+      "label": "S11 Trust and governance\n60 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "S12",
+      "label": "S12 Scale and reliability\n40 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "S13",
+      "label": "S13 Business impact\n75 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "S14",
+      "label": "S14 Limitations and next steps\n45 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "S15",
+      "label": "S15 The ask\n40 s",
+      "kind": "slide",
+      "group": "Slides: results to the ask"
+     },
+     {
+      "id": "QA",
+      "label": "Questions\n7 min, 10 prepared answers",
+      "kind": "human",
+      "group": null
+     }
+    ],
+    "edges": [
+     {
+      "from": "D0",
+      "to": "S01",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S01",
+      "to": "S02",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S02",
+      "to": "S03",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S03",
+      "to": "S04",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S04",
+      "to": "S05",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S05",
+      "to": "S06",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S06",
+      "to": "S07",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S07",
+      "to": "D1",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "D1",
+      "to": "D2",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "D2",
+      "to": "D3",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "D3",
+      "to": "D4",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "D4",
+      "to": "D5",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "D5",
+      "to": "D6",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "D6",
+      "to": "S09",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S09",
+      "to": "S10",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S10",
+      "to": "S11",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S11",
+      "to": "S12",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S12",
+      "to": "S13",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S13",
+      "to": "S14",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S14",
+      "to": "S15",
+      "label": null,
+      "style": "solid"
+     },
+     {
+      "from": "S15",
+      "to": "QA",
+      "label": null,
+      "style": "solid"
+     }
+    ],
+    "mermaid": "%% Demo flow: slides and live scenes with their time budgets\nflowchart LR\n  subgraph G0[\"Before\"]\n    D0[\"D0 setup<br/>(before the talk)\"]\n  end\n  subgraph G1[\"Slides: problem to demo flow\"]\n    S01[\"S01 ZecPath AI<br/>30 s\"]\n    S02[\"S02 Problem statement<br/>75 s\"]\n    S03[\"S03 The AI solution<br/>60 s\"]\n    S04[\"S04 Hiring pipeline<br/>60 s\"]\n    S05[\"S05 AI modules<br/>45 s\"]\n    S06[\"S06 System architecture<br/>45 s\"]\n    S07[\"S07 Demo flow<br/>30 s\"]\n  end\n  subgraph G2[\"Live demo (S08)\"]\n    D1[\"D1 A strong candidate, end to end<br/>75 s\"]\n    D2[\"D2 The AI holds back: an integrity finding<br/>75 s\"]\n    D3[\"D3 Calibrated to people: before and after<br/>75 s\"]\n    D4[\"D4 A requisition shortlist<br/>45 s\"]\n    D5[\"D5 The API and the human decision<br/>60 s\"]\n    D6[\"D6 Back to the slides<br/>10 s\"]\n  end\n  subgraph G3[\"Slides: results to the ask\"]\n    S09[\"S09 Results: agreement with people<br/>60 s\"]\n    S10[\"S10 Recruiter experience<br/>45 s\"]\n    S11[\"S11 Trust and governance<br/>60 s\"]\n    S12[\"S12 Scale and reliability<br/>40 s\"]\n    S13[\"S13 Business impact<br/>75 s\"]\n    S14[\"S14 Limitations and next steps<br/>45 s\"]\n    S15[\"S15 The ask<br/>40 s\"]\n  end\n  QA([\"Questions<br/>7 min, 10 prepared answers\"])\n  D0 --> S01\n  S01 --> S02\n  S02 --> S03\n  S03 --> S04\n  S04 --> S05\n  S05 --> S06\n  S06 --> S07\n  S07 --> D1\n  D1 --> D2\n  D2 --> D3\n  D3 --> D4\n  D4 --> D5\n  D5 --> D6\n  D6 --> S09\n  S09 --> S10\n  S10 --> S11\n  S11 --> S12\n  S12 --> S13\n  S13 --> S14\n  S14 --> S15\n  S15 --> QA\n  classDef human fill:#d6f2e7,stroke:#1baf7a\n  class QA human\n  classDef scene fill:#d6f2e7,stroke:#1baf7a\n  class D0,D1,D2,D3,D4,D5,D6 scene",
+    "checks": [
+     {
+      "id": "DG-5",
+      "check": "every slide except S08 and every scene appears once in the flow",
+      "result": "14/15 slides (S08 = the scenes), 7/7 scenes",
+      "ok": true
+     },
+     {
+      "id": "DG-6d",
+      "check": "no dangling edges; every node reachable from D0",
+      "result": "ok",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "repo_scan": {
+   "modules": 68,
+   "artefacts": 77,
+   "edges": 138,
+   "days": [
+    6,
+    65
+   ],
+   "parse_errors": [],
+   "critical_path": [
+    "65:production_ai_system",
+    "64:internal_review_engine",
+    "63:demo_simulation_environment",
+    "61:ai_observability_system",
+    "60:performance_scaling_engine",
+    "59:ai_integration_gateway",
+    "57:stable_ai_system",
+    "56:full_system_simulation",
+    "55:ai_governance_security",
+    "50:machine_test_engine",
+    "49:integrity_detection_engine",
+    "48:behavioral_analysis_framework",
+    "47:technical_scoring_engine",
+    "46:technical_interview_blueprint",
+    "10:experience_engine"
+   ],
+   "acyclic": true
+  }
+ },
+ "demo_script": {
+  "slot_minutes": 25,
+  "talk_seconds": 1070,
+  "wpm": 140,
+  "run_of_show": [
+   {
+    "at": "00:00",
+    "item": "S01",
+    "what": "ZecPath AI",
+    "seconds": 30,
+    "mode": "slides"
+   },
+   {
+    "at": "00:30",
+    "item": "S02",
+    "what": "Problem statement",
+    "seconds": 75,
+    "mode": "slides"
+   },
+   {
+    "at": "01:45",
+    "item": "S03",
+    "what": "The AI solution",
+    "seconds": 60,
+    "mode": "slides"
+   },
+   {
+    "at": "02:45",
+    "item": "S04",
+    "what": "Hiring pipeline",
+    "seconds": 60,
+    "mode": "slides"
+   },
+   {
+    "at": "03:45",
+    "item": "S05",
+    "what": "AI modules",
+    "seconds": 45,
+    "mode": "slides"
+   },
+   {
+    "at": "04:30",
+    "item": "S06",
+    "what": "System architecture",
+    "seconds": 45,
+    "mode": "slides"
+   },
+   {
+    "at": "05:15",
+    "item": "S07",
+    "what": "Demo flow",
+    "seconds": 30,
+    "mode": "slides"
+   },
+   {
+    "at": "05:45",
+    "item": "S08",
+    "what": "Live demo",
+    "seconds": 360,
+    "mode": "terminal"
+   },
+   {
+    "at": "11:45",
+    "item": "S09",
+    "what": "Results: agreement with people",
+    "seconds": 60,
+    "mode": "slides"
+   },
+   {
+    "at": "12:45",
+    "item": "S10",
+    "what": "Recruiter experience",
+    "seconds": 45,
+    "mode": "slides"
+   },
+   {
+    "at": "13:30",
+    "item": "S11",
+    "what": "Trust and governance",
+    "seconds": 60,
+    "mode": "slides"
+   },
+   {
+    "at": "14:30",
+    "item": "S12",
+    "what": "Scale and reliability",
+    "seconds": 40,
+    "mode": "slides"
+   },
+   {
+    "at": "15:10",
+    "item": "S13",
+    "what": "Business impact",
+    "seconds": 75,
+    "mode": "slides"
+   },
+   {
+    "at": "16:25",
+    "item": "S14",
+    "what": "Limitations and next steps",
+    "seconds": 45,
+    "mode": "slides"
+   },
+   {
+    "at": "17:10",
+    "item": "S15",
+    "what": "The ask",
+    "seconds": 40,
+    "mode": "slides"
+   },
+   {
+    "at": "17:50",
+    "item": "Q&A",
+    "what": "Questions",
+    "seconds": 420,
+    "mode": "slides S09-S14 as backup"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "D0",
+    "title": "Before the audience arrives",
+    "slide": null,
+    "at": null,
+    "budget_s": 0,
+    "do": "Run --doctor, then --present: the release loads once and every scene is run once to warm it up",
+    "says": "",
+    "point_at": [],
+    "screen_must_show": [],
+    "recovery": "If --doctor fails or the release does not load, present from the fallback files written by --export (same build, same text) and say that the output is stored.",
+    "fallback_file": null,
+    "rehearsal": {
+     "source": "-",
+     "ok": true,
+     "compute_s": 0.0,
+     "speak_s": 0.0,
+     "estimated_s": 0.0,
+     "fits": true,
+     "live_equals_stored": null
+    }
+   },
+   {
+    "id": "D1",
+    "title": "A strong candidate, end to end",
+    "slide": "S08",
+    "at": "05:45",
+    "budget_s": 75,
+    "do": "Press Enter on D1 (same as: production_ai_system.py --card DS01)",
+    "says": "Aisha applied for MERN Stack Developer. All five rounds ran on her application. The card opens with the outcome, Selected, and the reason in one line. Her fit is 92/100 (strong fit) with High confidence, because the rounds agree and she is far from any line. Each round shows its own status and score. At the bottom, the message to the candidate is sent only after a person confirms, and the audit line keeps the rule for compliance.",
+    "point_at": [
+     "Outcome",
+     "Fit and Confidence",
+     "Rounds",
+     "Message: after a person confirms"
+    ],
+    "screen_must_show": [
+     "Selected",
+     "92/100 (strong fit)",
+     "High",
+     "Confirm, then move the candidate to the offer stage."
+    ],
+    "recovery": "Show fallback/D1.txt and say: this is the stored output of the same build.",
+    "fallback_file": "fallback/D1.txt",
+    "rehearsal": {
+     "source": "live",
+     "ok": true,
+     "compute_s": 0.18,
+     "speak_s": 33.4,
+     "estimated_s": 48.6,
+     "fits": true,
+     "live_equals_stored": true
+    }
+   },
+   {
+    "id": "D2",
+    "title": "The AI holds back: an integrity finding",
+    "slide": "S08",
+    "at": "07:00",
+    "budget_s": 75,
+    "do": "Press Enter on D2 (same as: --card DS07)",
+    "says": "Now a harder case. Kiran applied for Site Reliability Engineer and did well on the resume and the call. During the technical interview the integrity monitor flagged a medium risk, confirmed on review. The previous release said Rejected. Now the outcome is Hold: the card says what decided it, who owns the next step, integrity reviewer + hiring manager, and the deadline, 24 hours. The AI does not decide alone when the evidence is about honesty.",
+    "point_at": [
+     "Why: decided by the integrity finding",
+     "Next step, owner and due time",
+     "Check lines"
+    ],
+    "screen_must_show": [
+     "Hold",
+     "the integrity finding in the technical interview (medium risk, confirmed on review)",
+     "integrity reviewer + hiring manager",
+     "Check the integrity evidence (flagged moments and the session replay) with the hiring manager."
+    ],
+    "recovery": "Show fallback/D2.txt.",
+    "fallback_file": "fallback/D2.txt",
+    "rehearsal": {
+     "source": "live",
+     "ok": true,
+     "compute_s": 0.14,
+     "speak_s": 32.1,
+     "estimated_s": 47.3,
+     "fits": true,
+     "live_equals_stored": true
+    }
+   },
+   {
+    "id": "D3",
+    "title": "Calibrated to people: before and after",
+    "slide": "S08",
+    "at": "08:15",
+    "budget_s": 75,
+    "do": "Press Enter on D3 (same as: --card DS12 --before, then --card DS12)",
+    "says": "Calibration matters. Sara applied for UI Developer. On the previous release her HR interview was labelled reject on the old HR lines, so her rounds looked contradictory and rule R5 put her on Hold. We refitted the HR lines on a separate cohort of panel decisions. Same answers and the same scores, and now the outcome is Selected at 87/100 (strong fit). The hiring panel said Selected.",
+    "point_at": [
+     "BEFORE line and its rule",
+     "AFTER card outcome",
+     "PANEL line"
+    ],
+    "screen_must_show": [
+     "Hold",
+     "R5",
+     "Selected",
+     "87/100 (strong fit)",
+     "Selected"
+    ],
+    "recovery": "Show fallback/D3.txt.",
+    "fallback_file": "fallback/D3.txt",
+    "rehearsal": {
+     "source": "live",
+     "ok": true,
+     "compute_s": 0.32,
+     "speak_s": 28.7,
+     "estimated_s": 44.0,
+     "fits": true,
+     "live_equals_stored": true
+    }
+   },
+   {
+    "id": "D4",
+    "title": "A requisition shortlist",
+    "slide": "S08",
+    "at": "09:30",
+    "budget_s": 45,
+    "do": "Press Enter on D4 (same as: --shortlist REQ-T03)",
+    "says": "A hiring manager looks at a requisition, not one candidate. This is the shortlist for Site Reliability Engineer: Lakshmi Narayanan is Selected, and Kiran Rao is on Hold with the reason and the owner. One line per candidate, sorted by outcome.",
+    "point_at": [
+     "Counts line",
+     "why / next lines"
+    ],
+    "screen_must_show": [
+     "DS06",
+     "Selected",
+     "DS07",
+     "Hold"
+    ],
+    "recovery": "Show fallback/D4.txt.",
+    "fallback_file": "fallback/D4.txt",
+    "rehearsal": {
+     "source": "live",
+     "ok": true,
+     "compute_s": 0.27,
+     "speak_s": 17.6,
+     "estimated_s": 32.8,
+     "fits": true,
+     "live_equals_stored": true
+    }
+   },
+   {
+    "id": "D5",
+    "title": "The API and the human decision",
+    "slide": "S08",
+    "at": "10:15",
+    "budget_s": 60,
+    "do": "Press Enter on D5 (three v2 calls on the same in-process API the --serve server exposes)",
+    "says": "The recruiter console uses the same logic through the API. One call runs the journey and returns the card. A second call records the person's decision, here a hiring manager confirming the Hold, and that goes into the audit log. If an integrator sends a bad request, the error says in plain words what is wrong and what to do next.",
+    "point_at": [
+     "outcome line of the first call",
+     "review: confirmed",
+     "user message and next step of the error"
+    ],
+    "screen_must_show": [
+     "Hold",
+     "confirmed",
+     "ZE-107",
+     "Fix the field named in 'field' (see 'details') and send the request again."
+    ],
+    "recovery": "Show fallback/D5.txt.",
+    "fallback_file": "fallback/D5.txt",
+    "rehearsal": {
+     "source": "live",
+     "ok": true,
+     "compute_s": 0.12,
+     "speak_s": 26.1,
+     "estimated_s": 41.3,
+     "fits": true,
+     "live_equals_stored": true
+    }
+   },
+   {
+    "id": "D6",
+    "title": "Back to the slides",
+    "slide": "S09",
+    "at": "11:15",
+    "budget_s": 10,
+    "do": "Switch back to the deck (slide S09)",
+    "says": "Back to the slides: how often does it agree with people?",
+    "point_at": [],
+    "screen_must_show": [],
+    "recovery": "",
+    "fallback_file": null,
+    "rehearsal": {
+     "source": "-",
+     "ok": true,
+     "compute_s": 0.0,
+     "speak_s": 4.7,
+     "estimated_s": 4.7,
+     "fits": true,
+     "live_equals_stored": null
+    }
+   }
+  ],
+  "qa": [
+   {
+    "id": "Q-01",
+    "slide": "S11",
+    "q": "Does the AI reject candidates on its own?",
+    "a": "No. Every outcome waits for a person to confirm before anything is sent, an integrity finding always goes to Hold for a named reviewer, and a release gate checks that no integrity case is rejected (passed).",
+    "facts": [
+     "F-RG6"
+    ]
+   },
+   {
+    "id": "Q-02",
+    "slide": "S09",
+    "q": "How accurate is it?",
+    "a": "On the demo dataset the final decision matches the hiring panel for 15/18 candidates (kappa 0.72), and 9/11 on a separate hold-out cohort. The technical round is the weak spot at 5/13.",
+    "facts": [
+     "F-FINAL-A",
+     "F-HOLDOUT",
+     "F-KAPPA-A",
+     "F-TECH"
+    ]
+   },
+   {
+    "id": "Q-03",
+    "slide": "S14",
+    "q": "Is this real candidate data?",
+    "a": "No. 18 test profiles for 8 job descriptions were written for the demo, with panel decisions fixed before the run, plus 240 generated applicants for population checks. A pilot is the next step.",
+    "facts": [
+     "F-CANDS",
+     "F-JDS",
+     "F-POP"
+    ]
+   },
+   {
+    "id": "Q-04",
+    "slide": "S11",
+    "q": "What keeps it from being biased?",
+    "a": "Personal attributes are masked before the resume match, behaviour signals are context only and never scored, and every rule is explicit and logged. Fairness monitoring by group is designed, but it needs real applicant data to mean anything.",
+    "facts": []
+   },
+   {
+    "id": "Q-05",
+    "slide": "S11",
+    "q": "Can candidates cheat the interviews?",
+    "a": "The integrity monitor combines screen, audio and video signals; a medium or high finding puts the case on Hold with the evidence. In a simulated population, malpractice candidates selected fell from 8.0% to 4.8%.",
+    "facts": [
+     "F-MALP-A",
+     "F-MALP-B"
+    ]
+   },
+   {
+    "id": "Q-06",
+    "slide": "S12",
+    "q": "How fast is it, and will it scale?",
+    "a": "24.9 applications a minute on four workers, a p95 of 4.2 ms for live answer scoring, and autoscaling that needs 335 vs 611 replica-hours compared with sizing for peak.",
+    "facts": [
+     "F-P95",
+     "F-REPLICA",
+     "F-TPUT-A"
+    ]
+   },
+   {
+    "id": "Q-07",
+    "slide": "S06",
+    "q": "How does it connect to our ATS?",
+    "a": "Through the gateway: 18 v1 endpoints with OpenAPI contracts and signed webhooks, plus 7 v2 routes for the recruiter console.",
+    "facts": [
+     "F-V1",
+     "F-V2"
+    ]
+   },
+   {
+    "id": "Q-08",
+    "slide": "S12",
+    "q": "What happens when something fails?",
+    "a": "Error codes with a plain message and a next step: 27/27. A failed stage turns into a Hold for a person, never a silent rejection, and the designed alerts caught 7 injected incidents with 0 false pages.",
+    "facts": [
+     "F-ERRGUIDE",
+     "F-INCID",
+     "F-PAGES-D"
+    ]
+   },
+   {
+    "id": "Q-09",
+    "slide": "S13",
+    "q": "What will it cost and save?",
+    "a": "The model gives about 640 hours a month saved at 2,000 applications, positive in 100% of simulated cases, with break-even at ₹247 of AI cost per application. The pilot replaces the assumptions with measurements.",
+    "facts": [
+     "F-IMP-BE",
+     "F-IMP-HRS",
+     "F-IMP-POS",
+     "F-IMP-VOL"
+    ]
+   },
+   {
+    "id": "Q-10",
+    "slide": "S14",
+    "q": "What is missing before production?",
+    "a": "Validation on real applicants, the technical round's agreement (5/13), resume layouts the parser misses, and re-fitting the decision lines on the new HR scale; then the pilot.",
+    "facts": [
+     "F-TECH"
+    ]
+   }
+  ],
+  "setup_checklist": [
+   "Laptop on mains power, sleep and notifications off, terminal font 16 pt, window 100 columns wide",
+   "python demo_presentation_kit.py --verify   (facts still match the built artefacts)",
+   "python demo_presentation_kit.py --doctor   (Python, files, Day 65 build, port 8065 free)",
+   "python demo_presentation_kit.py --export demo_out   (fallback text for every scene, Marp deck, diagrams)",
+   "python demo_presentation_kit.py --present   (keep it open in a second window; it warms every scene)",
+   "Open the deck on slide S01 in presenter view; speaker notes visible only to the presenter"
+  ],
+  "rehearsal": [
+   {
+    "scene": "D0",
+    "title": "Before the audience arrives",
+    "source": "-",
+    "ok": true,
+    "compute_s": 0.0,
+    "speak_s": 0.0,
+    "estimated_s": 0.0,
+    "budget_s": 0,
+    "fits": true,
+    "missing": [],
+    "markers": 0,
+    "live_equals_stored": null
+   },
+   {
+    "scene": "D1",
+    "title": "A strong candidate, end to end",
+    "source": "live",
+    "ok": true,
+    "compute_s": 0.18,
+    "speak_s": 33.4,
+    "estimated_s": 48.6,
+    "budget_s": 75,
+    "fits": true,
+    "missing": [],
+    "markers": 4,
+    "live_equals_stored": true,
+    "differs": []
+   },
+   {
+    "scene": "D2",
+    "title": "The AI holds back: an integrity finding",
+    "source": "live",
+    "ok": true,
+    "compute_s": 0.14,
+    "speak_s": 32.1,
+    "estimated_s": 47.3,
+    "budget_s": 75,
+    "fits": true,
+    "missing": [],
+    "markers": 4,
+    "live_equals_stored": true,
+    "differs": []
+   },
+   {
+    "scene": "D3",
+    "title": "Calibrated to people: before and after",
+    "source": "live",
+    "ok": true,
+    "compute_s": 0.32,
+    "speak_s": 28.7,
+    "estimated_s": 44.0,
+    "budget_s": 75,
+    "fits": true,
+    "missing": [],
+    "markers": 5,
+    "live_equals_stored": true,
+    "differs": []
+   },
+   {
+    "scene": "D4",
+    "title": "A requisition shortlist",
+    "source": "live",
+    "ok": true,
+    "compute_s": 0.27,
+    "speak_s": 17.6,
+    "estimated_s": 32.8,
+    "budget_s": 45,
+    "fits": true,
+    "missing": [],
+    "markers": 4,
+    "live_equals_stored": true,
+    "differs": []
+   },
+   {
+    "scene": "D5",
+    "title": "The API and the human decision",
+    "source": "live",
+    "ok": true,
+    "compute_s": 0.12,
+    "speak_s": 26.1,
+    "estimated_s": 41.3,
+    "budget_s": 60,
+    "fits": true,
+    "missing": [],
+    "markers": 4,
+    "live_equals_stored": true,
+    "differs": []
+   },
+   {
+    "scene": "D6",
+    "title": "Back to the slides",
+    "source": "-",
+    "ok": true,
+    "compute_s": 0.0,
+    "speak_s": 4.7,
+    "estimated_s": 4.7,
+    "budget_s": 10,
+    "fits": true,
+    "missing": [],
+    "markers": 0,
+    "live_equals_stored": null
+   }
+  ],
+  "outputs": {
+   "D1": "RECRUITER CARD  DS01 Aisha Thomas  ->  MERN Stack Developer (REQ-T01)\n---------------------------------------------------------------------\nOutcome      Selected: recommended for the offer stage; a person confirms before\n             anything is sent\nWhy          Selected. Fit 92 out of 100. Best: machine test.\nNext step    Confirm, then move the candidate to the offer stage. [recruiter,\n             within 24 h]\nFit          92/100 (strong fit)    Confidence: High (rounds agree and the result\n             is not near a line)\nRounds       Resume match         Advance                88/100\n             Screening call       Advance                97/100\n             HR interview         Advance                68/100\n             Technical interview  Advance                level 3.9 / bar 3\n             Machine test         Advance                99/100\nStrengths    Machine test: 99/100, strong\n             Screening call: 97/100, strong\nConcerns     -\nCheck        -\nAdvice       Proceed to the offer stage once a person confirms.\nMessage      (after a person confirms) Thank you for completing every stage. We are\n             pleased to move your application to the offer stage; a recruiter will\n             contact you shortly.\nAudit        rule R6; codes S-SCORE; fit 91.6; engine confidence 97.9; stable",
+   "D2": "RECRUITER CARD  DS07 Kiran Rao  ->  Site Reliability Engineer (REQ-T03)\n-----------------------------------------------------------------------\nOutcome      Hold: a person decides; nothing is sent to the candidate until then\nWhy          Hold, decided by the integrity finding in the technical interview\n             (medium risk, confirmed on review). A person decides before anything\n             is sent.\nNext step    Check the integrity evidence (flagged moments and the session replay)\n             with the hiring manager. [integrity reviewer + hiring manager, within\n             24 h]\nFit          60/100 (weak fit)    Confidence: Medium (rounds disagree: technical\n             interview below its minimum, resume match above the bar; claims are\n             above the evidence; an integrity point is open)\nRounds       Resume match         Advance                87/100\n             Screening call       Advance                87/100\n             HR interview         Advance                56/100\n             Technical interview  Not advancing          level 3.0 / bar 4\n             Machine test         Needs review           64/100\nStrengths    Resume match: 87/100, strong\n             Screening call: 87/100, meets the bar\nConcerns     Technical interview: below the senior-level bar (level 3.0 vs 4)\n             Machine test: 64/100, needs review\nCheck        Claims vs evidence: the resume and call are well above what the\n             interviews showed.\n             Integrity: medium risk in the technical interview, confirmed on\n             review; a person decides on the evidence.\nAdvice       No offer and no rejection until the open point is checked.\nMessage      (after a person confirms) Thank you for completing the process. Your\n             application is with our hiring team for a final review, and we will\n             update you within 1 business day.\nAudit        rule R1; codes H-INTEGRITY-REVIEW, R-SCORE; fit 59.9; engine\n             confidence 99.9; stable",
+   "D3": "BEFORE  zecpath-ai 1.1.0-stable: Hold by R5\n        Hold / Review (high confidence 95.0): hiring fit 85.7 - risk 3.0 = decision score 82.7;\n        decided by R5 Claims above evidence\nAFTER   zecpath-ai 1.2.0-rc1:\nRECRUITER CARD  DS12 Sara George  ->  UI Developer (REQ-T05)\n------------------------------------------------------------\nOutcome      Selected: recommended for the offer stage; a person confirms before\n             anything is sent\nWhy          Selected. Fit 87 out of 100. Best: machine test. Weakest: HR\n             interview.\nNext step    Confirm, then move the candidate to the offer stage. [recruiter,\n             within 24 h]\nFit          87/100 (strong fit)    Confidence: High (rounds agree and the result\n             is not near a line)\nRounds       Resume match         Advance                81/100\n             Screening call       Advance                89/100\n             HR interview         Needs review           52/100\n             Technical interview  Advance                level 2.6 / bar 2\n             Machine test         Advance                99/100\nStrengths    Machine test: 99/100, strong\n             Technical interview: well above the junior-level bar (level 2.6 vs 2)\nConcerns     HR interview: 52/100, needs review\nCheck        -\nAdvice       Proceed to the offer stage once a person confirms.\nMessage      (after a person confirms) Thank you for completing every stage. We are\n             pleased to move your application to the offer stage; a recruiter will\n             contact you shortly.\nAudit        rule R6; codes S-SCORE; fit 87.4; engine confidence 97.9; stable\nPANEL   the hiring panel said Selected",
+   "D4": "SHORTLIST REQ-T03 - Site Reliability Engineer   Selected 1  Hold 1  Rejected 0\n------------------------------------------------------------------------------------------------\n 1. DS06   Lakshmi Narayanan  Selected  fit  82.5  High   recruiter, 24 h\n          why: an overall fit above the select line (82 out of 100)\n          next: Confirm, then move the candidate to the offer stage.\n 2. DS07   Kiran Rao          Hold      fit  59.9  Medium integrity reviewer + hiring manager, 24 h\n          why: the integrity finding in the technical interview (medium risk, confirmed on review)\n          next: Check the integrity evidence (flagged moments and the session replay) with the\n                hiring manager.",
+   "D5": "POST /v2/journeys {\"candidate_id\": \"DS07\"}  -> ok (api v2)\n  outcome Hold | fit 60/100 (weak fit) | confidence Medium\n  next step: Check the integrity evidence (flagged moments and the session replay) with the\n  hiring manager. [integrity reviewer + hiring manager, 24 h]\nPOST /v2/candidates/DS07/review {\"action\": \"confirm\", \"reviewer\": \"RV-3 hiring manager\"}  -> ok\n  review: confirmed by RV-3 hiring manager; final Hold (AI: Hold)\nPOST /v2/journeys {}  -> error ZE-107 (integrator)\n  user message: Some information in the request is missing or in the wrong format.\n  next step: Fix the field named in 'field' (see 'details') and send the request again.\n  details: Add the required field 'candidate_id'."
+  },
+  "failure_drill": [
+   {
+    "id": "FD-1",
+    "what": "presenter types an unknown candidate (DS99)",
+    "expected": "a one-line message, no traceback, the session keeps going",
+    "result": "[unknown candidate DS99; demo candidates: DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11, DS12, DS13, DS14, DS15, DS16, DS",
+    "ok": true
+   },
+   {
+    "id": "FD-2",
+    "what": "the live journey fails during scene D1 (injected RuntimeError)",
+    "expected": "the stored output of the same build, labelled as stored, with every marker",
+    "result": "[stored output of the Day 65 build: the live call failed with RuntimeError: injected: journey worker unavailable]",
+    "ok": true
+   },
+   {
+    "id": "FD-3",
+    "what": "the console asks the API for a card that does not exist",
+    "expected": "an error code with a user message and a next step (Day 65 error guide)",
+    "result": "404 ZE-109: We could not find that candidate or record. | next: Check the ID; if the journey has not been run yet, run it first.",
+    "ok": true
+   },
+   {
+    "id": "FD-4",
+    "what": "a source artefact changes after the deck was built (final 15/18 -> 14/18)",
+    "expected": "--verify names the stale fact before anyone presents it",
+    "result": "stale: F-FINAL-A",
+    "ok": true
+   }
+  ],
+  "cold_cli": {
+   "command": "python production_ai_system.py --card DS01",
+   "seconds": 21.1,
+   "exit": 0,
+   "card_shown": true
+  },
+  "fallback": {
+   "D1": "RECRUITER CARD  DS01 Aisha Thomas  ->  MERN Stack Developer (REQ-T01)\n---------------------------------------------------------------------\nOutcome      Selected: recommended for the offer stage; a person confirms before\n             anything is sent\nWhy          Selected. Fit 92 out of 100. Best: machine test.\nNext step    Confirm, then move the candidate to the offer stage. [recruiter,\n             within 24 h]\nFit          92/100 (strong fit)    Confidence: High (rounds agree and the result\n             is not near a line)\nRounds       Resume match         Advance                88/100\n             Screening call       Advance                97/100\n             HR interview         Advance                68/100\n             Technical interview  Advance                level 3.9 / bar 3\n             Machine test         Advance                99/100\nStrengths    Machine test: 99/100, strong\n             Screening call: 97/100, strong\nConcerns     -\nCheck        -\nAdvice       Proceed to the offer stage once a person confirms.\nMessage      (after a person confirms) Thank you for completing every stage. We are\n             pleased to move your application to the offer stage; a recruiter will\n             contact you shortly.\nAudit        rule R6; codes S-SCORE; fit 91.6; engine confidence 97.9; stable",
+   "D2": "RECRUITER CARD  DS07 Kiran Rao  ->  Site Reliability Engineer (REQ-T03)\n-----------------------------------------------------------------------\nOutcome      Hold: a person decides; nothing is sent to the candidate until then\nWhy          Hold, decided by the integrity finding in the technical interview\n             (medium risk, confirmed on review). A person decides before anything\n             is sent.\nNext step    Check the integrity evidence (flagged moments and the session replay)\n             with the hiring manager. [integrity reviewer + hiring manager, within\n             24 h]\nFit          60/100 (weak fit)    Confidence: Medium (rounds disagree: technical\n             interview below its minimum, resume match above the bar; claims are\n             above the evidence; an integrity point is open)\nRounds       Resume match         Advance                87/100\n             Screening call       Advance                87/100\n             HR interview         Advance                56/100\n             Technical interview  Not advancing          level 3.0 / bar 4\n             Machine test         Needs review           64/100\nStrengths    Resume match: 87/100, strong\n             Screening call: 87/100, meets the bar\nConcerns     Technical interview: below the senior-level bar (level 3.0 vs 4)\n             Machine test: 64/100, needs review\nCheck        Claims vs evidence: the resume and call are well above what the\n             interviews showed.\n             Integrity: medium risk in the technical interview, confirmed on\n             review; a person decides on the evidence.\nAdvice       No offer and no rejection until the open point is checked.\nMessage      (after a person confirms) Thank you for completing the process. Your\n             application is with our hiring team for a final review, and we will\n             update you within 1 business day.\nAudit        rule R1; codes H-INTEGRITY-REVIEW, R-SCORE; fit 59.9; engine\n             confidence 99.9; stable",
+   "D3": "BEFORE  zecpath-ai 1.1.0-stable: Hold by R5\n        Hold / Review (high confidence 95.0): hiring fit 85.7 - risk 3.0 = decision score 82.7;\n        decided by R5 Claims above evidence\nAFTER   zecpath-ai 1.2.0-rc1:\nRECRUITER CARD  DS12 Sara George  ->  UI Developer (REQ-T05)\n------------------------------------------------------------\nOutcome      Selected: recommended for the offer stage; a person confirms before\n             anything is sent\nWhy          Selected. Fit 87 out of 100. Best: machine test. Weakest: HR\n             interview.\nNext step    Confirm, then move the candidate to the offer stage. [recruiter,\n             within 24 h]\nFit          87/100 (strong fit)    Confidence: High (rounds agree and the result\n             is not near a line)\nRounds       Resume match         Advance                81/100\n             Screening call       Advance                89/100\n             HR interview         Needs review           52/100\n             Technical interview  Advance                level 2.6 / bar 2\n             Machine test         Advance                99/100\nStrengths    Machine test: 99/100, strong\n             Technical interview: well above the junior-level bar (level 2.6 vs 2)\nConcerns     HR interview: 52/100, needs review\nCheck        -\nAdvice       Proceed to the offer stage once a person confirms.\nMessage      (after a person confirms) Thank you for completing every stage. We are\n             pleased to move your application to the offer stage; a recruiter will\n             contact you shortly.\nAudit        rule R6; codes S-SCORE; fit 87.4; engine confidence 97.9; stable\nPANEL   the hiring panel said Selected",
+   "D4": "SHORTLIST REQ-T03 - Site Reliability Engineer   Selected 1  Hold 1  Rejected 0\n------------------------------------------------------------------------------------------------\n 1. DS06   Lakshmi Narayanan  Selected  fit  82.5  High   recruiter, 24 h\n          why: an overall fit above the select line (82 out of 100)\n          next: Confirm, then move the candidate to the offer stage.\n 2. DS07   Kiran Rao          Hold      fit  59.9  Medium integrity reviewer + hiring manager, 24 h\n          why: the integrity finding in the technical interview (medium risk, confirmed on review)\n          next: Check the integrity evidence (flagged moments and the session replay) with the\n                hiring manager.",
+   "D5": "POST /v2/journeys {\"candidate_id\": \"DS07\"}  -> ok (api v2)\n  outcome Hold | fit 60/100 (weak fit) | confidence Medium\n  next step: Check the integrity evidence (flagged moments and the session replay) with the\n  hiring manager. [integrity reviewer + hiring manager, 24 h]\nPOST /v2/candidates/DS07/review {\"action\": \"confirm\", \"reviewer\": \"RV-3 hiring manager\"}  -> ok\n  review: confirmed by RV-3 hiring manager; final Hold (AI: Hold)\nPOST /v2/journeys {}  -> error ZE-107 (integrator)\n  user message: Some information in the request is missing or in the wrong format.\n  next step: Fix the field named in 'field' (see 'details') and send the request again.\n  details: Add the required field 'candidate_id'."
+  },
+  "presenter": {
+   "load_s": 12.0,
+   "warm_s": 16.1,
+   "scene_max_s": 0.32,
+   "release_restored": true
+  }
+ },
+ "selftest": [
+  {
+   "test": "t_resolve",
+   "ok": true,
+   "detail": "selectors with '=' and brackets; a missing row raises"
+  },
+  {
+   "test": "t_free_numbers",
+   "ok": true,
+   "detail": "flags typed numbers only: ['600']"
+  },
+  {
+   "test": "t_impact_arithmetic",
+   "ok": true,
+   "detail": "by hand 2280 min, AI 350 min per 100; dearer AI saves less; break-even nets zero"
+  },
+  {
+   "test": "t_diagrams",
+   "ok": true,
+   "detail": "4 diagrams, failing checks: 0"
+  },
+  {
+   "test": "t_deck_lint",
+   "ok": true,
+   "detail": "7/7 static lint checks pass "
+  },
+  {
+   "test": "t_fallback_complete",
+   "ok": true,
+   "detail": "every scene's stored output shows its markers"
+  },
+  {
+   "test": "t_presenter_fallback",
+   "ok": true,
+   "detail": "a failing live call shows the labelled stored output, no traceback"
+  },
+  {
+   "test": "t_stale_fact",
+   "ok": true,
+   "detail": "verify flags exactly the fact that changed"
+  }
+ ],
+ "build_seconds": 57.8
+}

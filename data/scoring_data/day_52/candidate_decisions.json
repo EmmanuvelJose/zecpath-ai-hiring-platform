@@ -1,0 +1,2016 @@
+{
+  "schema": "zecpath/final-recommendation/1.0",
+  "version": "1.0.0",
+  "model_version": "FRA-1.0",
+  "as_of": "2026-10-05",
+  "sources": {
+    "day51": {
+      "file": "scoring/cross_round_aggregation_engine.py",
+      "sha256_16": "676bc2f37459a05b"
+    },
+    "day48": {
+      "file": "data/interview_ai_data/day_48/behavioral_signal_model.json",
+      "sha256_16": "f4fef35b5e51d28e"
+    },
+    "day49": {
+      "file": "data/interview_ai_data/day_49/integrity_risk_model.json",
+      "sha256_16": "622334871f61e573"
+    },
+    "day51_inputs": {
+      "day13": {
+        "file": "ats_engine/ats_scoring_engine.py",
+        "sha256_16": "39209e817c33354f"
+      },
+      "day26": {
+        "file": "screening_ai/screening_scoring_engine.py",
+        "sha256_16": "77f67d35972de56f"
+      },
+      "day45": {
+        "file": "data/interview_ai_data/day_45/hr_interview_demo_handover.json",
+        "sha256_16": "48fcf6dcfb89b494"
+      },
+      "day46": {
+        "file": "interview_ai/technical_interview_blueprint.py",
+        "sha256_16": "6541dd12773b5ff2"
+      },
+      "day47": {
+        "file": "data/interview_ai_data/day_47/technical_evaluation_reports.json",
+        "sha256_16": "8b792a21ebe5dc40"
+      },
+      "day50": {
+        "file": "data/interview_ai_data/day_50/machine_test_scoring_model.json",
+        "sha256_16": "d43f4134059b4dbf"
+      }
+    }
+  },
+  "recommendation_logic": {
+    "categories": {
+      "SELECTED": {
+        "label": "Selected",
+        "order": 2,
+        "meaning": "meets the role's bar on demonstrated evidence with no open risk; moves to the offer stage",
+        "human_step": "recruiter approves the offer (high confidence: one-click; medium: checks the card first)"
+      },
+      "HOLD_REVIEW": {
+        "label": "Hold / Review",
+        "order": 1,
+        "meaning": "a person must look before any outcome: borderline score, open risk, conflicting or missing evidence, or a fragile AI decision",
+        "human_step": "named reviewer decides within the SLA; the candidate hears 'under review'"
+      },
+      "REJECTED": {
+        "label": "Rejected",
+        "order": 0,
+        "meaning": "below the role's bar, or a must-pass round below its minimum bar",
+        "human_step": "recruiter confirms before the candidate is told (adverse-action check)"
+      }
+    },
+    "thresholds": {
+      "select_at": 70.0,
+      "reject_below": 60.0
+    },
+    "rules": [
+      {
+        "id": "R1",
+        "kind": "override",
+        "name": "Integrity HIGH",
+        "outcome": "HOLD_REVIEW",
+        "when": "Day 49 tag HIGH (or a Day 51 G1 hand-off rated HIGH)",
+        "why": "an integrity finding is decided by a person on the evidence; never auto-rejected, never selected"
+      },
+      {
+        "id": "R2",
+        "kind": "override",
+        "name": "Evidence incomplete",
+        "outcome": "HOLD_REVIEW",
+        "when": "Day 51 G4 provisional (coverage < 70%) or a must-pass round not taken",
+        "why": "no final outcome on paper rounds alone"
+      },
+      {
+        "id": "R3",
+        "kind": "override",
+        "name": "Must-pass round below its minimum bar",
+        "outcome": "REJECTED",
+        "when": "Day 51 G2: a must-pass round NRS < 50",
+        "why": "the role cannot be done without that skill; the score cannot buy it back"
+      },
+      {
+        "id": "R6",
+        "kind": "score",
+        "name": "Decision score bands",
+        "outcome": "by score",
+        "when": "decision score = Hiring Fit - risk penalty: >= 70 Selected, 60-70 Hold, < 60 Rejected",
+        "why": "the same lines as Day 51 Good fit / Moderate fit"
+      },
+      {
+        "id": "R4",
+        "kind": "cap",
+        "name": "Integrity MEDIUM",
+        "outcome": "SELECTED -> HOLD_REVIEW",
+        "when": "Day 49 tag MEDIUM, or machine-test integrity items handed off",
+        "why": "a reviewer must look at the evidence before an offer"
+      },
+      {
+        "id": "R5",
+        "kind": "cap",
+        "name": "Claims above evidence",
+        "outcome": "SELECTED -> HOLD_REVIEW",
+        "when": "Day 51 G3 conflict",
+        "why": "the panel compares the conflicting rounds before an offer"
+      },
+      {
+        "id": "R7",
+        "kind": "guard",
+        "name": "Behaviour may never decide alone",
+        "outcome": "-> HOLD_REVIEW",
+        "when": "the outcome without the behaviour penalty differs from the outcome with it",
+        "why": "behaviour is context, not ability (Day 48); FRA-1.0 gives it no score weight, so R7 holds by construction; it fires only in the scored-behaviour ablation"
+      },
+      {
+        "id": "R8",
+        "kind": "guard",
+        "name": "Low confidence",
+        "outcome": "SELECTED/REJECTED -> HOLD_REVIEW",
+        "when": "confidence < 60",
+        "why": "fragile automated outcomes go to a person"
+      }
+    ],
+    "reason_codes": {
+      "S-SCORE": "decision score at or above the select bar, no open risk",
+      "H-INT-HIGH": "integrity risk HIGH: reviewer decides on the evidence",
+      "H-EVIDENCE": "evidence incomplete: must-pass or most of the weighted rounds pending",
+      "R-MUSTPASS": "a must-pass round is below its minimum bar",
+      "H-BORDER": "decision score between the reject and select bars",
+      "R-SCORE": "decision score below the reject bar",
+      "H-INT-MED": "integrity risk MEDIUM: a reviewer must check before an offer",
+      "H-CONFLICT": "claimed rounds well above demonstrated rounds",
+      "H-BEHAVIOUR": "behaviour context alone would have changed the outcome",
+      "H-LOWCONF": "AI confidence below 60"
+    },
+    "risk_factors": {
+      "integrity_penalty": {
+        "CLEAR": 0.0,
+        "LOW": 0.0,
+        "MEDIUM": 6.0,
+        "HIGH": 12.0
+      },
+      "behaviour_cap": 3.0,
+      "behaviour_rule": "index >= 85 -> 0, 70-85 -> 1, < 70 -> 2; fading/intermittent +1; abstain or low confidence -> 0",
+      "evidence_conflict_penalty": 3.0,
+      "risk_cap": 15.0
+    },
+    "confidence_model": {
+      "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness",
+      "bands": [
+        [
+          80.0,
+          "high"
+        ],
+        [
+          60.0,
+          "medium"
+        ],
+        [
+          0.0,
+          "low"
+        ]
+      ],
+      "low_confidence_guard": 60.0,
+      "source_confidence": {
+        "high": 0.95,
+        "medium": 0.85,
+        "low": 0.7,
+        "none": 0.6
+      },
+      "round_confidence": {
+        "high": 1.0,
+        "medium": 0.95,
+        "low": 0.88
+      },
+      "missing_risk_data": {
+        "integrity": 0.92
+      }
+    },
+    "hold_owners": {
+      "R1": {
+        "owner": "integrity reviewer + hiring manager",
+        "sla_hours": 24
+      },
+      "R2": {
+        "owner": "recruiter (schedule pending rounds)",
+        "sla_hours": 72
+      },
+      "R4": {
+        "owner": "integrity reviewer",
+        "sla_hours": 48
+      },
+      "R5": {
+        "owner": "hiring panel",
+        "sla_hours": 48
+      },
+      "R6": {
+        "owner": "hiring manager",
+        "sla_hours": 48
+      },
+      "R7": {
+        "owner": "hiring manager",
+        "sla_hours": 48
+      },
+      "R8": {
+        "owner": "hiring manager",
+        "sla_hours": 48
+      }
+    },
+    "candidate_messages": {
+      "SELECTED": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly.",
+      "HOLD_REVIEW": "Thank you for completing the process. Your application is with our hiring team for a final review, and we will update you within {when}.",
+      "REJECTED": "Thank you for your time and effort. After careful review we will not be moving forward with this application. You may request feedback on the stages you completed."
+    },
+    "not_used": [
+      "nervous gestures and composure (Day 48: context only, never scored)",
+      "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+      "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+      "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+  },
+  "decision_schema": {
+    "type": "object",
+    "required": [
+      "schema",
+      "decision_id",
+      "model_version",
+      "candidate",
+      "decision",
+      "scores",
+      "confidence",
+      "risk",
+      "rules_fired",
+      "explanation",
+      "next_actions",
+      "candidate_message",
+      "audit"
+    ],
+    "properties": {
+      "schema": {
+        "type": "string",
+        "enum": [
+          "zecpath/candidate-decision/1.0"
+        ]
+      },
+      "decision": {
+        "type": "object",
+        "required": [
+          "category",
+          "label",
+          "decisive_rule",
+          "automation",
+          "status"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "SELECTED",
+              "HOLD_REVIEW",
+              "REJECTED"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "awaiting human confirmation",
+              "final"
+            ]
+          }
+        }
+      },
+      "scores": {
+        "type": "object",
+        "required": [
+          "hiring_fit",
+          "risk_penalty",
+          "decision_score",
+          "thresholds"
+        ],
+        "properties": {
+          "risk_penalty": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 15.0
+          }
+        }
+      },
+      "confidence": {
+        "type": "object",
+        "required": [
+          "score",
+          "band",
+          "components"
+        ],
+        "properties": {
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "band": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      },
+      "risk": {
+        "type": "object",
+        "required": [
+          "overall",
+          "factors"
+        ],
+        "properties": {
+          "factors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "factor",
+                "status",
+                "penalty"
+              ]
+            }
+          }
+        }
+      },
+      "rules_fired": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "rule",
+            "decisive"
+          ]
+        }
+      },
+      "explanation": {
+        "type": "object",
+        "required": [
+          "summary",
+          "reason_codes",
+          "counterfactuals",
+          "not_used"
+        ]
+      }
+    }
+  },
+  "decisions": [
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-EC0582AD80",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "T01",
+        "requisition": "REQ-T01",
+        "title": "MERN Stack Developer",
+        "role": "mern_fullstack",
+        "experience_band": "junior"
+      },
+      "decision": {
+        "category": "SELECTED",
+        "label": "Selected",
+        "decisive_rule": "R6",
+        "automation": {
+          "level": "auto-advance",
+          "requires_human_confirmation": true,
+          "detail": "moves to the offer stage now; the offer itself needs recruiter approval"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 81.0,
+        "hiring_fit_interval90": [
+          76.2,
+          85.8
+        ],
+        "hiring_fit_band": "Strong fit",
+        "risk_penalty": 0.0,
+        "decision_score": 81.0,
+        "decision_sd": 2.92,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "81.0 - 0.0 = 81.0"
+      },
+      "confidence": {
+        "score": 98.0,
+        "band": "high",
+        "components": {
+          "outcome_probability": 1.0,
+          "evidence_quality": 0.98,
+          "risk_data_completeness": 1.0,
+          "path": "score_select",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "none",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "assessed",
+            "level": "CLEAR",
+            "risk": 15.0,
+            "penalty": 0.0,
+            "confidence": "high",
+            "source": "INT-T01-aa06e99d",
+            "evidence": [
+              "No integrity concerns found."
+            ],
+            "flags": [
+              "T6"
+            ],
+            "benign_explanations": [
+              "T6: stepping away, a connection or camera problem"
+            ],
+            "reviewer_checklist": [],
+            "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+          },
+          {
+            "factor": "behaviour",
+            "status": "assessed",
+            "level": "Consistently engaged",
+            "index": 97.4,
+            "pattern": "steady",
+            "penalty": 0.0,
+            "penalty_if_scored": 0.0,
+            "mode": "context",
+            "confidence": "high",
+            "source": "BEH-T01-e5e534cf",
+            "evidence": [
+              "Consistently engaged (index 97.4, high confidence): focus 95.7, engagement 100.0; 4 distraction(s) (1.07/10 min); attention steady.",
+              "index 97.4 -> 0"
+            ],
+            "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "consistent",
+            "penalty": 0.0,
+            "source": "UCS-4094F5F7F2",
+            "evidence": [
+              "spread 25.1 (ok)",
+              "claimed_vs_demonstrated 8.2 (ok)"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R6",
+          "name": "Decision score bands",
+          "kind": "score",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Selected (high confidence 98.0): hiring fit 81.0 - risk 0.0 = decision score 81.0; decided by R6 Decision score bands (+11.0 vs the select bar)",
+        "reason_codes": [
+          {
+            "code": "S-SCORE",
+            "text": "decision score at or above the select bar, no open risk"
+          }
+        ],
+        "strengths": [
+          "Machine test: NRS 82.6 (77.6/100 (Proficient)), +4.4 pts vs the select bar",
+          "Technical interview: NRS 79.8 (L2.24 vs bar L2 (Meets); absolute 45/100), +3.4 pts vs the select bar"
+        ],
+        "concerns": [],
+        "counterfactuals": [
+          "Stays Selected unless the decision score falls 11.0 pts, or an integrity MEDIUM/HIGH or evidence conflict appears (R4/R1/R5)"
+        ],
+        "gates_from_day51": [],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Recruiter approves the offer stage",
+        "Hiring manager prepares the offer and references"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-4094F5F7F2",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "INT-T01-aa06e99d",
+          "behaviour": "BEH-T01-e5e534cf",
+          "evidence_conflict": "UCS-4094F5F7F2"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-3C970D2CAF",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "T02",
+        "requisition": "REQ-T02",
+        "title": "Senior Java Engineer (Spring Boot, Microservices)",
+        "role": "java_backend",
+        "experience_band": "senior"
+      },
+      "decision": {
+        "category": "REJECTED",
+        "label": "Rejected",
+        "decisive_rule": "R3",
+        "automation": {
+          "level": "confirm before notice",
+          "requires_human_confirmation": true,
+          "detail": "queued for recruiter confirmation; nothing is sent to the candidate until then"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 55.0,
+        "hiring_fit_interval90": [
+          46.4,
+          63.6
+        ],
+        "hiring_fit_band": "Weak fit",
+        "risk_penalty": 3.0,
+        "decision_score": 52.0,
+        "decision_sd": 5.23,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "55.0 - 3.0 = 52.0"
+      },
+      "confidence": {
+        "score": 90.7,
+        "band": "high",
+        "components": {
+          "outcome_probability": 0.937,
+          "evidence_quality": 0.9675,
+          "risk_data_completeness": 1.0,
+          "path": "mustpass",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "low",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "assessed",
+            "level": "LOW",
+            "risk": 40.5,
+            "penalty": 0.0,
+            "confidence": "high",
+            "source": "INT-T02-660d3d44",
+            "evidence": [
+              "LOW integrity risk (40.5): Per-question regularity; logged.",
+              "P5 Per-question regularity: tab or focus lost in 6/12 questions"
+            ],
+            "flags": [
+              "P5",
+              "T3"
+            ],
+            "benign_explanations": [
+              "T3: notification pop-ups or a second display",
+              "P5: an unstable browser or a notification-heavy device"
+            ],
+            "reviewer_checklist": [],
+            "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+          },
+          {
+            "factor": "behaviour",
+            "status": "assessed",
+            "level": "Consistently engaged",
+            "index": 99.9,
+            "pattern": "steady",
+            "penalty": 0.0,
+            "penalty_if_scored": 0.0,
+            "mode": "context",
+            "confidence": "high",
+            "source": "BEH-T02-97084988",
+            "evidence": [
+              "Consistently engaged (index 99.9, high confidence): focus 99.8, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+              "index 99.9 -> 0"
+            ],
+            "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "conflict",
+            "penalty": 3.0,
+            "source": "UCS-5F59B694A4",
+            "evidence": [
+              "claimed_vs_demonstrated 23.6: mean of ATS + screening minus mean of HR + technical + machine test"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R3",
+          "name": "Must-pass round below its minimum bar",
+          "kind": "override",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Rejected (high confidence 90.7): hiring fit 55.0 - risk 3.0 = decision score 52.0; decided by R3 Must-pass round below its minimum bar",
+        "reason_codes": [
+          {
+            "code": "R-MUSTPASS",
+            "text": "a must-pass round is below its minimum bar"
+          }
+        ],
+        "strengths": [
+          "ATS resume match: NRS 77.9 (79.34/100 (software_engineer weights)), +0.8 pts vs the select bar",
+          "AI screening call: NRS 77.3 (81.1/100), +0.7 pts vs the select bar"
+        ],
+        "concerns": [
+          "Technical interview: NRS 39.8 (L2.59 vs bar L4 (Gap); absolute 52/100), -13.6 pts vs the select bar",
+          "HR interview: NRS 57.3 (60.5/100 (Borderline)), -1.9 pts vs the select bar",
+          "evidence_conflict: conflict (-3.0 pts)"
+        ],
+        "counterfactuals": [
+          "Technical interview would need NRS 50 (native -1.0) to clear R3; it scored 39.8",
+          "18.0 more decision points reach Selected, e.g. Technical interview NRS 39.8 -> 79.8 (native 0.24)"
+        ],
+        "gates_from_day51": [
+          "G2: cap not binding (fit already below it)",
+          "G3: a person reviews the conflicting rounds first"
+        ],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Recruiter confirms the outcome (adverse-action check)",
+        "Send the neutral message; offer stage-level feedback on request"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for your time and effort. After careful review we will not be moving forward with this application. You may request feedback on the stages you completed."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-5F59B694A4",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "INT-T02-660d3d44",
+          "behaviour": "BEH-T02-97084988",
+          "evidence_conflict": "UCS-5F59B694A4"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-682DCCF46F",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "T03",
+        "requisition": "REQ-T03",
+        "title": "Site Reliability Engineer",
+        "role": "devops_engineer",
+        "experience_band": "mid"
+      },
+      "decision": {
+        "category": "SELECTED",
+        "label": "Selected",
+        "decisive_rule": "R6",
+        "automation": {
+          "level": "auto-advance",
+          "requires_human_confirmation": true,
+          "detail": "moves to the offer stage now; the offer itself needs recruiter approval"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 91.4,
+        "hiring_fit_interval90": [
+          87.6,
+          95.2
+        ],
+        "hiring_fit_band": "Strong fit",
+        "risk_penalty": 0.0,
+        "decision_score": 91.4,
+        "decision_sd": 2.31,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "91.4 - 0.0 = 91.4"
+      },
+      "confidence": {
+        "score": 98.0,
+        "band": "high",
+        "components": {
+          "outcome_probability": 1.0,
+          "evidence_quality": 0.98,
+          "risk_data_completeness": 1.0,
+          "path": "score_select",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "none",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "assessed",
+            "level": "CLEAR",
+            "risk": 23.5,
+            "penalty": 0.0,
+            "confidence": "high",
+            "source": "INT-T03-d24929f2",
+            "evidence": [
+              "No integrity concerns found."
+            ],
+            "flags": [
+              "T5",
+              "T6"
+            ],
+            "benign_explanations": [
+              "T5: a thinking style that looks away often",
+              "T6: stepping away, a connection or camera problem"
+            ],
+            "reviewer_checklist": [],
+            "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+          },
+          {
+            "factor": "behaviour",
+            "status": "assessed",
+            "level": "Consistently engaged",
+            "index": 98.1,
+            "pattern": "steady",
+            "penalty": 0.0,
+            "penalty_if_scored": 0.0,
+            "mode": "context",
+            "confidence": "high",
+            "source": "BEH-T03-ed6bb816",
+            "evidence": [
+              "Consistently engaged (index 98.1, high confidence): focus 96.8, engagement 100.0; 3 distraction(s) (0.57/10 min); attention steady.",
+              "index 98.1 -> 0"
+            ],
+            "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "consistent",
+            "penalty": 0.0,
+            "source": "UCS-03C388C14B",
+            "evidence": [
+              "spread 23.1 (ok)",
+              "claimed_vs_demonstrated -3.9 (ok)"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R6",
+          "name": "Decision score bands",
+          "kind": "score",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Selected (high confidence 98.0): hiring fit 91.4 - risk 0.0 = decision score 91.4; decided by R6 Decision score bands (+21.4 vs the select bar)",
+        "reason_codes": [
+          {
+            "code": "S-SCORE",
+            "text": "decision score at or above the select bar, no open risk"
+          }
+        ],
+        "strengths": [
+          "Machine test: NRS 99.2 (99.0/100 (Strong)), +10.2 pts vs the select bar",
+          "Technical interview: NRS 91.5 (L3.93 vs bar L3 (Exceeds); absolute 79/100), +6.5 pts vs the select bar"
+        ],
+        "concerns": [],
+        "counterfactuals": [
+          "Stays Selected unless the decision score falls 21.4 pts, or an integrity MEDIUM/HIGH or evidence conflict appears (R4/R1/R5)"
+        ],
+        "gates_from_day51": [],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Recruiter approves the offer stage",
+        "Hiring manager prepares the offer and references"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-03C388C14B",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "INT-T03-d24929f2",
+          "behaviour": "BEH-T03-ed6bb816",
+          "evidence_conflict": "UCS-03C388C14B"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-7002B8E51D",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "T04",
+        "requisition": "REQ-DA-01",
+        "title": "Data Analyst",
+        "role": "data_analyst",
+        "experience_band": "mid"
+      },
+      "decision": {
+        "category": "HOLD_REVIEW",
+        "label": "Hold / Review",
+        "decisive_rule": "R1",
+        "automation": {
+          "level": "review queue",
+          "requires_human_confirmation": true,
+          "owner": "integrity reviewer + hiring manager",
+          "sla_hours": 24,
+          "detail": "integrity reviewer + hiring manager decides within 24 h"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 78.3,
+        "hiring_fit_interval90": [
+          72.6,
+          84.0
+        ],
+        "hiring_fit_band": "Good fit",
+        "risk_penalty": 15.0,
+        "decision_score": 63.3,
+        "decision_sd": 3.47,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "78.3 - 15.0 = 63.3"
+      },
+      "confidence": {
+        "score": 88.7,
+        "band": "high",
+        "components": {
+          "outcome_probability": 0.95,
+          "evidence_quality": 0.934,
+          "risk_data_completeness": 1.0,
+          "path": "integrity",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "high",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "assessed",
+            "level": "HIGH",
+            "risk": 95.7,
+            "penalty": 12.0,
+            "confidence": "high",
+            "source": "INT-T04-1c041fbe",
+            "evidence": [
+              "HIGH integrity risk (95.7): Lookup-then-answer, Voice before the answer, Cross-signal co-occurrence; for human review.",
+              "machine test: 5 integrity items handed to Day 49 (C1 H1, C1 S5, D1 H1, F1 S5, S1 S5)",
+              "P1 Lookup-then-answer: left the interview window just before answering in 3/15 questions (returned a median 0.2 s before the answer began)",
+              "P2 Voice before the answer: another voice in the 12 s before the answer in 4 questions; rate 18.15x the candidate's other silent time",
+              "P6 Cross-signal co-occurrence: two signal families in the same question in 4 questions (turn11:SC-DA-4, turn1:INTRO-1, turn2:EXP-M1, turn9:SC-DA-4)"
+            ],
+            "flags": [
+              "P1",
+              "P2",
+              "P6",
+              "T2",
+              "T4",
+              "T7"
+            ],
+            "benign_explanations": [
+              "T2: a crashed tab or a system prompt",
+              "T4: a shared home, TV or radio",
+              "T7: pasting the candidate's own earlier text",
+              "P1: re-reading the question elsewhere (the question is on the interview page, so ask)"
+            ],
+            "reviewer_checklist": [
+              "Open the per-question timeline and look at the flagged questions only",
+              "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+              "Read the benign explanations; contact the candidate for their account before deciding",
+              "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+              "Never use behaviour scores (Day 48) as integrity evidence"
+            ],
+            "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+          },
+          {
+            "factor": "behaviour",
+            "status": "assessed",
+            "level": "Consistently engaged",
+            "index": 96.2,
+            "pattern": "steady",
+            "penalty": 0.0,
+            "penalty_if_scored": 0.0,
+            "mode": "context",
+            "confidence": "high",
+            "source": "BEH-T04-48cf8202",
+            "evidence": [
+              "Consistently engaged (index 96.2, high confidence): focus 93.7, engagement 100.0; 8 distraction(s) (1.6/10 min); attention steady.",
+              "index 96.2 -> 0"
+            ],
+            "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "conflict",
+            "penalty": 3.0,
+            "source": "UCS-74FCE777C5",
+            "evidence": [
+              "claimed_vs_demonstrated 16.0: mean of ATS + screening minus mean of HR + technical + machine test"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R1",
+          "name": "Integrity HIGH",
+          "kind": "override",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Hold / Review (high confidence 88.7): hiring fit 78.3 - risk 15.0 = decision score 63.3; decided by R1 Integrity HIGH",
+        "reason_codes": [
+          {
+            "code": "H-INT-HIGH",
+            "text": "integrity risk HIGH: reviewer decides on the evidence"
+          }
+        ],
+        "strengths": [
+          "Technical interview: NRS 81.2 (L3.31 vs bar L3 (Meets); absolute 66/100), +3.4 pts vs the select bar",
+          "AI screening call: NRS 92.5 (93.76/100), +2.2 pts vs the select bar"
+        ],
+        "concerns": [
+          "Machine test: NRS 69.0 (64.0/100 (Developing)), -0.3 pts vs the select bar",
+          "integrity: HIGH (-12.0 pts)",
+          "evidence_conflict: conflict (-3.0 pts)"
+        ],
+        "counterfactuals": [
+          "If the integrity review clears the session: decision score 75.3 -> Hold / Review",
+          "If the review confirms malpractice: the panel records Rejected with the evidence (a human decision, never automatic)"
+        ],
+        "gates_from_day51": [
+          "G1: recommendation on hold",
+          "G3: a person reviews the conflicting rounds first"
+        ],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Integrity reviewer opens the Day 49 evidence and checklist",
+        "Candidate may give an explanation (Day 49 candidate rights)",
+        "SLA 24 h"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for completing the process. Your application is with our hiring team for a final review, and we will update you within 1 business day."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-74FCE777C5",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "INT-T04-1c041fbe",
+          "behaviour": "BEH-T04-48cf8202",
+          "evidence_conflict": "UCS-74FCE777C5"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-ED3CDD2906",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "T05",
+        "requisition": "REQ-T05",
+        "title": "UI Developer",
+        "role": "frontend_react",
+        "experience_band": "junior"
+      },
+      "decision": {
+        "category": "HOLD_REVIEW",
+        "label": "Hold / Review",
+        "decisive_rule": "R4",
+        "automation": {
+          "level": "review queue",
+          "requires_human_confirmation": true,
+          "owner": "integrity reviewer",
+          "sla_hours": 48,
+          "detail": "integrity reviewer decides within 48 h"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 79.6,
+        "hiring_fit_interval90": [
+          74.2,
+          85.0
+        ],
+        "hiring_fit_band": "Good fit",
+        "risk_penalty": 6.0,
+        "decision_score": 73.6,
+        "decision_sd": 3.28,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "79.6 - 6.0 = 73.6"
+      },
+      "confidence": {
+        "score": 92.9,
+        "band": "high",
+        "components": {
+          "outcome_probability": 0.95,
+          "evidence_quality": 0.9775,
+          "risk_data_completeness": 1.0,
+          "path": "integrity",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "elevated",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "assessed",
+            "level": "MEDIUM",
+            "risk": 55.0,
+            "penalty": 6.0,
+            "confidence": "high",
+            "source": "INT-T05-24a799cf",
+            "evidence": [
+              "MEDIUM integrity risk (55.0): Voice before the answer; for human review.",
+              "P2 Voice before the answer: another voice in the 12 s before the answer in 3 questions; rate 18.71x the candidate's other silent time"
+            ],
+            "flags": [
+              "P2"
+            ],
+            "benign_explanations": [
+              "P2: a family member speaking at the same moment twice (check what was said with the candidate)"
+            ],
+            "reviewer_checklist": [
+              "Open the per-question timeline and look at the flagged questions only",
+              "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+              "Read the benign explanations; contact the candidate for their account before deciding",
+              "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+              "Never use behaviour scores (Day 48) as integrity evidence"
+            ],
+            "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+          },
+          {
+            "factor": "behaviour",
+            "status": "assessed",
+            "level": "Generally engaged",
+            "index": 78.4,
+            "pattern": "fading",
+            "penalty": 0.0,
+            "penalty_if_scored": 2.0,
+            "mode": "context",
+            "confidence": "high",
+            "source": "BEH-T05-a3d4cccc",
+            "evidence": [
+              "Generally engaged (index 78.4, high confidence): focus 69.8, engagement 91.3; 18 distraction(s) (5.74/10 min); attention fading.",
+              "index 78.4 -> 1; pattern fading +1",
+              "Attention dropped in the last part of the session; consider session length or a break. (not lack of motivation)",
+              "Repeated look-aways or leaving the frame; the environment may have been distracting. (not a judgement; check the environment with the candidate)"
+            ],
+            "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "consistent",
+            "penalty": 0.0,
+            "source": "UCS-DA887E4C79",
+            "evidence": [
+              "spread 45.8 (wide)",
+              "claimed_vs_demonstrated -15.1 (evidence above claims)"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R6",
+          "name": "Decision score bands",
+          "kind": "score",
+          "decisive": false
+        },
+        {
+          "rule": "R4",
+          "name": "Integrity MEDIUM",
+          "kind": "cap",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Hold / Review (high confidence 92.9): hiring fit 79.6 - risk 6.0 = decision score 73.6; decided by R4 Integrity MEDIUM",
+        "reason_codes": [
+          {
+            "code": "H-INT-MED",
+            "text": "integrity risk MEDIUM: a reviewer must check before an offer"
+          }
+        ],
+        "strengths": [
+          "Machine test: NRS 93.9 (91.9/100 (Strong)), +9.6 pts vs the select bar",
+          "AI screening call: NRS 78.2 (81.85/100), +0.8 pts vs the select bar"
+        ],
+        "concerns": [
+          "ATS resume match: NRS 48.1 (50.0/100 (software_engineer weights)), -1.1 pts vs the select bar",
+          "integrity: MEDIUM (-6.0 pts)"
+        ],
+        "counterfactuals": [
+          "If the integrity review clears the session: decision score 79.6 -> Selected",
+          "If the review confirms malpractice: the panel records Rejected with the evidence (a human decision, never automatic)"
+        ],
+        "gates_from_day51": [],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Integrity reviewer checks the flagged moments before an offer",
+        "SLA 48 h",
+        "Context for the reviewer (not scored): attention fading - check the setup with the candidate or offer a short re-sit if more evidence is needed"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for completing the process. Your application is with our hiring team for a final review, and we will update you within 2 business days."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-DA887E4C79",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "INT-T05-24a799cf",
+          "behaviour": "BEH-T05-a3d4cccc",
+          "evidence_conflict": "UCS-DA887E4C79"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-53BAE01AD5",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "C01",
+        "requisition": "REQ-CS-02",
+        "title": "Customer Success Associate",
+        "role": "customer_success",
+        "experience_band": "junior"
+      },
+      "decision": {
+        "category": "SELECTED",
+        "label": "Selected",
+        "decisive_rule": "R6",
+        "automation": {
+          "level": "advance after check",
+          "requires_human_confirmation": true,
+          "detail": "recruiter checks the card, then one click advances"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 75.0,
+        "hiring_fit_interval90": [
+          67.3,
+          82.7
+        ],
+        "hiring_fit_band": "Good fit",
+        "risk_penalty": 0.0,
+        "decision_score": 75.0,
+        "decision_sd": 4.68,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "75.0 - 0.0 = 75.0"
+      },
+      "confidence": {
+        "score": 76.7,
+        "band": "medium",
+        "components": {
+          "outcome_probability": 0.857,
+          "evidence_quality": 0.9725,
+          "risk_data_completeness": 0.92,
+          "path": "score_select",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "none",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "not assessed",
+            "level": null,
+            "penalty": 0.0,
+            "source": "no proctored round for this role",
+            "evidence": [],
+            "note": "confidence reduced; nothing inferred"
+          },
+          {
+            "factor": "behaviour",
+            "status": "not assessed",
+            "level": null,
+            "penalty": 0.0,
+            "source": "no video interview for this role",
+            "evidence": [],
+            "note": "confidence reduced; nothing inferred"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "consistent",
+            "penalty": 0.0,
+            "source": "UCS-B4A9E3620D",
+            "evidence": [
+              "spread 28.7 (ok)"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R6",
+          "name": "Decision score bands",
+          "kind": "score",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Selected (medium confidence 76.7): hiring fit 75.0 - risk 0.0 = decision score 75.0; decided by R6 Decision score bands (+5.0 vs the select bar)",
+        "reason_codes": [
+          {
+            "code": "S-SCORE",
+            "text": "decision score at or above the select bar, no open risk"
+          }
+        ],
+        "strengths": [
+          "AI screening call: NRS 89.9 (91.6/100), +7.0 pts vs the select bar"
+        ],
+        "concerns": [
+          "ATS resume match: NRS 61.2 (63.16/100 (sales_executive weights)), -1.8 pts vs the select bar",
+          "HR interview: NRS 69.5 (69.6/100 (Good)), -0.2 pts vs the select bar"
+        ],
+        "counterfactuals": [
+          "Stays Selected unless the decision score falls 5.0 pts, or an integrity MEDIUM/HIGH or evidence conflict appears (R4/R1/R5)"
+        ],
+        "gates_from_day51": [],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Recruiter approves the offer stage",
+        "Hiring manager prepares the offer and references"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-B4A9E3620D",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "no proctored round for this role",
+          "behaviour": "no video interview for this role",
+          "evidence_conflict": "UCS-B4A9E3620D"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    },
+    {
+      "schema": "zecpath/candidate-decision/1.0",
+      "decision_id": "DEC-1ADCE4B2B9",
+      "model_version": "FRA-1.0",
+      "as_of": "2026-10-05",
+      "candidate": {
+        "candidate_id": "C02",
+        "requisition": "REQ-CS-02",
+        "title": "Customer Success Associate",
+        "role": "customer_success",
+        "experience_band": "junior"
+      },
+      "decision": {
+        "category": "REJECTED",
+        "label": "Rejected",
+        "decisive_rule": "R3",
+        "automation": {
+          "level": "confirm before notice",
+          "requires_human_confirmation": true,
+          "detail": "queued for recruiter confirmation; nothing is sent to the candidate until then"
+        },
+        "status": "awaiting human confirmation",
+        "decided_by": "Decision AI FRA-1.0 (recommendation)",
+        "final_owner": "hiring panel (recruiter + hiring manager)"
+      },
+      "scores": {
+        "hiring_fit": 40.3,
+        "hiring_fit_interval90": [
+          33.0,
+          47.6
+        ],
+        "hiring_fit_band": "Not a fit",
+        "risk_penalty": 0.0,
+        "decision_score": 40.3,
+        "decision_sd": 4.44,
+        "thresholds": {
+          "select_at": 70.0,
+          "reject_below": 60.0
+        },
+        "arithmetic": "40.3 - 0.0 = 40.3"
+      },
+      "confidence": {
+        "score": 89.5,
+        "band": "high",
+        "components": {
+          "outcome_probability": 1.0,
+          "evidence_quality": 0.9725,
+          "risk_data_completeness": 0.92,
+          "path": "mustpass",
+          "formula": "100 x outcome_probability x evidence_quality x risk_data_completeness"
+        }
+      },
+      "risk": {
+        "overall": "none",
+        "penalty_cap": 15.0,
+        "factors": [
+          {
+            "factor": "integrity",
+            "status": "not assessed",
+            "level": null,
+            "penalty": 0.0,
+            "source": "no proctored round for this role",
+            "evidence": [],
+            "note": "confidence reduced; nothing inferred"
+          },
+          {
+            "factor": "behaviour",
+            "status": "not assessed",
+            "level": null,
+            "penalty": 0.0,
+            "source": "no video interview for this role",
+            "evidence": [],
+            "note": "confidence reduced; nothing inferred"
+          },
+          {
+            "factor": "evidence_conflict",
+            "status": "assessed",
+            "level": "consistent",
+            "penalty": 0.0,
+            "source": "UCS-F6DCAC0CA3",
+            "evidence": [
+              "spread 40.4 (wide)"
+            ],
+            "note": "claims above evidence or a bar straddle -> R5 cap"
+          }
+        ]
+      },
+      "rules_fired": [
+        {
+          "rule": "R3",
+          "name": "Must-pass round below its minimum bar",
+          "kind": "override",
+          "decisive": true
+        }
+      ],
+      "guards": [],
+      "explanation": {
+        "summary": "Rejected (high confidence 89.5): hiring fit 40.3 - risk 0.0 = decision score 40.3; decided by R3 Must-pass round below its minimum bar",
+        "reason_codes": [
+          {
+            "code": "R-MUSTPASS",
+            "text": "a must-pass round is below its minimum bar"
+          }
+        ],
+        "strengths": [],
+        "concerns": [
+          "HR interview: NRS 42.3 (46.5/100 (Weak)), -12.5 pts vs the select bar",
+          "ATS resume match: NRS 13.0 (13.53/100 (sales_executive weights)), -11.4 pts vs the select bar"
+        ],
+        "counterfactuals": [
+          "HR interview would need NRS 50 (native 55.0) to clear R3; it scored 42.3",
+          "29.7 more decision points reach Selected: not reachable through HR interview alone"
+        ],
+        "gates_from_day51": [
+          "G2: cap not binding (fit already below it)"
+        ],
+        "not_used": [
+          "nervous gestures and composure (Day 48: context only, never scored)",
+          "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+          "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+          "the Day 51 reference percentile (shown to the panel, not used to decide)"
+        ]
+      },
+      "next_actions": [
+        "Recruiter confirms the outcome (adverse-action check)",
+        "Send the neutral message; offer stage-level feedback on request"
+      ],
+      "candidate_message": {
+        "send_after": "human confirmation",
+        "text": "Thank you for your time and effort. After careful review we will not be moving forward with this application. You may request feedback on the stages you completed."
+      },
+      "review": null,
+      "audit": {
+        "unified_score_id": "UCS-F6DCAC0CA3",
+        "unified_model": "HFS-1.0",
+        "risk_sources": {
+          "integrity": "no proctored round for this role",
+          "behaviour": "no video interview for this role",
+          "evidence_conflict": "UCS-F6DCAC0CA3"
+        },
+        "policy_sha": "022d38eb1a368c03",
+        "engine_version": "1.0.0"
+      }
+    }
+  ],
+  "comparison_with_day51": [
+    {
+      "candidate": "T01",
+      "day51_advice": "Proceed to offer discussion",
+      "day51_category": "SELECTED",
+      "day52_category": "SELECTED",
+      "changed": false,
+      "why": "Selected (high confidence 98.0): hiring fit 81.0 - risk 0.0 = decision score 81.0; decided by R6 Decision score bands (+11.0 vs the select bar)"
+    },
+    {
+      "candidate": "T02",
+      "day51_advice": "Do not proceed unless the panel disagrees",
+      "day51_category": "REJECTED",
+      "day52_category": "REJECTED",
+      "changed": false,
+      "why": "Rejected (high confidence 90.7): hiring fit 55.0 - risk 3.0 = decision score 52.0; decided by R3 Must-pass round below its minimum bar"
+    },
+    {
+      "candidate": "T03",
+      "day51_advice": "Proceed to offer discussion",
+      "day51_category": "SELECTED",
+      "day52_category": "SELECTED",
+      "changed": false,
+      "why": "Selected (high confidence 98.0): hiring fit 91.4 - risk 0.0 = decision score 91.4; decided by R6 Decision score bands (+21.4 vs the select bar)"
+    },
+    {
+      "candidate": "T04",
+      "day51_advice": "Hold - integrity review before any decision",
+      "day51_category": "HOLD_REVIEW",
+      "day52_category": "HOLD_REVIEW",
+      "changed": false,
+      "why": "Hold / Review (high confidence 88.7): hiring fit 78.3 - risk 15.0 = decision score 63.3; decided by R1 Integrity HIGH"
+    },
+    {
+      "candidate": "T05",
+      "day51_advice": "Proceed to offer discussion",
+      "day51_category": "SELECTED",
+      "day52_category": "HOLD_REVIEW",
+      "changed": true,
+      "why": "Hold / Review (high confidence 92.9): hiring fit 79.6 - risk 6.0 = decision score 73.6; decided by R4 Integrity MEDIUM"
+    },
+    {
+      "candidate": "C01",
+      "day51_advice": "Proceed to offer discussion",
+      "day51_category": "SELECTED",
+      "day52_category": "SELECTED",
+      "changed": false,
+      "why": "Selected (medium confidence 76.7): hiring fit 75.0 - risk 0.0 = decision score 75.0; decided by R6 Decision score bands (+5.0 vs the select bar)"
+    },
+    {
+      "candidate": "C02",
+      "day51_advice": "Do not proceed unless the panel disagrees",
+      "day51_category": "REJECTED",
+      "day52_category": "REJECTED",
+      "changed": false,
+      "why": "Rejected (high confidence 89.5): hiring fit 40.3 - risk 0.0 = decision score 40.3; decided by R3 Must-pass round below its minimum bar"
+    }
+  ],
+  "calculator_examples": [
+    {
+      "role": "frontend_react",
+      "band": "junior",
+      "inputs": {
+        "ats": 60,
+        "screening": 75,
+        "hr": 72,
+        "technical": 0.3,
+        "machine_test": 85
+      },
+      "integrity": "MEDIUM",
+      "behaviour": [
+        78.0,
+        "fading"
+      ],
+      "category": "HOLD_REVIEW",
+      "rule": "R4",
+      "confidence": 90.2,
+      "summary": "Hold / Review (high confidence 90.2): hiring fit 80.5 - risk 6.0 = decision score 74.5; decided by R4 Integrity MEDIUM"
+    },
+    {
+      "role": "java_backend",
+      "band": "senior",
+      "inputs": {
+        "ats": 82,
+        "screening": 80,
+        "hr": 72
+      },
+      "integrity": null,
+      "behaviour": null,
+      "category": "HOLD_REVIEW",
+      "rule": "R2",
+      "confidence": 87.4,
+      "summary": "Hold / Review (high confidence 87.4): hiring fit 75.6 - risk 0.0 = decision score 75.6; decided by R2 Evidence incomplete"
+    },
+    {
+      "role": "devops_engineer",
+      "band": "mid",
+      "inputs": {
+        "ats": 70,
+        "screening": 74,
+        "hr": 68,
+        "technical": 0.0,
+        "machine_test": 68
+      },
+      "integrity": "CLEAR",
+      "behaviour": [
+        95.0,
+        "steady"
+      ],
+      "category": "SELECTED",
+      "rule": "R6",
+      "confidence": 71.4,
+      "summary": "Selected (medium confidence 71.4): hiring fit 71.9 - risk 0.0 = decision score 71.9; decided by R6 Decision score bands (+1.9 vs the select bar)"
+    }
+  ],
+  "validation": {
+    "simulated": true,
+    "n": 1500,
+    "malpractice_share": 0.15,
+    "cheat_lift": {
+      "technical": 0.6,
+      "machine_test": 15.0
+    },
+    "policies": {
+      "A": {
+        "policy": "score only (fit bands)",
+        "selected": 828,
+        "hold": 388,
+        "rejected": 284,
+        "hold_rate": 0.259,
+        "selected_precision": 0.783,
+        "rejected_precision": 0.951,
+        "automated_accuracy": 0.826,
+        "malpractice_selected_pct": 76.5,
+        "good_honest_rejected_pct": 0.1
+      },
+      "B": {
+        "policy": "Day 51 gates + bands",
+        "selected": 776,
+        "hold": 445,
+        "rejected": 279,
+        "hold_rate": 0.297,
+        "selected_precision": 0.835,
+        "rejected_precision": 0.95,
+        "automated_accuracy": 0.865,
+        "malpractice_selected_pct": 53.5,
+        "good_honest_rejected_pct": 0.1
+      },
+      "C": {
+        "policy": "Day 52 hybrid (FRA-1.0)",
+        "selected": 632,
+        "hold": 608,
+        "rejected": 260,
+        "hold_rate": 0.405,
+        "selected_precision": 0.962,
+        "rejected_precision": 0.958,
+        "automated_accuracy": 0.961,
+        "malpractice_selected_pct": 9.3,
+        "good_honest_rejected_pct": 0.1
+      },
+      "D": {
+        "policy": "ablation: hybrid with behaviour scored (cap 3, R7)",
+        "selected": 598,
+        "hold": 633,
+        "rejected": 269,
+        "hold_rate": 0.422,
+        "selected_precision": 0.962,
+        "rejected_precision": 0.952,
+        "automated_accuracy": 0.958,
+        "malpractice_selected_pct": 9.3,
+        "good_honest_rejected_pct": 0.1
+      }
+    },
+    "calibration": {
+      "high": {
+        "n": 763,
+        "accuracy": 0.967
+      },
+      "medium": {
+        "n": 129,
+        "accuracy": 0.922
+      },
+      "low": {
+        "n": 0,
+        "accuracy": null
+      },
+      "held_by_R8": 79
+    },
+    "confidence_curve": [
+      {
+        "from": 60,
+        "n": 34,
+        "accuracy": 0.882
+      },
+      {
+        "from": 65,
+        "n": 22,
+        "accuracy": 0.955
+      },
+      {
+        "from": 70,
+        "n": 31,
+        "accuracy": 0.935
+      },
+      {
+        "from": 75,
+        "n": 42,
+        "accuracy": 0.929
+      },
+      {
+        "from": 80,
+        "n": 40,
+        "accuracy": 0.975
+      },
+      {
+        "from": 85,
+        "n": 89,
+        "accuracy": 0.944
+      },
+      {
+        "from": 90,
+        "n": 277,
+        "accuracy": 0.982
+      },
+      {
+        "from": 95,
+        "n": 357,
+        "accuracy": 0.961
+      }
+    ],
+    "fairness": {
+      "selection_rate_by_band": {
+        "junior": 0.424,
+        "mid": 0.405,
+        "senior": 0.438
+      },
+      "selection_rate_by_band_at_good_fit": {
+        "junior": 0.82,
+        "mid": 0.857,
+        "senior": 0.846
+      },
+      "adverse_impact_ratio_at_good_fit": 0.957,
+      "behaviour_groups_good_honest": {
+        "C": {
+          "engaged (penalty 0)": {
+            "n": 454,
+            "selected": 0.837
+          },
+          "less engaged (penalty > 0)": {
+            "n": 225,
+            "selected": 0.849
+          },
+          "selection_ratio": 1.014
+        },
+        "D": {
+          "engaged (penalty 0)": {
+            "n": 454,
+            "selected": 0.837
+          },
+          "less engaged (penalty > 0)": {
+            "n": 225,
+            "selected": 0.733
+          },
+          "selection_ratio": 0.876
+        }
+      },
+      "held_by_R7_in_ablation": 50,
+      "decided_by_behaviour_in_FRA": 0
+    },
+    "threshold_sweep": [
+      {
+        "reject_below": 50.0,
+        "select_at": 70.0,
+        "hold_rate": 0.505,
+        "rejected_precision": 0.991,
+        "automated_accuracy": 0.966
+      },
+      {
+        "reject_below": 55.0,
+        "select_at": 70.0,
+        "hold_rate": 0.475,
+        "rejected_precision": 0.987,
+        "automated_accuracy": 0.967
+      },
+      {
+        "reject_below": 60.0,
+        "select_at": 70.0,
+        "hold_rate": 0.405,
+        "rejected_precision": 0.958,
+        "automated_accuracy": 0.961
+      },
+      {
+        "reject_below": 65.0,
+        "select_at": 70.0,
+        "hold_rate": 0.287,
+        "rejected_precision": 0.867,
+        "automated_accuracy": 0.923
+      },
+      {
+        "reject_below": 68.0,
+        "select_at": 70.0,
+        "hold_rate": 0.211,
+        "rejected_precision": 0.761,
+        "automated_accuracy": 0.868
+      }
+    ],
+    "rule_counts": {
+      "R1": {
+        "n": 72,
+        "SELECTED": 0,
+        "HOLD_REVIEW": 72,
+        "REJECTED": 0
+      },
+      "R3": {
+        "n": 134,
+        "SELECTED": 0,
+        "HOLD_REVIEW": 0,
+        "REJECTED": 134
+      },
+      "R4": {
+        "n": 69,
+        "SELECTED": 0,
+        "HOLD_REVIEW": 69,
+        "REJECTED": 0
+      },
+      "R5": {
+        "n": 4,
+        "SELECTED": 0,
+        "HOLD_REVIEW": 4,
+        "REJECTED": 0
+      },
+      "R6": {
+        "n": 1142,
+        "SELECTED": 632,
+        "HOLD_REVIEW": 384,
+        "REJECTED": 126
+      },
+      "R8": {
+        "n": 79,
+        "SELECTED": 0,
+        "HOLD_REVIEW": 79,
+        "REJECTED": 0
+      }
+    },
+    "integrity_tag_evidence": {
+      "CLEAR": {
+        "honest": 26,
+        "malpractice": 2
+      },
+      "LOW": {
+        "honest": 10,
+        "malpractice": 1
+      },
+      "MEDIUM": {
+        "honest": 0,
+        "malpractice": 15
+      },
+      "HIGH": {
+        "honest": 0,
+        "malpractice": 12
+      }
+    },
+    "schema_errors": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "T04": [],
+      "T05": [],
+      "C01": [],
+      "C02": []
+    }
+  },
+  "selftest": [
+    {
+      "test": "thresholds ordered: reject bar below select bar",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "three categories with labels and a human step",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "rule ids unique and every reason code documented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "strong clean candidate -> Selected, high confidence",
+      "passed": true,
+      "detail": "('SELECTED', 87.4)"
+    },
+    {
+      "test": "integrity HIGH on a strong candidate -> Hold (R1), not Selected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "integrity HIGH on a weak candidate -> Hold, never an automatic Rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "integrity MEDIUM caps Selected at Hold (R4)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "must-pass round below bar -> Rejected (R3)",
+      "passed": true,
+      "detail": "R3"
+    },
+    {
+      "test": "paper rounds only -> Hold (R2)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "context mode: behaviour never moves the decision score or outcome",
+      "passed": true,
+      "detail": "(70.7, 70.7, 'HOLD_REVIEW', 'HOLD_REVIEW')"
+    },
+    {
+      "test": "behaviour alone never decides (R7 -> Hold)",
+      "passed": true,
+      "detail": "R7"
+    },
+    {
+      "test": "behaviour penalty capped at 3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "behaviour abstain -> no penalty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "risk penalty never above the cap",
+      "passed": true,
+      "detail": "12.0"
+    },
+    {
+      "test": "monotonic: better rounds never give a worse outcome",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "deterministic decision id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "decision object passes the schema",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "test": "confidence components multiply to the score",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "candidate messages carry no scores or risk words",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "every outcome needs a human confirmation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "review recorded next to the AI recommendation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "override without a reason is refused",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "near-bar Selected/Rejected never automated with low confidence",
+      "passed": true,
+      "detail": "('HOLD_REVIEW', 83.0)"
+    },
+    {
+      "test": "explanation has a summary, reason codes and counterfactuals",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

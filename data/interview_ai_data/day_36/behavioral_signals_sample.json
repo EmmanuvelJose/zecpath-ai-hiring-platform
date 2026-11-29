@@ -1,0 +1,3335 @@
+{
+  "meta": {
+    "model": "confidence_stress_analyzer",
+    "version": "1.0.0",
+    "day": 36,
+    "data": "Synthetic transcripts with generated word timings; no real candidate data.",
+    "scale": "0-100 for every component, the stress index and the confidence score; sentiment compound -1..+1; null = not assessable",
+    "weights": {
+      "assertiveness": 0.3,
+      "fluency": 0.25,
+      "composure": 0.2,
+      "consistency": 0.15,
+      "readiness": 0.1
+    },
+    "stress_weights": {
+      "verbal": 0.35,
+      "repairs": 0.15,
+      "elevation": 0.25,
+      "rate_shift": 0.15,
+      "truncation": 0.1
+    },
+    "bands": [
+      {
+        "min": 75,
+        "label": "High"
+      },
+      {
+        "min": 55,
+        "label": "Moderate"
+      },
+      {
+        "min": 40,
+        "label": "Low"
+      },
+      {
+        "min": 0,
+        "label": "Very low"
+      }
+    ],
+    "stress_bands": [
+      {
+        "min": 55,
+        "label": "Elevated"
+      },
+      {
+        "min": 30,
+        "label": "Moderate"
+      },
+      {
+        "min": 0,
+        "label": "Low"
+      }
+    ],
+    "normalization_layers": {
+      "relative_pause_threshold": true,
+      "baseline_relative_stress": true,
+      "pace_neutral": true,
+      "ownership_neutral": true,
+      "topic_neutral_sentiment": true,
+      "transcript_aware": true,
+      "reliability_shrinkage": true
+    },
+    "signal_catalogue": [
+      {
+        "id": "S01",
+        "signal": "Long pause",
+        "family": "hesitation",
+        "source": "word timings, else [pause] markers",
+        "rule": "gap >= max(2.0 s, 2 x the candidate's typical pause in the same position (sentence end or mid-clause)); half weight at a sentence end",
+        "feeds": "fluency, stress elevation",
+        "safeguard": "threshold follows the candidate's own pausing style"
+      },
+      {
+        "id": "S02",
+        "signal": "Response latency",
+        "family": "hesitation",
+        "source": "latency_sec or first word start",
+        "rule": "above max(3.0 s, 2 x own median latency) costs 12 points per second",
+        "feeds": "readiness",
+        "safeguard": "relative to own median; thinking time is normal"
+      },
+      {
+        "id": "S03",
+        "signal": "Repeated word / phrase restart",
+        "family": "hesitation",
+        "source": "transcript",
+        "rule": "'the the', 'I was, I was'; emphatic doubles ('very very', 'had had') excluded",
+        "feeds": "fluency, stress repairs",
+        "safeguard": "not assessable on clean ASR transcripts"
+      },
+      {
+        "id": "S04",
+        "signal": "Filler / stall phrase",
+        "family": "hesitation",
+        "source": "transcript",
+        "rule": "um, uh, er, hmm; 'let me think', 'how do I say'",
+        "feeds": "fluency",
+        "safeguard": "not assessable on clean ASR transcripts; 'mm' after a number is a unit"
+      },
+      {
+        "id": "S05",
+        "signal": "Self-repair / false start",
+        "family": "hesitation",
+        "source": "transcript",
+        "rule": "cut words ('wh-'), 'or rather', 'let me rephrase', 'I mean,'",
+        "feeds": "fluency, stress repairs",
+        "safeguard": "set-off phrases only"
+      },
+      {
+        "id": "S06",
+        "signal": "Uncertainty phrase",
+        "family": "certainty",
+        "source": "transcript",
+        "rule": "strong 1.0 ('I'm not sure', 'maybe', 'I guess'); mild 0.5 ('I think', 'probably')",
+        "feeds": "assertiveness",
+        "safeguard": "'what kind of' etc. excluded; opinion framing is only mild"
+      },
+      {
+        "id": "S07",
+        "signal": "Certainty / concrete action",
+        "family": "certainty",
+        "source": "transcript",
+        "rule": "'definitely', 'I'm confident', 'I/we led, built, delivered, fixed ...'",
+        "feeds": "assertiveness",
+        "safeguard": "'we' actions count the same as 'I' actions"
+      },
+      {
+        "id": "S08",
+        "signal": "Verbal stress statement",
+        "family": "stress",
+        "source": "transcript",
+        "rule": "present tense: 'I'm nervous', 'sorry,', 'my mind went blank', 'give me a second'",
+        "feeds": "composure",
+        "safeguard": "past narratives ('I was nervous before the demo') excluded"
+      },
+      {
+        "id": "S09",
+        "signal": "Disfluency elevation",
+        "family": "stress",
+        "source": "S01, S03-S05",
+        "rule": "robust z of the hesitation rate vs the candidate's own median answer",
+        "feeds": "composure",
+        "safeguard": "needs >= 3 answers; the absolute level never counts as stress"
+      },
+      {
+        "id": "S10",
+        "signal": "Speech-rate shift",
+        "family": "stress",
+        "source": "word timings / duration",
+        "rule": "|wpm - own median wpm| / own median",
+        "feeds": "composure",
+        "safeguard": "speed itself is never scored"
+      },
+      {
+        "id": "S11",
+        "signal": "Answer truncation",
+        "family": "stress",
+        "source": "word count",
+        "rule": "words far below the candidate's own median answer",
+        "feeds": "composure",
+        "safeguard": "not applied to availability questions, which are short by nature"
+      },
+      {
+        "id": "S12",
+        "signal": "Contradiction",
+        "family": "consistency",
+        "source": "claims across answers",
+        "rule": "experience / notice / current team size that cannot both be true; exclusive preferences; opposite polarity; 'never' vs a counter-example",
+        "feeds": "consistency",
+        "safeguard": "ranges and scopes compared; reported as a follow-up question, never an accusation"
+      },
+      {
+        "id": "S13",
+        "signal": "Sentiment (tone)",
+        "family": "sentiment",
+        "source": "transcript + question",
+        "rule": "lexicon + negation + intensity + contrast + topic neutralisation",
+        "feeds": "reported only",
+        "safeguard": "not part of the confidence score"
+      },
+      {
+        "id": "S14",
+        "signal": "Negativity toward others",
+        "family": "sentiment",
+        "source": "S13 targets",
+        "rule": "negative valence attributed to managers / colleagues / employer, or blame phrases",
+        "feeds": "tone flag only",
+        "safeguard": "flag for the interviewer; never scored"
+      }
+    ],
+    "calibration_note": "Thresholds and weights are initial design values, not fitted to rated interviews. Signals are observable speech/text properties, not emotions or honesty."
+  },
+  "candidates": [
+    {
+      "candidate": "CAND-3601",
+      "label": "Confident and composed",
+      "behavioral_confidence": 93.5,
+      "band": "High",
+      "components": {
+        "assertiveness": 78.2,
+        "fluency": 100.0,
+        "composure": 100.0,
+        "consistency": 100.0,
+        "readiness": 100.0
+      },
+      "stress": {
+        "median": 0.0,
+        "peak": null,
+        "level": "Low"
+      },
+      "sentiment": {
+        "mean_compound": 0.301,
+        "label": "positive",
+        "tone_flags": []
+      },
+      "contradictions": [],
+      "pause_profile": {
+        "typical_pause_sec": {
+          "sentence_end": 0.64,
+          "mid_clause": 0.34
+        },
+        "long_pause_threshold_sec": {
+          "sentence_end": 2.0,
+          "mid_clause": 2.0
+        }
+      },
+      "baseline": {
+        "source": "own baseline",
+        "answers": 4,
+        "hesitation_median": 0.0,
+        "hesitation_scale": 0.75,
+        "wpm_median": 133.55,
+        "words_median": 55.5
+      },
+      "total_words": 231,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "observations": [],
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "words": 55,
+          "confidence": 96.7,
+          "band": "High",
+          "components": {
+            "assertiveness": 89.1,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 55,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6739999999999995,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i designed",
+              "i'm confident"
+            ],
+            "certainty_per_100w": 3.64,
+            "i_count": 6,
+            "we_count": 1,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.459,
+            "label": "positive",
+            "positive_sum": 2.0,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "confident"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.459,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 2.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 2.0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.2,
+          "wpm": 134.3,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q2",
+          "question": "Tell me about a conflict with a colleague and how you handled it.",
+          "question_type": "teamwork_culture_fit",
+          "words": 71,
+          "confidence": 94.8,
+          "band": "High",
+          "components": {
+            "assertiveness": 82.6,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 71,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6629999999999967,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i set up",
+              "we agreed"
+            ],
+            "certainty_per_100w": 2.82,
+            "i_count": 2,
+            "we_count": 2,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.361,
+            "label": "positive",
+            "positive_sum": 1.5,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "learned"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [
+              "conflict"
+            ],
+            "by_target": {
+              "self": 0.361,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 1.5,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 1.5
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.6,
+          "wpm": 133.9,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q3",
+          "question": "Tell me about a mistake you made at work and what you learned from it.",
+          "question_type": "strengths_weaknesses",
+          "words": 56,
+          "confidence": 96.6,
+          "band": "High",
+          "components": {
+            "assertiveness": 88.6,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 56,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6809999999999992,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i took ownership",
+              "definitely"
+            ],
+            "certainty_per_100w": 3.57,
+            "i_count": 4,
+            "we_count": 1,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": -0.226,
+            "label": "negative",
+            "positive_sum": 0.0,
+            "negative_sum": -0.9,
+            "positive_terms": [],
+            "negative_terms": [
+              "painful"
+            ],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": -0.226
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": -0.9
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": -0.9
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": -0.9
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.8,
+          "wpm": 132.2,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q4",
+          "question": "Why do you want to leave your current role, and where do you want to go next?",
+          "question_type": "career_goals",
+          "words": 49,
+          "confidence": 84.3,
+          "band": "High",
+          "components": {
+            "assertiveness": 47.8,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 49,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6869999999999994,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [
+              {
+                "text": "i think",
+                "weight": 0.5
+              }
+            ],
+            "uncertainty_per_100w": 1.02,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 5,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.612,
+            "label": "positive",
+            "positive_sum": 3.0,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "great",
+              "opportunity"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.361,
+              "team": 0.0,
+              "others": 0.361,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 1.5,
+              "team": 0.0,
+              "others": 1.5,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 1.5,
+              "second_half": 1.5
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.4,
+          "wpm": 133.2,
+          "inaudible_segments": 0,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3602",
+      "label": "Hesitant and uncertain",
+      "behavioral_confidence": 46.7,
+      "band": "Low",
+      "components": {
+        "assertiveness": 3.7,
+        "fluency": 7.8,
+        "composure": 94.3,
+        "consistency": 100.0,
+        "readiness": 97.6
+      },
+      "stress": {
+        "median": 0.2,
+        "peak": {
+          "id": "Q1",
+          "stress_index": 12.8
+        },
+        "level": "Low"
+      },
+      "sentiment": {
+        "mean_compound": 0.206,
+        "label": "positive",
+        "tone_flags": []
+      },
+      "contradictions": [],
+      "pause_profile": {
+        "typical_pause_sec": {
+          "sentence_end": 0.7,
+          "mid_clause": 0.35
+        },
+        "long_pause_threshold_sec": {
+          "sentence_end": 2.0,
+          "mid_clause": 2.0
+        }
+      },
+      "baseline": {
+        "source": "own baseline",
+        "answers": 4,
+        "hesitation_median": 13.96,
+        "hesitation_scale": 1.97,
+        "wpm_median": 94.25,
+        "words_median": 41.0
+      },
+      "total_words": 154,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "observations": [],
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "words": 39,
+          "confidence": 42.9,
+          "band": "Low",
+          "components": {
+            "assertiveness": 1.5,
+            "fluency": 1.5,
+            "composure": 86.5,
+            "consistency": 99.0,
+            "readiness": 99.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.97,
+          "stress": {
+            "stress_index": 12.8,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 51.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 2.02,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 39,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [
+              {
+                "seconds": 2.9,
+                "after": "have",
+                "before": "maybe",
+                "position": "mid-clause",
+                "weight": 1.0
+              },
+              {
+                "seconds": 3.3,
+                "after": "with",
+                "before": "with",
+                "position": "mid-clause",
+                "weight": 1.0
+              }
+            ],
+            "weighted_long_pauses": 2.0,
+            "longest_pause_sec": 3.3000000000000007,
+            "fillers": [
+              "um",
+              "uh"
+            ],
+            "repeated_words": [
+              "i'm, i'm",
+              "to, to",
+              "with with"
+            ],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 7.0,
+            "hesitation_per_100w": 17.95,
+            "uncertainty_phrases": [
+              {
+                "text": "i guess",
+                "weight": 1.0
+              },
+              {
+                "text": "maybe",
+                "weight": 1.0
+              },
+              {
+                "text": "i'm not sure",
+                "weight": 1.0
+              },
+              {
+                "text": "i think",
+                "weight": 0.5
+              },
+              {
+                "text": "kind of",
+                "weight": 1.0
+              }
+            ],
+            "uncertainty_per_100w": 11.54,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 7,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.44,
+            "label": "positive",
+            "positive_sum": 1.9,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "good"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.44,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 1.9,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 1.9
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 4.6,
+          "wpm": 85.9,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q2",
+          "question": "Tell me about a conflict with a colleague and how you handled it.",
+          "question_type": "teamwork_culture_fit",
+          "words": 44,
+          "confidence": 45.0,
+          "band": "Low",
+          "components": {
+            "assertiveness": 0.0,
+            "fluency": 0.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": -0.16,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 44,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [
+              {
+                "seconds": 3.6,
+                "after": "the",
+                "before": "the",
+                "position": "mid-clause",
+                "weight": 1.0
+              }
+            ],
+            "weighted_long_pauses": 1.0,
+            "longest_pause_sec": 3.6000000000000014,
+            "fillers": [
+              "uh",
+              "um"
+            ],
+            "repeated_words": [
+              "a, a",
+              "the the",
+              "it, it"
+            ],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 6.0,
+            "hesitation_per_100w": 13.64,
+            "uncertainty_phrases": [
+              {
+                "text": "kind of",
+                "weight": 1.0
+              },
+              {
+                "text": "i think",
+                "weight": 0.5
+              },
+              {
+                "text": "maybe",
+                "weight": 1.0
+              },
+              {
+                "text": "i'm not sure",
+                "weight": 1.0
+              }
+            ],
+            "uncertainty_per_100w": 7.95,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 6,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 5.4,
+          "wpm": 97.8,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q3",
+          "question": "Tell me about a mistake you made at work and what you learned from it.",
+          "question_type": "strengths_weaknesses",
+          "words": 43,
+          "confidence": 48.8,
+          "band": "Low",
+          "components": {
+            "assertiveness": 0.0,
+            "fluency": 15.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": -1.18,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 43,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [
+              {
+                "seconds": 2.4,
+                "after": "Hmm,",
+                "before": "a",
+                "position": "mid-clause",
+                "weight": 1.0
+              }
+            ],
+            "weighted_long_pauses": 1.0,
+            "longest_pause_sec": 2.4000000000000004,
+            "fillers": [
+              "hmm",
+              "uh"
+            ],
+            "repeated_words": [
+              "i, i",
+              "i, i"
+            ],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 5.0,
+            "hesitation_per_100w": 11.63,
+            "uncertainty_phrases": [
+              {
+                "text": "i think",
+                "weight": 0.5
+              },
+              {
+                "text": "i don't know",
+                "weight": 1.0
+              },
+              {
+                "text": "probably",
+                "weight": 0.5
+              },
+              {
+                "text": "i guess",
+                "weight": 1.0
+              },
+              {
+                "text": "or something like that",
+                "weight": 1.0
+              }
+            ],
+            "uncertainty_per_100w": 9.3,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 7,
+            "we_count": 1,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [
+              "mistake"
+            ],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 6.1,
+          "wpm": 103.8,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q4",
+          "question": "Why do you want to leave your current role, and where do you want to go next?",
+          "question_type": "career_goals",
+          "words": 28,
+          "confidence": 49.4,
+          "band": "Low",
+          "components": {
+            "assertiveness": 18.0,
+            "fluency": 18.0,
+            "composure": 87.7,
+            "consistency": 88.0,
+            "readiness": 88.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.7,
+          "stress": {
+            "stress_index": 0.4,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 4.3
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.16,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 28,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [
+              {
+                "seconds": 3.1,
+                "after": "more",
+                "before": "more",
+                "position": "mid-clause",
+                "weight": 1.0
+              }
+            ],
+            "weighted_long_pauses": 1.0,
+            "longest_pause_sec": 3.0999999999999996,
+            "fillers": [
+              "um",
+              "uh"
+            ],
+            "repeated_words": [
+              "more more"
+            ],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 4.0,
+            "hesitation_per_100w": 14.29,
+            "uncertainty_phrases": [
+              {
+                "text": "i'm not really sure",
+                "weight": 1.0
+              },
+              {
+                "text": "maybe",
+                "weight": 1.0
+              },
+              {
+                "text": "i guess",
+                "weight": 1.0
+              },
+              {
+                "text": "maybe",
+                "weight": 1.0
+              }
+            ],
+            "uncertainty_per_100w": 14.29,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 3,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.382,
+            "label": "positive",
+            "positive_sum": 1.6,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "growth"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.382
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 1.6
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 1.6
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 4.9,
+          "wpm": 90.7,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (28 words): components pulled toward 60 (reliability 0.70)"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3603",
+      "label": "Composed, but negative about others",
+      "behavioral_confidence": 87.6,
+      "band": "High",
+      "components": {
+        "assertiveness": 65.3,
+        "fluency": 96.4,
+        "composure": 96.4,
+        "consistency": 100.0,
+        "readiness": 96.4
+      },
+      "stress": {
+        "median": 0.0,
+        "peak": null,
+        "level": "Low"
+      },
+      "sentiment": {
+        "mean_compound": -0.407,
+        "label": "negative",
+        "tone_flags": [
+          "negative about others (Q2)",
+          "negative about others (Q3)",
+          "negative about others (Q4)"
+        ]
+      },
+      "contradictions": [],
+      "pause_profile": {
+        "typical_pause_sec": {
+          "sentence_end": 0.65,
+          "mid_clause": 0.35
+        },
+        "long_pause_threshold_sec": {
+          "sentence_end": 2.0,
+          "mid_clause": 2.0
+        }
+      },
+      "baseline": {
+        "source": "own baseline",
+        "answers": 4,
+        "hesitation_median": 0.0,
+        "hesitation_scale": 0.75,
+        "wpm_median": 128.1,
+        "words_median": 37.0
+      },
+      "total_words": 152,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "observations": [],
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "words": 34,
+          "confidence": 83.8,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 94.0,
+            "composure": 94.0,
+            "consistency": 94.0,
+            "readiness": 94.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.85,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 34,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6070000000000002,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 3,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.421,
+            "label": "positive",
+            "positive_sum": 1.8,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "delivered"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.421,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 1.8,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 1.8
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.5,
+          "wpm": 132.6,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (34 words): components pulled toward 60 (reliability 0.85)"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Tell me about a conflict with a colleague and how you handled it.",
+          "question_type": "teamwork_culture_fit",
+          "words": 50,
+          "confidence": 92.8,
+          "band": "High",
+          "components": {
+            "assertiveness": 76.0,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 50,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.7719999999999994,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i split"
+            ],
+            "certainty_per_100w": 2.0,
+            "i_count": 4,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": -0.807,
+            "label": "negative",
+            "positive_sum": 0.0,
+            "negative_sum": -5.3,
+            "positive_terms": [],
+            "negative_terms": [
+              "useless",
+              "toxic"
+            ],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -0.807,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -5.3,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -5.3,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": -2.5,
+              "second_half": -2.8
+            },
+            "blame_phrases": [],
+            "flags": [
+              "negative about others"
+            ]
+          },
+          "latency_sec": 1.3,
+          "wpm": 128.7,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q3",
+          "question": "Tell me about a mistake you made at work and what you learned from it.",
+          "question_type": "strengths_weaknesses",
+          "words": 40,
+          "confidence": 88.0,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 40,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.7759999999999998,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 2,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": -0.881,
+            "label": "negative",
+            "positive_sum": 0.0,
+            "negative_sum": -7.2,
+            "positive_terms": [],
+            "negative_terms": [
+              "incompetent",
+              "blamed",
+              "unfair"
+            ],
+            "topic_terms_neutralised": [
+              "mistake",
+              "failure"
+            ],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -0.791,
+              "situation": -0.494
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -5.0,
+              "situation": -2.2
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -5.0,
+              "situation": -2.2
+            },
+            "trajectory": {
+              "first_half": -2.8,
+              "second_half": -4.4
+            },
+            "blame_phrases": [
+              "the client blamed",
+              "their fault"
+            ],
+            "flags": [
+              "negative about others"
+            ]
+          },
+          "latency_sec": 1.7,
+          "wpm": 119.7,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q4",
+          "question": "Why do you want to leave your current role, and where do you want to go next?",
+          "question_type": "career_goals",
+          "words": 28,
+          "confidence": 79.6,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 88.0,
+            "composure": 88.0,
+            "consistency": 88.0,
+            "readiness": 88.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.7,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 28,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6579999999999995,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 2,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": -0.361,
+            "label": "negative",
+            "positive_sum": 1.5,
+            "negative_sum": -3.0,
+            "positive_terms": [
+              "respects"
+            ],
+            "negative_terms": [
+              "terrible"
+            ],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -0.361,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -1.5,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": -3.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": -3.0,
+              "second_half": 1.5
+            },
+            "blame_phrases": [],
+            "flags": [
+              "negative about others"
+            ]
+          },
+          "latency_sec": 1.2,
+          "wpm": 127.5,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (28 words): components pulled toward 60 (reliability 0.70)"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3604",
+      "label": "Stress rises on the mistake question",
+      "behavioral_confidence": 81.5,
+      "band": "High",
+      "components": {
+        "assertiveness": 82.5,
+        "fluency": 69.6,
+        "composure": 74.1,
+        "consistency": 100.0,
+        "readiness": 94.8
+      },
+      "stress": {
+        "median": 0.0,
+        "peak": {
+          "id": "Q3",
+          "stress_index": 72.1
+        },
+        "level": "Low"
+      },
+      "sentiment": {
+        "mean_compound": -0.115,
+        "label": "neutral",
+        "tone_flags": []
+      },
+      "contradictions": [],
+      "pause_profile": {
+        "typical_pause_sec": {
+          "sentence_end": 0.73,
+          "mid_clause": 0.3
+        },
+        "long_pause_threshold_sec": {
+          "sentence_end": 2.0,
+          "mid_clause": 2.0
+        }
+      },
+      "baseline": {
+        "source": "own baseline",
+        "answers": 4,
+        "hesitation_median": 0.0,
+        "hesitation_scale": 0.75,
+        "wpm_median": 128.05,
+        "words_median": 42.0
+      },
+      "total_words": 178,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "observations": [
+        "stress rose on Q3 (strengths weaknesses): 72 vs a typical 0 - consider a supportive follow-up"
+      ],
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "words": 34,
+          "confidence": 83.8,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 94.0,
+            "composure": 94.0,
+            "consistency": 94.0,
+            "readiness": 94.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.85,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 34,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.48800000000000043,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 3,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.3,
+          "wpm": 129.3,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (34 words): components pulled toward 60 (reliability 0.85)"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Tell me about a conflict with a colleague and how you handled it.",
+          "question_type": "teamwork_culture_fit",
+          "words": 46,
+          "confidence": 98.4,
+          "band": "High",
+          "components": {
+            "assertiveness": 94.8,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 100.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 46,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.7339999999999982,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i brought",
+              "we compared"
+            ],
+            "certainty_per_100w": 4.35,
+            "i_count": 1,
+            "we_count": 3,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.5,
+          "wpm": 126.8,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q3",
+          "question": "Tell me about a mistake you made at work and what you learned from it.",
+          "question_type": "strengths_weaknesses",
+          "words": 60,
+          "confidence": 63.1,
+          "band": "Moderate",
+          "components": {
+            "assertiveness": 100.0,
+            "fluency": 14.6,
+            "composure": 27.9,
+            "consistency": 100.0,
+            "readiness": 89.2
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 72.1,
+            "level": "Elevated",
+            "indicators": {
+              "verbal": 100.0,
+              "repairs": 81.0,
+              "elevation": 100.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [
+              "sorry",
+              "give me a second",
+              "sorry",
+              "let me start again"
+            ],
+            "self_repairs_and_restarts": 2,
+            "hesitation_z": 15.56,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 60,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [
+              {
+                "seconds": 2.6,
+                "after": "second.",
+                "before": "I,",
+                "position": "sentence end",
+                "weight": 0.5
+              },
+              {
+                "seconds": 3.2,
+                "after": "again.",
+                "before": "I",
+                "position": "sentence end",
+                "weight": 0.5
+              }
+            ],
+            "weighted_long_pauses": 1.0,
+            "longest_pause_sec": 3.1999999999999993,
+            "fillers": [
+              "um"
+            ],
+            "repeated_words": [
+              "i, i",
+              "a, a",
+              "the, the"
+            ],
+            "phrase_restarts": [
+              "before i, before i"
+            ],
+            "self_repairs": [
+              "let me start again"
+            ],
+            "trailing_off": 0,
+            "hesitation_events": 7.0,
+            "hesitation_per_100w": 11.67,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i sent",
+              "i used",
+              "i caught",
+              "i fixed"
+            ],
+            "certainty_per_100w": 6.67,
+            "i_count": 9,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": -0.459,
+            "label": "negative",
+            "positive_sum": 0.0,
+            "negative_sum": -2.0,
+            "positive_terms": [],
+            "negative_terms": [
+              "sorry",
+              "sorry"
+            ],
+            "topic_terms_neutralised": [
+              "mistake",
+              "wrong"
+            ],
+            "by_target": {
+              "self": -0.25,
+              "team": 0.0,
+              "others": -0.25,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": -1.0,
+              "team": 0.0,
+              "others": -1.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": -1.0,
+              "team": 0.0,
+              "others": -1.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": -1.0,
+              "second_half": -1.0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 3.9,
+          "wpm": 126.1,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q4",
+          "question": "Why do you want to leave your current role, and where do you want to go next?",
+          "question_type": "career_goals",
+          "words": 38,
+          "confidence": 86.6,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 98.0,
+            "composure": 98.0,
+            "consistency": 98.0,
+            "readiness": 98.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.95,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 38,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.7550000000000008,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 3,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.4,
+          "wpm": 137.4,
+          "inaudible_segments": 0,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3605",
+      "label": "Fluent, but contradicts earlier answers",
+      "behavioral_confidence": 76.6,
+      "band": "High",
+      "components": {
+        "assertiveness": 65.8,
+        "fluency": 94.1,
+        "composure": 94.1,
+        "consistency": 34.0,
+        "readiness": 94.1
+      },
+      "stress": {
+        "median": 0.0,
+        "peak": null,
+        "level": "Low"
+      },
+      "sentiment": {
+        "mean_compound": 0.136,
+        "label": "neutral",
+        "tone_flags": []
+      },
+      "contradictions": [
+        {
+          "kind": "experience",
+          "severity": "high",
+          "responses": [
+            "Q1",
+            "Q4"
+          ],
+          "evidence": [
+            "I'm a full-stack developer with five years of experience, mostly in React and Node.",
+            "With my three years of experience, I'm ready for a senior role."
+          ],
+          "follow_up": "You mentioned five years and three years of experience. Could you walk me through your total experience?"
+        },
+        {
+          "kind": "preference",
+          "severity": "medium",
+          "responses": [
+            "Q1",
+            "Q4"
+          ],
+          "evidence": [
+            "I prefer working independently, because I do my best work when I can focus without interruptions.",
+            "I prefer working in a team, because I get energy from collaborating with other people every day."
+          ],
+          "follow_up": "Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?"
+        },
+        {
+          "kind": "never_claim",
+          "severity": "medium",
+          "responses": [
+            "Q2",
+            "Q3"
+          ],
+          "evidence": [
+            "I have never missed a deadline, even when the scope changed like that.",
+            "I missed the release deadline by a week because the payment API was more complex than I expected."
+          ],
+          "follow_up": "You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?"
+        }
+      ],
+      "pause_profile": {
+        "typical_pause_sec": {
+          "sentence_end": 0.65,
+          "mid_clause": 0.31
+        },
+        "long_pause_threshold_sec": {
+          "sentence_end": 2.0,
+          "mid_clause": 2.0
+        }
+      },
+      "baseline": {
+        "source": "own baseline",
+        "answers": 4,
+        "hesitation_median": 0.0,
+        "hesitation_scale": 0.75,
+        "wpm_median": 128.4,
+        "words_median": 32.5
+      },
+      "total_words": 137,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "observations": [
+        "experience (high) in Q1, Q4: ask - \"You mentioned five years and three years of experience. Could you walk me through your total experience?\"",
+        "preference (medium) in Q1, Q4: ask - \"Earlier you said you prefer working independently, and later working in a team. Which setting brings out your best work, and why?\"",
+        "never claim (medium) in Q2, Q3: ask - \"You said you have never missed a deadline, and also described a time you did. Could you tell me more about that situation?\""
+      ],
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "words": 31,
+          "confidence": 76.1,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 91.0,
+            "composure": 91.0,
+            "consistency": 53.8,
+            "readiness": 91.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.78,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 31,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.6080000000000005,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 5,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.542,
+            "label": "positive",
+            "positive_sum": 2.5,
+            "negative_sum": 0.0,
+            "positive_terms": [
+              "best"
+            ],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.542,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 2.5,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 2.5
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.4,
+          "wpm": 127.3,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (31 words): components pulled toward 60 (reliability 0.78)"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Tell me about a conflict with a colleague and how you handled it.",
+          "question_type": "teamwork_culture_fit",
+          "words": 43,
+          "confidence": 90.9,
+          "band": "High",
+          "components": {
+            "assertiveness": 78.6,
+            "fluency": 100.0,
+            "composure": 100.0,
+            "consistency": 82.0,
+            "readiness": 100.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 1.0,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 43,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.7230000000000008,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "i suggested"
+            ],
+            "certainty_per_100w": 2.33,
+            "i_count": 4,
+            "we_count": 1,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.6,
+          "wpm": 129.5,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q3",
+          "question": "Tell me about a mistake you made at work and what you learned from it.",
+          "question_type": "strengths_weaknesses",
+          "words": 34,
+          "confidence": 81.5,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 94.0,
+            "composure": 94.0,
+            "consistency": 78.7,
+            "readiness": 94.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.85,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 34,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.7460000000000004,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 4,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [
+              "mistake"
+            ],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.9,
+          "wpm": 126.6,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (34 words): components pulled toward 60 (reliability 0.85)"
+          ]
+        },
+        {
+          "id": "Q4",
+          "question": "Why do you want to leave your current role, and where do you want to go next?",
+          "question_type": "career_goals",
+          "words": 29,
+          "confidence": 75.1,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 89.0,
+            "composure": 89.0,
+            "consistency": 54.2,
+            "readiness": 89.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.72,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 29,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 2.0,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 0.4980000000000002,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 4,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 1.5,
+          "wpm": 135.4,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (29 words): components pulled toward 60 (reliability 0.72)"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3606",
+      "label": "Slow, deliberate speaker (collective 'we' style)",
+      "behavioral_confidence": 89.2,
+      "band": "High",
+      "components": {
+        "assertiveness": 75.7,
+        "fluency": 93.6,
+        "composure": 93.6,
+        "consistency": 100.0,
+        "readiness": 93.6
+      },
+      "stress": {
+        "median": 0.0,
+        "peak": null,
+        "level": "Low"
+      },
+      "sentiment": {
+        "mean_compound": 0.0,
+        "label": "neutral",
+        "tone_flags": []
+      },
+      "contradictions": [],
+      "pause_profile": {
+        "typical_pause_sec": {
+          "sentence_end": 1.96,
+          "mid_clause": 0.29
+        },
+        "long_pause_threshold_sec": {
+          "sentence_end": 3.92,
+          "mid_clause": 2.0
+        }
+      },
+      "baseline": {
+        "source": "own baseline",
+        "answers": 4,
+        "hesitation_median": 0.0,
+        "hesitation_scale": 0.75,
+        "wpm_median": 68.75,
+        "words_median": 33.5
+      },
+      "total_words": 133,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "observations": [],
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "words": 29,
+          "confidence": 80.3,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 89.0,
+            "composure": 89.0,
+            "consistency": 89.0,
+            "readiness": 89.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.72,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 29,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 3.92,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 2.1999999999999993,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 3,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 4.2,
+          "wpm": 68.0,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (29 words): components pulled toward 60 (reliability 0.72)"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Tell me about a conflict with a colleague and how you handled it.",
+          "question_type": "teamwork_culture_fit",
+          "words": 37,
+          "confidence": 97.0,
+          "band": "High",
+          "components": {
+            "assertiveness": 97.0,
+            "fluency": 97.0,
+            "composure": 97.0,
+            "consistency": 97.0,
+            "readiness": 97.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.93,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 37,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 3.92,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 2.3000000000000025,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "we organised",
+              "we defined",
+              "we tracked"
+            ],
+            "certainty_per_100w": 8.11,
+            "i_count": 0,
+            "we_count": 4,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 4.6,
+          "wpm": 64.6,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q3",
+          "question": "Tell me about a mistake you made at work and what you learned from it.",
+          "question_type": "strengths_weaknesses",
+          "words": 36,
+          "confidence": 91.2,
+          "band": "High",
+          "components": {
+            "assertiveness": 80.0,
+            "fluency": 96.0,
+            "composure": 96.0,
+            "consistency": 96.0,
+            "readiness": 96.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.9,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 36,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 3.92,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 2.0999999999999996,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [
+              "we added"
+            ],
+            "certainty_per_100w": 2.78,
+            "i_count": 0,
+            "we_count": 2,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [
+              "mistake",
+              "wrong"
+            ],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 4.4,
+          "wpm": 71.7,
+          "inaudible_segments": 0,
+          "notes": []
+        },
+        {
+          "id": "Q4",
+          "question": "Why do you want to leave your current role, and where do you want to go next?",
+          "question_type": "career_goals",
+          "words": 31,
+          "confidence": 81.7,
+          "band": "High",
+          "components": {
+            "assertiveness": 60.0,
+            "fluency": 91.0,
+            "composure": 91.0,
+            "consistency": 91.0,
+            "readiness": 91.0
+          },
+          "weights_used": {
+            "assertiveness": 0.3,
+            "fluency": 0.25,
+            "composure": 0.2,
+            "consistency": 0.15,
+            "readiness": 0.1
+          },
+          "reliability": 0.78,
+          "stress": {
+            "stress_index": 0.0,
+            "level": "Low",
+            "indicators": {
+              "verbal": 0.0,
+              "repairs": 0.0,
+              "elevation": 0.0,
+              "rate_shift": 0.0,
+              "truncation": 0.0
+            },
+            "verbal_statements": [],
+            "self_repairs_and_restarts": 0,
+            "hesitation_z": 0.0,
+            "baseline": "own baseline"
+          },
+          "hesitation": {
+            "words": 31,
+            "pause_source": "word timings",
+            "long_pause_threshold_sec": {
+              "sentence_end": 3.92,
+              "mid_clause": 2.0
+            },
+            "long_pauses": [],
+            "weighted_long_pauses": 0,
+            "longest_pause_sec": 2.4000000000000004,
+            "fillers": [],
+            "repeated_words": [],
+            "phrase_restarts": [],
+            "self_repairs": [],
+            "trailing_off": 0,
+            "hesitation_events": 0.0,
+            "hesitation_per_100w": 0.0,
+            "uncertainty_phrases": [],
+            "uncertainty_per_100w": 0.0,
+            "certainty_markers": [],
+            "certainty_per_100w": 0.0,
+            "i_count": 4,
+            "we_count": 0,
+            "lexical_hesitation_observable": true
+          },
+          "sentiment": {
+            "compound": 0.0,
+            "label": "neutral",
+            "positive_sum": 0.0,
+            "negative_sum": 0.0,
+            "positive_terms": [],
+            "negative_terms": [],
+            "topic_terms_neutralised": [],
+            "by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "target_sums": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "negative_by_target": {
+              "self": 0.0,
+              "team": 0.0,
+              "others": 0.0,
+              "situation": 0.0
+            },
+            "trajectory": {
+              "first_half": 0,
+              "second_half": 0
+            },
+            "blame_phrases": [],
+            "flags": []
+          },
+          "latency_sec": 3.8,
+          "wpm": 69.5,
+          "inaudible_segments": 0,
+          "notes": [
+            "short answer (31 words): components pulled toward 60 (reliability 0.78)"
+          ]
+        }
+      ]
+    }
+  ],
+  "fairness_counterfactual_audit": {
+    "pairs": [
+      {
+        "pair": "Slow, deliberate delivery",
+        "factor": "Same words; 95 wpm with 2.6x longer pauses and ~3x latency",
+        "naive": {
+          "score_a": 93.1,
+          "score_b": 83.5,
+          "gap": -9.6
+        },
+        "normalized": {
+          "score_a": 93.5,
+          "score_b": 93.5,
+          "gap": 0.0
+        }
+      },
+      {
+        "pair": "Speaking pace",
+        "factor": "Same words and pauses at 175 vs 115 wpm",
+        "naive": {
+          "score_a": 82.4,
+          "score_b": 79.2,
+          "gap": -3.2
+        },
+        "normalized": {
+          "score_a": 81.4,
+          "score_b": 81.5,
+          "gap": 0.1
+        }
+      },
+      {
+        "pair": "Collective 'we' phrasing",
+        "factor": "'I set up the review' vs 'We set up the review'",
+        "naive": {
+          "score_a": 93.1,
+          "score_b": 88.2,
+          "gap": -4.9
+        },
+        "normalized": {
+          "score_a": 93.5,
+          "score_b": 93.5,
+          "gap": 0.0
+        }
+      },
+      {
+        "pair": "Clean vs verbatim ASR",
+        "factor": "Fillers and repeats removed by the ASR",
+        "naive": {
+          "score_a": 38.9,
+          "score_b": 54.4,
+          "gap": 15.5
+        },
+        "normalized": {
+          "score_a": 46.7,
+          "score_b": 60.5,
+          "gap": 13.8
+        }
+      }
+    ],
+    "mean_abs_gap_naive": 8.3,
+    "mean_abs_gap_normalized": 3.48
+  },
+  "sentiment_topic_neutralisation_demo": [
+    {
+      "answer": "CAND-3601 Q2",
+      "question_type": "teamwork_culture_fit",
+      "naive": {
+        "compound": -0.052,
+        "label": "neutral"
+      },
+      "normalized": {
+        "compound": 0.361,
+        "label": "positive"
+      },
+      "neutralised_terms": [
+        "conflict"
+      ]
+    },
+    {
+      "answer": "CAND-3601 Q3",
+      "question_type": "strengths_weaknesses",
+      "naive": {
+        "compound": -0.226,
+        "label": "negative"
+      },
+      "normalized": {
+        "compound": -0.226,
+        "label": "negative"
+      },
+      "neutralised_terms": []
+    },
+    {
+      "answer": "CAND-3606 Q3",
+      "question_type": "strengths_weaknesses",
+      "naive": {
+        "compound": -0.67,
+        "label": "negative"
+      },
+      "normalized": {
+        "compound": 0.0,
+        "label": "neutral"
+      },
+      "neutralised_terms": [
+        "mistake",
+        "wrong"
+      ]
+    },
+    {
+      "answer": "CAND-3604 Q2",
+      "question_type": "teamwork_culture_fit",
+      "naive": {
+        "compound": 0.0,
+        "label": "neutral"
+      },
+      "normalized": {
+        "compound": 0.0,
+        "label": "neutral"
+      },
+      "neutralised_terms": []
+    }
+  ]
+}

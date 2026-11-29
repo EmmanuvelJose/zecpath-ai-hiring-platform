@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcademicProfile",
+  "type": "object",
+  "required": ["candidate_id", "education", "certifications"],
+  "properties": {
+    "candidate_id": { "type": "string" },
+    "profile_version": { "type": "string", "default": "1.0" },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "degree_type": { "type": "string" },
+          "field_of_study": { "type": "string" },
+          "institution": { "type": "string" },
+          "graduation_year": { "type": "integer" },
+          "normalized": { "type": "boolean" },
+          "confidence": { "type": "number" }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cert_name": { "type": "string" },
+          "issuing_body": { "type": "string" },
+          "issue_year": { "type": "integer" },
+          "normalized_name": { "type": "string" },
+          "relevance_tag": { "enum": ["HIGHLY_RELEVANT", "RELEVANT",
+                                        "MODERATELY_RELEVANT", "NOT_RELEVANT"] },
+          "relevance_score": { "type": "number" }
+        }
+      }
+    },
+    "extraction_meta": { "type": "object" }
+  }
+}

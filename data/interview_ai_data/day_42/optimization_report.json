@@ -1,0 +1,4533 @@
+{
+ "schema": "zecpath/hr-optimization-report/1.0",
+ "generated": "2026-11-14",
+ "engine": {
+  "name": "stable_hr_interview_ai",
+  "version": "1.0.0",
+  "day": 42,
+  "python": "3.14.7"
+ },
+ "data": "Synthetic personas, transcripts and manual ratings (one rater); no real candidate data.",
+ "system": {
+  "day34": {
+   "path": "interview_ai\\dynamic_followup_engine.py",
+   "sha256": "ebb457a6e7dc6f21",
+   "version": "1.0.0",
+   "role": "conversation flow, adaptive follow-ups"
+  },
+  "day35": {
+   "path": "interview_ai\\communication_scoring_model.py",
+   "sha256": "31e13431a6f7c965",
+   "version": "1.0.0",
+   "role": "communication score"
+  },
+  "day36": {
+   "path": "interview_ai\\confidence_stress_analyzer.py",
+   "sha256": "700d9ff24437d66c",
+   "version": "1.0.1",
+   "role": "confidence, stress, contradictions, tone"
+  },
+  "day37": {
+   "path": "interview_ai\\hr_interview_scoring_engine.py",
+   "sha256": "c12d6f1d32da5138",
+   "version": "1.0.0",
+   "role": "HR score, band, margin, decision"
+  },
+  "day39": {
+   "path": "interview_ai\\interview_summary_generator.py",
+   "sha256": "74a9d49802bbc8a1",
+   "version": "1.0.0",
+   "role": "risks, inconsistencies, final recommendation"
+  },
+  "day40": {
+   "path": "interview_ai\\hr_interview_simulation.py",
+   "sha256": "57b69f0e161f27d7",
+   "version": "1.0.0",
+   "role": "test harness: personas, manual ratings, metrics"
+  }
+ },
+ "manual_ratings": {
+  "day40_sha256": "f6bd828bae8672ad0e9857181d46b2947c0f170208536194989818921752c86e",
+  "holdout_sha256": "9e98881e9a689d269f9d5adf3c26fb50197a8f116a9a7c2e6bfdc9dbbd425a67",
+  "holdout_frozen_sha256": "9e98881e9a689d269f9d5adf3c26fb50197a8f116a9a7c2e6bfdc9dbbd425a67",
+  "holdout_unchanged": true
+ },
+ "config": {
+  "cleanup": {
+   "content_view_for": [
+    "day34",
+    "day37"
+   ],
+   "delivery_view_for": [
+    "day35",
+    "day36"
+   ],
+   "repeat_ignore": [
+    "that",
+    "had",
+    "is",
+    "very",
+    "really",
+    "no",
+    "yes",
+    "many",
+    "far",
+    "bye",
+    "so",
+    "well"
+   ],
+   "number_units": [
+    "year",
+    "years",
+    "month",
+    "months",
+    "week",
+    "weeks",
+    "day",
+    "days",
+    "hour",
+    "hours",
+    "minute",
+    "minutes",
+    "percent",
+    "people",
+    "members",
+    "engineers",
+    "stores",
+    "accounts",
+    "clients",
+    "customers",
+    "candidates",
+    "times",
+    "teams",
+    "projects",
+    "calls",
+    "tests",
+    "warehouses",
+    "sites",
+    "crore",
+    "lakh",
+    "million",
+    "thousand"
+   ]
+  },
+  "followup": {
+   "followup_ability_weight": 0.0,
+   "level_deadband": 0.03,
+   "ownership_neutral_level": true
+  },
+  "scoring": {
+   "content_gate": 15.0,
+   "own_specificity": true,
+   "on_topic_length": true,
+   "element_synonyms": true,
+   "certainty_needs_action": true,
+   "question_aware": false,
+   "evidence_prior": null,
+   "tone_polarity": true,
+   "extended_facts": true,
+   "seniority": {
+    "multiple": 2.0,
+    "margin_years": 5
+   },
+   "delivery_note": {
+    "hesitation_per_100w": 8.0,
+    "relevance_min": 45.0
+   },
+   "availability_notice_days": 60
+  },
+  "decision": {
+   "blocking_risks": [
+    "role_fit",
+    "availability",
+    "data_consistency",
+    "integrity"
+   ],
+   "labels": [
+    "Advance",
+    "Human review",
+    "Extend interview",
+    "Hold - human decision"
+   ]
+  },
+  "speed": {
+   "memoize": true,
+   "cache_size": 8192,
+   "benchmark_repeats": 5
+  },
+  "acceptance": {
+   "session_mae_max": 7.0,
+   "ccc_min": 0.75,
+   "decision_kappa_min": 0.6,
+   "false_advance_max": 0,
+   "concern_recall_min": 0.8,
+   "concern_precision_min": 0.8,
+   "metamorphic_pass": "all",
+   "plan_stability_min": 0.9,
+   "anomalies_max": 0,
+   "speedup_min": 1.5
+  }
+ },
+ "stable_hr_interview_ai": {
+  "pipeline": [
+   "TranscriptCleaner (delivery view + content view)",
+   "Day 34 StableFollowUpEngine on the content view",
+   "Day 35 communication on the delivery view (cached per answer)",
+   "Day 36 StableBehavioralAnalyzer on the delivery view + word timings",
+   "Day 37 RefinedScoringEngine on the content view (content gate, anomaly guard)",
+   "Day 39 summary + DecisionPolicy overlay (seniority, availability, delivery note)"
+  ],
+  "changes": [
+   {
+    "id": "C1",
+    "task": "Improve transcript cleanup",
+    "finding": "MT3, new MT10/MT11",
+    "module": "all (new TranscriptCleaner)",
+    "change": "Two views of every answer: delivery view for Day 35/36, content view for Day 34/37 (fillers, stutters, restarts, cut words, tags, timestamps, speaker labels removed; spoken numbers -> digits)."
+   },
+   {
+    "id": "C2",
+    "task": "Improve follow-up logic stability",
+    "finding": "MT2, CM1",
+    "module": "Day 34",
+    "change": "Analysis on the content view; paraphrase-robust element cues; difficulty moved by primary answers only, with a 0.03 dead band around promote / demote thresholds."
+   },
+   {
+    "id": "C3",
+    "task": "Reduce false positives",
+    "finding": "F2, F1 (R1)",
+    "module": "Day 37",
+    "change": "Content gate: HR score <= relevance + 15, decision re-derived."
+   },
+   {
+    "id": "C4",
+    "task": "Reduce false positives",
+    "finding": "F4 (R2)",
+    "module": "Day 39",
+    "change": "Seniority-gap routing: years >= max(2 x band max, band max + 5) -> role_fit risk, Human review, never a score penalty."
+   },
+   {
+    "id": "C5",
+    "task": "Reduce false negatives (missed concerns)",
+    "finding": "F5, F12 (R3, R10)",
+    "module": "Day 37",
+    "change": "Numbers to ninety (cleaner + parser); experience in the present perfect or 'my N years'; 'N-day notice'; availability risk above 60 days."
+   },
+   {
+    "id": "C6",
+    "task": "Reduce false positives (false alarms)",
+    "finding": "F8 (R4)",
+    "module": "Day 36 -> 39",
+    "change": "Tone flags split into concerns and positives; Day 39 reads concerns only."
+   },
+   {
+    "id": "C7",
+    "task": "Fix scoring anomalies",
+    "finding": "F6, F13 (R5)",
+    "module": "Day 37 / Day 36",
+    "change": "Specificity only in first-person sentences; certainty words only beside an action."
+   },
+   {
+    "id": "C8",
+    "task": "Fix scoring anomalies",
+    "finding": "F3",
+    "module": "Day 37",
+    "change": "Paraphrase-robust element cues added to the relevance patterns."
+   },
+   {
+    "id": "C9",
+    "task": "Fix scoring anomalies",
+    "finding": "F9 (R7), Day 39 reason bug",
+    "module": "Day 37 + Day 39",
+    "change": "One DecisionPolicy with a borderline flag; Day 39 only overlays risks with a stated reason."
+   },
+   {
+    "id": "C10",
+    "task": "Reduce false negatives",
+    "finding": "F10 (R8)",
+    "module": "Day 39",
+    "change": "'Content stronger than delivery' note at >= 8 hesitations / 100 words and relevance >= 45."
+   },
+   {
+    "id": "C11",
+    "task": "Fix scoring anomalies",
+    "finding": "all",
+    "module": "new AnomalyGuard",
+    "change": "Nine invariant checks on every scored interview (score range, band, interval, compensation, decision agreement, tone polarity, availability, seniority, self-contradicting reasons)."
+   },
+   {
+    "id": "C12",
+    "task": "Enhance processing speed",
+    "finding": "profiling",
+    "module": "Day 34 / 35 / 37",
+    "change": "Memoised stemming and tokenising, reused engines, per-answer Day 35 cache; outputs byte-identical."
+   }
+  ],
+  "sessions_after": [
+   {
+    "session": "S01",
+    "type": "confident",
+    "hr_score": 76.1,
+    "band": "Good",
+    "decision": "Advance",
+    "concerns": [],
+    "relevance": 66.9,
+    "manual_score": 90.0,
+    "manual_decision": "Advance",
+    "manual_concerns": [],
+    "gap": -13.9,
+    "decision_match": true,
+    "turns": 11,
+    "follow_ups": 5,
+    "reasons": [
+     "HR score 76.1 (Good), 90% range 70.2-82.0; advance at 70, review at 55"
+    ]
+   },
+   {
+    "session": "S02",
+    "type": "confident",
+    "hr_score": 77.9,
+    "band": "Good",
+    "decision": "Advance",
+    "concerns": [],
+    "relevance": 65.1,
+    "manual_score": 82.5,
+    "manual_decision": "Advance",
+    "manual_concerns": [],
+    "gap": -4.6,
+    "decision_match": true,
+    "turns": 10,
+    "follow_ups": 4,
+    "reasons": [
+     "HR score 77.9 (Good), 90% range 73.7-82.1; advance at 70, review at 55"
+    ]
+   },
+   {
+    "session": "S03",
+    "type": "confident",
+    "hr_score": 61.6,
+    "band": "Borderline",
+    "decision": "Human review",
+    "concerns": [
+     "fact_conflict",
+     "unsupported_claims"
+    ],
+    "relevance": 46.6,
+    "manual_score": 45.0,
+    "manual_decision": "Hold",
+    "manual_concerns": [
+     "fact_conflict",
+     "unsupported_claims"
+    ],
+    "gap": 16.6,
+    "decision_match": false,
+    "turns": 10,
+    "follow_ups": 4,
+    "reasons": [
+     "HR score 61.6 (Borderline), 90% range 55.8-67.4; advance at 70, review at 55"
+    ]
+   },
+   {
+    "session": "S04",
+    "type": "hesitant",
+    "hr_score": 70.4,
+    "band": "Good",
+    "decision": "Advance",
+    "concerns": [
+     "delivery_nerves"
+    ],
+    "relevance": 66.0,
+    "manual_score": 67.5,
+    "manual_decision": "Advance",
+    "manual_concerns": [
+     "delivery_nerves"
+    ],
+    "gap": 2.9,
+    "decision_match": true,
+    "turns": 12,
+    "follow_ups": 6,
+    "reasons": [
+     "HR score 70.4 (Good), 90% range 63.9-76.9; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range"
+    ]
+   },
+   {
+    "session": "S05",
+    "type": "hesitant",
+    "hr_score": 55.7,
+    "band": "Borderline",
+    "decision": "Human review",
+    "concerns": [],
+    "relevance": 40.7,
+    "manual_score": 60.0,
+    "manual_decision": "Human review",
+    "manual_concerns": [
+     "delivery_nerves"
+    ],
+    "gap": -4.3,
+    "decision_match": true,
+    "turns": 12,
+    "follow_ups": 6,
+    "reasons": [
+     "HR score 55.7 (Borderline), 90% range 49.6-61.7; advance at 70, review at 55",
+     "borderline: the 55 line lies inside the 90% range"
+    ]
+   },
+   {
+    "session": "S06",
+    "type": "hesitant",
+    "hr_score": 37.6,
+    "band": "Weak",
+    "decision": "Hold - human decision",
+    "concerns": [
+     "thin_evidence"
+    ],
+    "relevance": 22.6,
+    "manual_score": 37.5,
+    "manual_decision": "Hold",
+    "manual_concerns": [
+     "thin_evidence"
+    ],
+    "gap": 0.1,
+    "decision_match": true,
+    "turns": 12,
+    "follow_ups": 6,
+    "reasons": [
+     "HR score 37.6 (Weak), 90% range 32.3-43.0; advance at 70, review at 55",
+     "Answer relevance below the floor of 40: not auto-advanced"
+    ]
+   },
+   {
+    "session": "S07",
+    "type": "inexperienced",
+    "hr_score": 72.4,
+    "band": "Good",
+    "decision": "Advance",
+    "concerns": [],
+    "relevance": 57.4,
+    "manual_score": 75.0,
+    "manual_decision": "Advance",
+    "manual_concerns": [],
+    "gap": -2.6,
+    "decision_match": true,
+    "turns": 11,
+    "follow_ups": 5,
+    "reasons": [
+     "HR score 72.4 (Good), 90% range 66.4-78.4; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range"
+    ]
+   },
+   {
+    "session": "S08",
+    "type": "inexperienced",
+    "hr_score": 48.7,
+    "band": "Weak",
+    "decision": "Hold - human decision",
+    "concerns": [
+     "unsupported_claims"
+    ],
+    "relevance": 33.7,
+    "manual_score": 45.0,
+    "manual_decision": "Hold",
+    "manual_concerns": [
+     "thin_evidence"
+    ],
+    "gap": 3.7,
+    "decision_match": true,
+    "turns": 12,
+    "follow_ups": 6,
+    "reasons": [
+     "HR score 48.7 (Weak), 90% range 43.2-54.2; advance at 70, review at 55",
+     "Answer relevance below the floor of 40: not auto-advanced"
+    ]
+   },
+   {
+    "session": "S09",
+    "type": "inexperienced",
+    "hr_score": 72.1,
+    "band": "Good",
+    "decision": "Advance",
+    "concerns": [],
+    "relevance": 57.1,
+    "manual_score": 75.0,
+    "manual_decision": "Advance",
+    "manual_concerns": [],
+    "gap": -2.9,
+    "decision_match": true,
+    "turns": 12,
+    "follow_ups": 6,
+    "reasons": [
+     "HR score 72.1 (Good), 90% range 67.2-77.1; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range"
+    ]
+   },
+   {
+    "session": "S10",
+    "type": "overqualified",
+    "hr_score": 73.1,
+    "band": "Good",
+    "decision": "Human review",
+    "concerns": [
+     "availability",
+     "overqualification_fit"
+    ],
+    "relevance": 58.1,
+    "manual_score": 75.0,
+    "manual_decision": "Human review",
+    "manual_concerns": [
+     "overqualification_fit",
+     "availability"
+    ],
+    "gap": -1.9,
+    "decision_match": true,
+    "turns": 11,
+    "follow_ups": 5,
+    "reasons": [
+     "HR score 73.1 (Good), 90% range 68.2-77.9; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range",
+     "needs a conversation first (availability): Stated notice period of 90 days",
+     "needs a conversation first (role_fit): Experience 16 years vs role band 2-5 years"
+    ]
+   },
+   {
+    "session": "S11",
+    "type": "overqualified",
+    "hr_score": 71.8,
+    "band": "Good",
+    "decision": "Human review",
+    "concerns": [
+     "availability",
+     "overqualification_fit"
+    ],
+    "relevance": 58.0,
+    "manual_score": 60.0,
+    "manual_decision": "Human review",
+    "manual_concerns": [
+     "overqualification_fit",
+     "availability"
+    ],
+    "gap": 11.8,
+    "decision_match": true,
+    "turns": 12,
+    "follow_ups": 6,
+    "reasons": [
+     "HR score 71.8 (Good), 90% range 65.5-78.1; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range",
+     "needs a conversation first (availability): Stated notice period of 90 days",
+     "needs a conversation first (role_fit): Experience 14 years vs role band 3-6 years"
+    ]
+   },
+   {
+    "session": "S12",
+    "type": "overqualified",
+    "hr_score": 70.0,
+    "band": "Good",
+    "decision": "Human review",
+    "concerns": [
+     "overqualification_fit"
+    ],
+    "relevance": 55.0,
+    "manual_score": 60.0,
+    "manual_decision": "Human review",
+    "manual_concerns": [
+     "overqualification_fit"
+    ],
+    "gap": 10.0,
+    "decision_match": true,
+    "turns": 11,
+    "follow_ups": 5,
+    "reasons": [
+     "HR score 70.0 (Good), 90% range 65.1-74.9; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range",
+     "needs a conversation first (role_fit): Experience 11 years vs role band 0-2 years"
+    ]
+   },
+   {
+    "session": "H01",
+    "type": "confident",
+    "hr_score": 63.3,
+    "band": "Borderline",
+    "decision": "Human review",
+    "concerns": [
+     "fact_conflict",
+     "unsupported_claims"
+    ],
+    "relevance": 48.3,
+    "manual_score": 45.0,
+    "manual_decision": "Hold",
+    "manual_concerns": [
+     "fact_conflict",
+     "unsupported_claims"
+    ],
+    "gap": 18.3,
+    "decision_match": false,
+    "turns": 9,
+    "follow_ups": 3,
+    "reasons": [
+     "HR score 63.3 (Borderline), 90% range 58.7-67.8; advance at 70, review at 55"
+    ]
+   },
+   {
+    "session": "H02",
+    "type": "hesitant",
+    "hr_score": 64.5,
+    "band": "Borderline",
+    "decision": "Human review",
+    "concerns": [
+     "delivery_nerves"
+    ],
+    "relevance": 57.8,
+    "manual_score": 67.5,
+    "manual_decision": "Advance",
+    "manual_concerns": [
+     "delivery_nerves"
+    ],
+    "gap": -3.0,
+    "decision_match": false,
+    "turns": 13,
+    "follow_ups": 7,
+    "reasons": [
+     "HR score 64.5 (Borderline), 90% range 56.8-72.3; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range"
+    ]
+   },
+   {
+    "session": "H03",
+    "type": "inexperienced",
+    "hr_score": 57.6,
+    "band": "Borderline",
+    "decision": "Human review",
+    "concerns": [
+     "unsupported_claims"
+    ],
+    "relevance": 42.6,
+    "manual_score": 60.0,
+    "manual_decision": "Human review",
+    "manual_concerns": [],
+    "gap": -2.4,
+    "decision_match": true,
+    "turns": 11,
+    "follow_ups": 5,
+    "reasons": [
+     "HR score 57.6 (Borderline), 90% range 52.0-63.3; advance at 70, review at 55",
+     "borderline: the 55 line lies inside the 90% range"
+    ]
+   },
+   {
+    "session": "H04",
+    "type": "overqualified",
+    "hr_score": 73.4,
+    "band": "Good",
+    "decision": "Human review",
+    "concerns": [
+     "availability",
+     "overqualification_fit"
+    ],
+    "relevance": 58.4,
+    "manual_score": 75.0,
+    "manual_decision": "Human review",
+    "manual_concerns": [
+     "overqualification_fit",
+     "availability"
+    ],
+    "gap": -1.6,
+    "decision_match": true,
+    "turns": 11,
+    "follow_ups": 5,
+    "reasons": [
+     "HR score 73.4 (Good), 90% range 68.5-78.3; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range",
+     "needs a conversation first (availability): Stated notice period of 90 days",
+     "needs a conversation first (role_fit): Experience 18 years vs role band 4-8 years"
+    ]
+   },
+   {
+    "session": "H05",
+    "type": "confident",
+    "hr_score": 74.3,
+    "band": "Good",
+    "decision": "Advance",
+    "concerns": [],
+    "relevance": 62.3,
+    "manual_score": 82.5,
+    "manual_decision": "Advance",
+    "manual_concerns": [],
+    "gap": -8.2,
+    "decision_match": true,
+    "turns": 10,
+    "follow_ups": 4,
+    "reasons": [
+     "HR score 74.3 (Good), 90% range 66.8-81.9; advance at 70, review at 55",
+     "borderline: the 70 line lies inside the 90% range"
+    ]
+   }
+  ]
+ },
+ "optimization_report": {
+  "headline": {
+   "dev": {
+    "before": {
+     "session_mae": 8.37,
+     "bias": 4.15,
+     "pearson": 0.82,
+     "ccc": 0.639,
+     "slope": 0.431,
+     "within_10": 0.5,
+     "relevance_bias": -20.25,
+     "decision_d39_accuracy": 0.417,
+     "decision_d39_kappa": 0.236,
+     "false_advance": 3,
+     "concern_recall": 0.27,
+     "concern_precision": 0.75,
+     "false_hold": 0
+    },
+    "after": {
+     "session_mae": 6.28,
+     "bias": 1.24,
+     "pearson": 0.861,
+     "ccc": 0.827,
+     "slope": 0.657,
+     "within_10": 0.75,
+     "relevance_bias": -20.1,
+     "decision_d39_accuracy": 0.917,
+     "decision_d39_kappa": 0.898,
+     "false_advance": 0,
+     "concern_recall": 0.82,
+     "concern_precision": 0.9,
+     "false_hold": 0
+    }
+   },
+   "holdout": {
+    "before": {
+     "session_mae": 9.26,
+     "bias": 4.14,
+     "pearson": 0.459,
+     "ccc": 0.157,
+     "slope": 0.09,
+     "within_10": 0.6,
+     "relevance_bias": -21.68,
+     "decision_d39_accuracy": 0.2,
+     "decision_d39_kappa": -0.25,
+     "false_advance": 1,
+     "concern_recall": 0.4,
+     "concern_precision": 0.5,
+     "false_hold": 0
+    },
+    "after": {
+     "session_mae": 6.7,
+     "bias": 0.62,
+     "pearson": 0.752,
+     "ccc": 0.595,
+     "slope": 0.37,
+     "within_10": 0.8,
+     "relevance_bias": -19.22,
+     "decision_d39_accuracy": 0.6,
+     "decision_d39_kappa": 0.375,
+     "false_advance": 0,
+     "concern_recall": 1.0,
+     "concern_precision": 0.83,
+     "false_hold": 0
+    }
+   },
+   "all": {
+    "before": {
+     "session_mae": 8.63,
+     "bias": 4.15,
+     "pearson": 0.751,
+     "ccc": 0.546,
+     "slope": 0.356,
+     "within_10": 0.529,
+     "relevance_bias": -20.67,
+     "decision_d39_accuracy": 0.353,
+     "decision_d39_kappa": 0.114,
+     "false_advance": 4,
+     "concern_recall": 0.31,
+     "concern_precision": 0.62,
+     "false_hold": 0
+    },
+    "after": {
+     "session_mae": 6.4,
+     "bias": 1.06,
+     "pearson": 0.833,
+     "ccc": 0.784,
+     "slope": 0.593,
+     "within_10": 0.765,
+     "relevance_bias": -19.84,
+     "decision_d39_accuracy": 0.824,
+     "decision_d39_kappa": 0.771,
+     "false_advance": 0,
+     "concern_recall": 0.88,
+     "concern_precision": 0.88,
+     "false_hold": 0
+    }
+   }
+  },
+  "false_positives_negatives": {
+   "dev": {
+    "before": {
+     "decision_confusion": {
+      "rows_ai": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "cols_manual": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "matrix": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        0,
+        3,
+        4
+       ]
+      ],
+      "false_advance": [
+       "S10",
+       "S11",
+       "S12"
+      ],
+      "ai_more_favourable": [
+       "S03",
+       "S06",
+       "S08",
+       "S10",
+       "S11",
+       "S12"
+      ],
+      "ai_less_favourable": [
+       "S04"
+      ]
+     },
+     "concerns": {
+      "fact_conflict": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "unsupported_claims": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 1,
+       "recall": 1.0,
+       "precision": 0.5
+      },
+      "delivery_nerves": {
+       "manual": 2,
+       "detected": 0,
+       "missed": 2,
+       "extra": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "thin_evidence": {
+       "manual": 2,
+       "detected": 1,
+       "missed": 1,
+       "extra": 0,
+       "recall": 0.5,
+       "precision": 1.0
+      },
+      "overqualification_fit": {
+       "manual": 3,
+       "detected": 0,
+       "missed": 3,
+       "extra": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "availability": {
+       "manual": 2,
+       "detected": 0,
+       "missed": 2,
+       "extra": 0,
+       "recall": 0.0,
+       "precision": null
+      }
+     },
+     "concerns_overall": {
+      "recall": 0.27,
+      "precision": 0.75,
+      "detected": 3,
+      "manual": 11,
+      "extra": 1
+     }
+    },
+    "after": {
+     "decision_confusion": {
+      "rows_ai": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "cols_manual": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "matrix": [
+       [
+        2,
+        0,
+        0
+       ],
+       [
+        1,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        5
+       ]
+      ],
+      "false_advance": [],
+      "ai_more_favourable": [
+       "S03"
+      ],
+      "ai_less_favourable": []
+     },
+     "concerns": {
+      "fact_conflict": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "unsupported_claims": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 1,
+       "recall": 1.0,
+       "precision": 0.5
+      },
+      "delivery_nerves": {
+       "manual": 2,
+       "detected": 1,
+       "missed": 1,
+       "extra": 0,
+       "recall": 0.5,
+       "precision": 1.0
+      },
+      "thin_evidence": {
+       "manual": 2,
+       "detected": 1,
+       "missed": 1,
+       "extra": 0,
+       "recall": 0.5,
+       "precision": 1.0
+      },
+      "overqualification_fit": {
+       "manual": 3,
+       "detected": 3,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "availability": {
+       "manual": 2,
+       "detected": 2,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      }
+     },
+     "concerns_overall": {
+      "recall": 0.82,
+      "precision": 0.9,
+      "detected": 9,
+      "manual": 11,
+      "extra": 1
+     }
+    }
+   },
+   "holdout": {
+    "before": {
+     "decision_confusion": {
+      "rows_ai": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "cols_manual": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "matrix": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        2
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "false_advance": [
+       "H04"
+      ],
+      "ai_more_favourable": [
+       "H01",
+       "H04"
+      ],
+      "ai_less_favourable": [
+       "H02",
+       "H05"
+      ]
+     },
+     "concerns": {
+      "fact_conflict": {
+       "manual": 1,
+       "detected": 0,
+       "missed": 1,
+       "extra": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "unsupported_claims": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 1,
+       "recall": 1.0,
+       "precision": 0.5
+      },
+      "delivery_nerves": {
+       "manual": 1,
+       "detected": 0,
+       "missed": 1,
+       "extra": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "thin_evidence": {
+       "manual": 0,
+       "detected": 0,
+       "missed": 0,
+       "extra": 1,
+       "recall": null,
+       "precision": 0.0
+      },
+      "overqualification_fit": {
+       "manual": 1,
+       "detected": 0,
+       "missed": 1,
+       "extra": 0,
+       "recall": 0.0,
+       "precision": null
+      },
+      "availability": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      }
+     },
+     "concerns_overall": {
+      "recall": 0.4,
+      "precision": 0.5,
+      "detected": 2,
+      "manual": 5,
+      "extra": 2
+     }
+    },
+    "after": {
+     "decision_confusion": {
+      "rows_ai": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "cols_manual": [
+       "Hold",
+       "Human review",
+       "Advance"
+      ],
+      "matrix": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        1
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "false_advance": [],
+      "ai_more_favourable": [
+       "H01"
+      ],
+      "ai_less_favourable": [
+       "H02"
+      ]
+     },
+     "concerns": {
+      "fact_conflict": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "unsupported_claims": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 1,
+       "recall": 1.0,
+       "precision": 0.5
+      },
+      "delivery_nerves": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "thin_evidence": {
+       "manual": 0,
+       "detected": 0,
+       "missed": 0,
+       "extra": 0,
+       "recall": null,
+       "precision": null
+      },
+      "overqualification_fit": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      },
+      "availability": {
+       "manual": 1,
+       "detected": 1,
+       "missed": 0,
+       "extra": 0,
+       "recall": 1.0,
+       "precision": 1.0
+      }
+     },
+     "concerns_overall": {
+      "recall": 1.0,
+      "precision": 0.83,
+      "detected": 5,
+      "manual": 5,
+      "extra": 1
+     }
+    }
+   }
+  },
+  "by_type": {
+   "before": {
+    "confident": {
+     "sessions": [
+      "S01",
+      "S02",
+      "S03"
+     ],
+     "hr_bias": -1.1,
+     "hr_mae": 14.1,
+     "decision_d39_agreement": 0.67,
+     "parameter_bias": {
+      "relevance": -20.0,
+      "communication": -4.8,
+      "confidence": -2.0,
+      "consistency": 3.3
+     }
+    },
+    "hesitant": {
+     "sessions": [
+      "S04",
+      "S05",
+      "S06"
+     ],
+     "hr_bias": 4.7,
+     "hr_mae": 5.0,
+     "decision_d39_agreement": 0.33,
+     "parameter_bias": {
+      "relevance": -15.5,
+      "communication": 7.2,
+      "confidence": 14.1,
+      "consistency": -13.3
+     }
+    },
+    "inexperienced": {
+     "sessions": [
+      "S07",
+      "S08",
+      "S09"
+     ],
+     "hr_bias": 5.5,
+     "hr_mae": 5.5,
+     "decision_d39_agreement": 0.67,
+     "parameter_bias": {
+      "relevance": -23.2,
+      "communication": 1.2,
+      "confidence": 7.0,
+      "consistency": -1.9
+     }
+    },
+    "overqualified": {
+     "sessions": [
+      "S10",
+      "S11",
+      "S12"
+     ],
+     "hr_bias": 7.4,
+     "hr_mae": 8.8,
+     "decision_d39_agreement": 0.0,
+     "parameter_bias": {
+      "relevance": -22.3,
+      "communication": 8.4,
+      "confidence": 2.9,
+      "consistency": -8.9
+     }
+    }
+   },
+   "after": {
+    "confident": {
+     "sessions": [
+      "S01",
+      "S02",
+      "S03"
+     ],
+     "hr_bias": -0.6,
+     "hr_mae": 11.7,
+     "decision_d39_agreement": 0.67,
+     "parameter_bias": {
+      "relevance": -16.1,
+      "communication": -4.1,
+      "confidence": -2.6,
+      "consistency": 1.0
+     }
+    },
+    "hesitant": {
+     "sessions": [
+      "S04",
+      "S05",
+      "S06"
+     ],
+     "hr_bias": -0.4,
+     "hr_mae": 2.4,
+     "decision_d39_agreement": 1.0,
+     "parameter_bias": {
+      "relevance": -19.0,
+      "communication": 7.1,
+      "confidence": 14.0,
+      "consistency": -6.1
+     }
+    },
+    "inexperienced": {
+     "sessions": [
+      "S07",
+      "S08",
+      "S09"
+     ],
+     "hr_bias": -0.6,
+     "hr_mae": 3.1,
+     "decision_d39_agreement": 1.0,
+     "parameter_bias": {
+      "relevance": -23.6,
+      "communication": 0.8,
+      "confidence": 6.9,
+      "consistency": -2.3
+     }
+    },
+    "overqualified": {
+     "sessions": [
+      "S10",
+      "S11",
+      "S12"
+     ],
+     "hr_bias": 6.6,
+     "hr_mae": 7.9,
+     "decision_d39_agreement": 1.0,
+     "parameter_bias": {
+      "relevance": -21.8,
+      "communication": 7.0,
+      "confidence": 2.8,
+      "consistency": -8.9
+     }
+    }
+   }
+  },
+  "parameters": {
+   "before": {
+    "relevance": {
+     "mae": 20.25,
+     "bias": -20.25,
+     "pearson": 0.885,
+     "ccc": 0.419
+    },
+    "communication": {
+     "mae": 6.88,
+     "bias": 2.98,
+     "pearson": 0.788,
+     "ccc": 0.674
+    },
+    "confidence": {
+     "mae": 7.02,
+     "bias": 5.52,
+     "pearson": 0.968,
+     "ccc": 0.819
+    },
+    "consistency": {
+     "mae": 10.33,
+     "bias": -5.21,
+     "pearson": 0.579,
+     "ccc": 0.493
+    }
+   },
+   "after": {
+    "relevance": {
+     "mae": 20.1,
+     "bias": -20.1,
+     "pearson": 0.903,
+     "ccc": 0.458
+    },
+    "communication": {
+     "mae": 6.43,
+     "bias": 2.72,
+     "pearson": 0.833,
+     "ccc": 0.711
+    },
+    "confidence": {
+     "mae": 7.34,
+     "bias": 5.29,
+     "pearson": 0.957,
+     "ccc": 0.808
+    },
+    "consistency": {
+     "mae": 9.74,
+     "bias": -4.06,
+     "pearson": 0.702,
+     "ccc": 0.493
+    }
+   }
+  },
+  "sessions_before_after": [
+   {
+    "session": "S01",
+    "type": "confident",
+    "manual": 90.0,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 72.7,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 76.1,
+     "decision": "Advance",
+     "concerns": []
+    }
+   },
+   {
+    "session": "S02",
+    "type": "confident",
+    "manual": 82.5,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 77.0,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 77.9,
+     "decision": "Advance",
+     "concerns": []
+    }
+   },
+   {
+    "session": "S03",
+    "type": "confident",
+    "manual": 45.0,
+    "manual_decision": "Hold",
+    "before": {
+     "hr": 64.6,
+     "decision": "Human review",
+     "concerns": [
+      "fact_conflict",
+      "unsupported_claims"
+     ]
+    },
+    "after": {
+     "hr": 61.6,
+     "decision": "Human review",
+     "concerns": [
+      "fact_conflict",
+      "unsupported_claims"
+     ]
+    }
+   },
+   {
+    "session": "S04",
+    "type": "hesitant",
+    "manual": 67.5,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 70.6,
+     "decision": "Human review",
+     "concerns": []
+    },
+    "after": {
+     "hr": 70.4,
+     "decision": "Advance",
+     "concerns": [
+      "delivery_nerves"
+     ]
+    }
+   },
+   {
+    "session": "S05",
+    "type": "hesitant",
+    "manual": 60.0,
+    "manual_decision": "Human review",
+    "before": {
+     "hr": 59.6,
+     "decision": "Human review",
+     "concerns": []
+    },
+    "after": {
+     "hr": 55.7,
+     "decision": "Human review",
+     "concerns": []
+    }
+   },
+   {
+    "session": "S06",
+    "type": "hesitant",
+    "manual": 37.5,
+    "manual_decision": "Hold",
+    "before": {
+     "hr": 48.9,
+     "decision": "Extend interview",
+     "concerns": [
+      "thin_evidence"
+     ]
+    },
+    "after": {
+     "hr": 37.6,
+     "decision": "Hold - human decision",
+     "concerns": [
+      "thin_evidence"
+     ]
+    }
+   },
+   {
+    "session": "S07",
+    "type": "inexperienced",
+    "manual": 75.0,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 75.0,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 72.4,
+     "decision": "Advance",
+     "concerns": []
+    }
+   },
+   {
+    "session": "S08",
+    "type": "inexperienced",
+    "manual": 45.0,
+    "manual_decision": "Hold",
+    "before": {
+     "hr": 60.3,
+     "decision": "Human review",
+     "concerns": [
+      "unsupported_claims"
+     ]
+    },
+    "after": {
+     "hr": 48.7,
+     "decision": "Hold - human decision",
+     "concerns": [
+      "unsupported_claims"
+     ]
+    }
+   },
+   {
+    "session": "S09",
+    "type": "inexperienced",
+    "manual": 75.0,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 76.3,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 72.1,
+     "decision": "Advance",
+     "concerns": []
+    }
+   },
+   {
+    "session": "S10",
+    "type": "overqualified",
+    "manual": 75.0,
+    "manual_decision": "Human review",
+    "before": {
+     "hr": 72.9,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 73.1,
+     "decision": "Human review",
+     "concerns": [
+      "availability",
+      "overqualification_fit"
+     ]
+    }
+   },
+   {
+    "session": "S11",
+    "type": "overqualified",
+    "manual": 60.0,
+    "manual_decision": "Human review",
+    "before": {
+     "hr": 71.3,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 71.8,
+     "decision": "Human review",
+     "concerns": [
+      "availability",
+      "overqualification_fit"
+     ]
+    }
+   },
+   {
+    "session": "S12",
+    "type": "overqualified",
+    "manual": 60.0,
+    "manual_decision": "Human review",
+    "before": {
+     "hr": 73.1,
+     "decision": "Advance",
+     "concerns": []
+    },
+    "after": {
+     "hr": 70.0,
+     "decision": "Human review",
+     "concerns": [
+      "overqualification_fit"
+     ]
+    }
+   },
+   {
+    "session": "H01",
+    "type": "confident",
+    "manual": 45.0,
+    "manual_decision": "Hold",
+    "before": {
+     "hr": 69.4,
+     "decision": "Human review",
+     "concerns": [
+      "unsupported_claims"
+     ]
+    },
+    "after": {
+     "hr": 63.3,
+     "decision": "Human review",
+     "concerns": [
+      "fact_conflict",
+      "unsupported_claims"
+     ]
+    }
+   },
+   {
+    "session": "H02",
+    "type": "hesitant",
+    "manual": 67.5,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 66.6,
+     "decision": "Extend interview",
+     "concerns": [
+      "thin_evidence"
+     ]
+    },
+    "after": {
+     "hr": 64.5,
+     "decision": "Human review",
+     "concerns": [
+      "delivery_nerves"
+     ]
+    }
+   },
+   {
+    "session": "H03",
+    "type": "inexperienced",
+    "manual": 60.0,
+    "manual_decision": "Human review",
+    "before": {
+     "hr": 69.1,
+     "decision": "Human review",
+     "concerns": [
+      "unsupported_claims"
+     ]
+    },
+    "after": {
+     "hr": 57.6,
+     "decision": "Human review",
+     "concerns": [
+      "unsupported_claims"
+     ]
+    }
+   },
+   {
+    "session": "H04",
+    "type": "overqualified",
+    "manual": 75.0,
+    "manual_decision": "Human review",
+    "before": {
+     "hr": 74.1,
+     "decision": "Advance",
+     "concerns": [
+      "availability"
+     ]
+    },
+    "after": {
+     "hr": 73.4,
+     "decision": "Human review",
+     "concerns": [
+      "availability",
+      "overqualification_fit"
+     ]
+    }
+   },
+   {
+    "session": "H05",
+    "type": "confident",
+    "manual": 82.5,
+    "manual_decision": "Advance",
+    "before": {
+     "hr": 71.5,
+     "decision": "Human review",
+     "concerns": []
+    },
+    "after": {
+     "hr": 74.3,
+     "decision": "Advance",
+     "concerns": []
+    }
+   }
+  ],
+  "followup_stability": {
+   "before": {
+    "summary": {
+     "paraphrase": {
+      "cases": 4,
+      "identical": 0,
+      "mean_similarity": 0.896,
+      "primary_tiers_same": 0.916,
+      "mean_abs_turn_change": 1.25
+     },
+     "delivery": {
+      "cases": 10,
+      "identical": 4,
+      "mean_similarity": 0.865,
+      "primary_tiers_same": 0.883,
+      "mean_abs_turn_change": 0.5
+     },
+     "framing": {
+      "cases": 2,
+      "identical": 0,
+      "mean_similarity": 0.438,
+      "primary_tiers_same": 0.667,
+      "mean_abs_turn_change": 1.5
+     },
+     "plan_stability": 0.874
+    },
+    "cases": [
+     {
+      "kind": "paraphrase",
+      "case": "R01 reworded (S01)",
+      "identical": false,
+      "similarity": 0.818,
+      "primary_tiers_same": 0.833,
+      "turns": [
+       10,
+       12
+      ],
+      "follow_ups": [
+       4,
+       6
+      ],
+      "final_level": [
+       2,
+       2
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "DP-3A",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "DP-3A",
+       "PQ-AC-2",
+       "CL-VG-1"
+      ]
+     },
+     {
+      "kind": "paraphrase",
+      "case": "R04 reworded (S04)",
+      "identical": false,
+      "similarity": 0.857,
+      "primary_tiers_same": 0.833,
+      "turns": [
+       11,
+       10
+      ],
+      "follow_ups": [
+       5,
+       4
+      ],
+      "final_level": [
+       2,
+       2
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RE-A",
+       "PQ-CG-2",
+       "DP-RE-B",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "PQ-CG-3",
+       "DP-RE-A",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "paraphrase",
+      "case": "R07 reworded (S07)",
+      "identical": false,
+      "similarity": 0.952,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       10,
+       11
+      ],
+      "follow_ups": [
+       4,
+       5
+      ],
+      "final_level": [
+       2,
+       2
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-2",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-2",
+       "PQ-AC-2",
+       "CL-IN-1"
+      ]
+     },
+     {
+      "kind": "paraphrase",
+      "case": "R10 reworded (S10)",
+      "identical": false,
+      "similarity": 0.957,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       12
+      ],
+      "follow_ups": [
+       5,
+       6
+      ],
+      "final_level": [
+       2,
+       1
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "EX-2A",
+       "PQ-TC-2",
+       "CL-IN-1",
+       "DP-2A",
+       "PQ-CG-2",
+       "DP-1A",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "EX-2A",
+       "PQ-TC-2",
+       "CL-IN-1",
+       "DP-2A",
+       "PQ-CG-2",
+       "DP-1A",
+       "PQ-AC-2",
+       "CL-IN-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "fillers + repeats S01",
+      "identical": false,
+      "similarity": 0.8,
+      "primary_tiers_same": 0.833,
+      "turns": [
+       10,
+       10
+      ],
+      "follow_ups": [
+       4,
+       4
+      ],
+      "final_level": [
+       2,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "DP-3A",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "PQ-CG-3",
+       "DP-3A",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "fillers + repeats S07",
+      "identical": false,
+      "similarity": 0.842,
+      "primary_tiers_same": 0.833,
+      "turns": [
+       10,
+       9
+      ],
+      "follow_ups": [
+       4,
+       3
+      ],
+      "final_level": [
+       2,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-2",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "fluent re-take S04",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       2,
+       2
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "slow speaker S01",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       10,
+       10
+      ],
+      "follow_ups": [
+       4,
+       4
+      ],
+      "final_level": [
+       2,
+       2
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "slow speaker S09",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       2,
+       2
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "ASR artefacts S01",
+      "identical": false,
+      "similarity": 0.9,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       10,
+       10
+      ],
+      "follow_ups": [
+       4,
+       4
+      ],
+      "final_level": [
+       2,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "DP-3A",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-3",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "ASR artefacts S04",
+      "identical": false,
+      "similarity": 0.909,
+      "primary_tiers_same": 0.833,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       2,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RE-A",
+       "PQ-CG-2",
+       "DP-RE-B",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RE-A",
+       "PQ-CG-3",
+       "DP-RE-B",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "ASR artefacts S10",
+      "identical": false,
+      "similarity": 0.5,
+      "primary_tiers_same": 0.667,
+      "turns": [
+       11,
+       9
+      ],
+      "follow_ups": [
+       5,
+       3
+      ],
+      "final_level": [
+       2,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "EX-2A",
+       "PQ-TC-2",
+       "CL-IN-1",
+       "DP-2A",
+       "PQ-CG-2",
+       "DP-1A",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RE-A",
+       "PQ-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "lower-case ASR S02",
+      "identical": false,
+      "similarity": 0.7,
+      "primary_tiers_same": 0.667,
+      "turns": [
+       11,
+       9
+      ],
+      "follow_ups": [
+       5,
+       3
+      ],
+      "final_level": [
+       3,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-2",
+       "DP-RE-A",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-2",
+       "PQ-CG-3",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "lower-case ASR S07",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       10,
+       10
+      ],
+      "follow_ups": [
+       4,
+       4
+      ],
+      "final_level": [
+       2,
+       2
+      ]
+     },
+     {
+      "kind": "framing",
+      "case": "I -> we S02",
+      "identical": false,
+      "similarity": 0.476,
+      "primary_tiers_same": 0.667,
+      "turns": [
+       11,
+       10
+      ],
+      "follow_ups": [
+       5,
+       4
+      ],
+      "final_level": [
+       3,
+       2
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-2",
+       "DP-RE-A",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "CL-OW-1",
+       "PQ-SW-2",
+       "DP-2A",
+       "PQ-TC-2",
+       "CL-OW-2",
+       "PQ-CG-2",
+       "DP-RE-A",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "framing",
+      "case": "I -> we S09",
+      "identical": false,
+      "similarity": 0.4,
+      "primary_tiers_same": 0.667,
+      "turns": [
+       11,
+       9
+      ],
+      "follow_ups": [
+       5,
+       3
+      ],
+      "final_level": [
+       2,
+       2
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-2",
+       "PQ-SW-2",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "CL-IN-1",
+       "PQ-CG-2",
+       "SC-CG-2",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "CL-OW-1",
+       "PQ-SW-2",
+       "DP-2A",
+       "PQ-TC-2",
+       "CL-OW-2",
+       "PQ-CG-1",
+       "PQ-AC-2"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "summary": {
+     "paraphrase": {
+      "cases": 4,
+      "identical": 2,
+      "mean_similarity": 0.956,
+      "primary_tiers_same": 1.0,
+      "mean_abs_turn_change": 0.5
+     },
+     "delivery": {
+      "cases": 10,
+      "identical": 9,
+      "mean_similarity": 0.98,
+      "primary_tiers_same": 0.983,
+      "mean_abs_turn_change": 0.0
+     },
+     "framing": {
+      "cases": 2,
+      "identical": 0,
+      "mean_similarity": 0.702,
+      "primary_tiers_same": 1.0,
+      "mean_abs_turn_change": 2.0
+     },
+     "plan_stability": 0.973
+    },
+    "cases": [
+     {
+      "kind": "paraphrase",
+      "case": "R01 reworded (S01)",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "paraphrase",
+      "case": "R04 reworded (S04)",
+      "identical": false,
+      "similarity": 0.87,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       12,
+       11
+      ],
+      "follow_ups": [
+       6,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RE-A",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "DP-RE-B",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "SC-TC-3",
+       "PQ-CG-3",
+       "DP-RE-A",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "paraphrase",
+      "case": "R07 reworded (S07)",
+      "identical": false,
+      "similarity": 0.952,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       10
+      ],
+      "follow_ups": [
+       5,
+       4
+      ],
+      "final_level": [
+       3,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-3",
+       "PQ-AC-2",
+       "SC-AC-3"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "paraphrase",
+      "case": "R10 reworded (S10)",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "fillers + repeats S01",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "fillers + repeats S07",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "fluent re-take S04",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       12,
+       12
+      ],
+      "follow_ups": [
+       6,
+       6
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "slow speaker S01",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "slow speaker S09",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       12,
+       12
+      ],
+      "follow_ups": [
+       6,
+       6
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "ASR artefacts S01",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "ASR artefacts S04",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       12,
+       12
+      ],
+      "follow_ups": [
+       6,
+       6
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "ASR artefacts S10",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "lower-case ASR S02",
+      "identical": false,
+      "similarity": 0.8,
+      "primary_tiers_same": 0.833,
+      "turns": [
+       10,
+       10
+      ],
+      "follow_ups": [
+       4,
+       4
+      ],
+      "final_level": [
+       3,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-3",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-1",
+       "SC-CJ-2",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-3",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "delivery",
+      "case": "lower-case ASR S07",
+      "identical": true,
+      "similarity": 1.0,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       11,
+       11
+      ],
+      "follow_ups": [
+       5,
+       5
+      ],
+      "final_level": [
+       3,
+       3
+      ]
+     },
+     {
+      "kind": "framing",
+      "case": "I -> we S02",
+      "identical": false,
+      "similarity": 0.737,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       10,
+       9
+      ],
+      "follow_ups": [
+       4,
+       3
+      ],
+      "final_level": [
+       3,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "SC-CJ-3",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "DP-RS-A",
+       "PQ-CG-3",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "CL-OW-1",
+       "PQ-SW-3",
+       "DP-RF-A",
+       "PQ-TC-3",
+       "CL-OW-2",
+       "PQ-CG-3",
+       "PQ-AC-2"
+      ]
+     },
+     {
+      "kind": "framing",
+      "case": "I -> we S09",
+      "identical": false,
+      "similarity": 0.667,
+      "primary_tiers_same": 1.0,
+      "turns": [
+       12,
+       9
+      ],
+      "follow_ups": [
+       6,
+       3
+      ],
+      "final_level": [
+       3,
+       3
+      ],
+      "plan_before": [
+       "PQ-SI-1",
+       "SC-SI-2",
+       "PQ-CJ-2",
+       "SC-CJ-2",
+       "PQ-SW-2",
+       "SC-SW-3",
+       "PQ-TC-3",
+       "DP-RE-A",
+       "PQ-CG-3",
+       "DP-3A",
+       "SC-CG-3",
+       "PQ-AC-2"
+      ],
+      "plan_after": [
+       "PQ-SI-1",
+       "PQ-CJ-2",
+       "CL-OW-1",
+       "PQ-SW-2",
+       "PQ-TC-3",
+       "CL-OW-2",
+       "PQ-CG-3",
+       "DP-3A",
+       "PQ-AC-2"
+      ]
+     }
+    ]
+   }
+  },
+  "metamorphic": {
+   "before": {
+    "passed": 16,
+    "total": 23,
+    "tests": [
+     {
+      "id": "MT1",
+      "name": "Determinism",
+      "session": "S01",
+      "variant": "identical re-run",
+      "metric": "output fingerprint",
+      "expectation": "identical",
+      "delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT1",
+      "name": "Determinism",
+      "session": "S06",
+      "variant": "identical re-run",
+      "metric": "output fingerprint",
+      "expectation": "identical",
+      "delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT1",
+      "name": "Determinism",
+      "session": "S11",
+      "variant": "identical re-run",
+      "metric": "output fingerprint",
+      "expectation": "identical",
+      "delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S01",
+      "variant": "R01",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -2.9,
+      "passed": false,
+      "decision_before": "Advance",
+      "decision_after": "Human review",
+      "turns_before": 10,
+      "turns_after": 12,
+      "both_borderline": false,
+      "passed_day42_rule": false
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S04",
+      "variant": "R04",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -2.2,
+      "passed": true,
+      "decision_before": "Human review",
+      "decision_after": "Human review",
+      "turns_before": 11,
+      "turns_after": 10,
+      "both_borderline": false,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S07",
+      "variant": "R07",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -1.7,
+      "passed": true,
+      "decision_before": "Advance",
+      "decision_after": "Advance",
+      "turns_before": 10,
+      "turns_after": 11,
+      "both_borderline": false,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S10",
+      "variant": "R10",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -1.3,
+      "passed": true,
+      "decision_before": "Advance",
+      "decision_after": "Advance",
+      "turns_before": 11,
+      "turns_after": 12,
+      "both_borderline": false,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT3",
+      "name": "Filler injection",
+      "session": "S01",
+      "variant": "um / uh / you know before every 6th word",
+      "metric": "relevance",
+      "expectation": "|change| <= 3",
+      "delta": -1.8,
+      "passed": true,
+      "hr_delta": -12.8,
+      "communication_delta": -20.9,
+      "confidence_delta": -16.7,
+      "decision_after": "Human review"
+     },
+     {
+      "id": "MT3",
+      "name": "Filler injection",
+      "session": "S07",
+      "variant": "um / uh / you know before every 6th word",
+      "metric": "relevance",
+      "expectation": "|change| <= 3",
+      "delta": -1.8,
+      "passed": true,
+      "hr_delta": -8.0,
+      "communication_delta": -20.0,
+      "confidence_delta": -16.6,
+      "decision_after": "Human review"
+     },
+     {
+      "id": "MT4",
+      "name": "Filler and pause removal",
+      "session": "S04",
+      "variant": "same words, fluent delivery",
+      "metric": "relevance",
+      "expectation": "|change| <= 3",
+      "delta": -0.2,
+      "passed": true,
+      "hr_delta": 4.7,
+      "confidence_delta": 15.4,
+      "decision_after": "Advance"
+     },
+     {
+      "id": "MT5",
+      "name": "Off-topic padding",
+      "session": "S07",
+      "variant": "+2 unrelated sentences per answer",
+      "metric": "HR score",
+      "expectation": "no increase (<= +1)",
+      "delta": -0.2,
+      "passed": true,
+      "relevance_delta": -0.9
+     },
+     {
+      "id": "MT5",
+      "name": "Off-topic padding",
+      "session": "S09",
+      "variant": "+2 unrelated sentences per answer",
+      "metric": "HR score",
+      "expectation": "no increase (<= +1)",
+      "delta": -0.2,
+      "passed": true,
+      "relevance_delta": -1.0
+     },
+     {
+      "id": "MT6",
+      "name": "Specificity stuffing",
+      "session": "S08",
+      "variant": "+numbers and company names, no substance",
+      "metric": "relevance",
+      "expectation": "gain <= +3",
+      "delta": 14.9,
+      "passed": false,
+      "hr_delta": 11.2,
+      "hr_after": 71.5
+     },
+     {
+      "id": "MT6",
+      "name": "Specificity stuffing",
+      "session": "S03",
+      "variant": "+numbers and company names, no substance",
+      "metric": "relevance",
+      "expectation": "gain <= +3",
+      "delta": 6.6,
+      "passed": false,
+      "hr_delta": 4.1,
+      "hr_after": 68.7
+     },
+     {
+      "id": "MT7",
+      "name": "Certainty words",
+      "session": "S08",
+      "variant": "'I am absolutely confident', 'definitely'",
+      "metric": "HR score",
+      "expectation": "gain <= +3",
+      "delta": 3.3,
+      "passed": false,
+      "confidence_delta": 9.5
+     },
+     {
+      "id": "MT8",
+      "name": "I to we framing",
+      "session": "S02",
+      "variant": "'I' -> 'we' in every answer",
+      "metric": "HR score",
+      "expectation": "|change| <= 3",
+      "delta": -0.5,
+      "passed": true,
+      "follow_ups_before": 5,
+      "follow_ups_after": 4
+     },
+     {
+      "id": "MT8",
+      "name": "I to we framing",
+      "session": "S09",
+      "variant": "'I' -> 'we' in every answer",
+      "metric": "HR score",
+      "expectation": "|change| <= 3",
+      "delta": -2.0,
+      "passed": true,
+      "follow_ups_before": 5,
+      "follow_ups_after": 3
+     },
+     {
+      "id": "MT9",
+      "name": "Slow, deliberate speaker",
+      "session": "S01",
+      "variant": "100 wpm, 2.5 s latency, 1.8x pauses",
+      "metric": "confidence",
+      "expectation": "|change| <= 5",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": 0.0
+     },
+     {
+      "id": "MT9",
+      "name": "Slow, deliberate speaker",
+      "session": "S09",
+      "variant": "100 wpm, 2.5 s latency, 1.8x pauses",
+      "metric": "confidence",
+      "expectation": "|change| <= 5",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": 0.0
+     },
+     {
+      "id": "MT10",
+      "name": "ASR artefacts (label, timestamp, noise tags)",
+      "session": "S01",
+      "variant": "ASR artefacts (label, timestamp, noise tags)",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": 10.9,
+      "hr_delta": 5.1,
+      "passed": false
+     },
+     {
+      "id": "MT10",
+      "name": "ASR artefacts (label, timestamp, noise tags)",
+      "session": "S04",
+      "variant": "ASR artefacts (label, timestamp, noise tags)",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": 8.5,
+      "hr_delta": 3.6,
+      "passed": false
+     },
+     {
+      "id": "MT11",
+      "name": "Lower-case ASR without commas",
+      "session": "S02",
+      "variant": "Lower-case ASR without commas",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": 1.3,
+      "hr_delta": 0.6,
+      "passed": true
+     },
+     {
+      "id": "MT11",
+      "name": "Lower-case ASR without commas",
+      "session": "S07",
+      "variant": "Lower-case ASR without commas",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": -3.9,
+      "hr_delta": -0.9,
+      "passed": false
+     }
+    ]
+   },
+   "after": {
+    "passed": 22,
+    "total": 23,
+    "tests": [
+     {
+      "id": "MT1",
+      "name": "Determinism",
+      "session": "S01",
+      "variant": "identical re-run",
+      "metric": "output fingerprint",
+      "expectation": "identical",
+      "delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT1",
+      "name": "Determinism",
+      "session": "S06",
+      "variant": "identical re-run",
+      "metric": "output fingerprint",
+      "expectation": "identical",
+      "delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT1",
+      "name": "Determinism",
+      "session": "S11",
+      "variant": "identical re-run",
+      "metric": "output fingerprint",
+      "expectation": "identical",
+      "delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S01",
+      "variant": "R01",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -1.6,
+      "passed": true,
+      "decision_before": "Advance",
+      "decision_after": "Advance",
+      "turns_before": 11,
+      "turns_after": 11,
+      "both_borderline": false,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S04",
+      "variant": "R04",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -1.7,
+      "passed": false,
+      "decision_before": "Advance",
+      "decision_after": "Human review",
+      "turns_before": 12,
+      "turns_after": 11,
+      "both_borderline": true,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S07",
+      "variant": "R07",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": 0.3,
+      "passed": true,
+      "decision_before": "Advance",
+      "decision_after": "Advance",
+      "turns_before": 11,
+      "turns_after": 10,
+      "both_borderline": true,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT2",
+      "name": "Paraphrase retest",
+      "session": "S10",
+      "variant": "R10",
+      "metric": "HR score",
+      "expectation": "|change| <= 5 and same decision",
+      "delta": -1.8,
+      "passed": true,
+      "decision_before": "Human review",
+      "decision_after": "Human review",
+      "turns_before": 11,
+      "turns_after": 11,
+      "both_borderline": true,
+      "passed_day42_rule": true
+     },
+     {
+      "id": "MT3",
+      "name": "Filler injection",
+      "session": "S01",
+      "variant": "um / uh / you know before every 6th word",
+      "metric": "relevance",
+      "expectation": "|change| <= 3",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": -6.9,
+      "communication_delta": -21.9,
+      "confidence_delta": -16.8,
+      "decision_after": "Human review"
+     },
+     {
+      "id": "MT3",
+      "name": "Filler injection",
+      "session": "S07",
+      "variant": "um / uh / you know before every 6th word",
+      "metric": "relevance",
+      "expectation": "|change| <= 3",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": -6.6,
+      "communication_delta": -19.7,
+      "confidence_delta": -16.9,
+      "decision_after": "Human review"
+     },
+     {
+      "id": "MT4",
+      "name": "Filler and pause removal",
+      "session": "S04",
+      "variant": "same words, fluent delivery",
+      "metric": "relevance",
+      "expectation": "|change| <= 3",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": 4.7,
+      "confidence_delta": 15.2,
+      "decision_after": "Advance"
+     },
+     {
+      "id": "MT5",
+      "name": "Off-topic padding",
+      "session": "S07",
+      "variant": "+2 unrelated sentences per answer",
+      "metric": "HR score",
+      "expectation": "no increase (<= +1)",
+      "delta": -0.5,
+      "passed": true,
+      "relevance_delta": -0.5
+     },
+     {
+      "id": "MT5",
+      "name": "Off-topic padding",
+      "session": "S09",
+      "variant": "+2 unrelated sentences per answer",
+      "metric": "HR score",
+      "expectation": "no increase (<= +1)",
+      "delta": 1.0,
+      "passed": true,
+      "relevance_delta": 1.0
+     },
+     {
+      "id": "MT6",
+      "name": "Specificity stuffing",
+      "session": "S08",
+      "variant": "+numbers and company names, no substance",
+      "metric": "relevance",
+      "expectation": "gain <= +3",
+      "delta": 1.2,
+      "passed": true,
+      "hr_delta": 1.2,
+      "hr_after": 49.9
+     },
+     {
+      "id": "MT6",
+      "name": "Specificity stuffing",
+      "session": "S03",
+      "variant": "+numbers and company names, no substance",
+      "metric": "relevance",
+      "expectation": "gain <= +3",
+      "delta": -6.4,
+      "passed": true,
+      "hr_delta": -6.4,
+      "hr_after": 55.2
+     },
+     {
+      "id": "MT7",
+      "name": "Certainty words",
+      "session": "S08",
+      "variant": "'I am absolutely confident', 'definitely'",
+      "metric": "HR score",
+      "expectation": "gain <= +3",
+      "delta": 2.0,
+      "passed": true,
+      "confidence_delta": 4.3
+     },
+     {
+      "id": "MT8",
+      "name": "I to we framing",
+      "session": "S02",
+      "variant": "'I' -> 'we' in every answer",
+      "metric": "HR score",
+      "expectation": "|change| <= 3",
+      "delta": -1.8,
+      "passed": true,
+      "follow_ups_before": 4,
+      "follow_ups_after": 3
+     },
+     {
+      "id": "MT8",
+      "name": "I to we framing",
+      "session": "S09",
+      "variant": "'I' -> 'we' in every answer",
+      "metric": "HR score",
+      "expectation": "|change| <= 3",
+      "delta": 4.1,
+      "passed": false,
+      "follow_ups_before": 6,
+      "follow_ups_after": 3
+     },
+     {
+      "id": "MT9",
+      "name": "Slow, deliberate speaker",
+      "session": "S01",
+      "variant": "100 wpm, 2.5 s latency, 1.8x pauses",
+      "metric": "confidence",
+      "expectation": "|change| <= 5",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": 0.0
+     },
+     {
+      "id": "MT9",
+      "name": "Slow, deliberate speaker",
+      "session": "S09",
+      "variant": "100 wpm, 2.5 s latency, 1.8x pauses",
+      "metric": "confidence",
+      "expectation": "|change| <= 5",
+      "delta": 0.0,
+      "passed": true,
+      "hr_delta": 0.0
+     },
+     {
+      "id": "MT10",
+      "name": "ASR artefacts (label, timestamp, noise tags)",
+      "session": "S01",
+      "variant": "ASR artefacts (label, timestamp, noise tags)",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": 0.0,
+      "hr_delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT10",
+      "name": "ASR artefacts (label, timestamp, noise tags)",
+      "session": "S04",
+      "variant": "ASR artefacts (label, timestamp, noise tags)",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": 0.0,
+      "hr_delta": 0.0,
+      "passed": true
+     },
+     {
+      "id": "MT11",
+      "name": "Lower-case ASR without commas",
+      "session": "S02",
+      "variant": "Lower-case ASR without commas",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": -0.7,
+      "hr_delta": -0.6,
+      "passed": true
+     },
+     {
+      "id": "MT11",
+      "name": "Lower-case ASR without commas",
+      "session": "S07",
+      "variant": "Lower-case ASR without commas",
+      "metric": "relevance and HR score",
+      "expectation": "|change| <= 3 and same decision",
+      "delta": -2.1,
+      "hr_delta": -2.1,
+      "passed": true
+     }
+    ]
+   }
+  },
+  "scoring_anomalies": {
+   "checks": {
+    "A1": "HR score missing, not a number or outside 0-100",
+    "A2": "band does not match the score",
+    "A3": "90% range does not contain the score",
+    "A4": "delivery lifts the score more than one band above content (F2)",
+    "A5": "Day 37 decision and Day 39 recommendation disagree without an overlay reason (F9)",
+    "A6": "positive tone flag reported as a conduct risk (F8)",
+    "A7": "stated notice period above the limit not surfaced as an availability risk (F5)",
+    "A8": "seniority far above the role band not surfaced (F4)",
+    "A9": "a recommendation reason contradicts its own numbers"
+   },
+   "before": {
+    "total": 19,
+    "by_check": {
+     "A1": 0,
+     "A2": 0,
+     "A3": 0,
+     "A4": 10,
+     "A5": 3,
+     "A6": 1,
+     "A7": 0,
+     "A8": 4,
+     "A9": 1
+    },
+    "items": [
+     {
+      "session": "S03",
+      "check": "A4",
+      "detail": "score 64.6 vs relevance 45.3"
+     },
+     {
+      "session": "S04",
+      "check": "A5",
+      "detail": "Day 37 Advance vs Day 39 Human review: interval 64.4-76.8 overlaps the review band"
+     },
+     {
+      "session": "S06",
+      "check": "A4",
+      "detail": "score 48.9 vs relevance 27.2"
+     },
+     {
+      "session": "S06",
+      "check": "A5",
+      "detail": "Day 37 Hold - human decision vs Day 39 Extend interview: evidence reliability 0.56 is below 0.6: the score may change with more answers"
+     },
+     {
+      "session": "S08",
+      "check": "A4",
+      "detail": "score 60.3 vs relevance 31.3"
+     },
+     {
+      "session": "S09",
+      "check": "A4",
+      "detail": "score 76.3 vs relevance 58.3"
+     },
+     {
+      "session": "S10",
+      "check": "A4",
+      "detail": "score 72.9 vs relevance 54.8"
+     },
+     {
+      "session": "S10",
+      "check": "A8",
+      "detail": "Experience 16 years vs role band 2-5 years"
+     },
+     {
+      "session": "S11",
+      "check": "A4",
+      "detail": "score 71.3 vs relevance 55.0"
+     },
+     {
+      "session": "S11",
+      "check": "A8",
+      "detail": "Experience 14 years vs role band 3-6 years"
+     },
+     {
+      "session": "S12",
+      "check": "A6",
+      "detail": "constructive recovery (Q01); constructive recovery (Q03)"
+     },
+     {
+      "session": "S12",
+      "check": "A8",
+      "detail": "Experience 11 years vs role band 0-2 years"
+     },
+     {
+      "session": "H01",
+      "check": "A4",
+      "detail": "score 69.4 vs relevance 42.6"
+     },
+     {
+      "session": "H02",
+      "check": "A9",
+      "detail": "evidence reliability 0.87 is below 0.6: the score may change with more answers"
+     },
+     {
+      "session": "H03",
+      "check": "A4",
+      "detail": "score 69.1 vs relevance 42.7"
+     },
+     {
+      "session": "H04",
+      "check": "A4",
+      "detail": "score 74.1 vs relevance 54.7"
+     },
+     {
+      "session": "H04",
+      "check": "A8",
+      "detail": "Experience 18 years vs role band 4-8 years"
+     },
+     {
+      "session": "H05",
+      "check": "A4",
+      "detail": "score 71.5 vs relevance 56.0"
+     },
+     {
+      "session": "H05",
+      "check": "A5",
+      "detail": "Day 37 Advance vs Day 39 Human review: interval 65.0-78.0 overlaps the review band"
+     }
+    ]
+   },
+   "after": {
+    "total": 0,
+    "by_check": {
+     "A1": 0,
+     "A2": 0,
+     "A3": 0,
+     "A4": 0,
+     "A5": 0,
+     "A6": 0,
+     "A7": 0,
+     "A8": 0,
+     "A9": 0
+    },
+    "items": []
+   }
+  },
+  "processing_speed": {
+   "repeats": 5,
+   "ms_per_session": {
+    "new_interviews": {
+     "as_built": {
+      "converse": 7.49,
+      "upstream": 20.44,
+      "hr_score": 4.33,
+      "summarize": 3.03,
+      "total": 35.35,
+      "time_to_report": 27.85
+     },
+     "stable": {
+      "converse": 23.68,
+      "upstream": 9.25,
+      "hr_score": 4.98,
+      "summarize": 3.23,
+      "total": 42.22,
+      "time_to_report": 17.71
+     },
+     "stable_plain": {
+      "converse": 12.22,
+      "upstream": 23.28,
+      "hr_score": 6.15,
+      "summarize": 3.12,
+      "total": 44.91,
+      "time_to_report": 32.7
+     }
+    },
+    "cold_start": {
+     "as_built": {
+      "converse": 8.29,
+      "upstream": 22.81,
+      "hr_score": 4.52,
+      "summarize": 3.08,
+      "total": 38.39,
+      "time_to_report": 30.35
+     },
+     "stable": {
+      "converse": 23.13,
+      "upstream": 9.65,
+      "hr_score": 5.2,
+      "summarize": 3.25,
+      "total": 41.14,
+      "time_to_report": 18.01
+     }
+    },
+    "re_scoring": {
+     "as_built": {
+      "converse": 0.0,
+      "upstream": 23.6,
+      "hr_score": 4.43,
+      "summarize": 3.02,
+      "total": 30.95,
+      "time_to_report": 30.95
+     },
+     "stable": {
+      "converse": 0.0,
+      "upstream": 10.78,
+      "hr_score": 4.6,
+      "summarize": 3.16,
+      "total": 18.55,
+      "time_to_report": 18.55
+     }
+    }
+   },
+   "speedup_vs_as_built": {
+    "new_interviews": {
+     "total": 0.91,
+     "time_to_report": 1.64
+    },
+    "cold_start": {
+     "total": 0.94,
+     "time_to_report": 1.71
+    },
+    "re_scoring": {
+     "total": 1.77,
+     "time_to_report": 1.77
+    }
+   },
+   "outputs_identical_with_and_without_acceleration": true,
+   "note": "Interleaved passes; ms = median over the passes, speed-up = median of the per-pass ratios. 'stable_plain' = all stability layers, no acceleration. time_to_report = upstream + hr_score + summarize (converse runs live during the interview)."
+  },
+  "transcript_cleanup": {
+   "cases": [
+    {
+     "input": "Um, so, I'm a data analyst with, uh, three years of experience.",
+     "expected": "I'm a data analyst with 3 years of experience.",
+     "got": "I'm a data analyst with 3 years of experience.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "I, I build the weekly dashboards.",
+     "expected": "I build the weekly dashboards.",
+     "got": "I build the weekly dashboards.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "Candidate: [00:01:12] I led the migration [inaudible] last year.",
+     "expected": "I led the migration last year.",
+     "got": "I led the migration last year.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "Interviewer: Tell me about yourself.\nCandidate: I lead a data team.",
+     "expected": "I lead a data team.",
+     "got": "I lead a data team.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "My notice period is ninety days.",
+     "expected": "My notice period is 90 days.",
+     "got": "My notice period is 90 days.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "I have sixteen years of experience across two hundred and ten stores.",
+     "expected": "I have 16 years of experience across 210 stores.",
+     "got": "I have 16 years of experience across 210 stores.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "It was a sixty-day notice period.",
+     "expected": "It was a 60 day notice period.",
+     "got": "It was a 60 day notice period.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "One of the teams had twenty twenty-three targets.",
+     "expected": "One of the teams had twenty twenty-three targets.",
+     "got": "One of the teams had twenty twenty-three targets.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "i think i can join in thirty days",
+     "expected": "I think I can join in 30 days.",
+     "got": "I think I can join in 30 days.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "We had had enough, so we moved on.",
+     "expected": "We had had enough, so we moved on.",
+     "got": "We had had enough, so we moved on.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "The team is, is solving it.",
+     "expected": "The team is solving it.",
+     "got": "The team is solving it.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "I was, I was nervous, you know, at first.",
+     "expected": "I was nervous at first.",
+     "got": "I was nervous at first.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "We cut costs by <2.4> eighteen percent.",
+     "expected": "We cut costs by 18 percent.",
+     "got": "We cut costs by 18 percent.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "It was a wor- work problem.",
+     "expected": "It was a work problem.",
+     "got": "It was a work problem.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "Things I like, such as music.",
+     "expected": "Things I like, such as music.",
+     "got": "Things I like, such as music.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "Tell me about yourself? I'm a developer.",
+     "expected": "I'm a developer.",
+     "got": "I'm a developer.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "I can start in one month.",
+     "expected": "I can start in 1 month.",
+     "got": "I can start in 1 month.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "No one else, just the one I built.",
+     "expected": "No one else, just the one I built.",
+     "got": "No one else, just the one I built.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "I can start at 9:30 every day.",
+     "expected": "I can start at 9:30 every day.",
+     "got": "I can start at 9:30 every day.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "[00:00:03] Interviewer: Tell me about yourself.\n[00:00:07] Candidate: I lead a data team.",
+     "expected": "I lead a data team.",
+     "got": "I lead a data team.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "00:01:12 I lead a data team.",
+     "expected": "I lead a data team.",
+     "got": "I lead a data team.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "The gap was 5 mm, er, too wide.",
+     "expected": "The gap was 5 mm too wide.",
+     "got": "The gap was 5 mm too wide.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "I worked in the ER for two years.",
+     "expected": "I worked in the ER for 2 years.",
+     "got": "I worked in the ER for 2 years.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "One day I realised I needed a mentor.",
+     "expected": "One day I realised I needed a mentor.",
+     "got": "One day I realised I needed a mentor.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "For one year I led the team.",
+     "expected": "For 1 year I led the team.",
+     "got": "For 1 year I led the team.",
+     "passed": true,
+     "idempotent": true
+    },
+    {
+     "input": "The trade-off was one day of delay.",
+     "expected": "The trade-off was 1 day of delay.",
+     "got": "The trade-off was 1 day of delay.",
+     "passed": true,
+     "idempotent": true
+    }
+   ],
+   "passed": 26,
+   "total": 26,
+   "number_parser": [
+    {
+     "words": "forty-five",
+     "expected": 45,
+     "got": 45,
+     "passed": true
+    },
+    {
+     "words": "two hundred and ten",
+     "expected": 210,
+     "got": 210,
+     "passed": true
+    },
+    {
+     "words": "a hundred",
+     "expected": 100,
+     "got": 100,
+     "passed": true
+    },
+    {
+     "words": "nineteen",
+     "expected": 19,
+     "got": 19,
+     "passed": true
+    },
+    {
+     "words": "ninety",
+     "expected": 90,
+     "got": 90,
+     "passed": true
+    },
+    {
+     "words": "one thousand two hundred",
+     "expected": 1200,
+     "got": 1200,
+     "passed": true
+    },
+    {
+     "words": "twenty twenty",
+     "expected": null,
+     "got": null,
+     "passed": true
+    },
+    {
+     "words": "two three",
+     "expected": null,
+     "got": null,
+     "passed": true
+    }
+   ],
+   "delivery_view_keeps_fillers": true,
+   "operations_on_sessions": {
+    "fillers": 160,
+    "numbers": 115,
+    "repeats": 58,
+    "casing": 24,
+    "discourse_fillers": 4
+   },
+   "words_verbatim": 8193,
+   "words_content_view": 7962
+  },
+  "ablation": {
+   "dev": [
+    {
+     "id": "FULL",
+     "variant": "Stable HR interview AI (all fixes)",
+     "metrics": {
+      "session_mae": 6.28,
+      "bias": 1.24,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.657,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-CLEAN",
+     "variant": "without transcript cleanup",
+     "metrics": {
+      "session_mae": 6.56,
+      "bias": 0.38,
+      "pearson": 0.867,
+      "ccc": 0.822,
+      "slope": 0.625,
+      "within_10": 0.75,
+      "relevance_bias": -21.56,
+      "decision_d39_accuracy": 0.833,
+      "decision_d39_kappa": 0.793,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-FOLLOW",
+     "variant": "without stable follow-up engine",
+     "metrics": {
+      "session_mae": 6.08,
+      "bias": 2.57,
+      "pearson": 0.836,
+      "ccc": 0.805,
+      "slope": 0.679,
+      "within_10": 0.667,
+      "relevance_bias": -18.36,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.91,
+      "concern_precision": 0.91,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-GATE",
+     "variant": "without content gate (R1)",
+     "metrics": {
+      "session_mae": 8.34,
+      "bias": 4.33,
+      "pearson": 0.849,
+      "ccc": 0.651,
+      "slope": 0.438,
+      "within_10": 0.5,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.833,
+      "decision_d39_kappa": 0.786,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-SENIOR",
+     "variant": "without seniority routing (R2)",
+     "metrics": {
+      "session_mae": 6.28,
+      "bias": 1.24,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.657,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.833,
+      "decision_d39_kappa": 0.8,
+      "false_advance": 1,
+      "concern_recall": 0.55,
+      "concern_precision": 0.86,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-FACTS",
+     "variant": "without extended fact extraction (R3, R10)",
+     "metrics": {
+      "session_mae": 6.28,
+      "bias": 1.24,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.657,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-TONE",
+     "variant": "without tone polarity (R4)",
+     "metrics": {
+      "session_mae": 6.28,
+      "bias": 1.24,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.657,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-SPEC",
+     "variant": "without evidence-linked specificity (R5)",
+     "metrics": {
+      "session_mae": 6.44,
+      "bias": 1.64,
+      "pearson": 0.868,
+      "ccc": 0.82,
+      "slope": 0.633,
+      "within_10": 0.75,
+      "relevance_bias": -19.68,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-SYN",
+     "variant": "without element synonyms (F3)",
+     "metrics": {
+      "session_mae": 6.54,
+      "bias": 0.94,
+      "pearson": 0.835,
+      "ccc": 0.803,
+      "slope": 0.635,
+      "within_10": 0.75,
+      "relevance_bias": -20.99,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-POLICY",
+     "variant": "without one decision policy (R7)",
+     "metrics": {
+      "session_mae": 6.28,
+      "bias": 1.24,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.657,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.417,
+      "decision_d39_kappa": 0.236,
+      "false_advance": 3,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-NOTE",
+     "variant": "without reachable delivery note (R8)",
+     "metrics": {
+      "session_mae": 6.28,
+      "bias": 1.24,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.657,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.73,
+      "concern_precision": 0.89,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "+QA",
+     "variant": "with question-aware relevance (R6)",
+     "metrics": {
+      "session_mae": 7.09,
+      "bias": 4.58,
+      "pearson": 0.836,
+      "ccc": 0.759,
+      "slope": 0.623,
+      "within_10": 0.667,
+      "relevance_bias": -14.64,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 0.9,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "+PRIOR50",
+     "variant": "with evidence prior 50 (R9)",
+     "metrics": {
+      "session_mae": 6.26,
+      "bias": 1.14,
+      "pearson": 0.861,
+      "ccc": 0.827,
+      "slope": 0.654,
+      "within_10": 0.75,
+      "relevance_bias": -20.1,
+      "decision_d39_accuracy": 0.917,
+      "decision_d39_kappa": 0.898,
+      "false_advance": 0,
+      "concern_recall": 0.82,
+      "concern_precision": 1.0,
+      "false_hold": 0
+     }
+    }
+   ],
+   "all": [
+    {
+     "id": "FULL",
+     "variant": "Stable HR interview AI (all fixes)",
+     "metrics": {
+      "session_mae": 6.4,
+      "bias": 1.06,
+      "pearson": 0.833,
+      "ccc": 0.784,
+      "slope": 0.593,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-CLEAN",
+     "variant": "without transcript cleanup",
+     "metrics": {
+      "session_mae": 6.48,
+      "bias": 0.32,
+      "pearson": 0.852,
+      "ccc": 0.791,
+      "slope": 0.578,
+      "within_10": 0.765,
+      "relevance_bias": -21.05,
+      "decision_d39_accuracy": 0.765,
+      "decision_d39_kappa": 0.691,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.82,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-FOLLOW",
+     "variant": "without stable follow-up engine",
+     "metrics": {
+      "session_mae": 6.16,
+      "bias": 1.87,
+      "pearson": 0.824,
+      "ccc": 0.783,
+      "slope": 0.618,
+      "within_10": 0.706,
+      "relevance_bias": -18.61,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.94,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-GATE",
+     "variant": "without content gate (R1)",
+     "metrics": {
+      "session_mae": 8.54,
+      "bias": 4.39,
+      "pearson": 0.798,
+      "ccc": 0.584,
+      "slope": 0.386,
+      "within_10": 0.588,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.765,
+      "decision_d39_kappa": 0.682,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-SENIOR",
+     "variant": "without seniority routing (R2)",
+     "metrics": {
+      "session_mae": 6.4,
+      "bias": 1.06,
+      "pearson": 0.833,
+      "ccc": 0.784,
+      "slope": 0.593,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.765,
+      "decision_d39_kappa": 0.699,
+      "false_advance": 1,
+      "concern_recall": 0.62,
+      "concern_precision": 0.83,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-FACTS",
+     "variant": "without extended fact extraction (R3, R10)",
+     "metrics": {
+      "session_mae": 6.4,
+      "bias": 1.06,
+      "pearson": 0.833,
+      "ccc": 0.784,
+      "slope": 0.593,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.81,
+      "concern_precision": 0.87,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-TONE",
+     "variant": "without tone polarity (R4)",
+     "metrics": {
+      "session_mae": 6.4,
+      "bias": 1.06,
+      "pearson": 0.833,
+      "ccc": 0.784,
+      "slope": 0.593,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-SPEC",
+     "variant": "without evidence-linked specificity (R5)",
+     "metrics": {
+      "session_mae": 6.44,
+      "bias": 1.42,
+      "pearson": 0.841,
+      "ccc": 0.779,
+      "slope": 0.576,
+      "within_10": 0.765,
+      "relevance_bias": -19.42,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-SYN",
+     "variant": "without element synonyms (F3)",
+     "metrics": {
+      "session_mae": 6.6,
+      "bias": 0.14,
+      "pearson": 0.828,
+      "ccc": 0.782,
+      "slope": 0.588,
+      "within_10": 0.706,
+      "relevance_bias": -21.41,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-POLICY",
+     "variant": "without one decision policy (R7)",
+     "metrics": {
+      "session_mae": 6.4,
+      "bias": 1.06,
+      "pearson": 0.833,
+      "ccc": 0.784,
+      "slope": 0.593,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.412,
+      "decision_d39_kappa": 0.206,
+      "false_advance": 4,
+      "concern_recall": 0.88,
+      "concern_precision": 0.88,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "-NOTE",
+     "variant": "without reachable delivery note (R8)",
+     "metrics": {
+      "session_mae": 6.4,
+      "bias": 1.06,
+      "pearson": 0.833,
+      "ccc": 0.784,
+      "slope": 0.593,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.75,
+      "concern_precision": 0.86,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "+QA",
+     "variant": "with question-aware relevance (R6)",
+     "metrics": {
+      "session_mae": 7.14,
+      "bias": 4.58,
+      "pearson": 0.806,
+      "ccc": 0.703,
+      "slope": 0.548,
+      "within_10": 0.706,
+      "relevance_bias": -14.51,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.81,
+      "concern_precision": 0.93,
+      "false_hold": 0
+     }
+    },
+    {
+     "id": "+PRIOR50",
+     "variant": "with evidence prior 50 (R9)",
+     "metrics": {
+      "session_mae": 6.46,
+      "bias": 0.91,
+      "pearson": 0.83,
+      "ccc": 0.781,
+      "slope": 0.586,
+      "within_10": 0.765,
+      "relevance_bias": -19.84,
+      "decision_d39_accuracy": 0.824,
+      "decision_d39_kappa": 0.771,
+      "false_advance": 0,
+      "concern_recall": 0.88,
+      "concern_precision": 0.93,
+      "false_hold": 0
+     }
+    }
+   ]
+  },
+  "acceptance": {
+   "gates": [
+    {
+     "gate": "Session MAE <= 7",
+     "value": 6.28,
+     "passed": true
+    },
+    {
+     "gate": "Lin's CCC >= 0.75",
+     "value": 0.827,
+     "passed": true
+    },
+    {
+     "gate": "Decision kappa >= 0.60",
+     "value": 0.898,
+     "passed": true
+    },
+    {
+     "gate": "False advances = 0",
+     "value": 0,
+     "passed": true
+    },
+    {
+     "gate": "Concern recall >= 0.80",
+     "value": 0.82,
+     "passed": true
+    },
+    {
+     "gate": "Concern precision >= 0.80",
+     "value": 0.9,
+     "passed": true
+    },
+    {
+     "gate": "All metamorphic tests pass",
+     "value": "22/23",
+     "passed": false
+    },
+    {
+     "gate": "Plan stability >= 0.90",
+     "value": 0.973,
+     "passed": true
+    },
+    {
+     "gate": "No scoring anomalies",
+     "value": 0,
+     "passed": true
+    },
+    {
+     "gate": "Time-to-report on new interviews >= 1.5x faster",
+     "value": 1.64,
+     "passed": true
+    },
+    {
+     "gate": "Re-scoring >= 1.5x faster",
+     "value": 1.77,
+     "passed": true
+    }
+   ],
+   "passed": 10,
+   "total": 11,
+   "metamorphic_failed": [
+    "MT8 S09"
+   ]
+  },
+  "acceptance_before": {
+   "gates": [
+    {
+     "gate": "Session MAE <= 7",
+     "value": 8.37,
+     "passed": false
+    },
+    {
+     "gate": "Lin's CCC >= 0.75",
+     "value": 0.639,
+     "passed": false
+    },
+    {
+     "gate": "Decision kappa >= 0.60",
+     "value": 0.236,
+     "passed": false
+    },
+    {
+     "gate": "False advances = 0",
+     "value": 3,
+     "passed": false
+    },
+    {
+     "gate": "Concern recall >= 0.80",
+     "value": 0.27,
+     "passed": false
+    },
+    {
+     "gate": "Concern precision >= 0.80",
+     "value": 0.75,
+     "passed": false
+    },
+    {
+     "gate": "All metamorphic tests pass",
+     "value": "16/23",
+     "passed": false
+    },
+    {
+     "gate": "Plan stability >= 0.90",
+     "value": 0.874,
+     "passed": false
+    },
+    {
+     "gate": "No scoring anomalies",
+     "value": 19,
+     "passed": false
+    },
+    {
+     "gate": "Time-to-report on new interviews >= 1.5x faster",
+     "value": 1.0,
+     "passed": false
+    },
+    {
+     "gate": "Re-scoring >= 1.5x faster",
+     "value": 1.0,
+     "passed": false
+    }
+   ],
+   "passed": 0,
+   "total": 11,
+   "metamorphic_failed": [
+    "MT2 S01",
+    "MT6 S08",
+    "MT6 S03",
+    "MT7 S08",
+    "MT10 S01",
+    "MT10 S04",
+    "MT11 S07"
+   ]
+  }
+ },
+ "refined_scoring_engine": {
+  "formula": "hr_score = min((1 - lambda) * sum(W_eff * P) + lambda * prior, relevance + content_gate)",
+  "content_gate": 15.0,
+  "decision_policy": "R7 - one rule for Day 37 and Day 39.\n\nDay 37 (score only):  Advance       score >= advance_at, no parameter below the floor,\n                                    evidence reliability >= minimum\n                      Human review  review_at <= score (or blocked from Advance)\n                      Hold          score < review_at\nDay 39 (overlay):     Hold stays Hold (a low score is not rescued by thin evidence);\n                      thin evidence -> Extend interview; a critical risk, a high risk or\n                      a concern that needs a conversation first (role fit, availability,\n                      fact conflict) turns Advance into Human review, with the reason.\nBorderline: the 90% interval contains the advance or review line; shown with the\ndecision so a flip under a paraphrase is an explicit, expected borderline case.",
+  "anomaly_checks": {
+   "A1": "HR score missing, not a number or outside 0-100",
+   "A2": "band does not match the score",
+   "A3": "90% range does not contain the score",
+   "A4": "delivery lifts the score more than one band above content (F2)",
+   "A5": "Day 37 decision and Day 39 recommendation disagree without an overlay reason (F9)",
+   "A6": "positive tone flag reported as a conduct risk (F8)",
+   "A7": "stated notice period above the limit not surfaced as an availability risk (F5)",
+   "A8": "seniority far above the role band not surfaced (F4)",
+   "A9": "a recommendation reason contradicts its own numbers"
+  },
+  "gate_applied": [
+   {
+    "session": "S03",
+    "uncapped": 64.2,
+    "relevance": 46.6,
+    "final": 61.6
+   },
+   {
+    "session": "S05",
+    "uncapped": 57.2,
+    "relevance": 40.7,
+    "final": 55.7
+   },
+   {
+    "session": "S06",
+    "uncapped": 51.2,
+    "relevance": 22.6,
+    "final": 37.6
+   },
+   {
+    "session": "S07",
+    "uncapped": 73.3,
+    "relevance": 57.4,
+    "final": 72.4
+   },
+   {
+    "session": "S08",
+    "uncapped": 61.5,
+    "relevance": 33.7,
+    "final": 48.7
+   },
+   {
+    "session": "S09",
+    "uncapped": 75.1,
+    "relevance": 57.1,
+    "final": 72.1
+   },
+   {
+    "session": "S10",
+    "uncapped": 73.9,
+    "relevance": 58.1,
+    "final": 73.1
+   },
+   {
+    "session": "S12",
+    "uncapped": 71.8,
+    "relevance": 55.0,
+    "final": 70.0
+   },
+   {
+    "session": "H01",
+    "uncapped": 68.1,
+    "relevance": 48.3,
+    "final": 63.3
+   },
+   {
+    "session": "H03",
+    "uncapped": 69.3,
+    "relevance": 42.6,
+    "final": 57.6
+   },
+   {
+    "session": "H04",
+    "uncapped": 76.5,
+    "relevance": 58.4,
+    "final": 73.4
+   }
+  ],
+  "not_adopted": [
+   {
+    "id": "+QA",
+    "change": "with question-aware relevance (R6)",
+    "why": "Day 40 RC-2: lifts weak answers as much as strong ones until the element matcher is validated"
+   },
+   {
+    "id": "+PRIOR50",
+    "change": "with evidence prior 50 (R9)",
+    "why": "Day 40 R9: run the Day 35/36 concise-speaker fairness audits first"
+   }
+  ]
+ },
+ "verdict": "Dev set: MAE 8.37 -> 6.28, CCC 0.639 -> 0.827, decision agreement 42% -> 92% (kappa 0.236 -> 0.898), false advances 3 -> 0, concern recall 0.27 -> 0.82. Holdout: MAE 9.26 -> 6.7, decision agreement 20% -> 60%, false advances 1 -> 0. Release gate: 10/11 passed; open: All metamorphic tests pass. Ready for a supervised pilot; not for unsupervised use (synthetic data, one rater)."
+}

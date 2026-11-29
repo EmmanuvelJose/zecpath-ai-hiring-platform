@@ -1,0 +1,871 @@
+{
+  "system": {
+    "name": "Zecpath ATS AI",
+    "version": "1.0.0",
+    "build_date": "2026-08-31",
+    "seed": 20260831
+  },
+  "config": {
+    "system_version": "1.0.0",
+    "weight_skill": 0.4,
+    "weight_experience": 0.25,
+    "weight_education": 0.15,
+    "weight_semantic": 0.2,
+    "shortlist_threshold": 67.0,
+    "reject_threshold": 58.0,
+    "neutral_component": 0.5,
+    "semantic_reference": 0.1553,
+    "mask_protected_attributes": true,
+    "max_document_chars": 40000,
+    "min_document_chars": 40,
+    "fail_fast": false
+  },
+  "health": {
+    "status": "healthy",
+    "system_version": "1.0.0",
+    "build_date": "2026-08-31",
+    "processed": 1,
+    "failed": 0,
+    "vocabulary_terms": 307,
+    "weights": {
+      "skill_match": 0.4,
+      "experience_relevance": 0.25,
+      "education_alignment": 0.15,
+      "semantic_similarity": 0.2
+    },
+    "thresholds": {
+      "shortlist": 67.0,
+      "reject": 58.0
+    }
+  },
+  "dataset": {
+    "candidates": 240,
+    "by_category": {
+      "fresher": 60,
+      "non_tech": 60,
+      "senior": 60,
+      "tech": 60
+    },
+    "labels": {
+      "REJECT": 131,
+      "SHORTLIST": 109
+    },
+    "degraded": 54,
+    "job_descriptions": [
+      "JD-BE-01",
+      "JD-DA-02",
+      "JD-HR-03",
+      "JD-SE-04"
+    ]
+  },
+  "evaluation": {
+    "overall": {
+      "category": "overall",
+      "n": 240,
+      "tp": 87,
+      "fp": 30,
+      "tn": 101,
+      "fn": 22,
+      "precision": 0.7436,
+      "recall": 0.7982,
+      "f1": 0.7699,
+      "accuracy": 0.7833,
+      "deferred": 60,
+      "deferral_rate": 0.25
+    },
+    "by_category": {
+      "tech": {
+        "category": "tech",
+        "n": 60,
+        "tp": 19,
+        "fp": 2,
+        "tn": 30,
+        "fn": 9,
+        "precision": 0.9048,
+        "recall": 0.6786,
+        "f1": 0.7755,
+        "accuracy": 0.8167,
+        "deferred": 20,
+        "deferral_rate": 0.3333
+      },
+      "non_tech": {
+        "category": "non_tech",
+        "n": 60,
+        "tp": 26,
+        "fp": 14,
+        "tn": 16,
+        "fn": 4,
+        "precision": 0.65,
+        "recall": 0.8667,
+        "f1": 0.7429,
+        "accuracy": 0.7,
+        "deferred": 13,
+        "deferral_rate": 0.2167
+      },
+      "fresher": {
+        "category": "fresher",
+        "n": 60,
+        "tp": 15,
+        "fp": 7,
+        "tn": 35,
+        "fn": 3,
+        "precision": 0.6818,
+        "recall": 0.8333,
+        "f1": 0.75,
+        "accuracy": 0.8333,
+        "deferred": 15,
+        "deferral_rate": 0.25
+      },
+      "senior": {
+        "category": "senior",
+        "n": 60,
+        "tp": 27,
+        "fp": 7,
+        "tn": 20,
+        "fn": 6,
+        "precision": 0.7941,
+        "recall": 0.8182,
+        "f1": 0.806,
+        "accuracy": 0.7833,
+        "deferred": 12,
+        "deferral_rate": 0.2
+      }
+    },
+    "mismatch_count": 52,
+    "mismatches_sample": [
+      {
+        "doc_id": "TE-019",
+        "category": "tech",
+        "ats_verdict": "MANUAL_REVIEW",
+        "manual": "SHORTLIST",
+        "ats_score": 61.62,
+        "true_fit": 0.7228,
+        "degraded": true,
+        "parse_warnings": [
+          "experience_unparsed"
+        ]
+      },
+      {
+        "doc_id": "NO-042",
+        "category": "non_tech",
+        "ats_verdict": "SHORTLIST",
+        "manual": "REJECT",
+        "ats_score": 84.04,
+        "true_fit": 0.6169,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "SE-033",
+        "category": "senior",
+        "ats_verdict": "SHORTLIST",
+        "manual": "REJECT",
+        "ats_score": 79.0,
+        "true_fit": 0.5913,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "SE-008",
+        "category": "senior",
+        "ats_verdict": "REJECT",
+        "manual": "SHORTLIST",
+        "ats_score": 55.56,
+        "true_fit": 0.4837,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "FR-031",
+        "category": "fresher",
+        "ats_verdict": "MANUAL_REVIEW",
+        "manual": "SHORTLIST",
+        "ats_score": 49.23,
+        "true_fit": 0.4009,
+        "degraded": true,
+        "parse_warnings": [
+          "experience_unparsed"
+        ]
+      },
+      {
+        "doc_id": "TE-032",
+        "category": "tech",
+        "ats_verdict": "MANUAL_REVIEW",
+        "manual": "SHORTLIST",
+        "ats_score": 33.99,
+        "true_fit": 0.9804,
+        "degraded": true,
+        "parse_warnings": [
+          "no_skills_extracted",
+          "experience_unparsed"
+        ]
+      },
+      {
+        "doc_id": "SE-000",
+        "category": "senior",
+        "ats_verdict": "SHORTLIST",
+        "manual": "REJECT",
+        "ats_score": 73.68,
+        "true_fit": 0.6086,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "FR-017",
+        "category": "fresher",
+        "ats_verdict": "REJECT",
+        "manual": "SHORTLIST",
+        "ats_score": 34.07,
+        "true_fit": 0.8047,
+        "degraded": true,
+        "parse_warnings": [
+          "no_skills_extracted"
+        ]
+      },
+      {
+        "doc_id": "SE-015",
+        "category": "senior",
+        "ats_verdict": "SHORTLIST",
+        "manual": "REJECT",
+        "ats_score": 95.0,
+        "true_fit": 0.871,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "NO-021",
+        "category": "non_tech",
+        "ats_verdict": "SHORTLIST",
+        "manual": "REJECT",
+        "ats_score": 92.0,
+        "true_fit": 0.8974,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "FR-020",
+        "category": "fresher",
+        "ats_verdict": "MANUAL_REVIEW",
+        "manual": "SHORTLIST",
+        "ats_score": 59.37,
+        "true_fit": 0.5096,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "FR-005",
+        "category": "fresher",
+        "ats_verdict": "SHORTLIST",
+        "manual": "REJECT",
+        "ats_score": 71.5,
+        "true_fit": 0.5373,
+        "degraded": true,
+        "parse_warnings": [
+          "experience_unparsed"
+        ]
+      },
+      {
+        "doc_id": "SE-013",
+        "category": "senior",
+        "ats_verdict": "REJECT",
+        "manual": "SHORTLIST",
+        "ats_score": 48.51,
+        "true_fit": 0.8032,
+        "degraded": true,
+        "parse_warnings": [
+          "no_skills_extracted"
+        ]
+      },
+      {
+        "doc_id": "TE-028",
+        "category": "tech",
+        "ats_verdict": "MANUAL_REVIEW",
+        "manual": "SHORTLIST",
+        "ats_score": 66.41,
+        "true_fit": 0.6386,
+        "degraded": false,
+        "parse_warnings": []
+      },
+      {
+        "doc_id": "SE-014",
+        "category": "senior",
+        "ats_verdict": "MANUAL_REVIEW",
+        "manual": "SHORTLIST",
+        "ats_score": 61.91,
+        "true_fit": 0.6359,
+        "degraded": false,
+        "parse_warnings": []
+      }
+    ],
+    "degradation": {
+      "clean": {
+        "category": "clean",
+        "n": 186,
+        "tp": 73,
+        "fp": 26,
+        "tn": 76,
+        "fn": 11,
+        "precision": 0.7374,
+        "recall": 0.869,
+        "f1": 0.7978,
+        "accuracy": 0.8011,
+        "deferred": 35,
+        "deferral_rate": 0.1882
+      },
+      "degraded": {
+        "category": "degraded",
+        "n": 54,
+        "tp": 14,
+        "fp": 4,
+        "tn": 25,
+        "fn": 11,
+        "precision": 0.7778,
+        "recall": 0.56,
+        "f1": 0.6512,
+        "accuracy": 0.7222,
+        "deferred": 25,
+        "deferral_rate": 0.463
+      },
+      "parse_warning_counts": {
+        "experience_unparsed": 29,
+        "no_skills_extracted": 14,
+        "education_unparsed": 1
+      }
+    },
+    "fairness": {
+      "selection_rate_by_location": {
+        "Chennai": 0.5714,
+        "Delhi": 0.4865,
+        "Kochi": 0.4333,
+        "Bangalore": 0.4722,
+        "Mumbai": 0.5,
+        "Hyderabad": 0.4444,
+        "Pune": 0.4706
+      },
+      "max_selection_rate_spread": 0.1381,
+      "masking_mean_score_delta": 1.421,
+      "masking_max_abs_delta": 3.56,
+      "n_compared": 120
+    }
+  },
+  "refinement": {
+    "problem": "Raw TF-IDF cosine on one-page documents caps near 0.4, so the semantic term contributed at most half the points its weight promised, pushing the score distribution into the review band.",
+    "semantic_reference": 0.1553,
+    "thresholds_before": {
+      "shortlist": 70.0,
+      "reject": 45.0
+    },
+    "thresholds_after": {
+      "shortlist": 67.0,
+      "reject": 58.0
+    },
+    "baseline_overall": {
+      "category": "overall",
+      "n": 240,
+      "tp": 23,
+      "fp": 3,
+      "tn": 128,
+      "fn": 86,
+      "precision": 0.8846,
+      "recall": 0.211,
+      "f1": 0.3407,
+      "accuracy": 0.6292,
+      "deferred": 177,
+      "deferral_rate": 0.7375
+    },
+    "final_overall": {
+      "category": "overall",
+      "n": 240,
+      "tp": 87,
+      "fp": 30,
+      "tn": 101,
+      "fn": 22,
+      "precision": 0.7436,
+      "recall": 0.7982,
+      "f1": 0.7699,
+      "accuracy": 0.7833,
+      "deferred": 60,
+      "deferral_rate": 0.25
+    },
+    "tuning_curve": [
+      {
+        "shortlist": 40.0,
+        "f1": 0.6504559270516718,
+        "precision": 0.4863636363636364,
+        "recall": 0.981651376146789,
+        "deferral_rate": 0.041666666666666664
+      },
+      {
+        "shortlist": 41.0,
+        "f1": 0.6523076923076924,
+        "precision": 0.49074074074074076,
+        "recall": 0.9724770642201835,
+        "deferral_rate": 0.04583333333333333
+      },
+      {
+        "shortlist": 42.0,
+        "f1": 0.654320987654321,
+        "precision": 0.4930232558139535,
+        "recall": 0.9724770642201835,
+        "deferral_rate": 0.05
+      },
+      {
+        "shortlist": 43.0,
+        "f1": 0.6501547987616099,
+        "precision": 0.49065420560747663,
+        "recall": 0.963302752293578,
+        "deferral_rate": 0.05
+      },
+      {
+        "shortlist": 44.0,
+        "f1": 0.658307210031348,
+        "precision": 0.5,
+        "recall": 0.963302752293578,
+        "deferral_rate": 0.05
+      },
+      {
+        "shortlist": 45.0,
+        "f1": 0.6624605678233438,
+        "precision": 0.5048076923076923,
+        "recall": 0.963302752293578,
+        "deferral_rate": 0.05
+      },
+      {
+        "shortlist": 46.0,
+        "f1": 0.6730769230769231,
+        "precision": 0.5172413793103449,
+        "recall": 0.963302752293578,
+        "deferral_rate": 0.05
+      },
+      {
+        "shortlist": 47.0,
+        "f1": 0.6774193548387096,
+        "precision": 0.5223880597014925,
+        "recall": 0.963302752293578,
+        "deferral_rate": 0.05
+      },
+      {
+        "shortlist": 48.0,
+        "f1": 0.6818181818181818,
+        "precision": 0.5276381909547738,
+        "recall": 0.963302752293578,
+        "deferral_rate": 0.05416666666666667
+      },
+      {
+        "shortlist": 49.0,
+        "f1": 0.6819672131147541,
+        "precision": 0.5306122448979592,
+        "recall": 0.9541284403669725,
+        "deferral_rate": 0.05416666666666667
+      },
+      {
+        "shortlist": 50.0,
+        "f1": 0.6821192052980133,
+        "precision": 0.533678756476684,
+        "recall": 0.944954128440367,
+        "deferral_rate": 0.058333333333333334
+      },
+      {
+        "shortlist": 51.0,
+        "f1": 0.6755852842809363,
+        "precision": 0.531578947368421,
+        "recall": 0.926605504587156,
+        "deferral_rate": 0.0625
+      },
+      {
+        "shortlist": 52.0,
+        "f1": 0.6778523489932886,
+        "precision": 0.5343915343915344,
+        "recall": 0.926605504587156,
+        "deferral_rate": 0.06666666666666667
+      },
+      {
+        "shortlist": 53.0,
+        "f1": 0.68259385665529,
+        "precision": 0.5434782608695652,
+        "recall": 0.9174311926605505,
+        "deferral_rate": 0.06666666666666667
+      },
+      {
+        "shortlist": 54.0,
+        "f1": 0.6898954703832753,
+        "precision": 0.5561797752808989,
+        "recall": 0.908256880733945,
+        "deferral_rate": 0.075
+      },
+      {
+        "shortlist": 55.0,
+        "f1": 0.6996466431095407,
+        "precision": 0.5689655172413793,
+        "recall": 0.908256880733945,
+        "deferral_rate": 0.075
+      },
+      {
+        "shortlist": 56.0,
+        "f1": 0.7050359712230215,
+        "precision": 0.5798816568047337,
+        "recall": 0.8990825688073395,
+        "deferral_rate": 0.075
+      },
+      {
+        "shortlist": 57.0,
+        "f1": 0.7179487179487178,
+        "precision": 0.5975609756097561,
+        "recall": 0.8990825688073395,
+        "deferral_rate": 0.075
+      },
+      {
+        "shortlist": 58.0,
+        "f1": 0.7313432835820897,
+        "precision": 0.6163522012578616,
+        "recall": 0.8990825688073395,
+        "deferral_rate": 0.075
+      },
+      {
+        "shortlist": 59.0,
+        "f1": 0.7432950191570881,
+        "precision": 0.6381578947368421,
+        "recall": 0.8899082568807339,
+        "deferral_rate": 0.10416666666666667
+      },
+      {
+        "shortlist": 60.0,
+        "f1": 0.7441860465116278,
+        "precision": 0.6442953020134228,
+        "recall": 0.8807339449541285,
+        "deferral_rate": 0.11666666666666667
+      },
+      {
+        "shortlist": 61.0,
+        "f1": 0.7529411764705881,
+        "precision": 0.6575342465753424,
+        "recall": 0.8807339449541285,
+        "deferral_rate": 0.12916666666666668
+      },
+      {
+        "shortlist": 62.0,
+        "f1": 0.7449392712550607,
+        "precision": 0.6666666666666666,
+        "recall": 0.8440366972477065,
+        "deferral_rate": 0.1625
+      },
+      {
+        "shortlist": 63.0,
+        "f1": 0.7479674796747968,
+        "precision": 0.6715328467153284,
+        "recall": 0.8440366972477065,
+        "deferral_rate": 0.16666666666666666
+      },
+      {
+        "shortlist": 64.0,
+        "f1": 0.7407407407407408,
+        "precision": 0.6716417910447762,
+        "recall": 0.8256880733944955,
+        "deferral_rate": 0.17916666666666667
+      },
+      {
+        "shortlist": 65.0,
+        "f1": 0.7627118644067796,
+        "precision": 0.7086614173228346,
+        "recall": 0.8256880733944955,
+        "deferral_rate": 0.20833333333333334
+      },
+      {
+        "shortlist": 66.0,
+        "f1": 0.7672413793103449,
+        "precision": 0.7235772357723578,
+        "recall": 0.8165137614678899,
+        "deferral_rate": 0.225
+      },
+      {
+        "shortlist": 67.0,
+        "f1": 0.7699115044247787,
+        "precision": 0.7435897435897436,
+        "recall": 0.7981651376146789,
+        "deferral_rate": 0.25
+      },
+      {
+        "shortlist": 68.0,
+        "f1": 0.7636363636363637,
+        "precision": 0.7567567567567568,
+        "recall": 0.7706422018348624,
+        "deferral_rate": 0.275
+      },
+      {
+        "shortlist": 69.0,
+        "f1": 0.7627906976744188,
+        "precision": 0.7735849056603774,
+        "recall": 0.7522935779816514,
+        "deferral_rate": 0.29583333333333334
+      },
+      {
+        "shortlist": 70.0,
+        "f1": 0.7428571428571429,
+        "precision": 0.7722772277227723,
+        "recall": 0.7155963302752294,
+        "deferral_rate": 0.31666666666666665
+      },
+      {
+        "shortlist": 71.0,
+        "f1": 0.696969696969697,
+        "precision": 0.7752808988764045,
+        "recall": 0.6330275229357798,
+        "deferral_rate": 0.36666666666666664
+      },
+      {
+        "shortlist": 72.0,
+        "f1": 0.6907216494845361,
+        "precision": 0.788235294117647,
+        "recall": 0.6146788990825688,
+        "deferral_rate": 0.38333333333333336
+      },
+      {
+        "shortlist": 73.0,
+        "f1": 0.6631016042780749,
+        "precision": 0.7948717948717948,
+        "recall": 0.5688073394495413,
+        "deferral_rate": 0.4125
+      },
+      {
+        "shortlist": 74.0,
+        "f1": 0.6629834254143647,
+        "precision": 0.8333333333333334,
+        "recall": 0.5504587155963303,
+        "deferral_rate": 0.4375
+      },
+      {
+        "shortlist": 75.0,
+        "f1": 0.6514285714285715,
+        "precision": 0.8636363636363636,
+        "recall": 0.5229357798165137,
+        "deferral_rate": 0.4625
+      },
+      {
+        "shortlist": 76.0,
+        "f1": 0.611764705882353,
+        "precision": 0.8524590163934426,
+        "recall": 0.47706422018348627,
+        "deferral_rate": 0.48333333333333334
+      },
+      {
+        "shortlist": 77.0,
+        "f1": 0.573170731707317,
+        "precision": 0.8545454545454545,
+        "recall": 0.43119266055045874,
+        "deferral_rate": 0.5083333333333333
+      },
+      {
+        "shortlist": 78.0,
+        "f1": 0.5408805031446542,
+        "precision": 0.86,
+        "recall": 0.3944954128440367,
+        "deferral_rate": 0.5291666666666667
+      },
+      {
+        "shortlist": 79.0,
+        "f1": 0.5128205128205129,
+        "precision": 0.851063829787234,
+        "recall": 0.3669724770642202,
+        "deferral_rate": 0.5416666666666666
+      },
+      {
+        "shortlist": 80.0,
+        "f1": 0.48684210526315796,
+        "precision": 0.8604651162790697,
+        "recall": 0.3394495412844037,
+        "deferral_rate": 0.5583333333333333
+      },
+      {
+        "shortlist": 81.0,
+        "f1": 0.4666666666666667,
+        "precision": 0.8536585365853658,
+        "recall": 0.3211009174311927,
+        "deferral_rate": 0.5666666666666667
+      },
+      {
+        "shortlist": 82.0,
+        "f1": 0.44594594594594594,
+        "precision": 0.8461538461538461,
+        "recall": 0.30275229357798167,
+        "deferral_rate": 0.575
+      },
+      {
+        "shortlist": 83.0,
+        "f1": 0.4027777777777778,
+        "precision": 0.8285714285714286,
+        "recall": 0.26605504587155965,
+        "deferral_rate": 0.5916666666666667
+      },
+      {
+        "shortlist": 84.0,
+        "f1": 0.3503649635036496,
+        "precision": 0.8571428571428571,
+        "recall": 0.22018348623853212,
+        "deferral_rate": 0.6208333333333333
+      },
+      {
+        "shortlist": 85.0,
+        "f1": 0.303030303030303,
+        "precision": 0.8695652173913043,
+        "recall": 0.1834862385321101,
+        "deferral_rate": 0.6416666666666667
+      },
+      {
+        "shortlist": 86.0,
+        "f1": 0.303030303030303,
+        "precision": 0.8695652173913043,
+        "recall": 0.1834862385321101,
+        "deferral_rate": 0.6416666666666667
+      },
+      {
+        "shortlist": 87.0,
+        "f1": 0.303030303030303,
+        "precision": 0.8695652173913043,
+        "recall": 0.1834862385321101,
+        "deferral_rate": 0.6416666666666667
+      },
+      {
+        "shortlist": 88.0,
+        "f1": 0.27692307692307694,
+        "precision": 0.8571428571428571,
+        "recall": 0.1651376146788991,
+        "deferral_rate": 0.65
+      },
+      {
+        "shortlist": 89.0,
+        "f1": 0.20800000000000002,
+        "precision": 0.8125,
+        "recall": 0.11926605504587157,
+        "deferral_rate": 0.6708333333333333
+      },
+      {
+        "shortlist": 90.0,
+        "f1": 0.16393442622950818,
+        "precision": 0.7692307692307693,
+        "recall": 0.09174311926605505,
+        "deferral_rate": 0.6833333333333333
+      }
+    ],
+    "max_deferral": 0.25
+  },
+  "performance": {
+    "documents": 720,
+    "wall_seconds": 0.814,
+    "throughput_docs_per_sec": 884.0,
+    "latency_ms": {
+      "mean": 1.129,
+      "p50": 0.93,
+      "p95": 2.279,
+      "p99": 3.874,
+      "max": 7.854
+    },
+    "per_stage": {
+      "parse": {
+        "calls": 720,
+        "mean_ms": 0.3252,
+        "p50_ms": 0.2493,
+        "p95_ms": 0.6718,
+        "total_ms": 234.108
+      },
+      "mask": {
+        "calls": 720,
+        "mean_ms": 0.2759,
+        "p50_ms": 0.2062,
+        "p95_ms": 0.6398,
+        "total_ms": 198.647
+      },
+      "match": {
+        "calls": 720,
+        "mean_ms": 0.3532,
+        "p50_ms": 0.2634,
+        "p95_ms": 0.7611,
+        "total_ms": 254.286
+      },
+      "score": {
+        "calls": 720,
+        "mean_ms": 0.0726,
+        "p50_ms": 0.0463,
+        "p95_ms": 0.1344,
+        "total_ms": 52.271
+      },
+      "screen": {
+        "calls": 720,
+        "mean_ms": 0.0134,
+        "p50_ms": 0.0101,
+        "p95_ms": 0.0229,
+        "total_ms": 9.629
+      },
+      "interview": {
+        "calls": 720,
+        "mean_ms": 0.0231,
+        "p50_ms": 0.0171,
+        "p95_ms": 0.0567,
+        "total_ms": 16.664
+      }
+    }
+  },
+  "readiness": {
+    "weighted_overall": 0.8814,
+    "criteria": [
+      {
+        "name": "Functional completeness",
+        "weight": 0.15,
+        "score": 1.0,
+        "evidence": "All six stages implemented and wired end to end; health check reports healthy.",
+        "gap": ""
+      },
+      {
+        "name": "Decision accuracy",
+        "weight": 0.2,
+        "score": 0.9058,
+        "evidence": "F1 0.770, precision 0.744, recall 0.798 against recruiter labels.",
+        "gap": ""
+      },
+      {
+        "name": "Explainability",
+        "weight": 0.15,
+        "score": 1.0,
+        "evidence": "Every score carries a per-parameter audit trail and the weight vector it was scored under.",
+        "gap": ""
+      },
+      {
+        "name": "Robustness",
+        "weight": 0.15,
+        "score": 0.9015,
+        "evidence": "Accuracy on degraded documents 0.722 vs 0.801 on clean; no batch aborts, malformed inputs return a FAILED envelope.",
+        "gap": ""
+      },
+      {
+        "name": "Performance",
+        "weight": 0.1,
+        "score": 1.0,
+        "evidence": "p95 latency 2.3 ms, throughput 884 docs/sec single-threaded.",
+        "gap": ""
+      },
+      {
+        "name": "Fairness controls",
+        "weight": 0.15,
+        "score": 0.7,
+        "evidence": "Masking is inside the pipeline and measurably moves scores (mean delta +1.42 pts when disabled); selection-rate spread 0.138.",
+        "gap": "Validated only on synthetic candidates. Real-population bias testing has not been done and is required before live hiring use."
+      },
+      {
+        "name": "Operational readiness",
+        "weight": 0.1,
+        "score": 0.6,
+        "evidence": "Config validated at startup and stamped on every record; structured logs; health endpoint exercises the real pipeline.",
+        "gap": "No persistence layer, no auth, no metrics export, and the model artefacts are not yet pinned to a shared read-only store."
+      }
+    ]
+  },
+  "figures": [
+    "fig1_production_architecture.png",
+    "fig2_dataset_composition.png",
+    "fig3_evaluation_metrics.png",
+    "fig4_confusion_matrices.png",
+    "fig5_score_distribution.png",
+    "fig6_performance.png",
+    "fig7_readiness_scorecard.png",
+    "fig8_refinement_impact.png"
+  ]
+}

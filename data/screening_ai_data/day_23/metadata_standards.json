@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "fields": {
+    "candidate_id": {
+      "format": "CAND-{6 digit zero-padded sequence}",
+      "pattern": "^CAND-\\d{6}$",
+      "example": "CAND-004821",
+      "description": "Stable identifier for a candidate, issued once at profile creation and reused across every resume, screening call and ranking record.",
+      "source_system": "Candidate Profile Service"
+    },
+    "job_id": {
+      "format": "JOB-{6 digit zero-padded sequence}",
+      "pattern": "^JOB-\\d{6}$",
+      "example": "JOB-000137",
+      "description": "Stable identifier for a job requisition.",
+      "source_system": "Job Requisition Service"
+    },
+    "question_id": {
+      "format": "Q{3 digit zero-padded code}",
+      "pattern": "^Q\\d{3}$",
+      "example": "Q021",
+      "description": "Identifier of a screening question from the Day 22 HR screening question bank. Every transcript segment that answers a question must carry this exact ID.",
+      "source_system": "HR Screening Dataset (Day 22)"
+    },
+    "session_id": {
+      "format": "SESS-{job_id}-{candidate_id}-{6 hex chars}",
+      "pattern": "^SESS-JOB-\\d{6}-CAND-\\d{6}-[0-9a-f]{6}$",
+      "example": "SESS-JOB-000137-CAND-004821-9f2c1a",
+      "description": "One AI screening call. All transcript segments and screening answers for that call share this session_id.",
+      "source_system": "Screening Orchestrator"
+    },
+    "transcript_id": {
+      "format": "TRX-{session_id}",
+      "pattern": "^TRX-SESS-.+$",
+      "example": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a",
+      "description": "Identifier of the transcript document produced for a session (1:1 with session_id).",
+      "source_system": "Transcript Service"
+    },
+    "timestamp": {
+      "format": "ISO 8601, UTC, millisecond precision",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "example": "2026-09-16T10:32:07.482Z",
+      "description": "All timestamps (call start/end, segment start/end) are stored in UTC with a trailing 'Z'. Client-local display timezone is applied at render time only, never stored.",
+      "source_system": "n/a (shared standard)"
+    },
+    "confidence_level": {
+      "format": "float, 0.0-1.0 inclusive",
+      "pattern": "^0(\\.\\d+)?|1(\\.0+)?$",
+      "example": 0.93,
+      "description": "Model confidence for an ASR transcription or an extracted answer. Always the raw model probability, never pre-rounded before storage.",
+      "bands": {
+        "high": {
+          "min": 0.85,
+          "max": 1.0,
+          "action": "auto_accept"
+        },
+        "medium": {
+          "min": 0.6,
+          "max": 0.849,
+          "action": "flag_for_review"
+        },
+        "low": {
+          "min": 0.0,
+          "max": 0.599,
+          "action": "route_to_human_review"
+        }
+      },
+      "source_system": "ASR Engine / AI Extraction Engine"
+    }
+  },
+  "shared_conventions": {
+    "encoding": "UTF-8 everywhere; original-language text is never transliterated, only translated in a parallel field.",
+    "language_codes": "ISO 639-1 (e.g. 'en', 'hi'), matching the `translations` keys used in the Day 22 question bank.",
+    "schema_versioning": "Every stored document embeds a `schema_version` and, where normalization is applied, a `normalization_version`, so old records remain replayable after rule changes.",
+    "pii_handling": "raw_text may contain PII (names, phone numbers, salary figures). normalized_text and downstream AI screening records store extracted structured values only; raw audio and raw_text are subject to the org's separate retention policy."
+  }
+}

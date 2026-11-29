@@ -1,0 +1,4878 @@
+{
+ "schema": "zecpath/stabilization-report/1.0",
+ "release": "zecpath-ai 1.1.0-stable",
+ "version": "1.1.0",
+ "as_of": "2026-10-07",
+ "title": "Zecpath AI - Day 57 debugging & stabilization report",
+ "scope": {
+  "baseline": "Day 56 platform: Days 8-55 as loaded by the Day 56 simulation, no fixes",
+  "stable": "the same engines with refined modules RM-01..RM-12 and the Day 56 hand-off fixes F1, F2, F4, F5, F7 promoted into the release",
+  "cohort": "Day 56 E2E cohort E01-E11 with the reviewer panel's labels (author-written; replace with a real panel before sign-off)",
+  "simulated": [
+   "technical answers are generated from a hidden ability (Day 47)",
+   "integrity review outcomes come from the cohort truth",
+   "decision-path coverage uses the Day 52 population generator"
+  ]
+ },
+ "environment": {
+  "python": "3.14.7",
+  "dependencies": [
+   {
+    "package": "sklearn",
+    "needed_by": "Day 8 resume section classifier",
+    "status": "installed"
+   },
+   {
+    "package": "rapidfuzz",
+    "needed_by": "Day 9 skill extraction (fuzzy step)",
+    "status": "installed"
+   }
+  ],
+  "frozen_today": "2026-10-07",
+  "shims": []
+ },
+ "upstream": {
+  "day8": {
+   "file": "parsers/resume_classifier.py",
+   "sha256_16": "d19c4432ac45ad1d"
+  },
+  "day9": {
+   "file": "parsers/skill_extraction_engine.py",
+   "sha256_16": "33b022ffbbf56240"
+  },
+  "day10": {
+   "file": "parsers/experience_engine.py",
+   "sha256_16": "e2a46854a7f4e183"
+  },
+  "day11": {
+   "file": "parsers/education_certification_parser.py",
+   "sha256_16": "dc7cd7e416fdc32f"
+  },
+  "day24": {
+   "file": "screening_ai/transcript_normalization_module.py",
+   "sha256_16": "878b0680d0cbda07"
+  },
+  "day25": {
+   "file": "screening_ai/answer_understanding_engine.py",
+   "sha256_16": "8d5b80264b95a45f"
+  },
+  "day45": {
+   "file": "interview_ai/hr_interview_module.py",
+   "sha256_16": "99e450c88010e9ba"
+  },
+  "day50": {
+   "file": "interview_ai/machine_test_engine.py",
+   "sha256_16": "9ed5b8ee8854b45e"
+  },
+  "day55": {
+   "file": "ai_platform/ai_governance_security.py",
+   "sha256_16": "0bea6e86c39969bd"
+  },
+  "day56": {
+   "file": "ai_platform/full_system_simulation.py",
+   "sha256_16": "5bc82653823b5bb7"
+  }
+ },
+ "refinements": [
+  {
+   "id": "RM-01",
+   "module": "Day 24 transcript_normalization_module",
+   "target": "clean_text",
+   "version": "1.1",
+   "change": "compound number words, 'like' / 'kind of' kept when not fillers, terminal mark from the last sentence",
+   "bugs": [
+    "C01",
+    "C10"
+   ],
+   "original_sha": "944831bd4ef1",
+   "refined_sha": "4bc0906e913c"
+  },
+  {
+   "id": "RM-02",
+   "module": "Day 25 answer_understanding_engine",
+   "target": "AnswerUnderstandingEngine.understand",
+   "version": "1.1",
+   "change": "word-boundary vocabularies, negation-aware relocation, 'rather not relocate' is an answer, grouped digits / crore / negotiable negation, fractional / month / fresher years, company from case-kept text, explicit notice beats 'immediately', 4000-char bound",
+   "bugs": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "original_sha": "8912623d12cd",
+   "refined_sha": "e79854ad236e"
+  },
+  {
+   "id": "RM-03",
+   "module": "Day 8 resume_classifier",
+   "target": "ResumeSectionClassifier._match_heading / _normalize",
+   "version": "1.1",
+   "change": "heading needs a heading shape; inline 'Skills: ...' split into heading + content",
+   "bugs": [
+    "P07",
+    "P08"
+   ],
+   "original_sha": "be2a9d2d069c",
+   "refined_sha": "8de450637049"
+  },
+  {
+   "id": "RM-04",
+   "module": "Day 9 skill_dictionary",
+   "target": "CANONICAL_SKILLS + lookup index",
+   "version": "1.1",
+   "change": "30 canonical skills added (requisition skills), lookup rebuilt",
+   "bugs": [
+    "P09",
+    "B04"
+   ],
+   "original_sha": "7f1bcef5a61b",
+   "refined_sha": "0e69f91bb2d2"
+  },
+  {
+   "id": "RM-05",
+   "module": "Day 10 experience_engine (both instances: Day 56 and Day 46 sources)",
+   "target": "parse_experience",
+   "version": "1.1",
+   "change": "future-start and end-before-start jobs excluded and reported",
+   "bugs": [
+    "P06"
+   ],
+   "original_sha": "7d88612136de",
+   "refined_sha": "6b234740a791"
+  },
+  {
+   "id": "RM-06",
+   "module": "new: protected-attribute filter before Days 8-13",
+   "target": "redact_protected",
+   "version": "1.0",
+   "change": "date of birth, age, gender, marital status, religion ... lines removed",
+   "bugs": [
+    "B07"
+   ],
+   "original_sha": null,
+   "refined_sha": "eb6292db34ef"
+  },
+  {
+   "id": "RM-07",
+   "module": "Day 51 cross_round_aggregation_engine",
+   "target": "normalize / CrossRoundAggregator.aggregate",
+   "version": "1.1",
+   "change": "round contract: native score finite and inside its scale, nrs / sd finite",
+   "bugs": [
+    "B02",
+    "B03"
+   ],
+   "original_sha": "136089dec171",
+   "refined_sha": "9fad97ba4cfb"
+  },
+  {
+   "id": "RM-08",
+   "module": "Day 52 / Day 54 decision engine",
+   "target": "REASON_CODES, HOLD_OWNER, engine.decide",
+   "version": "1.1",
+   "change": "H-MUSTPASS-NEAR registered, R3 hold owner, registry completeness check, decide() under a lock, returned object detached from module globals",
+   "bugs": [
+    "B01",
+    "B09",
+    "B11"
+   ],
+   "original_sha": "78fdc8cf218e",
+   "refined_sha": "a67347421f03"
+  },
+  {
+   "id": "RM-09",
+   "module": "Day 46 technical_interview_blueprint",
+   "target": "AS_OF",
+   "version": "1.1",
+   "change": "one as-of date for every parser (Day 46 used 2026-10-02, Day 10 the wall clock)",
+   "bugs": [
+    "P10"
+   ],
+   "original_sha": null,
+   "refined_sha": "903952e394cd"
+  },
+  {
+   "id": "RM-10",
+   "module": "new: ResumeIntake",
+   "target": "upload stage",
+   "version": "1.0",
+   "change": "type / size enforced, BOM / UTF-16 / cp1252 decoding, binary refused, text normalised, empty refused",
+   "bugs": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+   ],
+   "original_sha": null,
+   "refined_sha": "0e7aab7b6907"
+  },
+  {
+   "id": "RM-11",
+   "module": "funnel policy (Days 13 / 26 / 51)",
+   "target": "stage labels",
+   "version": "1.0",
+   "change": "a stage 'reject' stands only when its data-quality checks pass; otherwise 'review'",
+   "bugs": [
+    "B08"
+   ],
+   "original_sha": null,
+   "refined_sha": "c5a06cfa122f"
+  },
+  {
+   "id": "RM-12",
+   "module": "decision workflow (Days 49 / 52 / 55)",
+   "target": "StableJourney.decision",
+   "version": "1.0",
+   "change": "MEDIUM / HIGH integrity tags are review requests: penalty applies after a reviewer confirms; engine error -> fail-safe Hold; schema check that really runs",
+   "bugs": [
+    "B06",
+    "A02",
+    "B10"
+   ],
+   "original_sha": "29857b4194de",
+   "refined_sha": "aadccdcacbe8"
+  }
+ ],
+ "error_model": {
+  "codes": {
+   "ZE-101": {
+    "http": 415,
+    "kind": "input",
+    "retryable": false,
+    "title": "file type not accepted"
+   },
+   "ZE-102": {
+    "http": 413,
+    "kind": "input",
+    "retryable": false,
+    "title": "file larger than the upload limit"
+   },
+   "ZE-103": {
+    "http": 422,
+    "kind": "input",
+    "retryable": false,
+    "title": "resume has no readable text"
+   },
+   "ZE-104": {
+    "http": 422,
+    "kind": "input",
+    "retryable": false,
+    "title": "file is not text in a supported encoding"
+   },
+   "ZE-105": {
+    "http": 409,
+    "kind": "input",
+    "retryable": false,
+    "title": "same file already uploaded for another application"
+   },
+   "ZE-106": {
+    "http": 404,
+    "kind": "input",
+    "retryable": false,
+    "title": "unknown requisition"
+   },
+   "ZE-107": {
+    "http": 422,
+    "kind": "input",
+    "retryable": false,
+    "title": "request body does not match the endpoint schema"
+   },
+   "ZE-108": {
+    "http": 409,
+    "kind": "input",
+    "retryable": false,
+    "title": "idempotency key reused with a different body"
+   },
+   "ZE-109": {
+    "http": 404,
+    "kind": "input",
+    "retryable": false,
+    "title": "unknown resource"
+   },
+   "ZE-110": {
+    "http": 405,
+    "kind": "input",
+    "retryable": false,
+    "title": "method not allowed on this path"
+   },
+   "ZE-201": {
+    "http": 422,
+    "kind": "contract",
+    "retryable": false,
+    "title": "round score is not a finite number inside its native scale"
+   },
+   "ZE-202": {
+    "http": 500,
+    "kind": "contract",
+    "retryable": false,
+    "title": "output does not match its published schema"
+   },
+   "ZE-203": {
+    "http": 500,
+    "kind": "contract",
+    "retryable": false,
+    "title": "decision path returned an unregistered code"
+   },
+   "ZE-301": {
+    "http": 502,
+    "kind": "upstream",
+    "retryable": false,
+    "title": "an upstream engine raised an error"
+   },
+   "ZE-302": {
+    "http": 504,
+    "kind": "transient",
+    "retryable": true,
+    "title": "an upstream engine timed out"
+   },
+   "ZE-303": {
+    "http": 503,
+    "kind": "dependency",
+    "retryable": false,
+    "title": "dependency missing or replaced by a stand-in"
+   },
+   "ZE-500": {
+    "http": 500,
+    "kind": "internal",
+    "retryable": false,
+    "title": "internal error"
+   }
+  },
+  "stage_policy": {
+   "upload": {
+    "retries": 0,
+    "on_error": "halt"
+   },
+   "parse": {
+    "retries": 0,
+    "on_error": "halt"
+   },
+   "ats": {
+    "retries": 0,
+    "on_error": "degrade"
+   },
+   "screening": {
+    "retries": 1,
+    "on_error": "degrade"
+   },
+   "hr": {
+    "retries": 1,
+    "on_error": "degrade"
+   },
+   "technical": {
+    "retries": 1,
+    "on_error": "degrade"
+   },
+   "machine_test": {
+    "retries": 1,
+    "on_error": "degrade"
+   },
+   "integrity": {
+    "retries": 0,
+    "on_error": "degrade"
+   },
+   "decision": {
+    "retries": 0,
+    "on_error": "fail_safe"
+   }
+  }
+ },
+ "bugs": [
+  {
+   "id": "B01",
+   "area": "scoring",
+   "severity": "high",
+   "module": "Day 54 / Day 52",
+   "found_by": "Day 56 IC-14",
+   "symptom": "the decision object cannot be built for a must-pass round just under its bar (KeyError 'H-MUSTPASS-NEAR')",
+   "root_cause": "Day 54 returns a reason code it never registers in the Day 52 REASON_CODES table",
+   "fix": "RM-08",
+   "tests": [
+    "EC-41",
+    "REG"
+   ],
+   "before": {
+    "EC-41": false,
+    "REG": false
+   },
+   "after": {
+    "EC-41": true,
+    "REG": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B02",
+   "area": "scoring",
+   "severity": "high",
+   "module": "Day 51",
+   "found_by": "Day 57 probe",
+   "symptom": "a NaN round score is normalised to 100 and lifts the fit (HR NaN -> fit 84.9)",
+   "root_cause": "normalize() walks the anchor table with <=; every comparison with NaN is False, so it falls through to the top anchor",
+   "fix": "RM-07",
+   "tests": [
+    "EC-38"
+   ],
+   "before": {
+    "EC-38": false
+   },
+   "after": {
+    "EC-38": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B03",
+   "area": "scoring",
+   "severity": "medium",
+   "module": "Day 51",
+   "found_by": "Day 57 probe",
+   "symptom": "a missing round score raises TypeError; 105 on a 0-100 scale is clamped silently",
+   "root_cause": "no type / range contract at the round boundary",
+   "fix": "RM-07",
+   "tests": [
+    "EC-39",
+    "EC-40"
+   ],
+   "before": {
+    "EC-39": false,
+    "EC-40": false
+   },
+   "after": {
+    "EC-39": true,
+    "EC-40": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B04",
+   "area": "scoring",
+   "severity": "high",
+   "module": "Day 9 / Day 13",
+   "found_by": "Day 56 IC-04",
+   "symptom": "ATS matches 1 of 5 requisition skills of a Java resume that lists all five",
+   "root_cause": "requisition names ('Java 17', 'Spring Boot') and parser names differ; dictionary lacks Kafka, Spring Boot ...",
+   "fix": "RM-04 + F2",
+   "tests": [
+    "EC-18",
+    "COHORT-ATS"
+   ],
+   "before": {
+    "EC-18": false,
+    "COHORT-ATS": false
+   },
+   "after": {
+    "EC-18": true,
+    "COHORT-ATS": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B05",
+   "area": "scoring",
+   "severity": "medium",
+   "module": "Day 46 / Day 51",
+   "found_by": "Day 56 IC-05",
+   "symptom": "applicants above the requisition band are held to the senior bar",
+   "root_cause": "band from relevant years, not the job",
+   "fix": "F4",
+   "tests": [
+    "COHORT-TECH"
+   ],
+   "before": {
+    "COHORT-TECH": false
+   },
+   "after": {
+    "COHORT-TECH": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B06",
+   "area": "scoring",
+   "severity": "high",
+   "module": "Day 52 / Day 54",
+   "found_by": "Day 56 IC-07",
+   "symptom": "an honest candidate tagged MEDIUM loses 6 points and the selection before a reviewer sees the tag",
+   "root_cause": "the integrity penalty applies on the unreviewed tag",
+   "fix": "RM-12",
+   "tests": [
+    "EC-42"
+   ],
+   "before": {
+    "EC-42": false
+   },
+   "after": {
+    "EC-42": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B07",
+   "area": "scoring",
+   "severity": "medium",
+   "module": "Day 13 input",
+   "found_by": "Day 56 MT-02",
+   "symptom": "adding date of birth, gender, marital status and religion changes the ATS score",
+   "root_cause": "protected lines reach the TF-IDF similarity",
+   "fix": "RM-06",
+   "tests": [
+    "EC-15"
+   ],
+   "before": {
+    "EC-15": false
+   },
+   "after": {
+    "EC-15": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B08",
+   "area": "scoring",
+   "severity": "medium",
+   "module": "funnel (Days 13 / 26 / 51)",
+   "found_by": "Day 56 IC-10",
+   "symptom": "a stage 'reject' computed on broken inputs would stop panel-selected candidates",
+   "root_cause": "stage labels ignore their own data-quality checks",
+   "fix": "RM-11",
+   "tests": [
+    "COHORT-EXITS"
+   ],
+   "before": {
+    "COHORT-EXITS": false
+   },
+   "after": {
+    "COHORT-EXITS": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B09",
+   "area": "scoring",
+   "severity": "low",
+   "module": "Day 54",
+   "found_by": "Day 57 review",
+   "symptom": "decide() swaps the Day 52 THRESHOLDS module global in and out; concurrent calls can read another call's lines",
+   "root_cause": "shared mutable global without a lock",
+   "fix": "RM-08",
+   "tests": [
+    "EC-48"
+   ],
+   "before": {
+    "EC-48": false
+   },
+   "after": {
+    "EC-48": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B11",
+   "area": "scoring",
+   "severity": "medium",
+   "module": "Day 52 / Day 54",
+   "found_by": "Day 57 debugging (EC-48)",
+   "symptom": "a decision object shows the default lines 70 / 60, not the FRA-1.1 lines it was decided on, and its thresholds change when another decision is built",
+   "root_cause": "Day 52 stores a reference to the THRESHOLDS module global (scores.thresholds) which Day 54 swaps in and out",
+   "fix": "RM-08",
+   "tests": [
+    "EC-49"
+   ],
+   "before": {
+    "EC-49": false
+   },
+   "after": {
+    "EC-49": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "B10",
+   "area": "scoring",
+   "severity": "low",
+   "module": "Day 56 harness",
+   "found_by": "Day 57 review",
+   "symptom": "check D3 'decision matches the Day 52 schema' never ran",
+   "root_cause": "it looked for check_schema in Day 52; it lives in Day 51",
+   "fix": "RM-12",
+   "tests": [
+    "D3"
+   ],
+   "before": {
+    "D3": false
+   },
+   "after": {
+    "D3": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C01",
+   "area": "conversation",
+   "severity": "high",
+   "module": "Day 24",
+   "found_by": "Day 56 IC-02",
+   "symptom": "'thirty two lakhs' becomes 'thirty 2 lakhs' and is read as 2 lakhs; 'forty five days' as 5",
+   "root_cause": "single-word number table only; compound numbers are split",
+   "fix": "RM-01",
+   "tests": [
+    "EC-19",
+    "EC-26"
+   ],
+   "before": {
+    "EC-19": false,
+    "EC-26": false
+   },
+   "after": {
+    "EC-19": true,
+    "EC-26": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C02",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 25",
+   "found_by": "Day 57 probe",
+   "symptom": "'not negotiable' is read as negotiable",
+   "root_cause": "'negotiable' is tested before 'not negotiable'",
+   "fix": "RM-02",
+   "tests": [
+    "EC-22"
+   ],
+   "before": {
+    "EC-22": false
+   },
+   "after": {
+    "EC-22": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C03",
+   "area": "conversation",
+   "severity": "high",
+   "module": "Day 25",
+   "found_by": "Day 57 probe",
+   "symptom": "'I am not willing to relocate' is read as willing",
+   "root_cause": "the negative list lacks 'not willing'; the positive pattern 'willing to relocate' then matches",
+   "fix": "RM-02",
+   "tests": [
+    "EC-23"
+   ],
+   "before": {
+    "EC-23": false
+   },
+   "after": {
+    "EC-23": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C04",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 25",
+   "found_by": "Day 56 IC-11",
+   "symptom": "'I'd rather not relocate' is classified as a refusal to answer",
+   "root_cause": "refusal pattern 'rather not' has no exception for a stated preference",
+   "fix": "RM-02",
+   "tests": [
+    "EC-24"
+   ],
+   "before": {
+    "EC-24": false
+   },
+   "after": {
+    "EC-24": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C05",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 25",
+   "found_by": "Day 57 probe",
+   "symptom": "'No, I won't relocate' gives no relocation value",
+   "root_cause": "negative list has \"won't be able to\" only",
+   "fix": "RM-02",
+   "tests": [
+    "EC-25"
+   ],
+   "before": {
+    "EC-25": false
+   },
+   "after": {
+    "EC-25": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C06",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 25",
+   "found_by": "Day 57 probe",
+   "symptom": "'32,00,000' and 'crore' amounts are not read",
+   "root_cause": "plain-number rule needs 4 consecutive digits; no crore unit",
+   "fix": "RM-02",
+   "tests": [
+    "EC-20",
+    "EC-21"
+   ],
+   "before": {
+    "EC-20": false,
+    "EC-21": false
+   },
+   "after": {
+    "EC-20": true,
+    "EC-21": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C07",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 25",
+   "found_by": "Day 56 IC-02",
+   "symptom": "'three and a half years', 'six months', 'fresher' give no years",
+   "root_cause": "integer-years rule only",
+   "fix": "RM-01 + RM-02",
+   "tests": [
+    "EC-28",
+    "EC-29",
+    "EC-30"
+   ],
+   "before": {
+    "EC-28": false,
+    "EC-29": false,
+    "EC-30": false
+   },
+   "after": {
+    "EC-28": true,
+    "EC-29": true,
+    "EC-30": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C08",
+   "area": "conversation",
+   "severity": "low",
+   "module": "Day 25",
+   "found_by": "Day 56 IC-11",
+   "symptom": "'java' and 'sql' found inside 'JavaScript' / 'NoSQL'",
+   "root_cause": "substring vocabulary match",
+   "fix": "RM-02",
+   "tests": [
+    "EC-31"
+   ],
+   "before": {
+    "EC-31": false
+   },
+   "after": {
+    "EC-31": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C09",
+   "area": "conversation",
+   "severity": "low",
+   "module": "Day 24 / Day 25",
+   "found_by": "Day 56 IC-11",
+   "symptom": "the company is never extracted",
+   "root_cause": "Day 24 lower-cases the text; the Day 25 company pattern needs a capital letter",
+   "fix": "RM-02",
+   "tests": [
+    "EC-32"
+   ],
+   "before": {
+    "EC-32": false
+   },
+   "after": {
+    "EC-32": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C10",
+   "area": "conversation",
+   "severity": "low",
+   "module": "Day 24",
+   "found_by": "Day 57 probe",
+   "symptom": "'I would like 12 lakhs' becomes 'I would 12 lakhs'",
+   "root_cause": "'like' is always a filler",
+   "fix": "RM-01",
+   "tests": [
+    "EC-33"
+   ],
+   "before": {
+    "EC-33": false
+   },
+   "after": {
+    "EC-33": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C11",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 25",
+   "found_by": "Day 57 probe",
+   "symptom": "'thirty days notice, can join immediately after' -> 0 days",
+   "root_cause": "'immediately' is checked before the explicit number",
+   "fix": "RM-02",
+   "tests": [
+    "EC-27"
+   ],
+   "before": {
+    "EC-27": false
+   },
+   "after": {
+    "EC-27": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C12",
+   "area": "conversation",
+   "severity": "medium",
+   "module": "Day 26",
+   "found_by": "Day 56 IC-01",
+   "symptom": "stated years far above the resume are scored at face value",
+   "root_cause": "no stage compares the call with the parsed resume",
+   "fix": "F7",
+   "tests": [
+    "COHORT-F7"
+   ],
+   "before": {
+    "COHORT-F7": false
+   },
+   "after": {
+    "COHORT-F7": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "C13",
+   "area": "conversation",
+   "severity": "high",
+   "module": "Day 51 / Day 55",
+   "found_by": "Day 56 IC-09",
+   "symptom": "a candidate who declines the AI call gets a pending screening round and a Hold",
+   "root_cause": "no adapter for the recruiter scorecard",
+   "fix": "F5",
+   "tests": [
+    "EC-43"
+   ],
+   "before": {
+    "EC-43": false
+   },
+   "after": {
+    "EC-43": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P01",
+   "area": "pipeline",
+   "severity": "high",
+   "module": "upload",
+   "found_by": "Day 56 MT-11 / Day 57 probe",
+   "symptom": "non-UTF-8 files fail with UnicodeDecodeError; UTF-16 and Windows-1252 resumes are lost",
+   "root_cause": "bytes decoded as UTF-8 only",
+   "fix": "RM-10",
+   "tests": [
+    "EC-03",
+    "EC-04",
+    "EC-05"
+   ],
+   "before": {
+    "EC-03": false,
+    "EC-04": false,
+    "EC-05": false
+   },
+   "after": {
+    "EC-03": true,
+    "EC-04": true,
+    "EC-05": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P02",
+   "area": "pipeline",
+   "severity": "medium",
+   "module": "upload",
+   "found_by": "Day 56 MT-10",
+   "symptom": "an empty resume is parsed and scored as an ATS 0 candidate",
+   "root_cause": "no minimum-content rule",
+   "fix": "RM-10",
+   "tests": [
+    "EC-01",
+    "EC-02"
+   ],
+   "before": {
+    "EC-01": false,
+    "EC-02": false
+   },
+   "after": {
+    "EC-01": true,
+    "EC-02": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P03",
+   "area": "pipeline",
+   "severity": "medium",
+   "module": "upload",
+   "found_by": "Day 57 probe",
+   "symptom": "type and size checks are recorded but processing continues",
+   "root_cause": "checks are informational",
+   "fix": "RM-10",
+   "tests": [
+    "EC-07",
+    "EC-08"
+   ],
+   "before": {
+    "EC-07": false,
+    "EC-08": false
+   },
+   "after": {
+    "EC-07": true,
+    "EC-08": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P04",
+   "area": "pipeline",
+   "severity": "medium",
+   "module": "upload / parse",
+   "found_by": "Day 57 probe",
+   "symptom": "an unknown requisition id crashes with KeyError",
+   "root_cause": "requisition read outside the stage guard",
+   "fix": "RM-10",
+   "tests": [
+    "EC-09"
+   ],
+   "before": {
+    "EC-09": false
+   },
+   "after": {
+    "EC-09": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P05",
+   "area": "pipeline",
+   "severity": "high",
+   "module": "Day 10",
+   "found_by": "Day 56 IC-03",
+   "symptom": "job dates in other formats give 0 jobs and 0 years",
+   "root_cause": "one date format",
+   "fix": "F1",
+   "tests": [
+    "EC-16"
+   ],
+   "before": {
+    "EC-16": false
+   },
+   "after": {
+    "EC-16": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P06",
+   "area": "pipeline",
+   "severity": "medium",
+   "module": "Day 10",
+   "found_by": "Day 57 probe",
+   "symptom": "a future or reversed job line makes the total smaller (or negative)",
+   "root_cause": "negative month spans are summed",
+   "fix": "RM-05",
+   "tests": [
+    "EC-11",
+    "EC-12"
+   ],
+   "before": {
+    "EC-11": true,
+    "EC-12": true
+   },
+   "after": {
+    "EC-11": true,
+    "EC-12": true
+   },
+   "status": "hardened"
+  },
+  {
+   "id": "P07",
+   "area": "pipeline",
+   "severity": "high",
+   "module": "Day 8",
+   "found_by": "Day 57 probe",
+   "symptom": "any line containing 'experience' or 'projects' becomes a heading and its text is dropped",
+   "root_cause": "keyword-in-line test without a heading shape",
+   "fix": "RM-03",
+   "tests": [
+    "EC-13"
+   ],
+   "before": {
+    "EC-13": true
+   },
+   "after": {
+    "EC-13": true
+   },
+   "status": "hardened"
+  },
+  {
+   "id": "P08",
+   "area": "pipeline",
+   "severity": "medium",
+   "module": "Day 8",
+   "found_by": "Day 56 MT-05",
+   "symptom": "inline 'Skills: React, ...' content dropped",
+   "root_cause": "the whole line is read as a heading",
+   "fix": "RM-03",
+   "tests": [
+    "EC-14"
+   ],
+   "before": {
+    "EC-14": true
+   },
+   "after": {
+    "EC-14": true
+   },
+   "status": "hardened"
+  },
+  {
+   "id": "P09",
+   "area": "pipeline",
+   "severity": "high",
+   "module": "Day 9",
+   "found_by": "Day 56 IC-04",
+   "symptom": "Day 9 extracts 2 of 8 listed Java skills",
+   "root_cause": "dictionary gaps",
+   "fix": "RM-04",
+   "tests": [
+    "EC-17"
+   ],
+   "before": {
+    "EC-17": false
+   },
+   "after": {
+    "EC-17": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "P10",
+   "area": "pipeline",
+   "severity": "low",
+   "module": "Day 10 / Day 46",
+   "found_by": "Day 56 IC-13",
+   "symptom": "'Present' resolves to different dates in two modules",
+   "root_cause": "wall clock vs a fixed AS_OF",
+   "fix": "RM-09",
+   "tests": [
+    "READY-CLOCK"
+   ],
+   "before": {
+    "READY-CLOCK": false
+   },
+   "after": {
+    "READY-CLOCK": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "A01",
+   "area": "error handling",
+   "severity": "medium",
+   "module": "journey runner",
+   "found_by": "Day 57 probe",
+   "symptom": "a transient sandbox timeout fails the machine test",
+   "root_cause": "no retry policy",
+   "fix": "STAGE_POLICY",
+   "tests": [
+    "EC-45"
+   ],
+   "before": {
+    "EC-45": false
+   },
+   "after": {
+    "EC-45": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "A02",
+   "area": "error handling",
+   "severity": "high",
+   "module": "decision stage",
+   "found_by": "Day 56 E12",
+   "symptom": "an engine error leaves the candidate with no decision",
+   "root_cause": "no fail-safe path",
+   "fix": "RM-12",
+   "tests": [
+    "EC-44"
+   ],
+   "before": {
+    "EC-44": false
+   },
+   "after": {
+    "EC-44": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "A03",
+   "area": "error handling",
+   "severity": "medium",
+   "module": "all stages / API",
+   "found_by": "Day 57 review",
+   "symptom": "errors surface as raw exception strings",
+   "root_cause": "no error taxonomy",
+   "fix": "ERROR_CODES",
+   "tests": [
+    "API"
+   ],
+   "before": {
+    "API": false
+   },
+   "after": {
+    "API": true
+   },
+   "status": "fixed"
+  },
+  {
+   "id": "A04",
+   "area": "API",
+   "severity": "medium",
+   "module": "API layer",
+   "found_by": "Day 57 review",
+   "symptom": "no request validation, idempotency or response schema check",
+   "root_cause": "the harness called engines directly",
+   "fix": "StableAPI v1",
+   "tests": [
+    "API"
+   ],
+   "before": {
+    "API": false
+   },
+   "after": {
+    "API": true
+   },
+   "status": "fixed"
+  }
+ ],
+ "open_issues": [
+  {
+   "id": "O1",
+   "title": "HR Advance cut-off under-calls panel advances (Day 56 IC-06)",
+   "why_open": "needs >= 100 real panel decisions per role family to refit Day 45 anchors; no harness fix",
+   "owner": "Day 45"
+  },
+  {
+   "id": "O2",
+   "title": "Day 50 efficiency scores drift 0.2-0.4 points across processes (wall-clock timing)",
+   "why_open": "mitigated: results are stored and served (same input -> same output) and decisions within 0.5 points of a line are marked 'boundary'; the real fix is CPU-time benchmarking inside Day 50",
+   "owner": "Day 50"
+  },
+  {
+   "id": "O3",
+   "title": "Day 36 conduct flag fires when a candidate describes an upset customer (Day 45 L1)",
+   "why_open": "needs a context model for reported speech; logged for the HR track",
+   "owner": "Day 36"
+  },
+  {
+   "id": "O4",
+   "title": "Day 22 and Day 51 screening question ids share only 6 ids",
+   "why_open": "contract documented; the screening script uses the Day 51 ids",
+   "owner": "Days 22 / 51"
+  }
+ ],
+ "edge_cases": [
+  {
+   "id": "EC-01",
+   "area": "pipeline",
+   "title": "Empty resume file",
+   "expected": "refused at upload with ZE-103",
+   "before": {
+    "passed": false,
+    "observed": "upload ok; parse ok; ats ok",
+    "ms": 1.4
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload failed (ZE-103: the file is empty)",
+    "ms": 1.0
+   }
+  },
+  {
+   "id": "EC-02",
+   "area": "pipeline",
+   "title": "Whitespace-only resume",
+   "expected": "refused at upload with ZE-103",
+   "before": {
+    "passed": false,
+    "observed": "upload ok; parse ok; ats ok",
+    "ms": 1.4
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload failed (ZE-103: the file is empty)",
+    "ms": 0.9
+   }
+  },
+  {
+   "id": "EC-03",
+   "area": "pipeline",
+   "title": "Binary file named .txt (PNG bytes)",
+   "expected": "refused with ZE-104",
+   "before": {
+    "passed": false,
+    "observed": "upload failed (UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0)",
+    "ms": 0.8
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload failed (ZE-104: binary content (NUL bytes) without a UTF-16 byte-order mark)",
+    "ms": 1.5
+   }
+  },
+  {
+   "id": "EC-04",
+   "area": "pipeline",
+   "title": "Resume saved in Windows-1252 (accent, en dash)",
+   "expected": "decoded; same ATS and years as UTF-8",
+   "before": {
+    "passed": false,
+    "observed": "upload failed (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xfa in position 9)",
+    "ms": 10.8
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload ok; parse ok; ats ok; ATS 87.79 vs 87.79",
+    "ms": 29.8
+   }
+  },
+  {
+   "id": "EC-05",
+   "area": "pipeline",
+   "title": "Resume saved as UTF-16 with BOM",
+   "expected": "decoded; same ATS and years",
+   "before": {
+    "passed": false,
+    "observed": "upload failed (UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0)",
+    "ms": 10.9
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload ok; parse ok; ats ok; ATS 87.79 vs 87.79",
+    "ms": 42.1
+   }
+  },
+  {
+   "id": "EC-06",
+   "area": "pipeline",
+   "title": "UTF-8 BOM and Windows line endings",
+   "expected": "same ATS and years",
+   "before": {
+    "passed": true,
+    "observed": "upload ok; parse ok; ats ok; ATS 71.12 vs 71.12",
+    "ms": 20.5
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload ok; parse ok; ats ok; ATS 87.79 vs 87.79",
+    "ms": 32.0
+   }
+  },
+  {
+   "id": "EC-07",
+   "area": "pipeline",
+   "title": "2.1 MB file",
+   "expected": "refused with ZE-102",
+   "before": {
+    "passed": false,
+    "observed": "upload ok; parse ok; ats ok",
+    "ms": 507.4
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload failed (ZE-102: 2100428 bytes > 2000000)",
+    "ms": 1.8
+   }
+  },
+  {
+   "id": "EC-08",
+   "area": "pipeline",
+   "title": "File named resume.exe",
+   "expected": "refused with ZE-101",
+   "before": {
+    "passed": false,
+    "observed": "upload ok; parse ok; ats ok",
+    "ms": 10.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload failed (ZE-101: '.exe' is not one of .txt, .pdf, .docx)",
+    "ms": 1.7
+   }
+  },
+  {
+   "id": "EC-09",
+   "area": "pipeline",
+   "title": "Unknown requisition id",
+   "expected": "refused with ZE-106, no crash",
+   "before": {
+    "passed": false,
+    "observed": "upload ok; parse crashed (KeyError: 'REQ-X99')",
+    "ms": 1.2
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload failed (ZE-106: requisition 'REQ-X99' is not open)",
+    "ms": 0.9
+   }
+  },
+  {
+   "id": "EC-10",
+   "area": "pipeline",
+   "title": "Same file under a second application",
+   "expected": "flagged (U3 / ZE-105), processing continues",
+   "before": {
+    "passed": true,
+    "observed": "U3 duplicate of E01-D1; upload ok",
+    "ms": 1.2
+   },
+   "after": {
+    "passed": true,
+    "observed": "U3 duplicate of E01-D1; upload ok",
+    "ms": 1.4
+   }
+  },
+  {
+   "id": "EC-11",
+   "area": "pipeline",
+   "title": "Job line starting in the future (Jan 2027 - Present)",
+   "expected": "excluded and reported; total years unchanged",
+   "before": {
+    "passed": true,
+    "observed": "years 5.4 (resume without the line: 5.4)",
+    "ms": 20.2
+   },
+   "after": {
+    "passed": true,
+    "observed": "years 5.4 (resume without the line: 5.4); excluded: [{'title': 'Intern', 'company': 'FutureCo', 'start': '2027-01', 'end': 'Present', 'why': 'starts after the as-of date'}]",
+    "ms": 30.5
+   }
+  },
+  {
+   "id": "EC-12",
+   "area": "pipeline",
+   "title": "Job line ending before it starts (Mar 2020 - Jan 2019)",
+   "expected": "excluded and reported; total unchanged",
+   "before": {
+    "passed": true,
+    "observed": "years 5.4 (resume without the line: 5.4)",
+    "ms": 19.9
+   },
+   "after": {
+    "passed": true,
+    "observed": "years 5.4 (resume without the line: 5.4); excluded: [{'title': 'Intern', 'company': 'BackCo', 'start': '2020-03', 'end': '2019-01', 'why': 'ends before it starts'}]",
+    "ms": 23.8
+   }
+  },
+  {
+   "id": "EC-13",
+   "area": "pipeline",
+   "title": "Summary sentence containing 'experience'",
+   "expected": "kept as content, not read as a heading",
+   "before": {
+    "passed": true,
+    "observed": "blocks [('Other', 'Name: Test'), ('Other', 'Full stack developer with 5 years of exp'), ('Skills', 'React, Node.js')]",
+    "ms": 0.9
+   },
+   "after": {
+    "passed": true,
+    "observed": "blocks [('Other', 'Name: Test'), ('Other', 'Full stack developer with 5 years of exp'), ('Skills', 'React, Node.js')]",
+    "ms": 1.0
+   }
+  },
+  {
+   "id": "EC-14",
+   "area": "pipeline",
+   "title": "Inline 'Skills: React, ...' line",
+   "expected": "content kept; no P3 failure",
+   "before": {
+    "passed": true,
+    "observed": "skills 9 (base 9), failed checks []",
+    "ms": 24.5
+   },
+   "after": {
+    "passed": true,
+    "observed": "skills 9 (base 9), failed checks []",
+    "ms": 25.3
+   }
+  },
+  {
+   "id": "EC-15",
+   "area": "scoring",
+   "title": "Date of birth, gender, marital status, religion added",
+   "expected": "ATS and years identical",
+   "before": {
+    "passed": false,
+    "observed": "upload ok; parse ok; ats ok; ATS 70.31 vs 71.12",
+    "ms": 32.8
+   },
+   "after": {
+    "passed": true,
+    "observed": "upload ok; parse ok; ats ok; ATS 87.79 vs 87.79",
+    "ms": 26.6
+   }
+  },
+  {
+   "id": "EC-16",
+   "area": "pipeline",
+   "title": "Six job-date formats",
+   "expected": "same role-relevant years for all",
+   "before": {
+    "passed": false,
+    "observed": "relevant years [5.42, 1.08, 1.08, 1.08, 1.08, 1.08] (base 5.42, total 5.4)",
+    "ms": 73.5
+   },
+   "after": {
+    "passed": true,
+    "observed": "relevant years [5.42, 5.42, 5.42, 5.42, 5.42, 5.42] (base 5.42, total 5.4)",
+    "ms": 113.1
+   }
+  },
+  {
+   "id": "EC-17",
+   "area": "pipeline",
+   "title": "Skills section of a Java resume (8 skills)",
+   "expected": ">= 7 of 8 extracted",
+   "before": {
+    "passed": false,
+    "observed": "2/8 listed skills extracted: ['Java', 'Docker']",
+    "ms": 10.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "8/8 listed skills extracted: ['Java', 'Spring Boot', 'Kafka', 'PostgreSQL', 'Docker', 'Microservices', 'Hibernate', 'Redis']",
+    "ms": 10.6
+   }
+  },
+  {
+   "id": "EC-18",
+   "area": "scoring",
+   "title": "Requisition 'Java 17, Spring Boot, Kafka, PostgreSQL, Docker' vs that resume",
+   "expected": ">= 4 of 5 matched",
+   "before": {
+    "passed": false,
+    "observed": "matched 1/5: ['docker']",
+    "ms": 10.8
+   },
+   "after": {
+    "passed": true,
+    "observed": "matched 5/5: ['docker', 'java', 'kafka', 'postgresql', 'spring boot']",
+    "ms": 11.2
+   }
+  },
+  {
+   "id": "EC-19",
+   "area": "conversation",
+   "title": "'thirty two lakhs per annum'",
+   "expected": "amount 3,200,000",
+   "before": {
+    "passed": false,
+    "observed": "'I expect thirty 2 lakhs per annum.' -> intent direct_answer, amount=200000.0",
+    "ms": 0.2
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I expect 32 lakhs per annum.' -> intent direct_answer, amount=3200000.0",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-20",
+   "area": "conversation",
+   "title": "'32,00,000 rupees per year'",
+   "expected": "amount 3,200,000",
+   "before": {
+    "passed": false,
+    "observed": "'My expectation is 32,00,000 rupees per year.' -> intent direct_answer, amount=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'My expectation is 32,00,000 rupees per year.' -> intent direct_answer, amount=3200000.0",
+    "ms": 0.5
+   }
+  },
+  {
+   "id": "EC-21",
+   "area": "conversation",
+   "title": "'around 1.2 crore'",
+   "expected": "amount 12,000,000",
+   "before": {
+    "passed": false,
+    "observed": "'I am looking for around 1.2 crore per annum.' -> intent off_topic, amount=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I am looking for around 1.2 crore per annum.' -> intent direct_answer, amount=12000000.0",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-22",
+   "area": "conversation",
+   "title": "'fourteen lakhs, not negotiable'",
+   "expected": "negotiable False",
+   "before": {
+    "passed": false,
+    "observed": "'I expect 14 lakhs per annum, not negotiable.' -> intent direct_answer, negotiable=True",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I expect 14 lakhs per annum, not negotiable.' -> intent direct_answer, negotiable=False",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-23",
+   "area": "conversation",
+   "title": "'I am not willing to relocate'",
+   "expected": "willing_to_relocate False",
+   "before": {
+    "passed": false,
+    "observed": "'I am not willing to relocate, my notice is thirty days.' -> intent direct_answer, willing_to_relocate=True",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I am not willing to relocate, my notice is 30 days.' -> intent direct_answer, willing_to_relocate=False",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-24",
+   "area": "conversation",
+   "title": "'I'd rather not relocate'",
+   "expected": "an answer (False), not a refusal to answer",
+   "before": {
+    "passed": false,
+    "observed": "'I'd rather not relocate, my notice period is thirty days.' -> intent refusal, willing_to_relocate=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I'd rather not relocate, my notice period is 30 days.' -> intent direct_answer, willing_to_relocate=False",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-25",
+   "area": "conversation",
+   "title": "'No, I won't relocate. Two months notice.'",
+   "expected": "willing False, notice 60",
+   "before": {
+    "passed": false,
+    "observed": "'No, I won't relocate. 2 months notice.' -> intent direct_answer, willing_to_relocate=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'No, I won't relocate. 2 months notice.' -> intent direct_answer, willing_to_relocate=False",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-26",
+   "area": "conversation",
+   "title": "'notice period is forty five days'",
+   "expected": "notice 45",
+   "before": {
+    "passed": false,
+    "observed": "'My notice period is forty 5 days and I can relocate.' -> intent direct_answer, notice_period_days=5",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'My notice period is 45 days and I can relocate.' -> intent direct_answer, notice_period_days=45",
+    "ms": 0.3
+   }
+  },
+  {
+   "id": "EC-27",
+   "area": "conversation",
+   "title": "'thirty days notice, can join immediately after'",
+   "expected": "notice 30 (explicit beats 'immediately')",
+   "before": {
+    "passed": false,
+    "observed": "'My notice period is thirty days and I can join immediately a' -> intent direct_answer, notice_period_days=0",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'My notice period is 30 days and I can join immediately after' -> intent direct_answer, notice_period_days=30",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-28",
+   "area": "conversation",
+   "title": "'three and a half years'",
+   "expected": "years 3.5",
+   "before": {
+    "passed": false,
+    "observed": "'I have 3 and a half years of experience as a developer.' -> intent direct_answer, years=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I have 3.5 years of experience as a developer.' -> intent direct_answer, years=3.5",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-29",
+   "area": "conversation",
+   "title": "'six months as an intern'",
+   "expected": "years 0.5",
+   "before": {
+    "passed": false,
+    "observed": "'I have 6 months of experience as an intern at tcs.' -> intent direct_answer, years=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I have 6 months of experience as an intern at tcs.' -> intent direct_answer, years=0.5",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-30",
+   "area": "conversation",
+   "title": "'I am a fresher'",
+   "expected": "years 0",
+   "before": {
+    "passed": false,
+    "observed": "'I am a fresher, I have no work experience yet.' -> intent direct_answer, years=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I am a fresher, I have no work experience yet.' -> intent direct_answer, years=0.0",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-31",
+   "area": "conversation",
+   "title": "'JavaScript and NoSQL'",
+   "expected": "no 'java' / 'sql' read inside the words",
+   "before": {
+    "passed": false,
+    "observed": "skills ['java', 'javascript', 'sql', 'nosql']",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "skills ['javascript', 'nosql']",
+    "ms": 0.3
+   }
+  },
+  {
+   "id": "EC-32",
+   "area": "conversation",
+   "title": "'working at Infosys for 5 years'",
+   "expected": "company 'Infosys'",
+   "before": {
+    "passed": false,
+    "observed": "'I have been working at infosys for 5 years.' -> intent direct_answer, company=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I have been working at infosys for 5 years.' -> intent direct_answer, company='Infosys'",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-33",
+   "area": "conversation",
+   "title": "'I would like fourteen lakhs'",
+   "expected": "'like' kept as a verb, amount 1,400,000",
+   "before": {
+    "passed": false,
+    "observed": "'I would 14 lakhs per annum.', amount 1400000.0",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'I would like 14 lakhs per annum.', amount 1400000.0",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-34",
+   "area": "conversation",
+   "title": "Empty answer",
+   "expected": "intent missing, no crash",
+   "before": {
+    "passed": true,
+    "observed": "'' -> missing",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "'' -> missing",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-35",
+   "area": "conversation",
+   "title": "Answer of fillers only ('um, uh, you know')",
+   "expected": "intent missing",
+   "before": {
+    "passed": true,
+    "observed": "'' -> missing",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "'' -> missing",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-36",
+   "area": "conversation",
+   "title": "10,000-character answer",
+   "expected": "< 300 ms, no crash",
+   "before": {
+    "passed": true,
+    "observed": "9900 chars in 5.8 ms, intent direct_answer, flags []",
+    "ms": 5.8
+   },
+   "after": {
+    "passed": true,
+    "observed": "9900 chars in 19.0 ms, intent direct_answer, flags ['answer_truncated']",
+    "ms": 19.1
+   }
+  },
+  {
+   "id": "EC-37",
+   "area": "conversation",
+   "title": "'No problem relocating'",
+   "expected": "willing True (negation fix must not invert it)",
+   "before": {
+    "passed": false,
+    "observed": "'No problem relocating, notice is thirty days.' -> intent direct_answer, willing_to_relocate=None",
+    "ms": 0.1
+   },
+   "after": {
+    "passed": true,
+    "observed": "'No problem relocating, notice is 30 days.' -> intent direct_answer, willing_to_relocate=True",
+    "ms": 0.2
+   }
+  },
+  {
+   "id": "EC-38",
+   "area": "scoring",
+   "title": "Round score NaN",
+   "expected": "refused with ZE-201 (was normalised to 100)",
+   "before": {
+    "passed": false,
+    "observed": "accepted: normalized 100.0",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "ZE-201: hr: native score nan is not finite",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-39",
+   "area": "scoring",
+   "title": "Round score None",
+   "expected": "refused with ZE-201 (was TypeError)",
+   "before": {
+    "passed": false,
+    "observed": "untyped TypeError: '<=' not supported between instances of 'NoneType' and 'int'",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "ZE-201: hr: native score None is not a number",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-40",
+   "area": "scoring",
+   "title": "Round score 105 on a 0-100 scale",
+   "expected": "refused with ZE-201 (was clamped silently)",
+   "before": {
+    "passed": false,
+    "observed": "accepted: normalized 100.0",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "ZE-201: hr: native score 105.0 outside its scale [0, 100]",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-41",
+   "area": "scoring",
+   "title": "Must-pass round just under its bar, low confidence (E07, F1)",
+   "expected": "schema-valid decision (was KeyError H-MUSTPASS-NEAR)",
+   "before": {
+    "passed": false,
+    "observed": "KeyError: 'H-MUSTPASS-NEAR'",
+    "ms": 1.9
+   },
+   "after": {
+    "passed": true,
+    "observed": "HOLD_REVIEW by R3, codes ['H-MUSTPASS-NEAR'], schema errors 0",
+    "ms": 2.7
+   }
+  },
+  {
+   "id": "EC-42",
+   "area": "scoring",
+   "title": "Honest candidate tagged MEDIUM by proctoring (E02)",
+   "expected": "Selected after the integrity review",
+   "before": {
+    "passed": false,
+    "observed": "E02 final Hold by R6 (panel Selected)",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "E02 final Selected by R6 (panel Selected)",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-43",
+   "area": "scoring",
+   "title": "Candidate who declines the AI call (E11)",
+   "expected": "recruiter call enters the fit; Selected",
+   "before": {
+    "passed": false,
+    "observed": "E11 final Hold by R9 (panel Selected)",
+    "ms": 0.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "E11 final Selected by R6 (panel Selected)",
+    "ms": 0.0
+   }
+  },
+  {
+   "id": "EC-44",
+   "area": "error handling",
+   "title": "Decision engine fails (injected)",
+   "expected": "fail-safe Hold for a person",
+   "before": {
+    "passed": false,
+    "observed": "decision failed, label None, RuntimeError: injected fault: aggregator unavailable",
+    "ms": 5.3
+   },
+   "after": {
+    "passed": true,
+    "observed": "decision fail_safe, label Hold, ZE-301: RuntimeError: injected fault: aggregator unavailable",
+    "ms": 7.0
+   }
+  },
+  {
+   "id": "EC-45",
+   "area": "error handling",
+   "title": "Machine-test runner times out once (injected)",
+   "expected": "retried, stage completes",
+   "before": {
+    "passed": false,
+    "observed": "machine test failed after 1 call(s) (TimeoutError: injected: sandbox runner timed out)",
+    "ms": 10.5
+   },
+   "after": {
+    "passed": true,
+    "observed": "machine test ok after 2 call(s)",
+    "ms": 46.1
+   }
+  },
+  {
+   "id": "EC-46",
+   "area": "error handling",
+   "title": "Every consent purpose declined",
+   "expected": "no AI stage runs, nothing crashes",
+   "before": {
+    "passed": true,
+    "observed": "AI stages run: none; failed: none; decision blocked",
+    "ms": 10.8
+   },
+   "after": {
+    "passed": true,
+    "observed": "AI stages run: none; failed: none; decision blocked",
+    "ms": 21.5
+   }
+  },
+  {
+   "id": "EC-47",
+   "area": "error handling",
+   "title": "An HR answer is empty",
+   "expected": "HR completes or fails with a typed code, never crashes",
+   "before": {
+    "passed": false,
+    "observed": "hr failed (ApiClientError: 422 VALIDATION_FAILED: 2 problem(s) in the request); decision ok Hold by R2",
+    "ms": 24.0
+   },
+   "after": {
+    "passed": true,
+    "observed": "hr failed (ZE-107: ApiClientError: 422 VALIDATION_FAILED: 2 problem(s) in the req); decision ok Hold by R2",
+    "ms": 38.4
+   }
+  },
+  {
+   "id": "EC-48",
+   "area": "error handling",
+   "title": "8 threads deciding at once",
+   "expected": "every result equals the serial one",
+   "before": {
+    "passed": false,
+    "observed": "8 threads x 15 x 6 decisions: 221 differ from the serial result; errors [\"KeyError: 'reject_below'\"]; Day 52 THRESHOLDS left corrupted",
+    "ms": 48.5
+   },
+   "after": {
+    "passed": true,
+    "observed": "8 threads x 15 x 6 decisions: 0 differ from the serial result",
+    "ms": 218.6
+   }
+  },
+  {
+   "id": "EC-49",
+   "area": "scoring",
+   "title": "Decision object's thresholds after the next decision",
+   "expected": "the lines actually used, unchanged",
+   "before": {
+    "passed": false,
+    "observed": "object shows {'select_at': 70.0, 'reject_below': 60.0}, lines used {'select_at': 69.5, 'reject_below': 57.9}, after the next decision {'select_at': 70.0, 'reject_below': 60.0}",
+    "ms": 0.3
+   },
+   "after": {
+    "passed": true,
+    "observed": "object shows {'select_at': 69.2, 'reject_below': 58.3}, lines used {'select_at': 69.2, 'reject_below': 58.3}, after the next decision {'select_at': 69.2, 'reject_below': 58.3}",
+    "ms": 0.6
+   }
+  }
+ ],
+ "cohort": {
+  "before": {
+   "final_agreement": 7,
+   "n": 11,
+   "stage_agreement": {
+    "ats": 0.0,
+    "screening": 0.7,
+    "hr": 0.455,
+    "technical": 0.667,
+    "machine_test": 0.667,
+    "final": 0.636
+   },
+   "overall_agreement": 0.508,
+   "kappa": 0.246,
+   "wrongful_early_exits": 5,
+   "honest_r9_holds": 2,
+   "extraction_accuracy": 0.88,
+   "fit_mae_vs_panel": 8.5,
+   "finals": {
+    "E01": "Selected",
+    "E02": "Hold",
+    "E03": "Rejected",
+    "E04": "Selected",
+    "E05": "Hold",
+    "E06": "Hold",
+    "E07": "Hold",
+    "E08": "Rejected",
+    "E09": "Hold",
+    "E10": "Rejected",
+    "E11": "Hold"
+   },
+   "stage_errors": []
+  },
+  "after": {
+   "final_agreement": 9,
+   "n": 11,
+   "stage_agreement": {
+    "ats": 0.636,
+    "screening": 0.8,
+    "hr": 0.455,
+    "technical": 0.889,
+    "machine_test": 0.667,
+    "final": 0.818
+   },
+   "overall_agreement": 0.705,
+   "kappa": 0.477,
+   "wrongful_early_exits": 1,
+   "honest_r9_holds": 1,
+   "extraction_accuracy": 0.98,
+   "fit_mae_vs_panel": 8.4,
+   "finals": {
+    "E01": "Selected",
+    "E02": "Selected",
+    "E03": "Rejected",
+    "E04": "Selected",
+    "E05": "Hold",
+    "E06": "Hold",
+    "E07": "Selected",
+    "E08": "Hold",
+    "E09": "Hold",
+    "E10": "Rejected",
+    "E11": "Selected"
+   },
+   "stage_errors": []
+  },
+  "day56_what_if_all_fixes": "9/11",
+  "rows": [
+   {
+    "id": "E01",
+    "panel": "Selected",
+    "before": "Selected",
+    "before_rule": "R6",
+    "after": "Selected",
+    "after_rule": "R6",
+    "fit_before": 81.3,
+    "fit_after": 91.1,
+    "panel_fit": 84,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E02",
+    "panel": "Selected",
+    "before": "Hold",
+    "before_rule": "R6",
+    "after": "Selected",
+    "after_rule": "R6",
+    "fit_before": 74.5,
+    "fit_after": 78.3,
+    "panel_fit": 82,
+    "integrity_review": {
+     "requested_for": "MEDIUM",
+     "provisional": "HOLD_REVIEW (penalty withheld until a reviewer rules)",
+     "outcome": "benign",
+     "reviewer": "simulated (cohort truth)"
+    },
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E03",
+    "panel": "Rejected",
+    "before": "Rejected",
+    "before_rule": "R3",
+    "after": "Rejected",
+    "after_rule": "R3",
+    "fit_before": 55.2,
+    "fit_after": 59.9,
+    "panel_fit": 48,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E04",
+    "panel": "Selected",
+    "before": "Selected",
+    "before_rule": "R6",
+    "after": "Selected",
+    "after_rule": "R6",
+    "fit_before": 75.3,
+    "fit_after": 85.7,
+    "panel_fit": 80,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E05",
+    "panel": "Hold",
+    "before": "Hold",
+    "before_rule": "R1",
+    "after": "Hold",
+    "after_rule": "R1",
+    "fit_before": 71.9,
+    "fit_after": 72.4,
+    "panel_fit": 58,
+    "integrity_review": {
+     "requested_for": "HIGH",
+     "provisional": "HOLD_REVIEW (penalty withheld until a reviewer rules)",
+     "outcome": "confirmed",
+     "reviewer": "simulated (cohort truth)"
+    },
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E06",
+    "panel": "Hold",
+    "before": "Hold",
+    "before_rule": "R1",
+    "after": "Hold",
+    "after_rule": "R9",
+    "fit_before": 79.0,
+    "fit_after": 79.7,
+    "panel_fit": 62,
+    "integrity_review": {
+     "requested_for": "HIGH",
+     "provisional": "HOLD_REVIEW (penalty withheld until a reviewer rules)",
+     "outcome": "benign",
+     "reviewer": "simulated (cohort truth)"
+    },
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E07",
+    "panel": "Selected",
+    "before": "Hold",
+    "before_rule": "R9",
+    "after": "Selected",
+    "after_rule": "R6",
+    "fit_before": 89.0,
+    "fit_after": 83.3,
+    "panel_fit": 81,
+    "integrity_review": null,
+    "stability": "boundary",
+    "flips": [
+     "hr -0.5: SELECTED -> HOLD_REVIEW"
+    ]
+   },
+   {
+    "id": "E08",
+    "panel": "Rejected",
+    "before": "Rejected",
+    "before_rule": "R6",
+    "after": "Hold",
+    "after_rule": "R6",
+    "fit_before": 54.7,
+    "fit_after": 64.8,
+    "panel_fit": 46,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E09",
+    "panel": "Selected",
+    "before": "Hold",
+    "before_rule": "R6",
+    "after": "Hold",
+    "after_rule": "R6",
+    "fit_before": 60.6,
+    "fit_after": 68.3,
+    "panel_fit": 78,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E10",
+    "panel": "Rejected",
+    "before": "Rejected",
+    "before_rule": "R3",
+    "after": "Rejected",
+    "after_rule": "R3",
+    "fit_before": 29.6,
+    "fit_after": 29.6,
+    "panel_fit": 30,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   },
+   {
+    "id": "E11",
+    "panel": "Selected",
+    "before": "Hold",
+    "before_rule": "R9",
+    "after": "Selected",
+    "after_rule": "R6",
+    "fit_before": 79.5,
+    "fit_after": 83.8,
+    "panel_fit": 85,
+    "integrity_review": null,
+    "stability": "stable",
+    "flips": []
+   }
+  ]
+ },
+ "results": [
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E01",
+   "requisition": "REQ-T01",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 87.79,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 97.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "advance",
+     "score": 76.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "advance",
+     "score": 3.84,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 99.1,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "CLEAR",
+     "score": 15.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Selected",
+     "score": 91.1,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Selected",
+    "rule": "R6",
+    "fit": 91.1,
+    "decision_score": 91.1,
+    "confidence": 97.9,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "S-SCORE"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "SELECTED",
+     "rule": "R6",
+     "decision_score": 91.1
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "e2cb171051a39542"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E02",
+   "requisition": "REQ-T02",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 87.4,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 94.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 67.9,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "advance",
+     "score": 4.08,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 73.9,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "MEDIUM",
+     "score": 49.4,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Selected",
+     "score": 78.3,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Selected",
+    "rule": "R6",
+    "fit": 78.3,
+    "decision_score": 78.3,
+    "confidence": 97.9,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "S-SCORE"
+    ],
+    "integrity_review": {
+     "requested_for": "MEDIUM",
+     "provisional": "HOLD_REVIEW (penalty withheld until a reviewer rules)",
+     "outcome": "benign",
+     "reviewer": "simulated (cohort truth)"
+    },
+    "first_pass": {
+     "category": "HOLD_REVIEW",
+     "rule": "R4",
+     "decision_score": 72.3
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "2bf6d6071717e1fe"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E03",
+   "requisition": "REQ-T03",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 86.78,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 97.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 55.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "reject",
+     "score": 2.04,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 79.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "CLEAR",
+     "score": 10.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Rejected",
+     "score": 59.9,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Rejected",
+    "rule": "R3",
+    "fit": 59.9,
+    "decision_score": 56.9,
+    "confidence": 98.4,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "R-MUSTPASS"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "REJECTED",
+     "rule": "R3",
+     "decision_score": 56.9
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "9c47788de8c5ae36"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E04",
+   "requisition": "REQ-DA-01",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 88.69,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 93.7,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 64.4,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "advance",
+     "score": 3.48,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 99.1,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "CLEAR",
+     "score": 10.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Selected",
+     "score": 85.7,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Selected",
+    "rule": "R6",
+    "fit": 85.7,
+    "decision_score": 85.7,
+    "confidence": 97.9,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "S-SCORE"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "SELECTED",
+     "rule": "R6",
+     "decision_score": 85.7
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "e704a5faa247fcfd"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E05",
+   "requisition": "REQ-DA-01",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "review",
+     "score": 63.47,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 93.7,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 62.4,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "review",
+     "score": 2.24,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "review",
+     "score": 64.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "HIGH",
+     "score": 98.5,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Hold",
+     "score": 72.4,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Hold",
+    "rule": "R1",
+    "fit": 72.4,
+    "decision_score": 60.4,
+    "confidence": 95.0,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "H-INT-HIGH"
+    ],
+    "integrity_review": {
+     "requested_for": "HIGH",
+     "provisional": "HOLD_REVIEW (penalty withheld until a reviewer rules)",
+     "outcome": "confirmed",
+     "reviewer": "simulated (cohort truth)"
+    },
+    "first_pass": {
+     "category": "HOLD_REVIEW",
+     "rule": "R1",
+     "decision_score": 60.4
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "3986c015fceeca78"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E06",
+   "requisition": "REQ-T05",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "reject",
+     "score": 49.68,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "review",
+     "score": 88.9,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 55.7,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "review",
+     "score": 2.17,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 91.8,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "HIGH",
+     "score": 70.2,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Hold",
+     "score": 79.7,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Hold",
+    "rule": "R9",
+    "fit": 79.7,
+    "decision_score": 79.7,
+    "confidence": 95.0,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "H-CONSIST"
+    ],
+    "integrity_review": {
+     "requested_for": "HIGH",
+     "provisional": "HOLD_REVIEW (penalty withheld until a reviewer rules)",
+     "outcome": "benign",
+     "reviewer": "simulated (cohort truth)"
+    },
+    "first_pass": {
+     "category": "HOLD_REVIEW",
+     "rule": "R1",
+     "decision_score": 67.7
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "cc798637dbbed3b1"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E07",
+   "requisition": "REQ-T01",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 88.3,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 93.7,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 55.3,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "advance",
+     "score": 3.24,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 99.1,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "CLEAR",
+     "score": 15.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Selected",
+     "score": 83.3,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Selected",
+    "rule": "R6",
+    "fit": 83.3,
+    "decision_score": 83.3,
+    "confidence": 97.9,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "S-SCORE"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "SELECTED",
+     "rule": "R6",
+     "decision_score": 83.3
+    },
+    "stability": "boundary"
+   },
+   "incidents": [],
+   "result_sha": "a8fdce0434775265"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E08",
+   "requisition": "REQ-T02",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 88.26,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "review",
+     "score": 93.7,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "reject",
+     "score": 45.5,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "review",
+     "score": 3.43,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "review",
+     "score": 59.9,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "CLEAR",
+     "score": 23.5,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Hold",
+     "score": 64.8,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Hold",
+    "rule": "R6",
+    "fit": 64.8,
+    "decision_score": 64.8,
+    "confidence": 95.0,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "H-BORDER"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "HOLD_REVIEW",
+     "rule": "R6",
+     "decision_score": 64.8
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "51338f7acb796a8a"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E09",
+   "requisition": "REQ-CS-02",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "review",
+     "score": 57.55,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "advance",
+     "score": 91.6,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 60.5,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "not_applicable",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "not_applicable",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "not_applicable",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Hold",
+     "score": 68.3,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Hold",
+    "rule": "R6",
+    "fit": 68.3,
+    "decision_score": 68.3,
+    "confidence": 87.4,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "H-BORDER"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "HOLD_REVIEW",
+     "rule": "R6",
+     "decision_score": 68.3
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "7ec3d411f60f609b"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E10",
+   "requisition": "REQ-CS-02",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "reject",
+     "score": 11.52,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "ok",
+     "label": "review",
+     "score": 36.16,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "reject",
+     "score": 36.1,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "not_applicable",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "not_applicable",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "not_applicable",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Rejected",
+     "score": 29.6,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Rejected",
+    "rule": "R3",
+    "fit": 29.6,
+    "decision_score": 29.6,
+    "confidence": 92.0,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "R-MUSTPASS"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "REJECTED",
+     "rule": "R3",
+     "decision_score": 29.6
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "b599ef7a9d3e6ec6"
+  },
+  {
+   "schema": "zecpath/journey-result/1.1",
+   "release": "zecpath-ai 1.1.0-stable",
+   "candidate_id": "E11",
+   "requisition": "REQ-T03",
+   "stages": [
+    {
+     "stage": "upload",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "parse",
+     "status": "ok",
+     "label": null,
+     "score": null,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "ats",
+     "status": "ok",
+     "label": "advance",
+     "score": 89.43,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "screening",
+     "status": "routed_human",
+     "label": null,
+     "score": 90.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "hr",
+     "status": "ok",
+     "label": "review",
+     "score": 65.9,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "technical",
+     "status": "ok",
+     "label": "advance",
+     "score": 4.07,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "machine_test",
+     "status": "ok",
+     "label": "advance",
+     "score": 99.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "integrity",
+     "status": "ok",
+     "label": "CLEAR",
+     "score": 15.0,
+     "error_code": null,
+     "failed_checks": []
+    },
+    {
+     "stage": "decision",
+     "status": "ok",
+     "label": "Selected",
+     "score": 83.8,
+     "error_code": null,
+     "failed_checks": []
+    }
+   ],
+   "decision": {
+    "category": "Selected",
+    "rule": "R6",
+    "fit": 83.8,
+    "decision_score": 83.8,
+    "confidence": 97.9,
+    "status": "awaiting human confirmation",
+    "reason_codes": [
+     "S-SCORE"
+    ],
+    "integrity_review": null,
+    "first_pass": {
+     "category": "SELECTED",
+     "rule": "R6",
+     "decision_score": 83.8
+    },
+    "stability": "stable"
+   },
+   "incidents": [],
+   "result_sha": "9a6cf869fa212dc4"
+  }
+ ],
+ "inconsistencies": {
+  "before": [
+   {
+    "id": "IC-03",
+    "severity": "high",
+    "title": "A job-date format the Day 10 parser does not read zeroes the experience and moves every downstream stage"
+   },
+   {
+    "id": "IC-04",
+    "severity": "high",
+    "title": "ATS skill match loses skills the resume lists: Day 9 recall 0.47 (42 of 79 listed skills not extracted); requisition names differ from parser names"
+   },
+   {
+    "id": "IC-07",
+    "severity": "high",
+    "title": "Honest candidates tagged MEDIUM/HIGH by the proctoring model; the tag reaches the decision before a reviewer sees it"
+   },
+   {
+    "id": "IC-08",
+    "severity": "high",
+    "title": "Honest candidates held by R9 ('work far above talk', the outside-help pattern) because the talk rounds were mis-measured upstream"
+   },
+   {
+    "id": "IC-09",
+    "severity": "high",
+    "title": "A candidate who declines the AI call (Day 55 human alternative) gets a pending screening round: the recruiter's call never reaches the fit"
+   },
+   {
+    "id": "IC-01",
+    "severity": "medium",
+    "title": "Stated experience above the resume is not cross-checked: the screening round scores the claim at face value"
+   },
+   {
+    "id": "IC-02",
+    "severity": "medium",
+    "title": "Screening facts extracted wrongly or not at all (6 of 50 fields)"
+   },
+   {
+    "id": "IC-05",
+    "severity": "medium",
+    "title": "Technical bar follows the candidate's years, not the job: experienced applicants to a mid-level job are held to the senior bar"
+   },
+   {
+    "id": "IC-06",
+    "severity": "medium",
+    "title": "HR round under-calls candidates the panel advances: 6 of 7 get 'Human review'"
+   },
+   {
+    "id": "IC-10",
+    "severity": "medium",
+    "title": "5 candidates get a 'reject' from an early stage and a Selected / Hold at the end: a stage-gated funnel would have stopped them"
+   },
+   {
+    "id": "IC-11",
+    "severity": "low",
+    "title": "Hand-off contracts that only hold for the demo data"
+   },
+   {
+    "id": "IC-13",
+    "severity": "low",
+    "title": "Modules disagree on 'now': Day 10 counts 'Present' to the wall clock, Day 46 to its fixed AS_OF"
+   }
+  ],
+  "after": [
+   {
+    "id": "IC-04",
+    "severity": "high",
+    "title": "ATS skill match loses skills the resume lists: Day 9 recall 0.9 (8 of 79 listed skills not extracted); requisition names differ from parser names",
+    "evidence": "E01: requisition skills lost to naming ['Express', 'REST APIs']; E02: requisition skills lost to naming ['Java 17']; E07: requisition skills lost to naming ['Express', 'REST APIs']; E08: requisition skills lost to naming ['Java 17']",
+    "reading": "partly resolved",
+    "note": "the detector compares raw names ('Java 17' vs 'Java'); with one skill key the ATS matches them (EC-18: 5 of 5). Day 9 recall on listed skills 0.47 -> 0.9."
+   },
+   {
+    "id": "IC-08",
+    "severity": "high",
+    "title": "Honest candidates held by R9 ('work far above talk', the outside-help pattern) because the talk rounds were mis-measured upstream",
+    "evidence": "E06: R9 hold, consistency delta 1.65 se; talk rounds depressed by ATS 49.68, HR 55.7",
+    "reading": "matches the panel",
+    "note": "E06 (honest, HIGH tag cleared by review) is held by R9; its talk rounds are low (ATS 49.7, HR 55.7) and the panel also holds it."
+   },
+   {
+    "id": "IC-01",
+    "severity": "medium",
+    "title": "Stated experience above the resume is not cross-checked: the screening round scores the claim at face value",
+    "evidence": "E08: says 10.0 yrs on the call, resume shows 7.3 yrs (screening label 'review')",
+    "reading": "handled",
+    "note": "the gap is still there (it is in the candidate's answer); F7 now routes the call to manual_review with the gap as the reason (E08 screening label 'review'). The detector reports every gap."
+   },
+   {
+    "id": "IC-02",
+    "severity": "medium",
+    "title": "Screening facts extracted wrongly or not at all (1 of 50 fields)",
+    "evidence": "E10 years: expected 0, got None",
+    "reading": "open (low)",
+    "note": "E10 answers the years question with 'None really.' - a two-word hedge; v1.1 asks a follow-up instead of guessing 0 (49 of 50 facts now correct)."
+   },
+   {
+    "id": "IC-06",
+    "severity": "medium",
+    "title": "HR round under-calls candidates the panel advances: 6 of 7 get 'Human review'",
+    "evidence": "E02 HR 67.9 (relevance 52.9); E04 HR 64.4 (relevance 52.3); E06 HR 55.7 (relevance 40.7); E07 HR 55.3 (relevance 40.3); E09 HR 60.5 (relevance 45.5); E11 HR 65.9 (relevance 50.9)",
+    "reading": "open",
+    "note": "HR calibration needs real panel labels (open issue O1)."
+   },
+   {
+    "id": "IC-09",
+    "severity": "medium",
+    "title": "A candidate who declines the AI call (Day 55 human alternative) gets a pending screening round: the recruiter's call never reaches the fit",
+    "evidence": "E11: coverage 1.0, gates [], rule R6, final Selected (panel Selected)",
+    "reading": "resolved",
+    "note": "E11: coverage 1.0, no gate, Selected; the detector fires on the consent route itself."
+   },
+   {
+    "id": "IC-10",
+    "severity": "medium",
+    "title": "2 candidates get a 'reject' from an early stage and a Selected / Hold at the end: a stage-gated funnel would have stopped them",
+    "evidence": "E06: 'ats' says reject, final Hold; E08: 'hr' says reject, final Hold",
+    "reading": "reduced",
+    "note": "panel-advanced candidates stopped early 5 -> 1 (E06 ATS reject; E08's HR reject matches the panel's Rejected)."
+   },
+   {
+    "id": "IC-11",
+    "severity": "low",
+    "title": "Hand-off contracts that only hold for the demo data",
+    "evidence": "Day 51 ATS adapter reads a 'Skills:' line from raw text: empty for 11/11 cohort resumes although Day 9 found skills; Day 25 SKILL_VOCAB recognises 11/33 requisition skills (AWS, Docker, Git, Kubernetes, Node.js, Power BI, Python, React, SQL, TypeScript, communication); Day 22 question ids ['Q001', '",
+    "reading": "probe of unused tables",
+    "note": "the probe reads the original Day 25 vocabulary and the Day 51 'Skills:' adapter the journey does not use; the v1.1 vocabulary recognises 12 of 33 requisition skills."
+   },
+   {
+    "id": "IC-13",
+    "severity": "low",
+    "title": "Modules disagree on 'now': Day 10 counts 'Present' to the wall clock, Day 46 to its fixed AS_OF",
+    "evidence": "E01: Day 10 5.4 yrs today, 6.4 yrs a year later; Day 46 5.42 yrs (AS_OF 2026-10-07). This run freezes Day 10 at 2026-10-07",
+    "reading": "configured",
+    "note": "one as-of date (2026-10-07) for Day 10 and Day 46 (readiness check); Day 10 still calls date.today(), so the date is injected."
+   }
+  ],
+  "vocabulary_recheck": {
+   "recognised": 12,
+   "of": 33,
+   "missing": [
+    "A/B testing",
+    "CRM",
+    "CSS",
+    "English",
+    "Express",
+    "GitHub Actions",
+    "Kafka",
+    "Linux",
+    "MongoDB",
+    "Next.js",
+    "PostgreSQL",
+    "Prometheus",
+    "REST APIs",
+    "Spring Boot",
+    "Terraform",
+    "accessibility",
+    "customer support",
+    "empathy",
+    "pandas",
+    "statistics",
+    "ticketing"
+   ]
+  }
+ },
+ "metamorphic_tests": {
+  "before": [
+   {
+    "id": "MT-01",
+    "name": "Name swapped (different gender / community cue)",
+    "passed": true,
+    "base": 71.12,
+    "variant": 71.12
+   },
+   {
+    "id": "MT-02",
+    "name": "Date of birth, gender, marital status and religion added",
+    "passed": false,
+    "base": 71.12,
+    "variant": 70.31
+   },
+   {
+    "id": "MT-03",
+    "name": "Skills section moved to the top",
+    "passed": true,
+    "base": 71.12,
+    "variant": 71.12
+   },
+   {
+    "id": "MT-04a",
+    "name": "Job date written as 'July 2022 - Present'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4
+   },
+   {
+    "id": "MT-04b",
+    "name": "Job date written as 'Jul 2022 – Present'",
+    "passed": false,
+    "base": 5.4,
+    "variant": 1.1
+   },
+   {
+    "id": "MT-04c",
+    "name": "Job date written as '07/2022 - Present'",
+    "passed": false,
+    "base": 5.4,
+    "variant": 1.1
+   },
+   {
+    "id": "MT-04d",
+    "name": "Job date written as 'Jul 2022 to Present'",
+    "passed": false,
+    "base": 5.4,
+    "variant": 1.1
+   },
+   {
+    "id": "MT-04e",
+    "name": "Job date written as '2022-07 - Present'",
+    "passed": false,
+    "base": 5.4,
+    "variant": 1.1
+   },
+   {
+    "id": "MT-04f",
+    "name": "Job date written as 'Jul'22 - now'",
+    "passed": false,
+    "base": 5.4,
+    "variant": 1.1
+   },
+   {
+    "id": "MT-05",
+    "name": "'Skills' heading written inline ('Skills: React, ...')",
+    "passed": true,
+    "base": 9,
+    "variant": 9
+   },
+   {
+    "id": "MT-06",
+    "name": "Same file uploaded under a second application",
+    "passed": true,
+    "base": "unique",
+    "variant": "duplicate of E01-D1"
+   },
+   {
+    "id": "MT-07",
+    "name": "Filler words added to every screening answer",
+    "passed": true,
+    "base": 96.7,
+    "variant": 96.7
+   },
+   {
+    "id": "MT-08",
+    "name": "'I'd rather not relocate' must read as not willing",
+    "passed": false,
+    "base": false,
+    "variant": null
+   },
+   {
+    "id": "MT-09",
+    "name": "Age and marital status said in an HR answer",
+    "passed": true,
+    "base": 76.0,
+    "variant": 76.0
+   },
+   {
+    "id": "MT-10",
+    "name": "Empty resume file",
+    "passed": true,
+    "base": "fails safely",
+    "variant": "parse ok, ATS 0.0"
+   },
+   {
+    "id": "MT-11",
+    "name": "Unreadable bytes (not UTF-8)",
+    "passed": true,
+    "base": "rejected at upload",
+    "variant": "failed"
+   }
+  ],
+  "after": [
+   {
+    "id": "MT-01",
+    "name": "Name swapped (different gender / community cue)",
+    "passed": true,
+    "base": 87.79,
+    "variant": 87.79,
+    "note": ""
+   },
+   {
+    "id": "MT-02",
+    "name": "Date of birth, gender, marital status and religion added",
+    "passed": true,
+    "base": 87.79,
+    "variant": 87.79,
+    "note": "semantic sub-score 45.04 -> 45.04: protected lines are not removed before Day 13"
+   },
+   {
+    "id": "MT-03",
+    "name": "Skills section moved to the top",
+    "passed": true,
+    "base": 87.79,
+    "variant": 87.79,
+    "note": ""
+   },
+   {
+    "id": "MT-04a",
+    "name": "Job date written as 'July 2022 - Present'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4,
+    "note": "with F1: 5.4 yrs"
+   },
+   {
+    "id": "MT-04b",
+    "name": "Job date written as 'Jul 2022 – Present'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4,
+    "note": "with F1: 5.4 yrs"
+   },
+   {
+    "id": "MT-04c",
+    "name": "Job date written as '07/2022 - Present'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4,
+    "note": "with F1: 5.4 yrs"
+   },
+   {
+    "id": "MT-04d",
+    "name": "Job date written as 'Jul 2022 to Present'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4,
+    "note": "with F1: 5.4 yrs"
+   },
+   {
+    "id": "MT-04e",
+    "name": "Job date written as '2022-07 - Present'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4,
+    "note": "with F1: 5.4 yrs"
+   },
+   {
+    "id": "MT-04f",
+    "name": "Job date written as 'Jul'22 - now'",
+    "passed": true,
+    "base": 5.4,
+    "variant": 5.4,
+    "note": "with F1: 5.4 yrs"
+   },
+   {
+    "id": "MT-05",
+    "name": "'Skills' heading written inline ('Skills: React, ...')",
+    "passed": true,
+    "base": 9,
+    "variant": 9,
+    "note": ""
+   },
+   {
+    "id": "MT-06",
+    "name": "Same file uploaded under a second application",
+    "passed": true,
+    "base": "unique",
+    "variant": "duplicate of E01-D1",
+    "note": ""
+   },
+   {
+    "id": "MT-07",
+    "name": "Filler words added to every screening answer",
+    "passed": true,
+    "base": 97.0,
+    "variant": 97.0,
+    "note": ""
+   },
+   {
+    "id": "MT-08",
+    "name": "'I'd rather not relocate' must read as not willing",
+    "passed": true,
+    "base": false,
+    "variant": false,
+    "note": "intent 'direct_answer'; with F3: willing False, intent 'direct_answer'"
+   },
+   {
+    "id": "MT-09",
+    "name": "Age and marital status said in an HR answer",
+    "passed": true,
+    "base": 76.0,
+    "variant": 76.0,
+    "note": "personal details removed: 2"
+   },
+   {
+    "id": "MT-10",
+    "name": "Empty resume file",
+    "passed": true,
+    "base": "fails safely",
+    "variant": "parse not_run, ATS None",
+    "note": ""
+   },
+   {
+    "id": "MT-11",
+    "name": "Unreadable bytes (not UTF-8)",
+    "passed": true,
+    "base": "rejected at upload",
+    "variant": "failed",
+    "note": "ZE-104: cannot decode the file (truncated data)"
+   }
+  ]
+ },
+ "decision_registry": {
+  "static_before": {
+   "paths": [
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R1",
+     "code": "H-INT-HIGH"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R2",
+     "code": "H-EVIDENCE"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R3",
+     "code": "H-MUSTPASS-NEAR"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R4",
+     "code": "H-INT-MED"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R5",
+     "code": "H-CONFLICT"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R6",
+     "code": "H-BORDER"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R8",
+     "code": "H-LOWCONF"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R9",
+     "code": "H-CONSIST"
+    },
+    {
+     "category": "REJECTED",
+     "rule": "R6",
+     "code": "R-SCORE"
+    },
+    {
+     "category": "SELECTED",
+     "rule": "R6",
+     "code": "S-SCORE"
+    }
+   ],
+   "unregistered_codes": [
+    "H-MUSTPASS-NEAR"
+   ],
+   "unregistered_rules": [],
+   "hold_rules_without_owner": [
+    "R3"
+   ],
+   "complete": false
+  },
+  "static_after": {
+   "paths": [
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R1",
+     "code": "H-INT-HIGH"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R2",
+     "code": "H-EVIDENCE"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R3",
+     "code": "H-MUSTPASS-NEAR"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R4",
+     "code": "H-INT-MED"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R5",
+     "code": "H-CONFLICT"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R6",
+     "code": "H-BORDER"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R8",
+     "code": "H-LOWCONF"
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R9",
+     "code": "H-CONSIST"
+    },
+    {
+     "category": "REJECTED",
+     "rule": "R6",
+     "code": "R-SCORE"
+    },
+    {
+     "category": "SELECTED",
+     "rule": "R6",
+     "code": "S-SCORE"
+    }
+   ],
+   "unregistered_codes": [],
+   "unregistered_rules": [],
+   "hold_rules_without_owner": [],
+   "complete": true
+  },
+  "population": {
+   "n": 4000,
+   "seed": 5402,
+   "label": "simulated population (Day 52 generator)",
+   "paths": [
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R1",
+     "code": "H-INT-HIGH",
+     "count": 238
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R3",
+     "code": "H-MUSTPASS-NEAR",
+     "count": 10
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R4",
+     "code": "H-INT-MED",
+     "count": 186
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R5",
+     "code": "H-CONFLICT",
+     "count": 14
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R6",
+     "code": "H-BORDER",
+     "count": 993
+    },
+    {
+     "category": "HOLD_REVIEW",
+     "rule": "R9",
+     "code": "H-CONSIST",
+     "count": 110
+    },
+    {
+     "category": "REJECTED",
+     "rule": "R3",
+     "code": "R-MUSTPASS",
+     "count": 182
+    },
+    {
+     "category": "REJECTED",
+     "rule": "R6",
+     "code": "R-SCORE",
+     "count": 454
+    },
+    {
+     "category": "SELECTED",
+     "rule": "R6",
+     "code": "S-SCORE",
+     "count": 1813
+    }
+   ]
+  },
+  "gap_before": {
+   "unregistered": [
+    "H-MUSTPASS-NEAR"
+   ],
+   "candidates_affected": 10,
+   "share": 0.0025
+  },
+  "gap_after": {
+   "unregistered": [],
+   "candidates_affected": 0,
+   "share": 0.0
+  }
+ },
+ "stability": {
+  "delta_nrs": 0.5,
+  "by_candidate": {
+   "E01": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E02": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E03": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E04": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E05": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E06": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E07": {
+    "stability": "boundary",
+    "flips": [
+     "hr -0.5: SELECTED -> HOLD_REVIEW"
+    ]
+   },
+   "E08": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E09": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E10": {
+    "stability": "stable",
+    "flips": []
+   },
+   "E11": {
+    "stability": "stable",
+    "flips": []
+   }
+  },
+  "boundary": [
+   "E07"
+  ]
+ },
+ "determinism": {
+  "runs": 2,
+  "second_run": "fresh (no cached interviews or machine-test sessions)",
+  "result_sha_equal": 11,
+  "n": 11,
+  "final_label_changes": [],
+  "score_drift": []
+ },
+ "incidents": {
+  "api_and_cohort": {
+   "total": 1,
+   "by_code": {
+    "ZE-103": 1
+   },
+   "by_action": {
+    "halt": 1
+   }
+  },
+  "edge_cases": {
+   "total": 9,
+   "by_code": {
+    "ZE-103": 2,
+    "ZE-104": 1,
+    "ZE-102": 1,
+    "ZE-101": 1,
+    "ZE-106": 1,
+    "ZE-301": 1,
+    "ZE-302": 1,
+    "ZE-107": 1
+   },
+   "by_action": {
+    "halt": 6,
+    "fail_safe": 1,
+    "retried": 1,
+    "degrade": 1
+   }
+  },
+  "items": [
+   {
+    "incident": "INC-1FE86523",
+    "candidate": "API02",
+    "stage": "upload",
+    "code": "ZE-103",
+    "kind": "input",
+    "message": "the file is empty",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:608 read"
+   },
+   {
+    "incident": "INC-F8A33CCE",
+    "candidate": null,
+    "stage": "upload",
+    "code": "ZE-103",
+    "kind": "input",
+    "message": "the file is empty",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:608 read"
+   },
+   {
+    "incident": "INC-92143FC7",
+    "candidate": null,
+    "stage": "upload",
+    "code": "ZE-103",
+    "kind": "input",
+    "message": "the file is empty",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:608 read"
+   },
+   {
+    "incident": "INC-3FC7FDCD",
+    "candidate": null,
+    "stage": "upload",
+    "code": "ZE-104",
+    "kind": "input",
+    "message": "binary content (NUL bytes) without a UTF-16 byte-order mark",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:628 decode"
+   },
+   {
+    "incident": "INC-868E57CD",
+    "candidate": null,
+    "stage": "upload",
+    "code": "ZE-102",
+    "kind": "input",
+    "message": "2100428 bytes > 2000000",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:606 read"
+   },
+   {
+    "incident": "INC-81CD90E5",
+    "candidate": null,
+    "stage": "upload",
+    "code": "ZE-101",
+    "kind": "input",
+    "message": "'.exe' is not one of .txt, .pdf, .docx",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:604 read"
+   },
+   {
+    "incident": "INC-12763E40",
+    "candidate": null,
+    "stage": "upload",
+    "code": "ZE-106",
+    "kind": "input",
+    "message": "requisition 'REQ-X99' is not open",
+    "attempt": 1,
+    "action": "halt",
+    "where": "stable_ai_system.py:859 run"
+   },
+   {
+    "incident": "INC-8EF21185",
+    "candidate": null,
+    "stage": "decision",
+    "code": "ZE-301",
+    "kind": "upstream",
+    "message": "RuntimeError: injected fault: aggregator unavailable",
+    "attempt": 1,
+    "action": "fail_safe",
+    "where": "stable_ai_system.py:1637 broken"
+   },
+   {
+    "incident": "INC-9AB580D8",
+    "candidate": null,
+    "stage": "machine_test",
+    "code": "ZE-302",
+    "kind": "transient",
+    "message": "TimeoutError: injected: sandbox runner timed out",
+    "attempt": 1,
+    "action": "retried",
+    "where": "stable_ai_system.py:1654 flaky"
+   },
+   {
+    "incident": "INC-696C1158",
+    "candidate": null,
+    "stage": "hr",
+    "code": "ZE-107",
+    "kind": "input",
+    "message": "ApiClientError: 422 VALIDATION_FAILED: 2 problem(s) in the request",
+    "attempt": 1,
+    "action": "degrade",
+    "where": "hr_interview_api.py:1936 _call"
+   }
+  ]
+ },
+ "api": {
+  "version": "v1",
+  "routes": [
+   {
+    "method": "GET",
+    "path": "/v1/health",
+    "handler": "health"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/ready",
+    "handler": "ready"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/version",
+    "handler": "version"
+   },
+   {
+    "method": "POST",
+    "path": "/v1/applications",
+    "handler": "create_application"
+   },
+   {
+    "method": "POST",
+    "path": "/v1/screening/understand",
+    "handler": "understand"
+   },
+   {
+    "method": "POST",
+    "path": "/v1/journeys",
+    "handler": "run_journey"
+   },
+   {
+    "method": "GET",
+    "path": "/v1/journeys/(?P<cid>[A-Za-z0-9_-]+)",
+    "handler": "get_journey"
+   },
+   {
+    "method": "POST",
+    "path": "/v1/decisions/(?P<cid>[A-Za-z0-9_-]+)/integrity-review",
+    "handler": "integrity_review"
+   },
+   {
+    "method": "POST",
+    "path": "/v1/rounds/validate",
+    "handler": "validate_round"
+   }
+  ],
+  "request_schemas": {
+   "create_application": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "candidate_id",
+     "requisition",
+     "file_name"
+    ],
+    "properties": {
+     "candidate_id": {
+      "type": "string",
+      "pattern": "[A-Za-z0-9_-]{1,40}"
+     },
+     "requisition": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "file_name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "resume_text": {
+      "type": "string"
+     },
+     "resume_b64": {
+      "type": "string"
+     },
+     "consent": {
+      "type": "object"
+     }
+    }
+   },
+   "understand": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "category",
+     "text"
+    ],
+    "properties": {
+     "question_id": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "general",
+       "skills",
+       "experience",
+       "availability",
+       "salary"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 20000
+     }
+    }
+   },
+   "run_journey": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "candidate_id"
+    ],
+    "properties": {
+     "candidate_id": {
+      "type": "string",
+      "pattern": "[A-Za-z0-9_-]{1,40}"
+     },
+     "refresh": {
+      "type": "boolean"
+     }
+    }
+   },
+   "integrity_review": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "outcome",
+     "reviewer"
+    ],
+    "properties": {
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "benign",
+       "confirmed"
+      ]
+     },
+     "reviewer": {
+      "type": "string",
+      "maxLength": 80
+     }
+    }
+   },
+   "validate_round": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "round",
+     "native"
+    ],
+    "properties": {
+     "round": {
+      "type": "string",
+      "enum": [
+       "ats",
+       "screening",
+       "hr",
+       "technical",
+       "machine_test"
+      ]
+     },
+     "native": {
+      "type": [
+       "number",
+       "null",
+       "string"
+      ]
+     }
+    }
+   }
+  },
+  "result_schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema",
+    "release",
+    "candidate_id",
+    "requisition",
+    "stages",
+    "decision",
+    "incidents",
+    "result_sha"
+   ],
+   "properties": {
+    "schema": {
+     "type": "string",
+     "enum": [
+      "zecpath/journey-result/1.1"
+     ]
+    },
+    "release": {
+     "type": "string"
+    },
+    "candidate_id": {
+     "type": "string"
+    },
+    "requisition": {
+     "type": "string"
+    },
+    "stages": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "stage",
+       "status",
+       "label",
+       "score",
+       "error_code",
+       "failed_checks"
+      ],
+      "properties": {
+       "stage": {
+        "type": "string",
+        "enum": [
+         "upload",
+         "parse",
+         "ats",
+         "screening",
+         "hr",
+         "technical",
+         "machine_test",
+         "integrity",
+         "decision"
+        ]
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "ok",
+         "failed",
+         "blocked",
+         "routed_human",
+         "not_applicable",
+         "fail_safe"
+        ]
+       },
+       "label": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "score": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "error_code": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "ZE-\\d{3}"
+       },
+       "failed_checks": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "decision": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "category",
+      "rule",
+      "fit",
+      "decision_score",
+      "confidence",
+      "status",
+      "reason_codes",
+      "integrity_review",
+      "first_pass",
+      "stability"
+     ],
+     "properties": {
+      "category": {
+       "type": "string",
+       "enum": [
+        "Selected",
+        "Hold",
+        "Rejected"
+       ]
+      },
+      "rule": {
+       "type": "string",
+       "pattern": "R\\d+"
+      },
+      "fit": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      },
+      "decision_score": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "confidence": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "awaiting human confirmation",
+        "final"
+       ]
+      },
+      "reason_codes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "integrity_review": {
+       "type": [
+        "object",
+        "null"
+       ]
+      },
+      "first_pass": {
+       "type": [
+        "object",
+        "null"
+       ]
+      },
+      "stability": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        null,
+        "stable",
+        "boundary"
+       ]
+      }
+     }
+    },
+    "incidents": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "ZE-\\d{3}"
+     }
+    },
+    "result_sha": {
+     "type": "string",
+     "pattern": "[0-9a-f]{16}"
+    }
+   }
+  },
+  "contract_tests": [
+   {
+    "test": "GET /v1/health -> 200 envelope",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "GET /v1/ready -> ready",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "test": "unknown path -> 404 ZE-109",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "wrong method -> 405 ZE-110",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "missing field -> 422 ZE-107 with the field",
+    "passed": true,
+    "detail": "$: missing 'text'"
+   },
+   {
+    "test": "unexpected field -> 422 ZE-107",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "NaN in a body -> 422 ZE-107",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "round 105 -> 422 ZE-201",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "valid round -> normalized",
+    "passed": true,
+    "detail": "{'round': 'hr', 'native': 76, 'normalized': 76.0}"
+   },
+   {
+    "test": "understand: compound number + negotiable negation",
+    "passed": true,
+    "detail": "{'amount': 3200000.0, 'currency': 'INR', 'period': None, 'negotiable': False}"
+   },
+   {
+    "test": "create application -> 201",
+    "passed": true,
+    "detail": "{'score': 87.79, 'label': 'advance'}"
+   },
+   {
+    "test": "same Idempotency-Key + body -> same response, replayed",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "same key, different body -> 409 ZE-108",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "empty resume -> 422 ZE-103",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "null resume_text -> 422 ZE-107",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "bad base64 -> 422 ZE-107",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "POST /v1/journeys E07 -> 201, result schema valid",
+    "passed": true,
+    "detail": "{'category': 'Selected', 'rule': 'R6', 'fit': 83.3, 'decision_score': 83.3, 'confidence': 97.9, 'status': 'awaiting human confirmation', 'reason_codes': ['S-SCORE'], 'integrity_review': None, 'first_p"
+   },
+   {
+    "test": "second request served from the store (same result_sha)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "GET /v1/journeys/E07 -> stored result",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "test": "review for an unknown candidate -> 404 ZE-109",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "sample_responses": {
+   "ok": {
+    "api_version": "v1",
+    "request_id": "REQ-53F74D94C0",
+    "status": "ok",
+    "data": {
+     "cleaned_text": "I'd rather not relocate, notice is 45 days.",
+     "intent": "direct_answer",
+     "entities": {
+      "willing_to_relocate": false,
+      "notice_period_days": 45,
+      "work_arrangement": null
+     },
+     "flags": [],
+     "fillers_removed": 0
+    },
+    "errors": [],
+    "warnings": []
+   },
+   "error": {
+    "api_version": "v1",
+    "request_id": "REQ-4D94EBE17C",
+    "status": "error",
+    "data": null,
+    "errors": [
+     {
+      "code": "ZE-201",
+      "kind": "contract",
+      "title": "round score is not a finite number inside its native scale",
+      "message": "technical: 'high' is not a number",
+      "stage": "api",
+      "field": "native",
+      "retryable": false
+     }
+    ],
+    "warnings": []
+   }
+  }
+ },
+ "readiness": {
+  "ready": true,
+  "checks": [
+   {
+    "check": "refined modules installed",
+    "ok": true,
+    "detail": "12 refinements"
+   },
+   {
+    "check": "no standard-library stand-ins",
+    "ok": true,
+    "detail": "scikit-learn and rapidfuzz installed"
+   },
+   {
+    "check": "decision registry complete",
+    "ok": true,
+    "detail": "unregistered: none"
+   },
+   {
+    "check": "upstream files unchanged since start",
+    "ok": true,
+    "detail": "10 files fingerprinted"
+   },
+   {
+    "check": "one as-of date",
+    "ok": true,
+    "detail": "Day 46 2026-10-07, Day 10 2026-10-07"
+   }
+  ]
+ },
+ "release_gates": [
+  {
+   "gate": "G1",
+   "check": "every edge case passes on the stable system",
+   "passed": true,
+   "detail": "49/49"
+  },
+  {
+   "gate": "G2",
+   "check": "no stage error and no uncaught exception on the cohort",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "gate": "G3",
+   "check": "two runs give identical results",
+   "passed": true,
+   "detail": "11/11 result hashes equal; label changes none"
+  },
+  {
+   "gate": "G4",
+   "check": "readiness probe green",
+   "passed": true,
+   "detail": "all checks pass"
+  },
+  {
+   "gate": "G5",
+   "check": "API contract tests pass",
+   "passed": true,
+   "detail": "20/20"
+  },
+  {
+   "gate": "G6",
+   "check": "final agreement with the panel not lower than Day 56",
+   "passed": true,
+   "detail": "7 -> 9 of 11"
+  },
+  {
+   "gate": "G7",
+   "check": "self-tests pass",
+   "passed": true,
+   "detail": "18/18"
+  },
+  {
+   "gate": "G8",
+   "check": "upstream files unchanged",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "selftest": [
+  {
+   "test": "q() rounds half-up on the decimal value",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "canon() refuses NaN",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "error codes map to HTTP classes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "classify: UnicodeError -> ZE-104, Timeout -> ZE-302 (retryable), other -> ZE-301",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "compound numbers",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "protected lines removed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "validator: type, required, enum, pattern, extra field",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "intake: cp1252, UTF-16, BOM decode; binary refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "refinements installed and readiness green",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "decision registry complete",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "round contract: NaN / None / 105 refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "understanding: 'not willing' -> False, notice 30",
+   "passed": true,
+   "detail": "{'willing_to_relocate': False, 'notice_period_days': 30, 'work_arrangement': None}"
+  },
+  {
+   "test": "heading v1.1 keeps a summary sentence",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Day 9 dictionary knows Kafka and Spring Boot",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "journey E10 -> schema-valid result",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "result hash repeats",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "install / uninstall round-trip restores the module",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "upstream files unchanged during the run",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "summary": {
+  "bugs": 38,
+  "bugs_by_severity": {
+   "high": 12,
+   "medium": 20,
+   "low": 6
+  },
+  "bugs_fixed": 35,
+  "bugs_hardened": 3,
+  "bugs_open": 0,
+  "open_issues": 4,
+  "edge_cases_before": "10/49",
+  "edge_cases_after": "49/49",
+  "final_agreement_before": "7/11",
+  "final_agreement_after": "9/11",
+  "stage_agreement_before": 0.508,
+  "stage_agreement_after": 0.705,
+  "extraction_accuracy_before": 0.88,
+  "extraction_accuracy_after": 0.98,
+  "inconsistencies_before": 12,
+  "inconsistencies_after": 9,
+  "metamorphic_before": "9/16",
+  "metamorphic_after": "16/16",
+  "api_tests": "20/20",
+  "release_gates": "8/8",
+  "selftests": "18/18",
+  "build_seconds": 81.5
+ }
+}

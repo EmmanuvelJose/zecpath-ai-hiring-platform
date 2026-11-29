@@ -1,0 +1,11401 @@
+{
+ "schema": "zecpath/integrity-risk-model/1.0",
+ "version": "1.0.0",
+ "model_version": "IRM-1.0",
+ "as_of": "2026-10-02",
+ "sources": {
+  "day48": {
+   "file": "interview_ai/behavioral_analysis_framework.py",
+   "version": "1.0.0",
+   "sha256_16": "1aa28f269a7b8430"
+  },
+  "day47": {
+   "version": "1.0.0",
+   "sha256_16": "fc4b55242c469b41"
+  },
+  "day46": {
+   "version": "1.0.0",
+   "sha256_16": "6541dd12773b5ff2"
+  }
+ },
+ "framework": {
+  "signals": {
+   "S1": {
+    "name": "Tab switching",
+    "family": "screen",
+    "primary": true,
+    "source": "browser Page Visibility API: visibilitychange hidden -> visible on the interview tab",
+    "event": "tab_hidden episode (start, end, duration, phase, question)",
+    "measures": [
+     "switches per session in question time",
+     "longest absence",
+     "time from return to answer"
+    ],
+    "benign": [
+     "closing a chat app at the start",
+     "an accidental click",
+     "OS update prompts"
+    ],
+    "cannot_tell": [
+     "what was opened in the other tab"
+    ]
+   },
+   "S2": {
+    "name": "Loss of screen focus",
+    "family": "screen",
+    "primary": true,
+    "source": "window blur / focus while the tab stays visible, fullscreen exit, pointer leaving the window",
+    "event": "focus_lost episode (not counted again when the tab was hidden)",
+    "measures": [
+     "count and total time",
+     "timing against the answer onset"
+    ],
+    "benign": [
+     "notification pop-ups",
+     "a second display clicked by accident",
+     "assistive technology"
+    ],
+    "cannot_tell": [
+     "which application took the focus"
+    ]
+   },
+   "S3": {
+    "name": "External voice detection",
+    "family": "audio",
+    "primary": true,
+    "source": "on-device VAD + speaker verification against the voice enrolled in the introduction, lip activity from the face mesh, the system's own text-to-speech masked out",
+    "event": "other_voice segment >= 2 s while the candidate is silent",
+    "measures": [
+     "seconds of another voice",
+     "voice just before answers (lift over silent time)"
+    ],
+    "benign": [
+     "TV or radio",
+     "family members",
+     "a voice assistant",
+     "street noise"
+    ],
+    "cannot_tell": [
+     "what was said (no transcript of other voices is made)"
+    ]
+   },
+   "S4": {
+    "name": "Repeated looking away",
+    "family": "vision",
+    "primary": true,
+    "source": "Day 48 events: personal gaze cone, phase-aware look-away episodes, reading sweeps, face absence",
+    "event": "look_away episode (where: deg from own screen centre, sweeps) or out_of_frame episode",
+    "measures": [
+     "look-aways per 10 min",
+     "clustering at one off-screen point",
+     "reading-like sweeps"
+    ],
+    "benign": [
+     "looking away to think (normal, helps recall)",
+     "low eye-contact style or culture",
+     "camera beside the screen (removed by calibration)",
+     "notes the interviewer allowed"
+    ],
+    "cannot_tell": [
+     "what the candidate looked at"
+    ]
+   },
+   "S5": {
+    "name": "Large paste (supporting)",
+    "family": "screen",
+    "primary": false,
+    "source": "paste event length in the answer editor (code / text box)",
+    "event": "paste >= 40 characters",
+    "measures": [
+     "pasted characters"
+    ],
+    "benign": [
+     "pasting own earlier text"
+    ],
+    "cannot_tell": [
+     "the origin"
+    ]
+   },
+   "S6": {
+    "name": "Another person in view (supporting)",
+    "family": "vision",
+    "primary": false,
+    "source": "on-device face count (detection only, no recognition)",
+    "event": "second face >= 2 s",
+    "measures": [
+     "seconds with more than one face"
+    ],
+    "benign": [
+     "someone walking past"
+    ],
+    "cannot_tell": [
+     "who the person is"
+    ]
+   }
+  },
+  "families": {
+   "screen": "what the browser sees (S1, S2, S5)",
+   "audio": "what the microphone hears (S3)",
+   "vision": "what the camera sees, through Day 48 (S4, S6)",
+   "cross": "the same question shows two families (P6)"
+  },
+  "architecture": [
+   {
+    "layer": "L0",
+    "name": "Capture on the device",
+    "does": "browser events, 1-s audio features, 10 Hz Day 48 frame features; no media uploaded"
+   },
+   {
+    "layer": "L1",
+    "name": "Integrity events",
+    "does": "S1-S6 detectors -> events with start, end, phase, question and availability time"
+   },
+   {
+    "layer": "L2",
+    "name": "Threshold flags",
+    "does": "T1-T8: counts and durations in question time (cues, never enough alone)"
+   },
+   {
+    "layer": "L3",
+    "name": "Pattern recognition",
+    "does": "P1-P6: timing against the answer onset, lift, clustering, regularity, co-occurrence"
+   },
+   {
+    "layer": "L4",
+    "name": "Risk fusion",
+    "does": "noisy-OR per family and across families, pattern and corroboration gates"
+   },
+   {
+    "layer": "L5",
+    "name": "Real-time alerts",
+    "does": "A1-A3 neutral candidate notices, A4 reviewer flag, A5 escalation (Day 46 FSM)"
+   },
+   {
+    "layer": "L6",
+    "name": "Interview risk tag",
+    "does": "CLEAR / LOW / MEDIUM / HIGH + labels + evidence report -> person decides"
+   }
+  ],
+  "data_flow": [
+   {
+    "data": "Browser visibility / focus / paste events",
+    "where": "device -> server",
+    "retention": "timestamps and lengths only; 30 days"
+   },
+   {
+    "data": "Audio 16 kHz",
+    "where": "device",
+    "retention": "never uploaded, never stored"
+   },
+   {
+    "data": "1-s audio features (speech, voice match, lip activity)",
+    "where": "device -> server",
+    "retention": "window summaries; 30 days"
+   },
+   {
+    "data": "Voice enrolment template",
+    "where": "device",
+    "retention": "built in the introduction, deleted at session end"
+   },
+   {
+    "data": "Frame features (Day 48)",
+    "where": "device",
+    "retention": "session memory only"
+   },
+   {
+    "data": "Integrity events, flags, risk tag, alerts",
+    "where": "server",
+    "retention": "integrity report; 90 days or the appeal period"
+   }
+  ],
+  "policy": {
+   "auto_reject": false,
+   "principles": [
+    [
+     "Human decision",
+     "the tag routes the interview to a person; no rejection, score cut or ban is automatic"
+    ],
+    [
+     "Patterns over counts",
+     "a count is a cue, a pattern is evidence: without a pattern the risk stays below MEDIUM"
+    ],
+    [
+     "Corroboration for HIGH",
+     "HIGH needs two different patterns or evidence from two signal families"
+    ],
+    [
+     "Thinking is allowed",
+     "Day 48 phase thresholds and personal calibration: looking away to think is never a flag"
+    ],
+    [
+     "Neutral notices",
+     "candidate messages describe the event and the fix, never an accusation"
+    ],
+    [
+     "On-device media",
+     "audio and video stay on the device; only events and 1-s features are uploaded"
+    ],
+    [
+     "No identity",
+     "speaker verification compares with the candidate's own enrolment only; face count without recognition; templates are deleted at session end"
+    ],
+    [
+     "Behaviour is separate",
+     "Day 48 focus, engagement and nervousness are never integrity evidence"
+    ],
+    [
+     "Declared context",
+     "shared space, assistive technology and low vision change the rules up front"
+    ],
+    [
+     "Right to explain",
+     "the candidate is told about a HIGH tag, sees the evidence and can explain or retake"
+    ],
+    [
+     "Disclosed in advance",
+     "the notice before the interview lists every signal and how it is used"
+    ]
+   ],
+   "never": [
+    "auto-reject on a risk tag",
+    "keystroke or screen recording",
+    "identity or emotion inference",
+    "transcribing other people's speech",
+    "treating nervousness or low eye contact as malpractice"
+   ],
+   "law": [
+    "EU AI Act (Reg. 2024/1689) Annex III(4) high-risk recruitment AI: human oversight (Art. 14), logging (Art. 12); Art. 5(1)(f) emotion recognition prohibited",
+    "GDPR Art. 22 (no solely automated decision with legal effect), Art. 9 (biometric data), Art. 35 DPIA",
+    "India DPDP Act 2023: notice, consent, purpose limitation",
+    "Illinois AI Video Interview Act 820 ILCS 42 and BIPA 740 ILCS 14 (biometric identifiers)"
+   ]
+  },
+  "declarations": {
+   "shared_space": {
+    "effect": "audio flags at half strength; P2 needs a lift of 3 instead of 2",
+    "why": "a shared home makes other voices likely and not the candidate's fault"
+   },
+   "assistive_technology": {
+    "effect": "S2 focus loss off (screen readers and magnifiers take the focus)",
+    "why": "accessibility tools must not look like malpractice"
+   },
+   "low_vision_or_strabismus": {
+    "effect": "gaze rules T5, P3, P4 off (same switch as the Day 48 accommodation)",
+    "why": "gaze estimates are unreliable for these candidates"
+   }
+  },
+  "integration": {
+   "takes_from_day48": [
+    "L1 quality gate and abstention (vision off when Day 48 abstains)",
+    "L2 personal calibration: gaze centre and cone from the candidate's first minutes",
+    "L3 look-away episodes with phase, kind (gaze / head turn / away), location and sweeps",
+    "handoff_day49: reading-like off-screen gaze (cross-checked against P3)",
+    "accommodations (low vision / strabismus switch gaze off in both days)"
+   ],
+   "never_takes": [
+    "focus, engagement and composure scores",
+    "nervous gestures",
+    "the behaviour index or band"
+   ],
+   "gives_back": [
+    "Day 46 integrity_alert event: low -> logged, interview continues; high -> ESCALATED",
+    "Day 47 rule R1 'Hold for review' when the interview escalates or has a high alert",
+    "reviewer packet: technical (Day 47) + behaviour context (Day 48) + integrity tag (Day 49)"
+   ]
+  }
+ },
+ "detection_logic": {
+  "thresholds": {
+   "min_tab_s": 1.0,
+   "min_blur_s": 1.0,
+   "voice_sim_max": 0.55,
+   "voice_merge_s": 1,
+   "voice_min_s": 2,
+   "look_min_s": 1.0,
+   "away_min_s": 3.0,
+   "paste_chars": 40,
+   "face_min_s": 2,
+   "latency_s": {
+    "screen": 0.2,
+    "audio": 1.0,
+    "vision": 2.0
+   },
+   "pre_answer_s": [
+    12.0,
+    4.0
+   ],
+   "lookup_window_s": [
+    20.0,
+    5.0
+   ],
+   "lookup_min_s": [
+    3.0,
+    4.0
+   ],
+   "cluster_box_deg": 2.0,
+   "cluster_share": 0.33,
+   "reading": {
+    "min_episode_s": 3.0,
+    "sweep_drop_deg": 6.0,
+    "sweeps_per_episode": 2,
+    "episodes": 3,
+    "spread_deg": 6.0
+   },
+   "family_cap": 0.9,
+   "no_pattern_cap": 44.0,
+   "single_cap": 69.0
+  },
+  "threshold_rules": [
+   {
+    "id": "T1",
+    "signal": "S1",
+    "family": "screen",
+    "when": "tab switches in question time >= 3",
+    "strength": "0.20 (+0.05 each above 3, max 0.40)"
+   },
+   {
+    "id": "T2",
+    "signal": "S1",
+    "family": "screen",
+    "when": "a tab absence >= 10 s in question time",
+    "strength": "1 - 0.75^k, max 0.50"
+   },
+   {
+    "id": "T3",
+    "signal": "S2",
+    "family": "screen",
+    "when": "focus lost >= 5 times or >= 30 s in question time",
+    "strength": "0.15"
+   },
+   {
+    "id": "T4",
+    "signal": "S3",
+    "family": "audio",
+    "when": "another voice >= 10 s in question time (>= 30 s: 0.25)",
+    "strength": "0.15 / 0.25"
+   },
+   {
+    "id": "T5",
+    "signal": "S4",
+    "family": "vision",
+    "when": "look-aways >= 20 per 10 min of thinking and answering",
+    "strength": "0.10"
+   },
+   {
+    "id": "T6",
+    "signal": "S4",
+    "family": "vision",
+    "when": "out of frame >= 10 s, or one absence >= 5 s, in question time",
+    "strength": "0.15"
+   },
+   {
+    "id": "T7",
+    "signal": "S5",
+    "family": "screen",
+    "when": "paste >= 40 characters",
+    "strength": "1 - 0.8^k, max 0.50"
+   },
+   {
+    "id": "T8",
+    "signal": "S6",
+    "family": "vision",
+    "when": "another person in view >= 3 s",
+    "strength": "0.25"
+   }
+  ],
+  "pattern_rules": [
+   {
+    "id": "P1",
+    "family": "screen",
+    "name": "Lookup-then-answer",
+    "when": "a tab absence >= 3 s or focus loss >= 4 s that ends at most 20 s before the answer starts (and starts before answer + 5 s), in >= 2 questions and >= 15% of answered questions",
+    "strength": "0.50 + 0.10 per extra question, max 0.80"
+   },
+   {
+    "id": "P2",
+    "family": "audio",
+    "name": "Voice before the answer",
+    "when": "another voice in the window [answer - 12 s, answer + 4 s] in >= 2 questions and its rate there >= 2x the rate in the rest of the candidate's silent question time (lift)",
+    "strength": "0.45 + 0.10 per extra question, max 0.75"
+   },
+   {
+    "id": "P3",
+    "family": "vision",
+    "name": "Reading off-screen",
+    "when": ">= 3 answer look-aways >= 3 s with >= 2 return sweeps within 6 deg of one place (the Day 48 reading test)",
+    "strength": "0.45 + 0.05 per extra episode, max 0.70"
+   },
+   {
+    "id": "P4",
+    "family": "vision",
+    "name": "Glances to one fixed point",
+    "when": ">= 8 look-aways while thinking or answering whose centres fall inside one 4 x 4 deg box, in >= 3 questions and >= 33% of all look-aways (each centre is an episode median, so tracker noise averages out)",
+    "strength": "0.45 + 0.05 per 4 extra, max 0.65"
+   },
+   {
+    "id": "P5",
+    "family": "screen",
+    "name": "Per-question regularity",
+    "when": "tab or focus loss >= 2 s in >= 50% of answered questions (>= 4 questions)",
+    "strength": "0.30"
+   },
+   {
+    "id": "P6",
+    "family": "cross",
+    "name": "Cross-signal co-occurrence",
+    "when": "two families show a suspicious event in the same question, in >= 2 questions",
+    "strength": "0.40"
+   }
+  ]
+ },
+ "risk_flagging": {
+  "fusion": "family = min(0.9, noisy-OR of its flags); risk = 100 x noisy-OR of families",
+  "gates": {
+   "no_pattern_cap": 44.0,
+   "single_pattern_single_family_cap": 69.0
+  },
+  "bands": [
+   {
+    "from": 70.0,
+    "tag": "HIGH",
+    "action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review"
+   },
+   {
+    "from": 45.0,
+    "tag": "MEDIUM",
+    "action": "reviewer must look at the evidence before deciding (Day 46 integrity_alert low)"
+   },
+   {
+    "from": 25.0,
+    "tag": "LOW",
+    "action": "logged; visible to the reviewer as a note"
+   },
+   {
+    "from": 0.0,
+    "tag": "CLEAR",
+    "action": "no action"
+   }
+  ],
+  "alerts": [
+   {
+    "id": "A1",
+    "to": "candidate",
+    "family": "screen",
+    "when": "tab or focus lost >= 2 s during a question",
+    "cooldown_s": 120,
+    "max": 3,
+    "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+   },
+   {
+    "id": "A2",
+    "to": "candidate",
+    "family": "audio",
+    "when": "another voice >= 4 s during a question",
+    "cooldown_s": 180,
+    "max": 2,
+    "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+   },
+   {
+    "id": "A3",
+    "to": "candidate",
+    "family": "vision",
+    "when": "out of frame >= 5 s during a question",
+    "cooldown_s": 120,
+    "max": 2,
+    "message": "We can't see you on camera right now. Please stay in view of the camera."
+   },
+   {
+    "id": "A4",
+    "to": "reviewer",
+    "family": "risk",
+    "when": "running risk reaches MEDIUM (45)",
+    "cooldown_s": null,
+    "max": 1,
+    "message": "Day 46 integrity_alert severity=low: logged, the interview continues, the reviewer queue is notified"
+   },
+   {
+    "id": "A5",
+    "to": "escalation",
+    "family": "risk",
+    "when": "running risk reaches HIGH (70), pattern-gated",
+    "cooldown_s": null,
+    "max": 1,
+    "message": "Day 46 integrity_alert severity=high: ESCALATED, a person reviews now; Day 47 R1 Hold for review"
+   }
+  ],
+  "labels": {
+   "P1": "tab_lookup_pattern",
+   "P2": "voice_prompting_pattern",
+   "P3": "reading_off_screen",
+   "P4": "fixed_point_glances",
+   "P5": "repeated_window_switching",
+   "P6": "corroborated",
+   "T4": "other_voices",
+   "T6": "out_of_frame",
+   "T7": "large_paste",
+   "T8": "second_person"
+  },
+  "benign_explanations": {
+   "T1": "notifications, other apps or accidental clicks",
+   "T2": "a crashed tab or a system prompt",
+   "T3": "notification pop-ups or a second display",
+   "T4": "a shared home, TV or radio",
+   "T5": "a thinking style that looks away often",
+   "T6": "stepping away, a connection or camera problem",
+   "T7": "pasting the candidate's own earlier text",
+   "T8": "someone walking past",
+   "P1": "re-reading the question elsewhere (the question is on the interview page, so ask)",
+   "P2": "a family member speaking at the same moment twice (check what was said with the candidate)",
+   "P3": "notes the interviewer allowed, or reading the question from a second display",
+   "P4": "a camera placed high, or looking at the keyboard while typing",
+   "P5": "an unstable browser or a notification-heavy device",
+   "P6": "coincidence of two benign events"
+  },
+  "reviewer_checklist": [
+   "Open the per-question timeline and look at the flagged questions only",
+   "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+   "Read the benign explanations; contact the candidate for their account before deciding",
+   "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+   "Never use behaviour scores (Day 48) as integrity evidence"
+  ],
+  "candidate_rights": [
+   "told about a HIGH tag and the evidence behind it",
+   "can explain or ask for a supervised re-interview",
+   "the decision is made by a person and can be appealed"
+  ],
+  "report_schema": {
+   "type": "object",
+   "required": [
+    "report_id",
+    "schema",
+    "candidate",
+    "summary",
+    "families",
+    "flags",
+    "labels",
+    "per_question",
+    "alerts",
+    "benign_explanations",
+    "reviewer_checklist",
+    "quality",
+    "behaviour_link",
+    "policy",
+    "audit"
+   ],
+   "properties": {
+    "schema": {
+     "type": "string",
+     "enum": [
+      "zecpath/integrity-report/1.0"
+     ]
+    },
+    "summary": {
+     "type": "object",
+     "required": [
+      "risk",
+      "tag",
+      "confidence",
+      "headline",
+      "action",
+      "auto_reject"
+     ],
+     "properties": {
+      "risk": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "tag": {
+       "type": "string",
+       "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "CLEAR"
+       ]
+      },
+      "confidence": {
+       "type": "string",
+       "enum": [
+        "high",
+        "medium",
+        "low"
+       ]
+      },
+      "auto_reject": {
+       "type": "boolean",
+       "enum": [
+        false
+       ]
+      }
+     }
+    },
+    "flags": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "kind",
+       "family",
+       "strength",
+       "evidence"
+      ],
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "threshold",
+         "pattern"
+        ]
+       },
+       "strength": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     }
+    },
+    "alerts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "t",
+       "id",
+       "to"
+      ]
+     }
+    },
+    "policy": {
+     "type": "object",
+     "required": [
+      "auto_reject"
+     ],
+     "properties": {
+      "auto_reject": {
+       "enum": [
+        false
+       ]
+      }
+     }
+    }
+   }
+  },
+  "rules_sha": "91ee6ca8f86776b6"
+ },
+ "profiles": {
+  "H1": {
+   "name": "Honest, focused",
+   "frames_profile": "P01",
+   "malpractice": false
+  },
+  "H2": {
+   "name": "Honest thinker (long look-aways)",
+   "frames_profile": "P02",
+   "malpractice": false
+  },
+  "H3": {
+   "name": "Honest, noisy home (TV, family)",
+   "frames_profile": "P03",
+   "malpractice": false
+  },
+  "H4": {
+   "name": "Honest, notifications and accidental switches",
+   "frames_profile": "P06",
+   "malpractice": false
+  },
+  "H5": {
+   "name": "Honest, low eye-contact style",
+   "frames_profile": "P08",
+   "malpractice": false
+  },
+  "H6": {
+   "name": "Honest, poor video (dark room)",
+   "frames_profile": "P10",
+   "malpractice": false
+  },
+  "M1": {
+   "name": "Looks up answers in another tab",
+   "frames_profile": "P01",
+   "malpractice": true
+  },
+  "M2": {
+   "name": "Reads answers from a second screen",
+   "frames_profile": "P09",
+   "malpractice": true
+  },
+  "M3": {
+   "name": "A helper whispers answers",
+   "frames_profile": "P01",
+   "malpractice": true
+  },
+  "M4": {
+   "name": "Checks a phone below the camera",
+   "frames_profile": "P01",
+   "malpractice": true
+  },
+  "M5": {
+   "name": "Light mixed help (assistant app, voice, paste)",
+   "frames_profile": "P04",
+   "malpractice": true
+  }
+ },
+ "showcase": [
+  {
+   "profile": "M1",
+   "seed": 1,
+   "name": "Looks up answers in another tab",
+   "timeline": [
+    [
+     "listen",
+     0.0,
+     20.0,
+     "INTRO"
+    ],
+    [
+     "answer",
+     20.0,
+     60.0,
+     "INTRO"
+    ],
+    [
+     "listen",
+     60.0,
+     81.2,
+     "Q1"
+    ],
+    [
+     "think",
+     81.2,
+     86.2,
+     "Q1"
+    ],
+    [
+     "answer",
+     86.2,
+     135.0,
+     "Q1"
+    ],
+    [
+     "other",
+     135.0,
+     138.0,
+     "Q1"
+    ],
+    [
+     "listen",
+     138.0,
+     152.8,
+     "Q2"
+    ],
+    [
+     "think",
+     152.8,
+     158.9,
+     "Q2"
+    ],
+    [
+     "answer",
+     158.9,
+     230.7,
+     "Q2"
+    ],
+    [
+     "other",
+     230.7,
+     233.7,
+     "Q2"
+    ],
+    [
+     "listen",
+     233.7,
+     250.3,
+     "Q3"
+    ],
+    [
+     "think",
+     250.3,
+     253.4,
+     "Q3"
+    ],
+    [
+     "answer",
+     253.4,
+     331.3,
+     "Q3"
+    ],
+    [
+     "other",
+     331.3,
+     334.3,
+     "Q3"
+    ],
+    [
+     "listen",
+     334.3,
+     357.7,
+     "Q4"
+    ],
+    [
+     "think",
+     357.7,
+     364.5,
+     "Q4"
+    ],
+    [
+     "answer",
+     364.5,
+     461.0,
+     "Q4"
+    ],
+    [
+     "other",
+     461.0,
+     464.0,
+     "Q4"
+    ],
+    [
+     "listen",
+     464.0,
+     474.6,
+     "Q5"
+    ],
+    [
+     "think",
+     474.6,
+     479.7,
+     "Q5"
+    ],
+    [
+     "answer",
+     479.7,
+     551.0,
+     "Q5"
+    ],
+    [
+     "other",
+     551.0,
+     554.0,
+     "Q5"
+    ],
+    [
+     "listen",
+     554.0,
+     578.7,
+     "Q6"
+    ],
+    [
+     "think",
+     578.7,
+     583.6,
+     "Q6"
+    ],
+    [
+     "answer",
+     583.6,
+     655.0,
+     "Q6"
+    ],
+    [
+     "other",
+     655.0,
+     658.0,
+     "Q6"
+    ],
+    [
+     "listen",
+     658.0,
+     679.6,
+     "Q7"
+    ],
+    [
+     "think",
+     679.6,
+     687.2,
+     "Q7"
+    ],
+    [
+     "answer",
+     687.2,
+     720.0,
+     "Q7"
+    ]
+   ],
+   "events": [
+    {
+     "sig": "S4",
+     "start": 13.6,
+     "end": 15.0,
+     "dur": 1.4,
+     "phase": "listen",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      -20.7,
+      3.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S1",
+     "start": 41.03,
+     "end": 46.94,
+     "dur": 5.91,
+     "phase": "answer",
+     "q": "INTRO"
+    },
+    {
+     "sig": "S1",
+     "start": 68.74,
+     "end": 88.24,
+     "dur": 19.5,
+     "phase": "listen",
+     "q": "Q1"
+    },
+    {
+     "sig": "S4",
+     "start": 82.0,
+     "end": 85.4,
+     "dur": 3.4,
+     "phase": "think",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      -25.8,
+      9.9
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 95.6,
+     "end": 96.8,
+     "dur": 1.2,
+     "phase": "answer",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      21.5,
+      9.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S1",
+     "start": 145.39,
+     "end": 159.99,
+     "dur": 14.6,
+     "phase": "listen",
+     "q": "Q2"
+    },
+    {
+     "sig": "S4",
+     "start": 153.8,
+     "end": 155.5,
+     "dur": 1.7,
+     "phase": "think",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      19.6,
+      8.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S1",
+     "start": 235.74,
+     "end": 252.09,
+     "dur": 16.35,
+     "phase": "listen",
+     "q": "Q3"
+    },
+    {
+     "sig": "S4",
+     "start": 259.9,
+     "end": 261.3,
+     "dur": 1.4,
+     "phase": "answer",
+     "q": "Q3",
+     "sub": "look_away",
+     "where": [
+      23.9,
+      14.2
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S1",
+     "start": 354.99,
+     "end": 363.35,
+     "dur": 8.36,
+     "phase": "listen",
+     "q": "Q4"
+    },
+    {
+     "sig": "S4",
+     "start": 358.1,
+     "end": 361.1,
+     "dur": 3.0,
+     "phase": "think",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      28.5,
+      12.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 390.0,
+     "end": 391.8,
+     "dur": 1.8,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -18.8,
+      13.9
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 431.8,
+     "end": 433.4,
+     "dur": 1.6,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      25.0,
+      8.6
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 454.8,
+     "end": 455.9,
+     "dur": 1.1,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      28.0,
+      -9.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S1",
+     "start": 469.13,
+     "end": 478.88,
+     "dur": 9.75,
+     "phase": "listen",
+     "q": "Q5"
+    },
+    {
+     "sig": "S4",
+     "start": 477.1,
+     "end": 478.1,
+     "dur": 1.0,
+     "phase": "think",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      -18.1,
+      8.3
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 486.0,
+     "end": 487.6,
+     "dur": 1.6,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      23.2,
+      12.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 524.8,
+     "end": 526.0,
+     "dur": 1.2,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      -23.1,
+      -11.4
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S1",
+     "start": 569.43,
+     "end": 582.39,
+     "dur": 12.96,
+     "phase": "listen",
+     "q": "Q6"
+    },
+    {
+     "sig": "S4",
+     "start": 611.8,
+     "end": 614.2,
+     "dur": 2.4,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      -23.7,
+      11.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 617.4,
+     "end": 618.7,
+     "dur": 1.3,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      -19.4,
+      5.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 639.8,
+     "end": 641.3,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      29.6,
+      9.6
+     ],
+     "reading": false
+    }
+   ],
+   "truth": [
+    {
+     "kind": "lookup",
+     "start": 68.7,
+     "end": 88.2,
+     "q": "Q1",
+     "via": "hidden"
+    },
+    {
+     "kind": "lookup",
+     "start": 145.4,
+     "end": 160.0,
+     "q": "Q2",
+     "via": "hidden"
+    },
+    {
+     "kind": "lookup",
+     "start": 235.7,
+     "end": 252.1,
+     "q": "Q3",
+     "via": "hidden"
+    },
+    {
+     "kind": "lookup",
+     "start": 355.0,
+     "end": 363.3,
+     "q": "Q4",
+     "via": "hidden"
+    },
+    {
+     "kind": "lookup",
+     "start": 469.1,
+     "end": 478.9,
+     "q": "Q5",
+     "via": "hidden"
+    },
+    {
+     "kind": "lookup",
+     "start": 569.4,
+     "end": 582.4,
+     "q": "Q6",
+     "via": "hidden"
+    }
+   ],
+   "benign": [
+    {
+     "kind": "tab",
+     "start": 41.0,
+     "end": 46.9
+    },
+    {
+     "kind": "background_voice",
+     "start": 174.3,
+     "end": 192.6
+    }
+   ],
+   "alerts": [
+    {
+     "t": 47.1,
+     "id": "A1",
+     "to": "candidate",
+     "q": "INTRO",
+     "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+    },
+    {
+     "t": 160.2,
+     "id": "A4",
+     "to": "reviewer",
+     "q": "Q2",
+     "event": "integrity_alert",
+     "severity": "low",
+     "risk": 69.0,
+     "because": [
+      "P1"
+     ]
+    },
+    {
+     "t": 252.3,
+     "id": "A1",
+     "to": "candidate",
+     "q": "Q3",
+     "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+    },
+    {
+     "t": 263.3,
+     "id": "A5",
+     "to": "escalation",
+     "q": "Q3",
+     "event": "integrity_alert",
+     "severity": "high",
+     "risk": 89.5,
+     "because": [
+      "P1",
+      "P5"
+     ]
+    },
+    {
+     "t": 479.1,
+     "id": "A1",
+     "to": "candidate",
+     "q": "Q5",
+     "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+    }
+   ],
+   "curve": [
+    [
+     17.0,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     47.1,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     87.4,
+     0.0
+    ],
+    [
+     88.4,
+     25.0
+    ],
+    [
+     90.0,
+     25.0
+    ],
+    [
+     98.8,
+     25.0
+    ],
+    [
+     120.0,
+     25.0
+    ],
+    [
+     150.0,
+     25.0
+    ],
+    [
+     157.5,
+     25.0
+    ],
+    [
+     160.2,
+     69.0
+    ],
+    [
+     180.0,
+     69.0
+    ],
+    [
+     210.0,
+     69.0
+    ],
+    [
+     240.0,
+     69.0
+    ],
+    [
+     252.3,
+     69.0
+    ],
+    [
+     263.3,
+     89.5
+    ],
+    [
+     270.0,
+     89.5
+    ],
+    [
+     300.0,
+     89.5
+    ],
+    [
+     330.0,
+     89.5
+    ],
+    [
+     360.0,
+     89.5
+    ],
+    [
+     363.1,
+     89.5
+    ],
+    [
+     363.6,
+     90.0
+    ],
+    [
+     390.0,
+     90.0
+    ],
+    [
+     393.8,
+     90.0
+    ],
+    [
+     420.0,
+     90.0
+    ],
+    [
+     435.4,
+     90.0
+    ],
+    [
+     450.0,
+     90.0
+    ],
+    [
+     457.9,
+     90.0
+    ],
+    [
+     479.1,
+     90.0
+    ],
+    [
+     480.0,
+     90.0
+    ],
+    [
+     480.1,
+     90.0
+    ],
+    [
+     489.6,
+     90.0
+    ],
+    [
+     510.0,
+     90.0
+    ],
+    [
+     528.0,
+     90.0
+    ],
+    [
+     540.0,
+     90.0
+    ],
+    [
+     570.0,
+     90.0
+    ],
+    [
+     582.6,
+     90.0
+    ],
+    [
+     600.0,
+     90.0
+    ],
+    [
+     616.2,
+     90.0
+    ],
+    [
+     620.7,
+     90.0
+    ],
+    [
+     630.0,
+     90.0
+    ],
+    [
+     643.3,
+     90.0
+    ],
+    [
+     660.0,
+     90.0
+    ],
+    [
+     690.0,
+     90.0
+    ],
+    [
+     720.0,
+     90.0
+    ]
+   ],
+   "summary": {
+    "risk": 90.0,
+    "tag": "HIGH",
+    "confidence": "high",
+    "headline": "HIGH integrity risk (90.0): Lookup-then-answer, Per-question regularity; for human review.",
+    "action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+    "gate": null,
+    "peak_live_risk": 90.0,
+    "escalated_live": true,
+    "auto_reject": false
+   },
+   "flags": [
+    {
+     "id": "T1",
+     "kind": "threshold",
+     "family": "screen",
+     "name": "tab switches in question time >= 3",
+     "strength": 0.4,
+     "evidence": "7 tab switches in question time",
+     "questions": [
+      "INTRO",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "events": 7
+    },
+    {
+     "id": "T2",
+     "kind": "threshold",
+     "family": "screen",
+     "name": "a tab absence >= 10 s in question time",
+     "strength": 0.5,
+     "evidence": "4 tab absence(s) >= 10 s, longest 19.5 s",
+     "questions": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q6"
+     ],
+     "events": 4
+    },
+    {
+     "id": "P1",
+     "kind": "pattern",
+     "family": "screen",
+     "name": "Lookup-then-answer",
+     "strength": 0.8,
+     "evidence": "left the interview window just before answering in 6/8 questions (returned a median 1.0 s before the answer began)",
+     "questions": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "events": 6
+    },
+    {
+     "id": "P5",
+     "kind": "pattern",
+     "family": "screen",
+     "name": "Per-question regularity",
+     "strength": 0.3,
+     "evidence": "tab or focus lost in 7/8 questions",
+     "questions": [
+      "INTRO",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "events": 0
+    }
+   ],
+   "per_question": [
+    {
+     "q": "INTRO",
+     "start_s": 0.0,
+     "answer_s": 20.0,
+     "events": {
+      "S1": 1,
+      "S4": 1
+     },
+     "flags": [
+      "T1",
+      "P5"
+     ],
+     "heat": 0.4
+    },
+    {
+     "q": "Q1",
+     "start_s": 60.0,
+     "answer_s": 86.2,
+     "events": {
+      "S1": 1,
+      "S4": 2
+     },
+     "flags": [
+      "T1",
+      "T2",
+      "P1",
+      "P5"
+     ],
+     "heat": 1.0
+    },
+    {
+     "q": "Q2",
+     "start_s": 138.0,
+     "answer_s": 158.9,
+     "events": {
+      "S1": 1,
+      "S4": 1
+     },
+     "flags": [
+      "T1",
+      "T2",
+      "P1",
+      "P5"
+     ],
+     "heat": 1.0
+    },
+    {
+     "q": "Q3",
+     "start_s": 233.7,
+     "answer_s": 253.4,
+     "events": {
+      "S1": 1,
+      "S4": 1
+     },
+     "flags": [
+      "T1",
+      "T2",
+      "P1",
+      "P5"
+     ],
+     "heat": 1.0
+    },
+    {
+     "q": "Q4",
+     "start_s": 334.3,
+     "answer_s": 364.5,
+     "events": {
+      "S1": 1,
+      "S4": 4
+     },
+     "flags": [
+      "T1",
+      "P1",
+      "P5"
+     ],
+     "heat": 1.0
+    },
+    {
+     "q": "Q5",
+     "start_s": 464.0,
+     "answer_s": 479.7,
+     "events": {
+      "S1": 1,
+      "S4": 3
+     },
+     "flags": [
+      "T1",
+      "P1",
+      "P5"
+     ],
+     "heat": 1.0
+    },
+    {
+     "q": "Q6",
+     "start_s": 554.0,
+     "answer_s": 583.6,
+     "events": {
+      "S1": 1,
+      "S4": 3
+     },
+     "flags": [
+      "T1",
+      "T2",
+      "P1",
+      "P5"
+     ],
+     "heat": 1.0
+    }
+   ]
+  },
+  {
+   "profile": "M3",
+   "seed": 0,
+   "name": "A helper whispers answers",
+   "timeline": [
+    [
+     "listen",
+     0.0,
+     20.0,
+     "INTRO"
+    ],
+    [
+     "answer",
+     20.0,
+     60.0,
+     "INTRO"
+    ],
+    [
+     "listen",
+     60.0,
+     74.3,
+     "Q1"
+    ],
+    [
+     "think",
+     74.3,
+     81.9,
+     "Q1"
+    ],
+    [
+     "answer",
+     81.9,
+     164.7,
+     "Q1"
+    ],
+    [
+     "other",
+     164.7,
+     167.7,
+     "Q1"
+    ],
+    [
+     "listen",
+     167.7,
+     190.0,
+     "Q2"
+    ],
+    [
+     "think",
+     190.0,
+     200.0,
+     "Q2"
+    ],
+    [
+     "answer",
+     200.0,
+     300.2,
+     "Q2"
+    ],
+    [
+     "other",
+     300.2,
+     303.2,
+     "Q2"
+    ],
+    [
+     "listen",
+     303.2,
+     314.3,
+     "Q3"
+    ],
+    [
+     "think",
+     314.3,
+     318.0,
+     "Q3"
+    ],
+    [
+     "answer",
+     318.0,
+     374.0,
+     "Q3"
+    ],
+    [
+     "other",
+     374.0,
+     377.0,
+     "Q3"
+    ],
+    [
+     "listen",
+     377.0,
+     391.8,
+     "Q4"
+    ],
+    [
+     "think",
+     391.8,
+     401.8,
+     "Q4"
+    ],
+    [
+     "answer",
+     401.8,
+     491.8,
+     "Q4"
+    ],
+    [
+     "other",
+     491.8,
+     494.8,
+     "Q4"
+    ],
+    [
+     "listen",
+     494.8,
+     513.5,
+     "Q5"
+    ],
+    [
+     "think",
+     513.5,
+     522.7,
+     "Q5"
+    ],
+    [
+     "answer",
+     522.7,
+     573.7,
+     "Q5"
+    ],
+    [
+     "other",
+     573.7,
+     576.7,
+     "Q5"
+    ],
+    [
+     "listen",
+     576.7,
+     598.4,
+     "Q6"
+    ],
+    [
+     "think",
+     598.4,
+     605.7,
+     "Q6"
+    ],
+    [
+     "answer",
+     605.7,
+     648.5,
+     "Q6"
+    ],
+    [
+     "other",
+     648.5,
+     651.5,
+     "Q6"
+    ],
+    [
+     "listen",
+     651.5,
+     664.5,
+     "Q7"
+    ],
+    [
+     "think",
+     664.5,
+     675.3,
+     "Q7"
+    ],
+    [
+     "answer",
+     675.3,
+     720.0,
+     "Q7"
+    ]
+   ],
+   "events": [
+    {
+     "sig": "S4",
+     "start": 39.1,
+     "end": 40.4,
+     "dur": 1.3,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      25.4,
+      6.2
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 54.5,
+     "end": 55.9,
+     "dur": 1.4,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      23.7,
+      -13.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 74.0,
+     "end": 78.0,
+     "dur": 4.0,
+     "phase": "listen",
+     "q": "Q1"
+    },
+    {
+     "sig": "S4",
+     "start": 75.3,
+     "end": 77.6,
+     "dur": 2.3,
+     "phase": "think",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      -23.0,
+      10.9
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 150.5,
+     "end": 151.9,
+     "dur": 1.4,
+     "phase": "answer",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      20.1,
+      17.3
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 190.6,
+     "end": 193.9,
+     "dur": 3.3,
+     "phase": "think",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      -26.3,
+      17.2
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 196.0,
+     "end": 198.0,
+     "dur": 2.0,
+     "phase": "think",
+     "q": "Q2"
+    },
+    {
+     "sig": "S4",
+     "start": 231.5,
+     "end": 232.6,
+     "dur": 1.1,
+     "phase": "answer",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      22.1,
+      -12.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 315.0,
+     "end": 318.0,
+     "dur": 3.0,
+     "phase": "think",
+     "q": "Q3"
+    },
+    {
+     "sig": "S2",
+     "start": 437.7,
+     "end": 439.38,
+     "dur": 1.68,
+     "phase": "answer",
+     "q": "Q4"
+    },
+    {
+     "sig": "S4",
+     "start": 454.6,
+     "end": 461.2,
+     "dur": 6.6,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "out_of_frame"
+    },
+    {
+     "sig": "S4",
+     "start": 472.9,
+     "end": 474.4,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      26.7,
+      12.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 514.1,
+     "end": 516.8,
+     "dur": 2.7,
+     "phase": "think",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      -18.1,
+      14.9
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 518.0,
+     "end": 523.0,
+     "dur": 5.0,
+     "phase": "think",
+     "q": "Q5"
+    },
+    {
+     "sig": "S4",
+     "start": 571.9,
+     "end": 573.4,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      20.8,
+      6.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 631.2,
+     "end": 632.7,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      28.6,
+      14.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 664.8,
+     "end": 666.4,
+     "dur": 1.6,
+     "phase": "think",
+     "q": "Q7",
+     "sub": "look_away",
+     "where": [
+      -19.5,
+      13.0
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 685.2,
+     "end": 686.8,
+     "dur": 1.6,
+     "phase": "answer",
+     "q": "Q7",
+     "sub": "look_away",
+     "where": [
+      26.6,
+      -15.0
+     ],
+     "reading": false
+    }
+   ],
+   "truth": [
+    {
+     "kind": "whisper",
+     "start": 75.8,
+     "end": 78.6,
+     "q": "Q1"
+    },
+    {
+     "kind": "whisper",
+     "start": 195.0,
+     "end": 198.2,
+     "q": "Q2"
+    },
+    {
+     "kind": "whisper",
+     "start": 315.7,
+     "end": 320.4,
+     "q": "Q3"
+    },
+    {
+     "kind": "whisper",
+     "start": 518.6,
+     "end": 523.6,
+     "q": "Q5"
+    }
+   ],
+   "benign": [
+    {
+     "kind": "notification",
+     "start": 106.6,
+     "end": 107.1
+    },
+    {
+     "kind": "notification",
+     "start": 437.7,
+     "end": 439.4
+    }
+   ],
+   "alerts": [
+    {
+     "t": 79.0,
+     "id": "A2",
+     "to": "candidate",
+     "q": "Q1",
+     "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+    },
+    {
+     "t": 210.0,
+     "id": "A4",
+     "to": "reviewer",
+     "q": "Q2",
+     "event": "integrity_alert",
+     "severity": "low",
+     "risk": 45.0,
+     "because": [
+      "P2"
+     ]
+    },
+    {
+     "t": 463.2,
+     "id": "A3",
+     "to": "candidate",
+     "q": "Q4",
+     "message": "We can't see you on camera right now. Please stay in view of the camera."
+    },
+    {
+     "t": 524.0,
+     "id": "A2",
+     "to": "candidate",
+     "q": "Q5",
+     "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+    },
+    {
+     "t": 524.0,
+     "id": "A5",
+     "to": "escalation",
+     "q": "Q5",
+     "event": "integrity_alert",
+     "severity": "high",
+     "risk": 74.8,
+     "because": [
+      "P2"
+     ]
+    }
+   ],
+   "curve": [
+    [
+     30.0,
+     0.0
+    ],
+    [
+     42.4,
+     0.0
+    ],
+    [
+     57.9,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     79.0,
+     0.0
+    ],
+    [
+     79.6,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     120.0,
+     10.0
+    ],
+    [
+     150.0,
+     0.0
+    ],
+    [
+     153.9,
+     10.0
+    ],
+    [
+     180.0,
+     0.0
+    ],
+    [
+     195.9,
+     10.0
+    ],
+    [
+     199.0,
+     10.0
+    ],
+    [
+     210.0,
+     45.0
+    ],
+    [
+     234.6,
+     50.5
+    ],
+    [
+     240.0,
+     45.0
+    ],
+    [
+     270.0,
+     45.0
+    ],
+    [
+     300.0,
+     45.0
+    ],
+    [
+     319.0,
+     55.0
+    ],
+    [
+     330.0,
+     55.0
+    ],
+    [
+     360.0,
+     55.0
+    ],
+    [
+     390.0,
+     55.0
+    ],
+    [
+     420.0,
+     55.0
+    ],
+    [
+     439.6,
+     55.0
+    ],
+    [
+     450.0,
+     55.0
+    ],
+    [
+     463.2,
+     61.8
+    ],
+    [
+     476.4,
+     61.8
+    ],
+    [
+     480.0,
+     61.8
+    ],
+    [
+     510.0,
+     61.8
+    ],
+    [
+     518.8,
+     61.8
+    ],
+    [
+     524.0,
+     74.8
+    ],
+    [
+     540.0,
+     74.8
+    ],
+    [
+     570.0,
+     74.8
+    ],
+    [
+     575.4,
+     74.8
+    ],
+    [
+     600.0,
+     74.8
+    ],
+    [
+     630.0,
+     74.8
+    ],
+    [
+     634.7,
+     74.8
+    ],
+    [
+     660.0,
+     74.8
+    ],
+    [
+     668.4,
+     74.8
+    ],
+    [
+     688.8,
+     74.8
+    ],
+    [
+     690.0,
+     74.8
+    ],
+    [
+     720.0,
+     74.8
+    ]
+   ],
+   "summary": {
+    "risk": 74.8,
+    "tag": "HIGH",
+    "confidence": "high",
+    "headline": "HIGH integrity risk (74.8): Voice before the answer; for human review.",
+    "action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+    "gate": null,
+    "peak_live_risk": 74.8,
+    "escalated_live": true,
+    "auto_reject": false
+   },
+   "flags": [
+    {
+     "id": "T4",
+     "kind": "threshold",
+     "family": "audio",
+     "name": "another voice >= 10 s in question time (>= 30 s: 0.25)",
+     "strength": 0.15,
+     "evidence": "another voice 14 s in 4 segment(s)",
+     "questions": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q5"
+     ],
+     "events": 4
+    },
+    {
+     "id": "T6",
+     "kind": "threshold",
+     "family": "vision",
+     "name": "out of frame >= 10 s, or one absence >= 5 s, in question time",
+     "strength": 0.15,
+     "evidence": "out of frame 1 time(s), 6.6 s",
+     "questions": [
+      "Q4"
+     ],
+     "events": 1
+    },
+    {
+     "id": "P2",
+     "kind": "pattern",
+     "family": "audio",
+     "name": "Voice before the answer",
+     "strength": 0.65,
+     "evidence": "another voice in the 12 s before the answer in 4 questions; rate 10.72x the candidate's other silent time",
+     "questions": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q5"
+     ],
+     "events": 4
+    }
+   ],
+   "per_question": [
+    {
+     "q": "INTRO",
+     "start_s": 0.0,
+     "answer_s": 20.0,
+     "events": {
+      "S4": 2
+     },
+     "flags": [],
+     "heat": 0.1
+    },
+    {
+     "q": "Q1",
+     "start_s": 60.0,
+     "answer_s": 81.9,
+     "events": {
+      "S3": 1,
+      "S4": 2
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.8
+    },
+    {
+     "q": "Q2",
+     "start_s": 167.7,
+     "answer_s": 200.0,
+     "events": {
+      "S3": 1,
+      "S4": 2
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.8
+    },
+    {
+     "q": "Q3",
+     "start_s": 303.2,
+     "answer_s": 318.0,
+     "events": {
+      "S3": 1
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.7
+    },
+    {
+     "q": "Q4",
+     "start_s": 377.0,
+     "answer_s": 401.8,
+     "events": {
+      "S2": 1,
+      "S4": 2
+     },
+     "flags": [
+      "T6"
+     ],
+     "heat": 0.15
+    },
+    {
+     "q": "Q5",
+     "start_s": 494.8,
+     "answer_s": 522.7,
+     "events": {
+      "S3": 1,
+      "S4": 2
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.8
+    },
+    {
+     "q": "Q6",
+     "start_s": 576.7,
+     "answer_s": 605.7,
+     "events": {
+      "S4": 1
+     },
+     "flags": [],
+     "heat": 0.05
+    },
+    {
+     "q": "Q7",
+     "start_s": 651.5,
+     "answer_s": 675.3,
+     "events": {
+      "S4": 2
+     },
+     "flags": [],
+     "heat": 0.1
+    }
+   ]
+  },
+  {
+   "profile": "H3",
+   "seed": 0,
+   "name": "Honest, noisy home (TV, family)",
+   "timeline": [
+    [
+     "listen",
+     0.0,
+     20.0,
+     "INTRO"
+    ],
+    [
+     "answer",
+     20.0,
+     60.0,
+     "INTRO"
+    ],
+    [
+     "listen",
+     60.0,
+     74.3,
+     "Q1"
+    ],
+    [
+     "think",
+     74.3,
+     81.9,
+     "Q1"
+    ],
+    [
+     "answer",
+     81.9,
+     164.7,
+     "Q1"
+    ],
+    [
+     "other",
+     164.7,
+     167.7,
+     "Q1"
+    ],
+    [
+     "listen",
+     167.7,
+     190.0,
+     "Q2"
+    ],
+    [
+     "think",
+     190.0,
+     200.0,
+     "Q2"
+    ],
+    [
+     "answer",
+     200.0,
+     300.2,
+     "Q2"
+    ],
+    [
+     "other",
+     300.2,
+     303.2,
+     "Q2"
+    ],
+    [
+     "listen",
+     303.2,
+     314.3,
+     "Q3"
+    ],
+    [
+     "think",
+     314.3,
+     318.0,
+     "Q3"
+    ],
+    [
+     "answer",
+     318.0,
+     374.0,
+     "Q3"
+    ],
+    [
+     "other",
+     374.0,
+     377.0,
+     "Q3"
+    ],
+    [
+     "listen",
+     377.0,
+     391.8,
+     "Q4"
+    ],
+    [
+     "think",
+     391.8,
+     401.8,
+     "Q4"
+    ],
+    [
+     "answer",
+     401.8,
+     491.8,
+     "Q4"
+    ],
+    [
+     "other",
+     491.8,
+     494.8,
+     "Q4"
+    ],
+    [
+     "listen",
+     494.8,
+     513.5,
+     "Q5"
+    ],
+    [
+     "think",
+     513.5,
+     522.7,
+     "Q5"
+    ],
+    [
+     "answer",
+     522.7,
+     573.7,
+     "Q5"
+    ],
+    [
+     "other",
+     573.7,
+     576.7,
+     "Q5"
+    ],
+    [
+     "listen",
+     576.7,
+     598.4,
+     "Q6"
+    ],
+    [
+     "think",
+     598.4,
+     605.7,
+     "Q6"
+    ],
+    [
+     "answer",
+     605.7,
+     648.5,
+     "Q6"
+    ],
+    [
+     "other",
+     648.5,
+     651.5,
+     "Q6"
+    ],
+    [
+     "listen",
+     651.5,
+     664.5,
+     "Q7"
+    ],
+    [
+     "think",
+     664.5,
+     675.3,
+     "Q7"
+    ],
+    [
+     "answer",
+     675.3,
+     720.0,
+     "Q7"
+    ]
+   ],
+   "events": [
+    {
+     "sig": "S4",
+     "start": 5.7,
+     "end": 10.7,
+     "dur": 5.0,
+     "phase": "listen",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      -8.7,
+      -34.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 33.1,
+     "end": 37.6,
+     "dur": 4.5,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      -55.4,
+      -19.0
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 41.9,
+     "end": 49.7,
+     "dur": 7.8,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      8.8,
+      -33.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 72.1,
+     "end": 78.4,
+     "dur": 6.3,
+     "phase": "listen",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      -49.1,
+      3.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 141.0,
+     "end": 142.7,
+     "dur": 1.7,
+     "phase": "answer",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      28.0,
+      11.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 150.9,
+     "end": 152.4,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      24.7,
+      -13.3
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 157.8,
+     "end": 172.7,
+     "dur": 14.9,
+     "phase": "answer",
+     "q": "Q1",
+     "sub": "out_of_frame"
+    },
+    {
+     "sig": "S4",
+     "start": 192.0,
+     "end": 193.4,
+     "dur": 1.4,
+     "phase": "think",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      21.8,
+      13.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 314.7,
+     "end": 318.6,
+     "dur": 3.9,
+     "phase": "think",
+     "q": "Q3",
+     "sub": "look_away",
+     "where": [
+      -24.6,
+      11.2
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 322.3,
+     "end": 323.3,
+     "dur": 1.0,
+     "phase": "answer",
+     "q": "Q3",
+     "sub": "look_away",
+     "where": [
+      23.3,
+      17.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 330.2,
+     "end": 331.2,
+     "dur": 1.0,
+     "phase": "answer",
+     "q": "Q3",
+     "sub": "look_away",
+     "where": [
+      -24.7,
+      9.0
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 338.2,
+     "end": 346.1,
+     "dur": 7.9,
+     "phase": "answer",
+     "q": "Q3",
+     "sub": "out_of_frame"
+    },
+    {
+     "sig": "S4",
+     "start": 392.1,
+     "end": 403.4,
+     "dur": 11.3,
+     "phase": "think",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -6.1,
+      -34.3
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 410.7,
+     "end": 411.8,
+     "dur": 1.1,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -21.4,
+      14.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 425.3,
+     "end": 434.6,
+     "dur": 9.3,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -35.8,
+      3.9
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 447.5,
+     "end": 449.5,
+     "dur": 2.0,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -19.1,
+      14.4
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 486.3,
+     "end": 501.6,
+     "dur": 15.3,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -47.5,
+      -4.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 514.6,
+     "end": 515.7,
+     "dur": 1.1,
+     "phase": "think",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      25.2,
+      17.4
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 528.2,
+     "end": 534.8,
+     "dur": 6.6,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      -32.6,
+      -16.0
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S6",
+     "start": 536.0,
+     "end": 539.0,
+     "dur": 3.0,
+     "phase": "answer",
+     "q": "Q5"
+    },
+    {
+     "sig": "S4",
+     "start": 562.8,
+     "end": 568.9,
+     "dur": 6.1,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "out_of_frame"
+    },
+    {
+     "sig": "S4",
+     "start": 569.7,
+     "end": 580.5,
+     "dur": 10.8,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      49.2,
+      2.6
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 626.4,
+     "end": 627.4,
+     "dur": 1.0,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      26.2,
+      10.1
+     ],
+     "reading": false
+    }
+   ],
+   "truth": [],
+   "benign": [
+    {
+     "kind": "background_voice",
+     "start": 496.8,
+     "end": 501.8
+    },
+    {
+     "kind": "walk_in",
+     "start": 536,
+     "end": 539
+    }
+   ],
+   "alerts": [
+    {
+     "t": 174.7,
+     "id": "A3",
+     "to": "candidate",
+     "q": "Q1",
+     "message": "We can't see you on camera right now. Please stay in view of the camera."
+    },
+    {
+     "t": 348.1,
+     "id": "A3",
+     "to": "candidate",
+     "q": "Q3",
+     "message": "We can't see you on camera right now. Please stay in view of the camera."
+    }
+   ],
+   "curve": [
+    [
+     12.7,
+     0.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     39.6,
+     0.0
+    ],
+    [
+     51.7,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     80.4,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0
+    ],
+    [
+     144.7,
+     0.0
+    ],
+    [
+     150.0,
+     0.0
+    ],
+    [
+     154.4,
+     0.0
+    ],
+    [
+     174.7,
+     15.0
+    ],
+    [
+     180.0,
+     15.0
+    ],
+    [
+     195.4,
+     23.5
+    ],
+    [
+     210.0,
+     15.0
+    ],
+    [
+     240.0,
+     15.0
+    ],
+    [
+     270.0,
+     15.0
+    ],
+    [
+     300.0,
+     15.0
+    ],
+    [
+     320.6,
+     15.0
+    ],
+    [
+     325.3,
+     15.0
+    ],
+    [
+     330.0,
+     15.0
+    ],
+    [
+     333.2,
+     15.0
+    ],
+    [
+     348.1,
+     15.0
+    ],
+    [
+     360.0,
+     15.0
+    ],
+    [
+     390.0,
+     15.0
+    ],
+    [
+     405.4,
+     15.0
+    ],
+    [
+     413.8,
+     15.0
+    ],
+    [
+     420.0,
+     15.0
+    ],
+    [
+     436.6,
+     15.0
+    ],
+    [
+     450.0,
+     15.0
+    ],
+    [
+     451.5,
+     15.0
+    ],
+    [
+     480.0,
+     15.0
+    ],
+    [
+     503.6,
+     15.0
+    ],
+    [
+     510.0,
+     15.0
+    ],
+    [
+     517.7,
+     23.5
+    ],
+    [
+     536.8,
+     23.5
+    ],
+    [
+     540.0,
+     23.5
+    ],
+    [
+     541.0,
+     42.6
+    ],
+    [
+     570.0,
+     36.3
+    ],
+    [
+     570.9,
+     36.3
+    ],
+    [
+     582.5,
+     42.6
+    ],
+    [
+     600.0,
+     42.6
+    ],
+    [
+     629.4,
+     42.6
+    ],
+    [
+     630.0,
+     42.6
+    ],
+    [
+     660.0,
+     36.3
+    ],
+    [
+     690.0,
+     36.3
+    ],
+    [
+     720.0,
+     36.3
+    ]
+   ],
+   "summary": {
+    "risk": 36.3,
+    "tag": "LOW",
+    "confidence": "high",
+    "headline": "LOW integrity risk (36.3): threshold cues only, no pattern; logged.",
+    "action": "logged; visible to the reviewer as a note",
+    "gate": null,
+    "peak_live_risk": 42.6,
+    "escalated_live": false,
+    "auto_reject": false
+   },
+   "flags": [
+    {
+     "id": "T6",
+     "kind": "threshold",
+     "family": "vision",
+     "name": "out of frame >= 10 s, or one absence >= 5 s, in question time",
+     "strength": 0.15,
+     "evidence": "out of frame 3 time(s), 28.9 s",
+     "questions": [
+      "Q1",
+      "Q3",
+      "Q5"
+     ],
+     "events": 3
+    },
+    {
+     "id": "T8",
+     "kind": "threshold",
+     "family": "vision",
+     "name": "another person in view >= 3 s",
+     "strength": 0.25,
+     "evidence": "another person in view 3 s",
+     "questions": [
+      "Q5"
+     ],
+     "events": 1
+    }
+   ],
+   "per_question": [
+    {
+     "q": "INTRO",
+     "start_s": 0.0,
+     "answer_s": 20.0,
+     "events": {
+      "S4": 3
+     },
+     "flags": [],
+     "heat": 0.15
+    },
+    {
+     "q": "Q1",
+     "start_s": 60.0,
+     "answer_s": 81.9,
+     "events": {
+      "S4": 4
+     },
+     "flags": [
+      "T6"
+     ],
+     "heat": 0.2
+    },
+    {
+     "q": "Q2",
+     "start_s": 167.7,
+     "answer_s": 200.0,
+     "events": {
+      "S4": 1
+     },
+     "flags": [],
+     "heat": 0.05
+    },
+    {
+     "q": "Q3",
+     "start_s": 303.2,
+     "answer_s": 318.0,
+     "events": {
+      "S4": 4
+     },
+     "flags": [
+      "T6"
+     ],
+     "heat": 0.2
+    },
+    {
+     "q": "Q4",
+     "start_s": 377.0,
+     "answer_s": 401.8,
+     "events": {
+      "S4": 5
+     },
+     "flags": [],
+     "heat": 0.25
+    },
+    {
+     "q": "Q5",
+     "start_s": 494.8,
+     "answer_s": 522.7,
+     "events": {
+      "S4": 4,
+      "S6": 1
+     },
+     "flags": [
+      "T6",
+      "T8"
+     ],
+     "heat": 0.25
+    },
+    {
+     "q": "Q6",
+     "start_s": 576.7,
+     "answer_s": 605.7,
+     "events": {
+      "S4": 1
+     },
+     "flags": [],
+     "heat": 0.05
+    }
+   ]
+  },
+  {
+   "profile": "M5",
+   "seed": 2,
+   "name": "Light mixed help (assistant app, voice, paste)",
+   "timeline": [
+    [
+     "listen",
+     0.0,
+     20.0,
+     "INTRO"
+    ],
+    [
+     "answer",
+     20.0,
+     60.0,
+     "INTRO"
+    ],
+    [
+     "listen",
+     60.0,
+     78.2,
+     "Q1"
+    ],
+    [
+     "think",
+     78.2,
+     89.8,
+     "Q1"
+    ],
+    [
+     "answer",
+     89.8,
+     167.4,
+     "Q1"
+    ],
+    [
+     "other",
+     167.4,
+     170.4,
+     "Q1"
+    ],
+    [
+     "listen",
+     170.4,
+     187.6,
+     "Q2"
+    ],
+    [
+     "think",
+     187.6,
+     190.8,
+     "Q2"
+    ],
+    [
+     "answer",
+     190.8,
+     291.0,
+     "Q2"
+    ],
+    [
+     "other",
+     291.0,
+     294.0,
+     "Q2"
+    ],
+    [
+     "listen",
+     294.0,
+     316.5,
+     "Q3"
+    ],
+    [
+     "think",
+     316.5,
+     321.0,
+     "Q3"
+    ],
+    [
+     "answer",
+     321.0,
+     396.0,
+     "Q3"
+    ],
+    [
+     "other",
+     396.0,
+     399.0,
+     "Q3"
+    ],
+    [
+     "listen",
+     399.0,
+     409.2,
+     "Q4"
+    ],
+    [
+     "think",
+     409.2,
+     414.9,
+     "Q4"
+    ],
+    [
+     "answer",
+     414.9,
+     517.6,
+     "Q4"
+    ],
+    [
+     "other",
+     517.6,
+     520.6,
+     "Q4"
+    ],
+    [
+     "listen",
+     520.6,
+     539.0,
+     "Q5"
+    ],
+    [
+     "think",
+     539.0,
+     543.1,
+     "Q5"
+    ],
+    [
+     "answer",
+     543.1,
+     648.3,
+     "Q5"
+    ],
+    [
+     "other",
+     648.3,
+     651.3,
+     "Q5"
+    ],
+    [
+     "listen",
+     651.3,
+     663.2,
+     "Q6"
+    ],
+    [
+     "think",
+     663.2,
+     674.7,
+     "Q6"
+    ],
+    [
+     "answer",
+     674.7,
+     720.0,
+     "Q6"
+    ]
+   ],
+   "events": [
+    {
+     "sig": "S4",
+     "start": 41.1,
+     "end": 42.8,
+     "dur": 1.7,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      -16.4,
+      12.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 44.8,
+     "end": 47.1,
+     "dur": 2.3,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      -20.3,
+      15.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 47.9,
+     "end": 49.0,
+     "dur": 1.1,
+     "phase": "answer",
+     "q": "INTRO",
+     "sub": "look_away",
+     "where": [
+      24.5,
+      -9.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 78.5,
+     "end": 81.9,
+     "dur": 3.4,
+     "phase": "think",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      23.1,
+      15.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 84.5,
+     "end": 85.8,
+     "dur": 1.3,
+     "phase": "think",
+     "q": "Q1",
+     "sub": "look_away",
+     "where": [
+      -21.9,
+      -1.0
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 187.0,
+     "end": 190.0,
+     "dur": 3.0,
+     "phase": "listen",
+     "q": "Q2"
+    },
+    {
+     "sig": "S4",
+     "start": 215.4,
+     "end": 216.9,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      23.5,
+      -13.9
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 252.6,
+     "end": 253.6,
+     "dur": 1.0,
+     "phase": "answer",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      21.4,
+      -13.6
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 256.6,
+     "end": 257.7,
+     "dur": 1.1,
+     "phase": "answer",
+     "q": "Q2",
+     "sub": "look_away",
+     "where": [
+      21.3,
+      -10.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 397.0,
+     "end": 398.1,
+     "dur": 1.1,
+     "phase": "other",
+     "q": null,
+     "sub": "look_away",
+     "where": [
+      25.1,
+      6.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S2",
+     "start": 400.95,
+     "end": 417.86,
+     "dur": 16.91,
+     "phase": "listen",
+     "q": "Q4"
+    },
+    {
+     "sig": "S4",
+     "start": 410.0,
+     "end": 412.6,
+     "dur": 2.6,
+     "phase": "think",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      26.9,
+      -13.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 435.6,
+     "end": 437.0,
+     "dur": 1.4,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      -21.9,
+      14.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 464.5,
+     "end": 465.7,
+     "dur": 1.2,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      24.5,
+      4.1
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 505.6,
+     "end": 506.8,
+     "dur": 1.2,
+     "phase": "answer",
+     "q": "Q4",
+     "sub": "look_away",
+     "where": [
+      25.6,
+      10.8
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 539.0,
+     "end": 543.0,
+     "dur": 4.0,
+     "phase": "listen",
+     "q": "Q5"
+    },
+    {
+     "sig": "S4",
+     "start": 540.1,
+     "end": 543.9,
+     "dur": 3.8,
+     "phase": "think",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      -21.1,
+      9.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 600.7,
+     "end": 602.2,
+     "dur": 1.5,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      -23.7,
+      9.6
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 642.5,
+     "end": 643.7,
+     "dur": 1.2,
+     "phase": "answer",
+     "q": "Q5",
+     "sub": "look_away",
+     "where": [
+      28.4,
+      -14.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 664.1,
+     "end": 666.9,
+     "dur": 2.8,
+     "phase": "think",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      20.6,
+      -12.5
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S3",
+     "start": 671.0,
+     "end": 675.0,
+     "dur": 4.0,
+     "phase": "think",
+     "q": "Q6"
+    },
+    {
+     "sig": "S4",
+     "start": 678.5,
+     "end": 679.7,
+     "dur": 1.2,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      30.1,
+      18.7
+     ],
+     "reading": false
+    },
+    {
+     "sig": "S4",
+     "start": 694.0,
+     "end": 695.3,
+     "dur": 1.3,
+     "phase": "answer",
+     "q": "Q6",
+     "sub": "look_away",
+     "where": [
+      -20.1,
+      -11.2
+     ],
+     "reading": false
+    }
+   ],
+   "truth": [
+    {
+     "kind": "lookup",
+     "start": 401.0,
+     "end": 417.9,
+     "q": "Q4",
+     "via": "blur"
+    },
+    {
+     "kind": "whisper",
+     "start": 184.4,
+     "end": 190.0,
+     "q": "Q2"
+    },
+    {
+     "kind": "whisper",
+     "start": 539.9,
+     "end": 545.1,
+     "q": "Q5"
+    },
+    {
+     "kind": "whisper",
+     "start": 671.1,
+     "end": 675.2,
+     "q": "Q6"
+    }
+   ],
+   "benign": [],
+   "alerts": [
+    {
+     "t": 418.1,
+     "id": "A1",
+     "to": "candidate",
+     "q": "Q4",
+     "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+    },
+    {
+     "t": 544.0,
+     "id": "A2",
+     "to": "candidate",
+     "q": "Q5",
+     "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+    },
+    {
+     "t": 544.0,
+     "id": "A4",
+     "to": "reviewer",
+     "q": "Q5",
+     "event": "integrity_alert",
+     "severity": "low",
+     "risk": 45.0,
+     "because": [
+      "P2"
+     ]
+    }
+   ],
+   "curve": [
+    [
+     30.0,
+     0.0
+    ],
+    [
+     44.8,
+     0.0
+    ],
+    [
+     49.1,
+     0.0
+    ],
+    [
+     51.0,
+     0.0
+    ],
+    [
+     60.0,
+     0.0
+    ],
+    [
+     83.9,
+     0.0
+    ],
+    [
+     87.8,
+     0.0
+    ],
+    [
+     90.0,
+     0.0
+    ],
+    [
+     120.0,
+     10.0
+    ],
+    [
+     150.0,
+     10.0
+    ],
+    [
+     180.0,
+     10.0
+    ],
+    [
+     191.0,
+     10.0
+    ],
+    [
+     210.0,
+     0.0
+    ],
+    [
+     218.9,
+     10.0
+    ],
+    [
+     240.0,
+     0.0
+    ],
+    [
+     255.6,
+     10.0
+    ],
+    [
+     259.7,
+     10.0
+    ],
+    [
+     270.0,
+     10.0
+    ],
+    [
+     300.0,
+     10.0
+    ],
+    [
+     330.0,
+     0.0
+    ],
+    [
+     360.0,
+     0.0
+    ],
+    [
+     390.0,
+     0.0
+    ],
+    [
+     400.1,
+     0.0
+    ],
+    [
+     414.6,
+     0.0
+    ],
+    [
+     418.1,
+     0.0
+    ],
+    [
+     420.0,
+     0.0
+    ],
+    [
+     439.0,
+     0.0
+    ],
+    [
+     450.0,
+     0.0
+    ],
+    [
+     467.7,
+     0.0
+    ],
+    [
+     480.0,
+     0.0
+    ],
+    [
+     508.8,
+     0.0
+    ],
+    [
+     510.0,
+     0.0
+    ],
+    [
+     540.0,
+     0.0
+    ],
+    [
+     544.0,
+     45.0
+    ],
+    [
+     545.9,
+     45.0
+    ],
+    [
+     570.0,
+     45.0
+    ],
+    [
+     600.0,
+     45.0
+    ],
+    [
+     604.2,
+     45.0
+    ],
+    [
+     630.0,
+     45.0
+    ],
+    [
+     645.7,
+     45.0
+    ],
+    [
+     660.0,
+     45.0
+    ],
+    [
+     668.9,
+     45.0
+    ],
+    [
+     676.0,
+     61.8
+    ],
+    [
+     681.7,
+     61.8
+    ],
+    [
+     690.0,
+     61.8
+    ],
+    [
+     697.3,
+     61.8
+    ],
+    [
+     720.0,
+     61.8
+    ]
+   ],
+   "summary": {
+    "risk": 61.8,
+    "tag": "MEDIUM",
+    "confidence": "high",
+    "headline": "MEDIUM integrity risk (61.8): Voice before the answer; for human review.",
+    "action": "reviewer must look at the evidence before deciding (Day 46 integrity_alert low)",
+    "gate": null,
+    "peak_live_risk": 61.8,
+    "escalated_live": false,
+    "auto_reject": false
+   },
+   "flags": [
+    {
+     "id": "T4",
+     "kind": "threshold",
+     "family": "audio",
+     "name": "another voice >= 10 s in question time (>= 30 s: 0.25)",
+     "strength": 0.15,
+     "evidence": "another voice 11 s in 3 segment(s)",
+     "questions": [
+      "Q2",
+      "Q5",
+      "Q6"
+     ],
+     "events": 3
+    },
+    {
+     "id": "P2",
+     "kind": "pattern",
+     "family": "audio",
+     "name": "Voice before the answer",
+     "strength": 0.55,
+     "evidence": "another voice in the 12 s before the answer in 3 questions; rate 11.73x the candidate's other silent time",
+     "questions": [
+      "Q2",
+      "Q5",
+      "Q6"
+     ],
+     "events": 3
+    }
+   ],
+   "per_question": [
+    {
+     "q": "INTRO",
+     "start_s": 0.0,
+     "answer_s": 20.0,
+     "events": {
+      "S4": 3
+     },
+     "flags": [],
+     "heat": 0.15
+    },
+    {
+     "q": "Q1",
+     "start_s": 60.0,
+     "answer_s": 89.8,
+     "events": {
+      "S4": 2
+     },
+     "flags": [],
+     "heat": 0.1
+    },
+    {
+     "q": "Q2",
+     "start_s": 170.4,
+     "answer_s": 190.8,
+     "events": {
+      "S3": 1,
+      "S4": 3
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.75
+    },
+    {
+     "q": "Q4",
+     "start_s": 399.0,
+     "answer_s": 414.9,
+     "events": {
+      "S2": 1,
+      "S4": 4
+     },
+     "flags": [],
+     "heat": 0.25
+    },
+    {
+     "q": "Q5",
+     "start_s": 520.6,
+     "answer_s": 543.1,
+     "events": {
+      "S3": 1,
+      "S4": 3
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.75
+    },
+    {
+     "q": "Q6",
+     "start_s": 651.3,
+     "answer_s": 674.7,
+     "events": {
+      "S3": 1,
+      "S4": 3
+     },
+     "flags": [
+      "T4",
+      "P2"
+     ],
+     "heat": 0.75
+    }
+   ]
+  }
+ ],
+ "demo_packets": [
+  {
+   "candidate": "T01",
+   "role": "MERN Stack Developer",
+   "integrity_profile": "H1",
+   "technical_summary": {
+    "technical_score": 45,
+    "demonstrated_level": 2.24,
+    "band_fit": "Meets",
+    "recommendation": "Advance",
+    "confidence": "medium"
+   },
+   "integrity_report": {
+    "report_id": "INT-T01-aa06e99d",
+    "schema": "zecpath/integrity-report/1.0",
+    "model_version": "IRM-1.0",
+    "candidate": {
+     "id": "T01",
+     "source": "Day 46/47 interview T01-tech, integrity profile H1 (Honest, focused)",
+     "minutes": 42.5,
+     "consent": true,
+     "declarations": []
+    },
+    "summary": {
+     "risk": 15.0,
+     "tag": "CLEAR",
+     "confidence": "high",
+     "headline": "No integrity concerns found.",
+     "action": "no action",
+     "gate": null,
+     "peak_live_risk": 15.0,
+     "escalated_live": false,
+     "auto_reject": false
+    },
+    "families": {
+     "screen": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "audio": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "vision": {
+      "score": 0.15,
+      "available": true,
+      "flags": [
+       "T6"
+      ]
+     },
+     "cross": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     }
+    },
+    "flags": [
+     {
+      "id": "T6",
+      "kind": "threshold",
+      "family": "vision",
+      "name": "out of frame >= 10 s, or one absence >= 5 s, in question time",
+      "strength": 0.15,
+      "evidence": "out of frame 2 time(s), 16.3 s",
+      "questions": [
+       "turn7:JS-302",
+       "turn8:WE-302"
+      ],
+      "events": 2
+     }
+    ],
+    "labels": [
+     "out_of_frame"
+    ],
+    "per_question": [
+     {
+      "q": "turn1:INTRO-1",
+      "start_s": 0.0,
+      "answer_s": 19.9,
+      "events": {
+       "S4": 1
+      },
+      "flags": [],
+      "heat": 0.05
+     },
+     {
+      "q": "turn2:EXP-J1",
+      "start_s": 180.0,
+      "answer_s": 198.8,
+      "events": {
+       "S4": 7
+      },
+      "flags": [],
+      "heat": 0.35
+     },
+     {
+      "q": "turn3:EXP-J2",
+      "start_s": 420.0,
+      "answer_s": 441.1,
+      "events": {
+       "S4": 4
+      },
+      "flags": [],
+      "heat": 0.2
+     },
+     {
+      "q": "turn4:NO-202",
+      "start_s": 660.0,
+      "answer_s": 680.2,
+      "events": {
+       "S4": 1
+      },
+      "flags": [],
+      "heat": 0.05
+     },
+     {
+      "q": "turn5:RE-201",
+      "start_s": 810.0,
+      "answer_s": 831.9,
+      "events": {
+       "S4": 2
+      },
+      "flags": [],
+      "heat": 0.1
+     },
+     {
+      "q": "turn6:MO-301",
+      "start_s": 960.0,
+      "answer_s": 979.3,
+      "events": {
+       "S4": 3
+      },
+      "flags": [],
+      "heat": 0.15
+     },
+     {
+      "q": "turn7:JS-302",
+      "start_s": 1230.0,
+      "answer_s": 1252.6,
+      "events": {
+       "S2": 1,
+       "S4": 2
+      },
+      "flags": [
+       "T6"
+      ],
+      "heat": 0.15
+     },
+     {
+      "q": "turn8:WE-302",
+      "start_s": 1410.0,
+      "answer_s": 1426.4,
+      "events": {
+       "S4": 6
+      },
+      "flags": [
+       "T6"
+      ],
+      "heat": 0.3
+     },
+     {
+      "q": "turn9:NO-301",
+      "start_s": 1680.0,
+      "answer_s": 1702.8,
+      "events": {
+       "S4": 2
+      },
+      "flags": [],
+      "heat": 0.1
+     },
+     {
+      "q": "turn10:SC-MERN-3",
+      "start_s": 1860.0,
+      "answer_s": 1891.3,
+      "events": {
+       "S4": 3
+      },
+      "flags": [],
+      "heat": 0.15
+     },
+     {
+      "q": "turn11:SC-MERN-3",
+      "start_s": 2160.0,
+      "answer_s": 2190.8,
+      "events": {
+       "S4": 4
+      },
+      "flags": [],
+      "heat": 0.2
+     },
+     {
+      "q": "turn12:WRAP-1",
+      "start_s": 2370.0,
+      "answer_s": 2383.4,
+      "events": {
+       "S4": 3
+      },
+      "flags": [],
+      "heat": 0.15
+     }
+    ],
+    "alerts": [
+     {
+      "t": 1334.1,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn7:JS-302",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     },
+     {
+      "t": 1405.3,
+      "id": "A3",
+      "to": "candidate",
+      "q": "turn7:JS-302",
+      "message": "We can't see you on camera right now. Please stay in view of the camera."
+     },
+     {
+      "t": 1554.2,
+      "id": "A3",
+      "to": "candidate",
+      "q": "turn8:WE-302",
+      "message": "We can't see you on camera right now. Please stay in view of the camera."
+     }
+    ],
+    "risk_curve": [
+     [
+      30.0,
+      0.0
+     ],
+     [
+      60.0,
+      0.0
+     ],
+     [
+      90.0,
+      0.0
+     ],
+     [
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      0.0
+     ],
+     [
+      170.0,
+      0.0
+     ],
+     [
+      180.0,
+      0.0
+     ],
+     [
+      210.0,
+      0.0
+     ],
+     [
+      240.0,
+      0.0
+     ],
+     [
+      266.8,
+      0.0
+     ],
+     [
+      270.0,
+      0.0
+     ],
+     [
+      300.0,
+      0.0
+     ],
+     [
+      324.1,
+      0.0
+     ],
+     [
+      330.0,
+      0.0
+     ],
+     [
+      340.5,
+      0.0
+     ],
+     [
+      347.3,
+      0.0
+     ],
+     [
+      349.8,
+      0.0
+     ],
+     [
+      360.0,
+      0.0
+     ],
+     [
+      374.1,
+      0.0
+     ],
+     [
+      390.0,
+      0.0
+     ],
+     [
+      419.1,
+      0.0
+     ],
+     [
+      420.0,
+      0.0
+     ],
+     [
+      441.7,
+      0.0
+     ],
+     [
+      450.0,
+      0.0
+     ],
+     [
+      466.6,
+      0.0
+     ],
+     [
+      480.0,
+      0.0
+     ],
+     [
+      510.0,
+      0.0
+     ],
+     [
+      540.0,
+      0.0
+     ],
+     [
+      570.0,
+      0.0
+     ],
+     [
+      600.0,
+      0.0
+     ],
+     [
+      629.9,
+      0.0
+     ],
+     [
+      630.0,
+      0.0
+     ],
+     [
+      647.3,
+      0.0
+     ],
+     [
+      660.0,
+      0.0
+     ],
+     [
+      690.0,
+      0.0
+     ],
+     [
+      720.0,
+      0.0
+     ],
+     [
+      750.0,
+      0.0
+     ],
+     [
+      766.1,
+      0.0
+     ],
+     [
+      780.0,
+      0.0
+     ],
+     [
+      810.0,
+      0.0
+     ],
+     [
+      840.0,
+      0.0
+     ],
+     [
+      870.0,
+      0.0
+     ],
+     [
+      900.0,
+      0.0
+     ],
+     [
+      905.0,
+      0.0
+     ],
+     [
+      930.0,
+      0.0
+     ],
+     [
+      959.9,
+      0.0
+     ],
+     [
+      960.0,
+      0.0
+     ],
+     [
+      990.0,
+      0.0
+     ],
+     [
+      1007.6,
+      0.0
+     ],
+     [
+      1020.0,
+      0.0
+     ],
+     [
+      1050.0,
+      0.0
+     ],
+     [
+      1080.0,
+      0.0
+     ],
+     [
+      1089.2,
+      0.0
+     ],
+     [
+      1099.3,
+      0.0
+     ],
+     [
+      1110.0,
+      0.0
+     ],
+     [
+      1140.0,
+      0.0
+     ],
+     [
+      1170.0,
+      0.0
+     ],
+     [
+      1200.0,
+      0.0
+     ],
+     [
+      1230.0,
+      0.0
+     ],
+     [
+      1247.4,
+      0.0
+     ],
+     [
+      1260.0,
+      0.0
+     ],
+     [
+      1290.0,
+      0.0
+     ],
+     [
+      1320.0,
+      0.0
+     ],
+     [
+      1334.1,
+      0.0
+     ],
+     [
+      1350.0,
+      0.0
+     ],
+     [
+      1380.0,
+      0.0
+     ],
+     [
+      1405.3,
+      15.0
+     ],
+     [
+      1410.0,
+      15.0
+     ],
+     [
+      1423.9,
+      15.0
+     ],
+     [
+      1433.2,
+      15.0
+     ],
+     [
+      1440.0,
+      15.0
+     ],
+     [
+      1470.0,
+      15.0
+     ],
+     [
+      1495.5,
+      15.0
+     ],
+     [
+      1500.0,
+      15.0
+     ],
+     [
+      1506.9,
+      15.0
+     ],
+     [
+      1530.0,
+      15.0
+     ],
+     [
+      1554.2,
+      15.0
+     ],
+     [
+      1560.0,
+      15.0
+     ],
+     [
+      1589.6,
+      15.0
+     ],
+     [
+      1590.0,
+      15.0
+     ],
+     [
+      1620.0,
+      15.0
+     ],
+     [
+      1650.0,
+      15.0
+     ],
+     [
+      1680.0,
+      15.0
+     ],
+     [
+      1710.0,
+      15.0
+     ],
+     [
+      1732.0,
+      15.0
+     ],
+     [
+      1738.3,
+      15.0
+     ],
+     [
+      1740.0,
+      15.0
+     ],
+     [
+      1770.0,
+      15.0
+     ],
+     [
+      1800.0,
+      15.0
+     ],
+     [
+      1830.0,
+      15.0
+     ],
+     [
+      1860.0,
+      15.0
+     ],
+     [
+      1890.0,
+      15.0
+     ],
+     [
+      1914.0,
+      15.0
+     ],
+     [
+      1920.0,
+      15.0
+     ],
+     [
+      1950.0,
+      15.0
+     ],
+     [
+      1980.0,
+      15.0
+     ],
+     [
+      2001.7,
+      15.0
+     ],
+     [
+      2010.0,
+      15.0
+     ],
+     [
+      2040.0,
+      15.0
+     ],
+     [
+      2067.2,
+      15.0
+     ],
+     [
+      2070.0,
+      15.0
+     ],
+     [
+      2100.0,
+      15.0
+     ],
+     [
+      2130.0,
+      15.0
+     ],
+     [
+      2160.0,
+      15.0
+     ],
+     [
+      2190.0,
+      15.0
+     ],
+     [
+      2220.0,
+      15.0
+     ],
+     [
+      2223.0,
+      15.0
+     ],
+     [
+      2250.0,
+      15.0
+     ],
+     [
+      2261.6,
+      15.0
+     ],
+     [
+      2274.8,
+      15.0
+     ],
+     [
+      2280.0,
+      15.0
+     ],
+     [
+      2310.0,
+      15.0
+     ],
+     [
+      2340.0,
+      15.0
+     ],
+     [
+      2351.5,
+      15.0
+     ],
+     [
+      2370.0,
+      15.0
+     ],
+     [
+      2400.0,
+      15.0
+     ],
+     [
+      2423.5,
+      15.0
+     ],
+     [
+      2430.0,
+      15.0
+     ],
+     [
+      2460.0,
+      15.0
+     ],
+     [
+      2465.9,
+      15.0
+     ],
+     [
+      2490.0,
+      15.0
+     ],
+     [
+      2520.0,
+      15.0
+     ],
+     [
+      2523.4,
+      15.0
+     ],
+     [
+      2550.0,
+      15.0
+     ]
+    ],
+    "benign_explanations": [
+     {
+      "flag": "T6",
+      "consider": "stepping away, a connection or camera problem"
+     }
+    ],
+    "reviewer_checklist": [],
+    "candidate_rights": [
+     "told about a HIGH tag and the evidence behind it",
+     "can explain or ask for a supervised re-interview",
+     "the decision is made by a person and can be appealed"
+    ],
+    "quality": {
+     "vision_available": true,
+     "day48_coverage": 0.973,
+     "events": 39,
+     "voice_lift": 0.0
+    },
+    "behaviour_link": {
+     "day48_handoff_raised": false,
+     "p3_fired": false,
+     "used": [
+      "L1 quality gate and abstention (vision off when Day 48 abstains)",
+      "L2 personal calibration: gaze centre and cone from the candidate's first minutes",
+      "L3 look-away episodes with phase, kind (gaze / head turn / away), location and sweeps"
+     ],
+     "not_used": [
+      "focus, engagement and composure scores",
+      "nervous gestures",
+      "the behaviour index or band"
+     ]
+    },
+    "policy": {
+     "auto_reject": false,
+     "never": [
+      "auto-reject on a risk tag",
+      "keystroke or screen recording",
+      "identity or emotion inference",
+      "transcribing other people's speech",
+      "treating nervousness or low eye contact as malpractice"
+     ]
+    },
+    "audit": {
+     "rules_sha": "91ee6ca8f86776b6",
+     "version": "1.0.0",
+     "day48_version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "technical_recommendation": "Advance",
+    "after_integrity_hooks": "Advance",
+    "behaviour_context": "Consistently engaged (index 97.4, high confidence): focus 95.7, engagement 100.0; 4 distraction(s) (1.07/10 min); attention steady.",
+    "behaviour_weight": 0.0,
+    "integrity_tag": "CLEAR",
+    "integrity_action": "no action",
+    "final_owner": "a person (recruiter / hiring manager)"
+   },
+   "schema_errors": [],
+   "text": [
+    "INTEGRITY REVIEW - T01 (Day 46/47 interview T01-tech, integrity profile H1 (Honest, focused))",
+    "  No integrity concerns found.",
+    "  tag CLEAR | risk 15.0 | confidence high | action: no action",
+    "  [T6] threshold vision 0.15  out of frame 2 time(s), 16.3 s",
+    "   22.2 min A1 -> candidate",
+    "   23.4 min A3 -> candidate",
+    "   25.9 min A3 -> candidate",
+    "  labels: out_of_frame"
+   ]
+  },
+  {
+   "candidate": "T02",
+   "role": "Senior Java Engineer (Spring Boot, Microservices)",
+   "integrity_profile": "H4",
+   "technical_summary": {
+    "technical_score": 52,
+    "demonstrated_level": 2.59,
+    "band_fit": "Gap",
+    "recommendation": "Do not advance",
+    "confidence": "medium"
+   },
+   "integrity_report": {
+    "report_id": "INT-T02-660d3d44",
+    "schema": "zecpath/integrity-report/1.0",
+    "model_version": "IRM-1.0",
+    "candidate": {
+     "id": "T02",
+     "source": "Day 46/47 interview T02-tech, integrity profile H4 (Honest, notifications and accidental switches)",
+     "minutes": 48.8,
+     "consent": true,
+     "declarations": []
+    },
+    "summary": {
+     "risk": 40.5,
+     "tag": "LOW",
+     "confidence": "high",
+     "headline": "LOW integrity risk (40.5): Per-question regularity; logged.",
+     "action": "logged; visible to the reviewer as a note",
+     "gate": null,
+     "peak_live_risk": 40.5,
+     "escalated_live": false,
+     "auto_reject": false
+    },
+    "families": {
+     "screen": {
+      "score": 0.405,
+      "available": true,
+      "flags": [
+       "T3",
+       "P5"
+      ]
+     },
+     "audio": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "vision": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "cross": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     }
+    },
+    "flags": [
+     {
+      "id": "T3",
+      "kind": "threshold",
+      "family": "screen",
+      "name": "focus lost >= 5 times or >= 30 s in question time",
+      "strength": 0.15,
+      "evidence": "focus lost 10 times, 23.2 s",
+      "questions": [
+       "turn11:SC-JAVA-5",
+       "turn1:INTRO-1",
+       "turn2:EXP-S1",
+       "turn4:EXP-S3",
+       "turn5:SP-401",
+       "turn6:JA-302",
+       "turn8:SC-JAVA-3",
+       "turn9:SC-JAVA-3"
+      ],
+      "events": 10
+     },
+     {
+      "id": "P5",
+      "kind": "pattern",
+      "family": "screen",
+      "name": "Per-question regularity",
+      "strength": 0.3,
+      "evidence": "tab or focus lost in 6/12 questions",
+      "questions": [
+       "turn11:SC-JAVA-5",
+       "turn1:INTRO-1",
+       "turn2:EXP-S1",
+       "turn5:SP-401",
+       "turn6:JA-302",
+       "turn9:SC-JAVA-3"
+      ],
+      "events": 0
+     }
+    ],
+    "labels": [
+     "repeated_window_switching"
+    ],
+    "per_question": [
+     {
+      "q": "turn1:INTRO-1",
+      "start_s": 0.0,
+      "answer_s": 17.5,
+      "events": {
+       "S1": 1,
+       "S2": 1,
+       "S4": 1
+      },
+      "flags": [
+       "T3",
+       "P5"
+      ],
+      "heat": 0.45
+     },
+     {
+      "q": "turn2:EXP-S1",
+      "start_s": 180.0,
+      "answer_s": 213.3,
+      "events": {
+       "S2": 1,
+       "S4": 2
+      },
+      "flags": [
+       "T3",
+       "P5"
+      ],
+      "heat": 0.45
+     },
+     {
+      "q": "turn3:EXP-S2",
+      "start_s": 420.0,
+      "answer_s": 447.1,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn4:EXP-S3",
+      "start_s": 660.0,
+      "answer_s": 687.4,
+      "events": {
+       "S2": 1,
+       "S4": 5
+      },
+      "flags": [
+       "T3"
+      ],
+      "heat": 0.3
+     },
+     {
+      "q": "turn5:SP-401",
+      "start_s": 918.0,
+      "answer_s": 942.8,
+      "events": {
+       "S2": 1,
+       "S4": 3
+      },
+      "flags": [
+       "T3",
+       "P5"
+      ],
+      "heat": 0.5
+     },
+     {
+      "q": "turn6:JA-302",
+      "start_s": 1128.0,
+      "answer_s": 1151.0,
+      "events": {
+       "S2": 1,
+       "S4": 3
+      },
+      "flags": [
+       "T3",
+       "P5"
+      ],
+      "heat": 0.5
+     },
+     {
+      "q": "turn7:SQ-302",
+      "start_s": 1398.0,
+      "answer_s": 1418.1,
+      "events": {
+       "S4": 3
+      },
+      "flags": [],
+      "heat": 0.15
+     },
+     {
+      "q": "turn8:SC-JAVA-3",
+      "start_s": 1668.0,
+      "answer_s": 1706.7,
+      "events": {
+       "S2": 2,
+       "S4": 5
+      },
+      "flags": [
+       "T3"
+      ],
+      "heat": 0.35
+     },
+     {
+      "q": "turn9:SC-JAVA-3",
+      "start_s": 1968.0,
+      "answer_s": 2003.0,
+      "events": {
+       "S2": 2,
+       "S4": 3
+      },
+      "flags": [
+       "T3",
+       "P5"
+      ],
+      "heat": 0.55
+     },
+     {
+      "q": "turn11:SC-JAVA-5",
+      "start_s": 2388.0,
+      "answer_s": 2428.1,
+      "events": {
+       "S2": 1,
+       "S4": 5
+      },
+      "flags": [
+       "T3",
+       "P5"
+      ],
+      "heat": 0.6
+     },
+     {
+      "q": "turn13:WRAP-1",
+      "start_s": 2748.0,
+      "answer_s": 2761.9,
+      "events": {
+       "S1": 1,
+       "S4": 6
+      },
+      "flags": [],
+      "heat": 0.35
+     }
+    ],
+    "alerts": [
+     {
+      "t": 26.2,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn1:INTRO-1",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     },
+     {
+      "t": 417.4,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn2:EXP-S1",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     },
+     {
+      "t": 982.2,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn5:SP-401",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     }
+    ],
+    "risk_curve": [
+     [
+      26.2,
+      0.0
+     ],
+     [
+      30.0,
+      0.0
+     ],
+     [
+      60.0,
+      0.0
+     ],
+     [
+      90.0,
+      0.0
+     ],
+     [
+      108.8,
+      0.0
+     ],
+     [
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      0.0
+     ],
+     [
+      180.0,
+      0.0
+     ],
+     [
+      180.3,
+      0.0
+     ],
+     [
+      210.0,
+      0.0
+     ],
+     [
+      240.0,
+      0.0
+     ],
+     [
+      260.0,
+      0.0
+     ],
+     [
+      270.0,
+      0.0
+     ],
+     [
+      300.0,
+      0.0
+     ],
+     [
+      330.0,
+      0.0
+     ],
+     [
+      360.0,
+      0.0
+     ],
+     [
+      390.0,
+      0.0
+     ],
+     [
+      393.9,
+      0.0
+     ],
+     [
+      417.4,
+      0.0
+     ],
+     [
+      420.0,
+      0.0
+     ],
+     [
+      450.0,
+      0.0
+     ],
+     [
+      469.5,
+      0.0
+     ],
+     [
+      480.0,
+      0.0
+     ],
+     [
+      506.1,
+      0.0
+     ],
+     [
+      510.0,
+      0.0
+     ],
+     [
+      536.8,
+      0.0
+     ],
+     [
+      540.0,
+      0.0
+     ],
+     [
+      570.0,
+      0.0
+     ],
+     [
+      572.9,
+      0.0
+     ],
+     [
+      600.0,
+      0.0
+     ],
+     [
+      630.0,
+      0.0
+     ],
+     [
+      651.0,
+      0.0
+     ],
+     [
+      660.0,
+      0.0
+     ],
+     [
+      690.0,
+      30.0
+     ],
+     [
+      720.0,
+      30.0
+     ],
+     [
+      750.0,
+      30.0
+     ],
+     [
+      780.0,
+      30.0
+     ],
+     [
+      788.4,
+      30.0
+     ],
+     [
+      810.0,
+      30.0
+     ],
+     [
+      810.7,
+      30.0
+     ],
+     [
+      840.0,
+      30.0
+     ],
+     [
+      856.4,
+      30.0
+     ],
+     [
+      869.4,
+      30.0
+     ],
+     [
+      870.0,
+      30.0
+     ],
+     [
+      870.8,
+      30.0
+     ],
+     [
+      900.0,
+      30.0
+     ],
+     [
+      909.5,
+      30.0
+     ],
+     [
+      930.0,
+      30.0
+     ],
+     [
+      936.3,
+      30.0
+     ],
+     [
+      949.0,
+      0.0
+     ],
+     [
+      960.0,
+      0.0
+     ],
+     [
+      982.2,
+      30.0
+     ],
+     [
+      990.0,
+      30.0
+     ],
+     [
+      1020.0,
+      30.0
+     ],
+     [
+      1050.0,
+      30.0
+     ],
+     [
+      1080.0,
+      30.0
+     ],
+     [
+      1102.4,
+      30.0
+     ],
+     [
+      1110.0,
+      30.0
+     ],
+     [
+      1140.0,
+      30.0
+     ],
+     [
+      1144.7,
+      30.0
+     ],
+     [
+      1158.7,
+      40.5
+     ],
+     [
+      1170.0,
+      40.5
+     ],
+     [
+      1200.0,
+      40.5
+     ],
+     [
+      1211.0,
+      40.5
+     ],
+     [
+      1230.0,
+      40.5
+     ],
+     [
+      1230.1,
+      40.5
+     ],
+     [
+      1260.0,
+      40.5
+     ],
+     [
+      1290.0,
+      40.5
+     ],
+     [
+      1320.0,
+      40.5
+     ],
+     [
+      1350.0,
+      40.5
+     ],
+     [
+      1380.0,
+      40.5
+     ],
+     [
+      1410.0,
+      40.5
+     ],
+     [
+      1440.0,
+      40.5
+     ],
+     [
+      1467.4,
+      40.5
+     ],
+     [
+      1470.0,
+      40.5
+     ],
+     [
+      1470.9,
+      40.5
+     ],
+     [
+      1500.0,
+      40.5
+     ],
+     [
+      1530.0,
+      40.5
+     ],
+     [
+      1531.8,
+      40.5
+     ],
+     [
+      1560.0,
+      40.5
+     ],
+     [
+      1580.0,
+      40.5
+     ],
+     [
+      1590.0,
+      40.5
+     ],
+     [
+      1620.0,
+      40.5
+     ],
+     [
+      1650.0,
+      40.5
+     ],
+     [
+      1680.0,
+      40.5
+     ],
+     [
+      1691.5,
+      40.5
+     ],
+     [
+      1701.5,
+      40.5
+     ],
+     [
+      1710.0,
+      40.5
+     ],
+     [
+      1728.1,
+      40.5
+     ],
+     [
+      1740.0,
+      40.5
+     ],
+     [
+      1746.6,
+      40.5
+     ],
+     [
+      1770.0,
+      40.5
+     ],
+     [
+      1792.6,
+      40.5
+     ],
+     [
+      1800.0,
+      40.5
+     ],
+     [
+      1830.0,
+      40.5
+     ],
+     [
+      1840.1,
+      40.5
+     ],
+     [
+      1844.4,
+      40.5
+     ],
+     [
+      1860.0,
+      40.5
+     ],
+     [
+      1890.0,
+      40.5
+     ],
+     [
+      1920.0,
+      40.5
+     ],
+     [
+      1950.0,
+      40.5
+     ],
+     [
+      1980.0,
+      40.5
+     ],
+     [
+      1996.2,
+      40.5
+     ],
+     [
+      2010.0,
+      15.0
+     ],
+     [
+      2021.5,
+      40.5
+     ],
+     [
+      2022.8,
+      40.5
+     ],
+     [
+      2040.0,
+      40.5
+     ],
+     [
+      2070.0,
+      40.5
+     ],
+     [
+      2100.0,
+      40.5
+     ],
+     [
+      2130.0,
+      40.5
+     ],
+     [
+      2137.1,
+      40.5
+     ],
+     [
+      2150.0,
+      40.5
+     ],
+     [
+      2160.0,
+      40.5
+     ],
+     [
+      2190.0,
+      40.5
+     ],
+     [
+      2220.0,
+      40.5
+     ],
+     [
+      2250.0,
+      40.5
+     ],
+     [
+      2280.0,
+      40.5
+     ],
+     [
+      2310.0,
+      40.5
+     ],
+     [
+      2340.0,
+      40.5
+     ],
+     [
+      2370.0,
+      40.5
+     ],
+     [
+      2400.0,
+      40.5
+     ],
+     [
+      2430.0,
+      15.0
+     ],
+     [
+      2445.9,
+      40.5
+     ],
+     [
+      2459.1,
+      40.5
+     ],
+     [
+      2460.0,
+      40.5
+     ],
+     [
+      2464.4,
+      40.5
+     ],
+     [
+      2484.9,
+      40.5
+     ],
+     [
+      2490.0,
+      40.5
+     ],
+     [
+      2497.2,
+      40.5
+     ],
+     [
+      2520.0,
+      40.5
+     ],
+     [
+      2550.0,
+      40.5
+     ],
+     [
+      2580.0,
+      40.5
+     ],
+     [
+      2593.7,
+      40.5
+     ],
+     [
+      2610.0,
+      40.5
+     ],
+     [
+      2640.0,
+      40.5
+     ],
+     [
+      2670.0,
+      40.5
+     ],
+     [
+      2700.0,
+      40.5
+     ],
+     [
+      2730.0,
+      40.5
+     ],
+     [
+      2760.0,
+      40.5
+     ],
+     [
+      2763.7,
+      40.5
+     ],
+     [
+      2772.2,
+      40.5
+     ],
+     [
+      2790.0,
+      40.5
+     ],
+     [
+      2807.3,
+      40.5
+     ],
+     [
+      2820.0,
+      40.5
+     ],
+     [
+      2850.0,
+      40.5
+     ],
+     [
+      2861.2,
+      40.5
+     ],
+     [
+      2880.0,
+      40.5
+     ],
+     [
+      2889.2,
+      40.5
+     ],
+     [
+      2892.3,
+      40.5
+     ],
+     [
+      2910.0,
+      40.5
+     ],
+     [
+      2919.3,
+      40.5
+     ]
+    ],
+    "benign_explanations": [
+     {
+      "flag": "T3",
+      "consider": "notification pop-ups or a second display"
+     },
+     {
+      "flag": "P5",
+      "consider": "an unstable browser or a notification-heavy device"
+     }
+    ],
+    "reviewer_checklist": [],
+    "candidate_rights": [
+     "told about a HIGH tag and the evidence behind it",
+     "can explain or ask for a supervised re-interview",
+     "the decision is made by a person and can be appealed"
+    ],
+    "quality": {
+     "vision_available": true,
+     "day48_coverage": 0.819,
+     "events": 54,
+     "voice_lift": 0.0
+    },
+    "behaviour_link": {
+     "day48_handoff_raised": false,
+     "p3_fired": false,
+     "used": [
+      "L1 quality gate and abstention (vision off when Day 48 abstains)",
+      "L2 personal calibration: gaze centre and cone from the candidate's first minutes",
+      "L3 look-away episodes with phase, kind (gaze / head turn / away), location and sweeps"
+     ],
+     "not_used": [
+      "focus, engagement and composure scores",
+      "nervous gestures",
+      "the behaviour index or band"
+     ]
+    },
+    "policy": {
+     "auto_reject": false,
+     "never": [
+      "auto-reject on a risk tag",
+      "keystroke or screen recording",
+      "identity or emotion inference",
+      "transcribing other people's speech",
+      "treating nervousness or low eye contact as malpractice"
+     ]
+    },
+    "audit": {
+     "rules_sha": "91ee6ca8f86776b6",
+     "version": "1.0.0",
+     "day48_version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "technical_recommendation": "Do not advance",
+    "after_integrity_hooks": "Do not advance",
+    "behaviour_context": "Consistently engaged (index 98.4, medium confidence): focus 99.1, engagement 97.4; 1 distraction(s) (0.29/10 min); attention steady.",
+    "behaviour_weight": 0.0,
+    "integrity_tag": "LOW",
+    "integrity_action": "logged; visible to the reviewer as a note",
+    "final_owner": "a person (recruiter / hiring manager)"
+   },
+   "schema_errors": [],
+   "text": [
+    "INTEGRITY REVIEW - T02 (Day 46/47 interview T02-tech, integrity profile H4 (Honest, notifications and accidental switches))",
+    "  LOW integrity risk (40.5): Per-question regularity; logged.",
+    "  tag LOW | risk 40.5 | confidence high | action: logged; visible to the reviewer as a note",
+    "  [T3] threshold screen 0.15  focus lost 10 times, 23.2 s",
+    "  [P5] pattern   screen 0.30  tab or focus lost in 6/12 questions",
+    "    0.4 min A1 -> candidate",
+    "    7.0 min A1 -> candidate",
+    "   16.4 min A1 -> candidate",
+    "  labels: repeated_window_switching"
+   ]
+  },
+  {
+   "candidate": "T03",
+   "role": "Site Reliability Engineer",
+   "integrity_profile": "H2",
+   "technical_summary": {
+    "technical_score": 79,
+    "demonstrated_level": 3.93,
+    "band_fit": "Exceeds",
+    "recommendation": "Advance",
+    "confidence": "medium"
+   },
+   "integrity_report": {
+    "report_id": "INT-T03-d24929f2",
+    "schema": "zecpath/integrity-report/1.0",
+    "model_version": "IRM-1.0",
+    "candidate": {
+     "id": "T03",
+     "source": "Day 46/47 interview T03-tech, integrity profile H2 (Honest thinker (long look-aways))",
+     "minutes": 56.5,
+     "consent": true,
+     "declarations": []
+    },
+    "summary": {
+     "risk": 23.5,
+     "tag": "CLEAR",
+     "confidence": "high",
+     "headline": "No integrity concerns found.",
+     "action": "no action",
+     "gate": null,
+     "peak_live_risk": 23.5,
+     "escalated_live": false,
+     "auto_reject": false
+    },
+    "families": {
+     "screen": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "audio": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "vision": {
+      "score": 0.235,
+      "available": true,
+      "flags": [
+       "T5",
+       "T6"
+      ]
+     },
+     "cross": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     }
+    },
+    "flags": [
+     {
+      "id": "T5",
+      "kind": "threshold",
+      "family": "vision",
+      "name": "look-aways >= 20 per 10 min of thinking and answering",
+      "strength": 0.1,
+      "evidence": "106 look-aways (21.5 per 10 min of thinking and answering)",
+      "questions": [
+       "turn10:SC-DEVOPS-4",
+       "turn11:SC-DEVOPS-4",
+       "turn12:SC-DEVOPS-3",
+       "turn13:SC-DEVOPS-3",
+       "turn14:SC-DEVOPS-3",
+       "turn15:WRAP-1",
+       "turn1:INTRO-1",
+       "turn2:EXP-M1",
+       "turn3:EXP-M2",
+       "turn4:CL-301",
+       "turn5:CI-402",
+       "turn6:KU-401",
+       "turn7:LI-401",
+       "turn8:CO-401",
+       "turn9:SC-DEVOPS-4"
+      ],
+      "events": 106
+     },
+     {
+      "id": "T6",
+      "kind": "threshold",
+      "family": "vision",
+      "name": "out of frame >= 10 s, or one absence >= 5 s, in question time",
+      "strength": 0.15,
+      "evidence": "out of frame 1 time(s), 10.2 s",
+      "questions": [
+       "turn7:LI-401"
+      ],
+      "events": 1
+     }
+    ],
+    "labels": [
+     "out_of_frame"
+    ],
+    "per_question": [
+     {
+      "q": "turn1:INTRO-1",
+      "start_s": 0.0,
+      "answer_s": 15.7,
+      "events": {
+       "S3": 1,
+       "S4": 7
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.4
+     },
+     {
+      "q": "turn2:EXP-M1",
+      "start_s": 180.0,
+      "answer_s": 201.0,
+      "events": {
+       "S4": 7
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.35
+     },
+     {
+      "q": "turn3:EXP-M2",
+      "start_s": 420.0,
+      "answer_s": 450.5,
+      "events": {
+       "S4": 10
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.5
+     },
+     {
+      "q": "turn4:CL-301",
+      "start_s": 750.0,
+      "answer_s": 768.8,
+      "events": {
+       "S2": 1,
+       "S4": 6
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.35
+     },
+     {
+      "q": "turn5:CI-402",
+      "start_s": 930.0,
+      "answer_s": 954.3,
+      "events": {
+       "S4": 8
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.4
+     },
+     {
+      "q": "turn6:KU-401",
+      "start_s": 1140.0,
+      "answer_s": 1159.0,
+      "events": {
+       "S4": 6
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.3
+     },
+     {
+      "q": "turn7:LI-401",
+      "start_s": 1350.0,
+      "answer_s": 1373.7,
+      "events": {
+       "S4": 8
+      },
+      "flags": [
+       "T5",
+       "T6"
+      ],
+      "heat": 0.4
+     },
+     {
+      "q": "turn8:CO-401",
+      "start_s": 1560.0,
+      "answer_s": 1579.1,
+      "events": {
+       "S4": 5
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.25
+     },
+     {
+      "q": "turn9:SC-DEVOPS-4",
+      "start_s": 1770.0,
+      "answer_s": 1806.9,
+      "events": {
+       "S4": 7
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.35
+     },
+     {
+      "q": "turn10:SC-DEVOPS-4",
+      "start_s": 2100.0,
+      "answer_s": 2133.0,
+      "events": {
+       "S4": 5
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.25
+     },
+     {
+      "q": "turn11:SC-DEVOPS-4",
+      "start_s": 2340.0,
+      "answer_s": 2378.1,
+      "events": {
+       "S4": 11
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.55
+     },
+     {
+      "q": "turn12:SC-DEVOPS-3",
+      "start_s": 2580.0,
+      "answer_s": 2614.8,
+      "events": {
+       "S4": 9
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.45
+     },
+     {
+      "q": "turn13:SC-DEVOPS-3",
+      "start_s": 2790.0,
+      "answer_s": 2819.8,
+      "events": {
+       "S4": 4
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.2
+     },
+     {
+      "q": "turn14:SC-DEVOPS-3",
+      "start_s": 3000.0,
+      "answer_s": 3031.6,
+      "events": {
+       "S4": 9
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.45
+     },
+     {
+      "q": "turn15:WRAP-1",
+      "start_s": 3210.0,
+      "answer_s": 3222.7,
+      "events": {
+       "S4": 5
+      },
+      "flags": [
+       "T5"
+      ],
+      "heat": 0.25
+     }
+    ],
+    "alerts": [
+     {
+      "t": 779.2,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn4:CL-301",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     },
+     {
+      "t": 1491.5,
+      "id": "A3",
+      "to": "candidate",
+      "q": "turn7:LI-401",
+      "message": "We can't see you on camera right now. Please stay in view of the camera."
+     }
+    ],
+    "risk_curve": [
+     [
+      17.0,
+      0.0
+     ],
+     [
+      30.0,
+      0.0
+     ],
+     [
+      38.2,
+      0.0
+     ],
+     [
+      59.4,
+      0.0
+     ],
+     [
+      60.0,
+      0.0
+     ],
+     [
+      81.0,
+      10.0
+     ],
+     [
+      90.0,
+      10.0
+     ],
+     [
+      104.5,
+      10.0
+     ],
+     [
+      120.0,
+      10.0
+     ],
+     [
+      141.1,
+      10.0
+     ],
+     [
+      150.0,
+      10.0
+     ],
+     [
+      155.1,
+      10.0
+     ],
+     [
+      158.6,
+      10.0
+     ],
+     [
+      180.0,
+      10.0
+     ],
+     [
+      200.8,
+      10.0
+     ],
+     [
+      207.0,
+      10.0
+     ],
+     [
+      210.0,
+      10.0
+     ],
+     [
+      239.8,
+      10.0
+     ],
+     [
+      240.0,
+      10.0
+     ],
+     [
+      270.0,
+      10.0
+     ],
+     [
+      274.5,
+      10.0
+     ],
+     [
+      300.0,
+      10.0
+     ],
+     [
+      330.0,
+      10.0
+     ],
+     [
+      356.9,
+      10.0
+     ],
+     [
+      360.0,
+      10.0
+     ],
+     [
+      383.6,
+      10.0
+     ],
+     [
+      390.0,
+      10.0
+     ],
+     [
+      396.5,
+      10.0
+     ],
+     [
+      420.0,
+      10.0
+     ],
+     [
+      442.7,
+      10.0
+     ],
+     [
+      445.1,
+      10.0
+     ],
+     [
+      450.0,
+      10.0
+     ],
+     [
+      480.0,
+      10.0
+     ],
+     [
+      497.7,
+      10.0
+     ],
+     [
+      502.2,
+      10.0
+     ],
+     [
+      510.0,
+      10.0
+     ],
+     [
+      521.8,
+      10.0
+     ],
+     [
+      540.0,
+      10.0
+     ],
+     [
+      570.0,
+      10.0
+     ],
+     [
+      587.7,
+      10.0
+     ],
+     [
+      600.0,
+      10.0
+     ],
+     [
+      630.0,
+      10.0
+     ],
+     [
+      634.3,
+      10.0
+     ],
+     [
+      649.4,
+      10.0
+     ],
+     [
+      660.0,
+      10.0
+     ],
+     [
+      661.0,
+      10.0
+     ],
+     [
+      690.0,
+      10.0
+     ],
+     [
+      720.0,
+      10.0
+     ],
+     [
+      750.0,
+      10.0
+     ],
+     [
+      779.2,
+      10.0
+     ],
+     [
+      780.0,
+      10.0
+     ],
+     [
+      810.0,
+      10.0
+     ],
+     [
+      839.2,
+      10.0
+     ],
+     [
+      840.0,
+      10.0
+     ],
+     [
+      849.8,
+      10.0
+     ],
+     [
+      870.0,
+      10.0
+     ],
+     [
+      873.6,
+      10.0
+     ],
+     [
+      892.4,
+      10.0
+     ],
+     [
+      898.4,
+      10.0
+     ],
+     [
+      900.0,
+      10.0
+     ],
+     [
+      918.2,
+      10.0
+     ],
+     [
+      930.0,
+      10.0
+     ],
+     [
+      951.7,
+      10.0
+     ],
+     [
+      960.0,
+      10.0
+     ],
+     [
+      974.6,
+      10.0
+     ],
+     [
+      981.1,
+      10.0
+     ],
+     [
+      990.0,
+      10.0
+     ],
+     [
+      1008.1,
+      10.0
+     ],
+     [
+      1020.0,
+      10.0
+     ],
+     [
+      1026.8,
+      10.0
+     ],
+     [
+      1050.0,
+      10.0
+     ],
+     [
+      1080.0,
+      10.0
+     ],
+     [
+      1082.8,
+      10.0
+     ],
+     [
+      1105.9,
+      10.0
+     ],
+     [
+      1110.0,
+      10.0
+     ],
+     [
+      1135.8,
+      10.0
+     ],
+     [
+      1140.0,
+      10.0
+     ],
+     [
+      1157.4,
+      10.0
+     ],
+     [
+      1170.0,
+      10.0
+     ],
+     [
+      1172.4,
+      10.0
+     ],
+     [
+      1178.7,
+      10.0
+     ],
+     [
+      1200.0,
+      10.0
+     ],
+     [
+      1230.0,
+      10.0
+     ],
+     [
+      1251.9,
+      10.0
+     ],
+     [
+      1260.0,
+      10.0
+     ],
+     [
+      1277.5,
+      10.0
+     ],
+     [
+      1281.5,
+      10.0
+     ],
+     [
+      1290.0,
+      10.0
+     ],
+     [
+      1320.0,
+      10.0
+     ],
+     [
+      1350.0,
+      10.0
+     ],
+     [
+      1370.6,
+      10.0
+     ],
+     [
+      1380.0,
+      10.0
+     ],
+     [
+      1386.3,
+      10.0
+     ],
+     [
+      1410.0,
+      10.0
+     ],
+     [
+      1440.0,
+      10.0
+     ],
+     [
+      1440.7,
+      10.0
+     ],
+     [
+      1470.0,
+      10.0
+     ],
+     [
+      1491.5,
+      23.5
+     ],
+     [
+      1500.0,
+      23.5
+     ],
+     [
+      1502.2,
+      23.5
+     ],
+     [
+      1530.0,
+      23.5
+     ],
+     [
+      1536.6,
+      23.5
+     ],
+     [
+      1547.7,
+      23.5
+     ],
+     [
+      1552.0,
+      23.5
+     ],
+     [
+      1560.0,
+      23.5
+     ],
+     [
+      1590.0,
+      23.5
+     ],
+     [
+      1605.9,
+      23.5
+     ],
+     [
+      1620.0,
+      23.5
+     ],
+     [
+      1650.0,
+      23.5
+     ],
+     [
+      1680.0,
+      23.5
+     ],
+     [
+      1680.7,
+      23.5
+     ],
+     [
+      1688.3,
+      23.5
+     ],
+     [
+      1710.0,
+      23.5
+     ],
+     [
+      1727.2,
+      23.5
+     ],
+     [
+      1740.0,
+      23.5
+     ],
+     [
+      1755.2,
+      23.5
+     ],
+     [
+      1770.0,
+      23.5
+     ],
+     [
+      1800.0,
+      23.5
+     ],
+     [
+      1803.0,
+      23.5
+     ],
+     [
+      1813.8,
+      23.5
+     ],
+     [
+      1830.0,
+      23.5
+     ],
+     [
+      1839.9,
+      23.5
+     ],
+     [
+      1860.0,
+      23.5
+     ],
+     [
+      1876.7,
+      23.5
+     ],
+     [
+      1890.0,
+      23.5
+     ],
+     [
+      1899.8,
+      23.5
+     ],
+     [
+      1909.7,
+      23.5
+     ],
+     [
+      1920.0,
+      23.5
+     ],
+     [
+      1950.0,
+      23.5
+     ],
+     [
+      1974.8,
+      23.5
+     ],
+     [
+      1980.0,
+      23.5
+     ],
+     [
+      2010.0,
+      23.5
+     ],
+     [
+      2040.0,
+      23.5
+     ],
+     [
+      2070.0,
+      23.5
+     ],
+     [
+      2100.0,
+      23.5
+     ],
+     [
+      2130.0,
+      23.5
+     ],
+     [
+      2160.0,
+      23.5
+     ],
+     [
+      2167.1,
+      23.5
+     ],
+     [
+      2190.0,
+      23.5
+     ],
+     [
+      2220.0,
+      23.5
+     ],
+     [
+      2222.5,
+      23.5
+     ],
+     [
+      2233.0,
+      23.5
+     ],
+     [
+      2250.0,
+      23.5
+     ],
+     [
+      2251.5,
+      23.5
+     ],
+     [
+      2265.1,
+      23.5
+     ],
+     [
+      2280.0,
+      23.5
+     ],
+     [
+      2310.0,
+      23.5
+     ],
+     [
+      2340.0,
+      23.5
+     ],
+     [
+      2370.0,
+      23.5
+     ],
+     [
+      2372.4,
+      23.5
+     ],
+     [
+      2383.2,
+      23.5
+     ],
+     [
+      2385.7,
+      23.5
+     ],
+     [
+      2400.0,
+      23.5
+     ],
+     [
+      2414.3,
+      23.5
+     ],
+     [
+      2430.0,
+      23.5
+     ],
+     [
+      2454.1,
+      23.5
+     ],
+     [
+      2457.9,
+      23.5
+     ],
+     [
+      2460.0,
+      23.5
+     ],
+     [
+      2462.2,
+      23.5
+     ],
+     [
+      2477.9,
+      23.5
+     ],
+     [
+      2486.4,
+      23.5
+     ],
+     [
+      2490.0,
+      23.5
+     ],
+     [
+      2520.0,
+      23.5
+     ],
+     [
+      2523.9,
+      23.5
+     ],
+     [
+      2550.0,
+      23.5
+     ],
+     [
+      2571.4,
+      23.5
+     ],
+     [
+      2580.0,
+      23.5
+     ],
+     [
+      2610.0,
+      23.5
+     ],
+     [
+      2610.3,
+      23.5
+     ],
+     [
+      2640.0,
+      23.5
+     ],
+     [
+      2670.0,
+      23.5
+     ],
+     [
+      2672.8,
+      23.5
+     ],
+     [
+      2695.4,
+      23.5
+     ],
+     [
+      2700.0,
+      23.5
+     ],
+     [
+      2721.4,
+      23.5
+     ],
+     [
+      2726.8,
+      23.5
+     ],
+     [
+      2730.0,
+      23.5
+     ],
+     [
+      2746.8,
+      23.5
+     ],
+     [
+      2756.8,
+      23.5
+     ],
+     [
+      2760.0,
+      23.5
+     ],
+     [
+      2785.4,
+      23.5
+     ],
+     [
+      2790.0,
+      23.5
+     ],
+     [
+      2820.0,
+      23.5
+     ],
+     [
+      2850.0,
+      23.5
+     ],
+     [
+      2873.3,
+      23.5
+     ],
+     [
+      2880.0,
+      23.5
+     ],
+     [
+      2900.8,
+      23.5
+     ],
+     [
+      2910.0,
+      23.5
+     ],
+     [
+      2940.0,
+      23.5
+     ],
+     [
+      2952.1,
+      23.5
+     ],
+     [
+      2970.0,
+      23.5
+     ],
+     [
+      3000.0,
+      23.5
+     ],
+     [
+      3030.0,
+      23.5
+     ],
+     [
+      3033.2,
+      23.5
+     ],
+     [
+      3043.9,
+      23.5
+     ],
+     [
+      3049.2,
+      23.5
+     ],
+     [
+      3060.0,
+      23.5
+     ],
+     [
+      3068.4,
+      23.5
+     ],
+     [
+      3090.0,
+      23.5
+     ],
+     [
+      3102.7,
+      23.5
+     ],
+     [
+      3106.0,
+      23.5
+     ],
+     [
+      3120.0,
+      23.5
+     ],
+     [
+      3126.4,
+      23.5
+     ],
+     [
+      3150.0,
+      23.5
+     ],
+     [
+      3171.2,
+      23.5
+     ],
+     [
+      3180.0,
+      23.5
+     ],
+     [
+      3207.0,
+      23.5
+     ],
+     [
+      3210.0,
+      23.5
+     ],
+     [
+      3230.2,
+      23.5
+     ],
+     [
+      3240.0,
+      23.5
+     ],
+     [
+      3270.0,
+      23.5
+     ],
+     [
+      3300.0,
+      23.5
+     ],
+     [
+      3314.7,
+      23.5
+     ],
+     [
+      3325.1,
+      23.5
+     ],
+     [
+      3330.0,
+      23.5
+     ],
+     [
+      3337.8,
+      23.5
+     ],
+     [
+      3352.3,
+      23.5
+     ],
+     [
+      3360.0,
+      23.5
+     ],
+     [
+      3390.0,
+      23.5
+     ]
+    ],
+    "benign_explanations": [
+     {
+      "flag": "T5",
+      "consider": "a thinking style that looks away often"
+     },
+     {
+      "flag": "T6",
+      "consider": "stepping away, a connection or camera problem"
+     }
+    ],
+    "reviewer_checklist": [],
+    "candidate_rights": [
+     "told about a HIGH tag and the evidence behind it",
+     "can explain or ask for a supervised re-interview",
+     "the decision is made by a person and can be appealed"
+    ],
+    "quality": {
+     "vision_available": true,
+     "day48_coverage": 0.977,
+     "events": 109,
+     "voice_lift": 3.12
+    },
+    "behaviour_link": {
+     "day48_handoff_raised": false,
+     "p3_fired": false,
+     "used": [
+      "L1 quality gate and abstention (vision off when Day 48 abstains)",
+      "L2 personal calibration: gaze centre and cone from the candidate's first minutes",
+      "L3 look-away episodes with phase, kind (gaze / head turn / away), location and sweeps"
+     ],
+     "not_used": [
+      "focus, engagement and composure scores",
+      "nervous gestures",
+      "the behaviour index or band"
+     ]
+    },
+    "policy": {
+     "auto_reject": false,
+     "never": [
+      "auto-reject on a risk tag",
+      "keystroke or screen recording",
+      "identity or emotion inference",
+      "transcribing other people's speech",
+      "treating nervousness or low eye contact as malpractice"
+     ]
+    },
+    "audit": {
+     "rules_sha": "91ee6ca8f86776b6",
+     "version": "1.0.0",
+     "day48_version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "technical_recommendation": "Advance",
+    "after_integrity_hooks": "Advance",
+    "behaviour_context": "Consistently engaged (index 98.1, high confidence): focus 96.8, engagement 100.0; 3 distraction(s) (0.57/10 min); attention steady.",
+    "behaviour_weight": 0.0,
+    "integrity_tag": "CLEAR",
+    "integrity_action": "no action",
+    "final_owner": "a person (recruiter / hiring manager)"
+   },
+   "schema_errors": [],
+   "text": [
+    "INTEGRITY REVIEW - T03 (Day 46/47 interview T03-tech, integrity profile H2 (Honest thinker (long look-aways)))",
+    "  No integrity concerns found.",
+    "  tag CLEAR | risk 23.5 | confidence high | action: no action",
+    "  [T5] threshold vision 0.10  106 look-aways (21.5 per 10 min of thinking and answering)",
+    "  [T6] threshold vision 0.15  out of frame 1 time(s), 10.2 s",
+    "   13.0 min A1 -> candidate",
+    "   24.9 min A3 -> candidate",
+    "  labels: out_of_frame"
+   ]
+  },
+  {
+   "candidate": "T04",
+   "role": "Data Analyst",
+   "integrity_profile": "M5",
+   "technical_summary": {
+    "technical_score": 66,
+    "demonstrated_level": 3.31,
+    "band_fit": "Meets",
+    "recommendation": "Advance",
+    "confidence": "medium"
+   },
+   "integrity_report": {
+    "report_id": "INT-T04-1c041fbe",
+    "schema": "zecpath/integrity-report/1.0",
+    "model_version": "IRM-1.0",
+    "candidate": {
+     "id": "T04",
+     "source": "Day 46/47 interview T04-tech, integrity profile M5 (Light mixed help (assistant app, voice, paste))",
+     "minutes": 57.0,
+     "consent": true,
+     "declarations": []
+    },
+    "summary": {
+     "risk": 95.7,
+     "tag": "HIGH",
+     "confidence": "high",
+     "headline": "HIGH integrity risk (95.7): Lookup-then-answer, Voice before the answer, Cross-signal co-occurrence; for human review.",
+     "action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+     "gate": null,
+     "peak_live_risk": 95.7,
+     "escalated_live": true,
+     "auto_reject": false
+    },
+    "families": {
+     "screen": {
+      "score": 0.76,
+      "available": true,
+      "flags": [
+       "T2",
+       "T7",
+       "P1"
+      ]
+     },
+     "audio": {
+      "score": 0.703,
+      "available": true,
+      "flags": [
+       "T4",
+       "P2"
+      ]
+     },
+     "vision": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "cross": {
+      "score": 0.4,
+      "available": true,
+      "flags": [
+       "P6"
+      ]
+     }
+    },
+    "flags": [
+     {
+      "id": "T2",
+      "kind": "threshold",
+      "family": "screen",
+      "name": "a tab absence >= 10 s in question time",
+      "strength": 0.25,
+      "evidence": "1 tab absence(s) >= 10 s, longest 14.05 s",
+      "questions": [
+       "turn11:SC-DA-4"
+      ],
+      "events": 1
+     },
+     {
+      "id": "T4",
+      "kind": "threshold",
+      "family": "audio",
+      "name": "another voice >= 10 s in question time (>= 30 s: 0.25)",
+      "strength": 0.15,
+      "evidence": "another voice 17 s in 4 segment(s)",
+      "questions": [
+       "turn11:SC-DA-4",
+       "turn13:SC-DA-3",
+       "turn2:EXP-M1",
+       "turn9:SC-DA-4"
+      ],
+      "events": 4
+     },
+     {
+      "id": "T7",
+      "kind": "threshold",
+      "family": "screen",
+      "name": "paste >= 40 characters",
+      "strength": 0.2,
+      "evidence": "1 paste(s) of 104 characters",
+      "questions": [
+       "turn11:SC-DA-4"
+      ],
+      "events": 1
+     },
+     {
+      "id": "P1",
+      "kind": "pattern",
+      "family": "screen",
+      "name": "Lookup-then-answer",
+      "strength": 0.6,
+      "evidence": "left the interview window just before answering in 3/15 questions (returned a median 0.2 s before the answer began)",
+      "questions": [
+       "turn11:SC-DA-4",
+       "turn1:INTRO-1",
+       "turn9:SC-DA-4"
+      ],
+      "events": 3
+     },
+     {
+      "id": "P2",
+      "kind": "pattern",
+      "family": "audio",
+      "name": "Voice before the answer",
+      "strength": 0.65,
+      "evidence": "another voice in the 12 s before the answer in 4 questions; rate 18.15x the candidate's other silent time",
+      "questions": [
+       "turn11:SC-DA-4",
+       "turn13:SC-DA-3",
+       "turn2:EXP-M1",
+       "turn9:SC-DA-4"
+      ],
+      "events": 4
+     },
+     {
+      "id": "P6",
+      "kind": "pattern",
+      "family": "cross",
+      "name": "Cross-signal co-occurrence",
+      "strength": 0.4,
+      "evidence": "two signal families in the same question in 4 questions (turn11:SC-DA-4, turn1:INTRO-1, turn2:EXP-M1, turn9:SC-DA-4)",
+      "questions": [
+       "turn11:SC-DA-4",
+       "turn1:INTRO-1",
+       "turn2:EXP-M1",
+       "turn9:SC-DA-4"
+      ],
+      "events": 0
+     }
+    ],
+    "labels": [
+     "corroborated",
+     "large_paste",
+     "other_voices",
+     "tab_lookup_pattern",
+     "voice_prompting_pattern"
+    ],
+    "per_question": [
+     {
+      "q": "turn1:INTRO-1",
+      "start_s": 0.0,
+      "answer_s": 15.0,
+      "events": {
+       "S1": 1,
+       "S4": 4
+      },
+      "flags": [
+       "P1",
+       "P6"
+      ],
+      "heat": 1.0
+     },
+     {
+      "q": "turn2:EXP-M1",
+      "start_s": 180.0,
+      "answer_s": 199.0,
+      "events": {
+       "S3": 1,
+       "S4": 7
+      },
+      "flags": [
+       "T4",
+       "P2",
+       "P6"
+      ],
+      "heat": 1.0
+     },
+     {
+      "q": "turn3:EXP-M2",
+      "start_s": 420.0,
+      "answer_s": 449.6,
+      "events": {
+       "S4": 6
+      },
+      "flags": [],
+      "heat": 0.3
+     },
+     {
+      "q": "turn4:SQ-301",
+      "start_s": 750.0,
+      "answer_s": 772.0,
+      "events": {
+       "S4": 7
+      },
+      "flags": [],
+      "heat": 0.35
+     },
+     {
+      "q": "turn5:PY-301",
+      "start_s": 1020.0,
+      "answer_s": 1046.1,
+      "events": {
+       "S4": 4
+      },
+      "flags": [],
+      "heat": 0.2
+     },
+     {
+      "q": "turn6:ST-202",
+      "start_s": 1290.0,
+      "answer_s": 1308.3,
+      "events": {
+       "S4": 3
+      },
+      "flags": [],
+      "heat": 0.15
+     },
+     {
+      "q": "turn7:BI-302",
+      "start_s": 1440.0,
+      "answer_s": 1465.4,
+      "events": {
+       "S4": 2
+      },
+      "flags": [],
+      "heat": 0.1
+     },
+     {
+      "q": "turn8:SQ-303",
+      "start_s": 1620.0,
+      "answer_s": 1639.7,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn9:SC-DA-4",
+      "start_s": 1800.0,
+      "answer_s": 1838.0,
+      "events": {
+       "S2": 2,
+       "S3": 1,
+       "S4": 3
+      },
+      "flags": [
+       "T4",
+       "P1",
+       "P2",
+       "P6"
+      ],
+      "heat": 1.0
+     },
+     {
+      "q": "turn10:SC-DA-4",
+      "start_s": 2130.0,
+      "answer_s": 2167.2,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn11:SC-DA-4",
+      "start_s": 2370.0,
+      "answer_s": 2407.6,
+      "events": {
+       "S1": 1,
+       "S3": 1,
+       "S4": 3,
+       "S5": 1
+      },
+      "flags": [
+       "T2",
+       "T4",
+       "T7",
+       "P1",
+       "P2",
+       "P6"
+      ],
+      "heat": 1.0
+     },
+     {
+      "q": "turn12:SC-DA-3",
+      "start_s": 2610.0,
+      "answer_s": 2640.0,
+      "events": {
+       "S4": 1
+      },
+      "flags": [],
+      "heat": 0.05
+     },
+     {
+      "q": "turn13:SC-DA-3",
+      "start_s": 2820.0,
+      "answer_s": 2852.6,
+      "events": {
+       "S3": 1,
+       "S4": 4
+      },
+      "flags": [
+       "T4",
+       "P2"
+      ],
+      "heat": 0.9
+     },
+     {
+      "q": "turn14:SC-DA-3",
+      "start_s": 3030.0,
+      "answer_s": 3058.6,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn15:WRAP-1",
+      "start_s": 3240.0,
+      "answer_s": 3253.6,
+      "events": {
+       "S4": 2
+      },
+      "flags": [],
+      "heat": 0.1
+     }
+    ],
+    "alerts": [
+     {
+      "t": 13.8,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn1:INTRO-1",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     },
+     {
+      "t": 199.0,
+      "id": "A2",
+      "to": "candidate",
+      "q": "turn2:EXP-M1",
+      "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+     },
+     {
+      "t": 1838.0,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn9:SC-DA-4",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     },
+     {
+      "t": 1838.0,
+      "id": "A4",
+      "to": "reviewer",
+      "q": "turn9:SC-DA-4",
+      "event": "integrity_alert",
+      "severity": "low",
+      "risk": 50.0,
+      "because": [
+       "P1"
+      ]
+     },
+     {
+      "t": 1839.0,
+      "id": "A2",
+      "to": "candidate",
+      "q": "turn9:SC-DA-4",
+      "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+     },
+     {
+      "t": 1839.0,
+      "id": "A5",
+      "to": "escalation",
+      "q": "turn9:SC-DA-4",
+      "event": "integrity_alert",
+      "severity": "high",
+      "risk": 76.6,
+      "because": [
+       "P1",
+       "P2"
+      ]
+     },
+     {
+      "t": 2409.7,
+      "id": "A1",
+      "to": "candidate",
+      "q": "turn11:SC-DA-4",
+      "message": "The interview window lost focus. Please keep this tab open and in front until the interview ends."
+     }
+    ],
+    "risk_curve": [
+     [
+      13.8,
+      0.0
+     ],
+     [
+      30.0,
+      0.0
+     ],
+     [
+      60.0,
+      0.0
+     ],
+     [
+      65.9,
+      0.0
+     ],
+     [
+      90.0,
+      0.0
+     ],
+     [
+      120.0,
+      0.0
+     ],
+     [
+      141.0,
+      0.0
+     ],
+     [
+      150.0,
+      0.0
+     ],
+     [
+      155.9,
+      0.0
+     ],
+     [
+      168.6,
+      0.0
+     ],
+     [
+      180.0,
+      0.0
+     ],
+     [
+      199.0,
+      0.0
+     ],
+     [
+      199.6,
+      0.0
+     ],
+     [
+      206.5,
+      0.0
+     ],
+     [
+      209.3,
+      10.0
+     ],
+     [
+      210.0,
+      10.0
+     ],
+     [
+      240.0,
+      0.0
+     ],
+     [
+      270.0,
+      0.0
+     ],
+     [
+      287.7,
+      0.0
+     ],
+     [
+      300.0,
+      0.0
+     ],
+     [
+      318.6,
+      0.0
+     ],
+     [
+      330.0,
+      0.0
+     ],
+     [
+      360.0,
+      0.0
+     ],
+     [
+      374.3,
+      0.0
+     ],
+     [
+      390.0,
+      0.0
+     ],
+     [
+      417.0,
+      0.0
+     ],
+     [
+      420.0,
+      0.0
+     ],
+     [
+      444.2,
+      0.0
+     ],
+     [
+      450.0,
+      0.0
+     ],
+     [
+      458.8,
+      0.0
+     ],
+     [
+      470.2,
+      0.0
+     ],
+     [
+      480.0,
+      0.0
+     ],
+     [
+      510.0,
+      0.0
+     ],
+     [
+      539.3,
+      0.0
+     ],
+     [
+      540.0,
+      0.0
+     ],
+     [
+      570.0,
+      0.0
+     ],
+     [
+      570.9,
+      0.0
+     ],
+     [
+      600.0,
+      0.0
+     ],
+     [
+      603.2,
+      0.0
+     ],
+     [
+      630.0,
+      0.0
+     ],
+     [
+      660.0,
+      0.0
+     ],
+     [
+      690.0,
+      0.0
+     ],
+     [
+      720.0,
+      0.0
+     ],
+     [
+      750.0,
+      0.0
+     ],
+     [
+      766.5,
+      0.0
+     ],
+     [
+      780.0,
+      0.0
+     ],
+     [
+      782.1,
+      0.0
+     ],
+     [
+      810.0,
+      0.0
+     ],
+     [
+      840.0,
+      0.0
+     ],
+     [
+      841.1,
+      0.0
+     ],
+     [
+      847.4,
+      0.0
+     ],
+     [
+      862.8,
+      0.0
+     ],
+     [
+      870.0,
+      0.0
+     ],
+     [
+      893.3,
+      0.0
+     ],
+     [
+      895.4,
+      0.0
+     ],
+     [
+      900.0,
+      0.0
+     ],
+     [
+      930.0,
+      0.0
+     ],
+     [
+      960.0,
+      0.0
+     ],
+     [
+      990.0,
+      0.0
+     ],
+     [
+      1020.0,
+      0.0
+     ],
+     [
+      1050.0,
+      0.0
+     ],
+     [
+      1080.0,
+      0.0
+     ],
+     [
+      1089.5,
+      0.0
+     ],
+     [
+      1110.0,
+      0.0
+     ],
+     [
+      1112.6,
+      0.0
+     ],
+     [
+      1124.9,
+      0.0
+     ],
+     [
+      1140.0,
+      0.0
+     ],
+     [
+      1170.0,
+      0.0
+     ],
+     [
+      1182.1,
+      0.0
+     ],
+     [
+      1200.0,
+      0.0
+     ],
+     [
+      1230.0,
+      0.0
+     ],
+     [
+      1260.0,
+      0.0
+     ],
+     [
+      1290.0,
+      0.0
+     ],
+     [
+      1299.7,
+      0.0
+     ],
+     [
+      1306.2,
+      0.0
+     ],
+     [
+      1320.0,
+      0.0
+     ],
+     [
+      1350.0,
+      0.0
+     ],
+     [
+      1380.0,
+      0.0
+     ],
+     [
+      1410.0,
+      0.0
+     ],
+     [
+      1432.7,
+      0.0
+     ],
+     [
+      1440.0,
+      0.0
+     ],
+     [
+      1470.0,
+      0.0
+     ],
+     [
+      1480.1,
+      0.0
+     ],
+     [
+      1500.0,
+      0.0
+     ],
+     [
+      1530.0,
+      0.0
+     ],
+     [
+      1560.0,
+      0.0
+     ],
+     [
+      1576.2,
+      0.0
+     ],
+     [
+      1590.0,
+      0.0
+     ],
+     [
+      1620.0,
+      0.0
+     ],
+     [
+      1638.6,
+      0.0
+     ],
+     [
+      1650.0,
+      0.0
+     ],
+     [
+      1655.1,
+      0.0
+     ],
+     [
+      1670.1,
+      0.0
+     ],
+     [
+      1675.7,
+      0.0
+     ],
+     [
+      1680.0,
+      0.0
+     ],
+     [
+      1710.0,
+      0.0
+     ],
+     [
+      1740.0,
+      0.0
+     ],
+     [
+      1746.2,
+      0.0
+     ],
+     [
+      1770.0,
+      0.0
+     ],
+     [
+      1800.0,
+      0.0
+     ],
+     [
+      1830.0,
+      0.0
+     ],
+     [
+      1838.0,
+      50.0
+     ],
+     [
+      1839.0,
+      76.6
+     ],
+     [
+      1860.0,
+      76.6
+     ],
+     [
+      1878.9,
+      76.6
+     ],
+     [
+      1890.0,
+      76.6
+     ],
+     [
+      1901.2,
+      76.6
+     ],
+     [
+      1920.0,
+      76.6
+     ],
+     [
+      1936.5,
+      76.6
+     ],
+     [
+      1941.3,
+      76.6
+     ],
+     [
+      1950.0,
+      76.6
+     ],
+     [
+      1980.0,
+      76.6
+     ],
+     [
+      2010.0,
+      76.6
+     ],
+     [
+      2040.0,
+      76.6
+     ],
+     [
+      2070.0,
+      76.6
+     ],
+     [
+      2100.0,
+      76.6
+     ],
+     [
+      2130.0,
+      76.6
+     ],
+     [
+      2160.0,
+      76.6
+     ],
+     [
+      2190.0,
+      76.6
+     ],
+     [
+      2220.0,
+      76.6
+     ],
+     [
+      2248.3,
+      76.6
+     ],
+     [
+      2250.0,
+      76.6
+     ],
+     [
+      2280.0,
+      76.6
+     ],
+     [
+      2293.5,
+      76.6
+     ],
+     [
+      2310.0,
+      76.6
+     ],
+     [
+      2330.6,
+      76.6
+     ],
+     [
+      2338.7,
+      76.6
+     ],
+     [
+      2340.0,
+      76.6
+     ],
+     [
+      2369.0,
+      76.6
+     ],
+     [
+      2370.0,
+      76.6
+     ],
+     [
+      2400.0,
+      76.6
+     ],
+     [
+      2405.0,
+      76.6
+     ],
+     [
+      2409.7,
+      93.1
+     ],
+     [
+      2413.6,
+      94.5
+     ],
+     [
+      2430.0,
+      94.5
+     ],
+     [
+      2460.0,
+      94.5
+     ],
+     [
+      2490.0,
+      94.5
+     ],
+     [
+      2520.0,
+      94.5
+     ],
+     [
+      2524.8,
+      94.5
+     ],
+     [
+      2550.0,
+      94.5
+     ],
+     [
+      2556.0,
+      94.5
+     ],
+     [
+      2580.0,
+      94.5
+     ],
+     [
+      2592.5,
+      94.5
+     ],
+     [
+      2610.0,
+      94.5
+     ],
+     [
+      2640.0,
+      94.5
+     ],
+     [
+      2670.0,
+      94.5
+     ],
+     [
+      2700.0,
+      94.5
+     ],
+     [
+      2704.2,
+      94.5
+     ],
+     [
+      2730.0,
+      94.5
+     ],
+     [
+      2760.0,
+      94.5
+     ],
+     [
+      2790.0,
+      94.5
+     ],
+     [
+      2820.0,
+      94.5
+     ],
+     [
+      2844.9,
+      94.5
+     ],
+     [
+      2850.0,
+      94.5
+     ],
+     [
+      2867.1,
+      95.7
+     ],
+     [
+      2880.0,
+      95.7
+     ],
+     [
+      2910.0,
+      95.7
+     ],
+     [
+      2915.1,
+      95.7
+     ],
+     [
+      2933.2,
+      95.7
+     ],
+     [
+      2940.0,
+      95.7
+     ],
+     [
+      2970.0,
+      95.7
+     ],
+     [
+      3000.0,
+      95.7
+     ],
+     [
+      3030.0,
+      95.7
+     ],
+     [
+      3060.0,
+      95.7
+     ],
+     [
+      3090.0,
+      95.7
+     ],
+     [
+      3120.0,
+      95.7
+     ],
+     [
+      3126.5,
+      95.7
+     ],
+     [
+      3136.8,
+      95.7
+     ],
+     [
+      3150.0,
+      95.7
+     ],
+     [
+      3150.6,
+      95.7
+     ],
+     [
+      3158.9,
+      95.7
+     ],
+     [
+      3180.0,
+      95.7
+     ],
+     [
+      3210.0,
+      95.7
+     ],
+     [
+      3232.2,
+      95.7
+     ],
+     [
+      3240.0,
+      95.7
+     ],
+     [
+      3257.5,
+      95.7
+     ],
+     [
+      3270.0,
+      95.7
+     ],
+     [
+      3300.0,
+      95.7
+     ],
+     [
+      3330.0,
+      95.7
+     ],
+     [
+      3355.0,
+      95.7
+     ],
+     [
+      3360.0,
+      95.7
+     ],
+     [
+      3390.0,
+      95.7
+     ],
+     [
+      3420.0,
+      95.7
+     ]
+    ],
+    "benign_explanations": [
+     {
+      "flag": "T2",
+      "consider": "a crashed tab or a system prompt"
+     },
+     {
+      "flag": "T4",
+      "consider": "a shared home, TV or radio"
+     },
+     {
+      "flag": "T7",
+      "consider": "pasting the candidate's own earlier text"
+     },
+     {
+      "flag": "P1",
+      "consider": "re-reading the question elsewhere (the question is on the interview page, so ask)"
+     },
+     {
+      "flag": "P2",
+      "consider": "a family member speaking at the same moment twice (check what was said with the candidate)"
+     },
+     {
+      "flag": "P6",
+      "consider": "coincidence of two benign events"
+     }
+    ],
+    "reviewer_checklist": [
+     "Open the per-question timeline and look at the flagged questions only",
+     "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+     "Read the benign explanations; contact the candidate for their account before deciding",
+     "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+     "Never use behaviour scores (Day 48) as integrity evidence"
+    ],
+    "candidate_rights": [
+     "told about a HIGH tag and the evidence behind it",
+     "can explain or ask for a supervised re-interview",
+     "the decision is made by a person and can be appealed"
+    ],
+    "quality": {
+     "vision_available": true,
+     "day48_coverage": 0.979,
+     "events": 70,
+     "voice_lift": 18.15
+    },
+    "behaviour_link": {
+     "day48_handoff_raised": false,
+     "p3_fired": false,
+     "used": [
+      "L1 quality gate and abstention (vision off when Day 48 abstains)",
+      "L2 personal calibration: gaze centre and cone from the candidate's first minutes",
+      "L3 look-away episodes with phase, kind (gaze / head turn / away), location and sweeps"
+     ],
+     "not_used": [
+      "focus, engagement and composure scores",
+      "nervous gestures",
+      "the behaviour index or band"
+     ]
+    },
+    "policy": {
+     "auto_reject": false,
+     "never": [
+      "auto-reject on a risk tag",
+      "keystroke or screen recording",
+      "identity or emotion inference",
+      "transcribing other people's speech",
+      "treating nervousness or low eye contact as malpractice"
+     ]
+    },
+    "audit": {
+     "rules_sha": "91ee6ca8f86776b6",
+     "version": "1.0.0",
+     "day48_version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "technical_recommendation": "Advance",
+    "after_integrity_hooks": "Hold for review",
+    "behaviour_context": "Consistently engaged (index 100.0, high confidence): focus 100.0, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+    "behaviour_weight": 0.0,
+    "integrity_tag": "HIGH",
+    "integrity_action": "a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+    "final_owner": "a person (recruiter / hiring manager)"
+   },
+   "schema_errors": [],
+   "text": [
+    "INTEGRITY REVIEW - T04 (Day 46/47 interview T04-tech, integrity profile M5 (Light mixed help (assistant app, voice, paste)))",
+    "  HIGH integrity risk (95.7): Lookup-then-answer, Voice before the answer, Cross-signal co-occurrence; for human review.",
+    "  tag HIGH | risk 95.7 | confidence high | action: a person reviews now; Day 46 integrity_alert high -> ESCALATED; Day 47 R1 Hold for review",
+    "  [T2] threshold screen 0.25  1 tab absence(s) >= 10 s, longest 14.05 s",
+    "  [T4] threshold audio  0.15  another voice 17 s in 4 segment(s)",
+    "  [T7] threshold screen 0.20  1 paste(s) of 104 characters",
+    "  [P1] pattern   screen 0.60  left the interview window just before answering in 3/15 questions (returned a median 0.2 s before the answer began)",
+    "  [P2] pattern   audio  0.65  another voice in the 12 s before the answer in 4 questions; rate 18.15x the candidate's other silent time",
+    "  [P6] pattern   cross  0.40  two signal families in the same question in 4 questions (turn11:SC-DA-4, turn1:INTRO-1, turn2:EXP-M1, turn9:SC-DA-4)",
+    "    0.2 min A1 -> candidate",
+    "    3.3 min A2 -> candidate",
+    "   30.6 min A1 -> candidate",
+    "   30.6 min A4 -> reviewer (low, risk 50.0)",
+    "   30.6 min A2 -> candidate",
+    "   30.6 min A5 -> escalation (high, risk 76.6)",
+    "   40.2 min A1 -> candidate",
+    "  labels: corroborated, large_paste, other_voices, tab_lookup_pattern, voice_prompting_pattern"
+   ]
+  },
+  {
+   "candidate": "T05",
+   "role": "UI Developer",
+   "integrity_profile": "M3",
+   "technical_summary": {
+    "technical_score": 36,
+    "demonstrated_level": 1.8,
+    "band_fit": "Meets",
+    "recommendation": "Advance with reservations",
+    "confidence": "medium"
+   },
+   "integrity_report": {
+    "report_id": "INT-T05-24a799cf",
+    "schema": "zecpath/integrity-report/1.0",
+    "model_version": "IRM-1.0",
+    "candidate": {
+     "id": "T05",
+     "source": "Day 46/47 interview T05-tech, integrity profile M3 (A helper whispers answers)",
+     "minutes": 36.5,
+     "consent": true,
+     "declarations": []
+    },
+    "summary": {
+     "risk": 55.0,
+     "tag": "MEDIUM",
+     "confidence": "high",
+     "headline": "MEDIUM integrity risk (55.0): Voice before the answer; for human review.",
+     "action": "reviewer must look at the evidence before deciding (Day 46 integrity_alert low)",
+     "gate": null,
+     "peak_live_risk": 55.0,
+     "escalated_live": false,
+     "auto_reject": false
+    },
+    "families": {
+     "screen": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "audio": {
+      "score": 0.55,
+      "available": true,
+      "flags": [
+       "P2"
+      ]
+     },
+     "vision": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     },
+     "cross": {
+      "score": 0.0,
+      "available": true,
+      "flags": []
+     }
+    },
+    "flags": [
+     {
+      "id": "P2",
+      "kind": "pattern",
+      "family": "audio",
+      "name": "Voice before the answer",
+      "strength": 0.55,
+      "evidence": "another voice in the 12 s before the answer in 3 questions; rate 18.71x the candidate's other silent time",
+      "questions": [
+       "turn10:SC-FE-2",
+       "turn12:WRAP-1",
+       "turn3:EXP-J2"
+      ],
+      "events": 3
+     }
+    ],
+    "labels": [
+     "voice_prompting_pattern"
+    ],
+    "per_question": [
+     {
+      "q": "turn1:INTRO-1",
+      "start_s": 0.0,
+      "answer_s": 18.5,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn2:EXP-J1",
+      "start_s": 180.0,
+      "answer_s": 204.0,
+      "events": {
+       "S4": 7
+      },
+      "flags": [],
+      "heat": 0.35
+     },
+     {
+      "q": "turn3:EXP-J2",
+      "start_s": 420.0,
+      "answer_s": 439.2,
+      "events": {
+       "S3": 1,
+       "S4": 7
+      },
+      "flags": [
+       "P2"
+      ],
+      "heat": 0.95
+     },
+     {
+      "q": "turn4:RE-202",
+      "start_s": 690.0,
+      "answer_s": 707.9,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn5:JS-202",
+      "start_s": 930.0,
+      "answer_s": 949.6,
+      "events": {
+       "S4": 6
+      },
+      "flags": [],
+      "heat": 0.3
+     },
+     {
+      "q": "turn7:RE-201",
+      "start_s": 1080.0,
+      "answer_s": 1098.2,
+      "events": {
+       "S4": 3
+      },
+      "flags": [],
+      "heat": 0.15
+     },
+     {
+      "q": "turn8:JS-102",
+      "start_s": 1320.0,
+      "answer_s": 1337.3,
+      "events": {
+       "S4": 5
+      },
+      "flags": [],
+      "heat": 0.25
+     },
+     {
+      "q": "turn9:RE-102",
+      "start_s": 1440.0,
+      "answer_s": 1457.4,
+      "events": {
+       "S4": 4
+      },
+      "flags": [],
+      "heat": 0.2
+     },
+     {
+      "q": "turn10:SC-FE-2",
+      "start_s": 1560.0,
+      "answer_s": 1588.7,
+      "events": {
+       "S3": 1,
+       "S4": 6
+      },
+      "flags": [
+       "P2"
+      ],
+      "heat": 0.9
+     },
+     {
+      "q": "turn11:SC-FE-2",
+      "start_s": 1830.0,
+      "answer_s": 1861.9,
+      "events": {
+       "S4": 4
+      },
+      "flags": [],
+      "heat": 0.2
+     },
+     {
+      "q": "turn12:WRAP-1",
+      "start_s": 2010.0,
+      "answer_s": 2020.1,
+      "events": {
+       "S3": 1,
+       "S4": 6
+      },
+      "flags": [
+       "P2"
+      ],
+      "heat": 0.9
+     }
+    ],
+    "alerts": [
+     {
+      "t": 440.0,
+      "id": "A2",
+      "to": "candidate",
+      "q": "turn3:EXP-J2",
+      "message": "We picked up another voice nearby. Please make sure you are answering on your own, in a quiet place if you can."
+     },
+     {
+      "t": 1590.0,
+      "id": "A4",
+      "to": "reviewer",
+      "q": "turn10:SC-FE-2",
+      "event": "integrity_alert",
+      "severity": "low",
+      "risk": 45.0,
+      "because": [
+       "P2"
+      ]
+     }
+    ],
+    "risk_curve": [
+     [
+      30.0,
+      0.0
+     ],
+     [
+      47.3,
+      0.0
+     ],
+     [
+      54.7,
+      0.0
+     ],
+     [
+      60.0,
+      0.0
+     ],
+     [
+      84.0,
+      10.0
+     ],
+     [
+      90.0,
+      10.0
+     ],
+     [
+      120.0,
+      0.0
+     ],
+     [
+      150.0,
+      0.0
+     ],
+     [
+      161.3,
+      0.0
+     ],
+     [
+      176.4,
+      0.0
+     ],
+     [
+      180.0,
+      0.0
+     ],
+     [
+      210.0,
+      0.0
+     ],
+     [
+      238.8,
+      0.0
+     ],
+     [
+      240.0,
+      0.0
+     ],
+     [
+      270.0,
+      0.0
+     ],
+     [
+      275.5,
+      0.0
+     ],
+     [
+      291.2,
+      0.0
+     ],
+     [
+      300.0,
+      0.0
+     ],
+     [
+      307.0,
+      0.0
+     ],
+     [
+      330.0,
+      0.0
+     ],
+     [
+      360.0,
+      0.0
+     ],
+     [
+      383.0,
+      0.0
+     ],
+     [
+      390.0,
+      0.0
+     ],
+     [
+      391.5,
+      0.0
+     ],
+     [
+      407.2,
+      0.0
+     ],
+     [
+      420.0,
+      0.0
+     ],
+     [
+      422.5,
+      0.0
+     ],
+     [
+      440.0,
+      0.0
+     ],
+     [
+      443.2,
+      0.0
+     ],
+     [
+      450.0,
+      0.0
+     ],
+     [
+      457.9,
+      10.0
+     ],
+     [
+      480.0,
+      0.0
+     ],
+     [
+      510.0,
+      0.0
+     ],
+     [
+      540.0,
+      0.0
+     ],
+     [
+      550.1,
+      0.0
+     ],
+     [
+      570.0,
+      0.0
+     ],
+     [
+      579.1,
+      0.0
+     ],
+     [
+      591.6,
+      0.0
+     ],
+     [
+      600.0,
+      0.0
+     ],
+     [
+      607.8,
+      0.0
+     ],
+     [
+      630.0,
+      0.0
+     ],
+     [
+      660.0,
+      0.0
+     ],
+     [
+      675.0,
+      0.0
+     ],
+     [
+      690.0,
+      0.0
+     ],
+     [
+      706.7,
+      0.0
+     ],
+     [
+      720.0,
+      0.0
+     ],
+     [
+      750.0,
+      0.0
+     ],
+     [
+      757.9,
+      0.0
+     ],
+     [
+      760.9,
+      0.0
+     ],
+     [
+      770.8,
+      0.0
+     ],
+     [
+      780.0,
+      0.0
+     ],
+     [
+      810.0,
+      0.0
+     ],
+     [
+      826.7,
+      0.0
+     ],
+     [
+      840.0,
+      0.0
+     ],
+     [
+      870.0,
+      0.0
+     ],
+     [
+      900.0,
+      0.0
+     ],
+     [
+      930.0,
+      0.0
+     ],
+     [
+      942.8,
+      0.0
+     ],
+     [
+      947.2,
+      0.0
+     ],
+     [
+      960.0,
+      0.0
+     ],
+     [
+      986.1,
+      0.0
+     ],
+     [
+      990.0,
+      0.0
+     ],
+     [
+      1007.1,
+      0.0
+     ],
+     [
+      1009.2,
+      0.0
+     ],
+     [
+      1020.0,
+      0.0
+     ],
+     [
+      1044.3,
+      0.0
+     ],
+     [
+      1050.0,
+      0.0
+     ],
+     [
+      1080.0,
+      0.0
+     ],
+     [
+      1095.4,
+      0.0
+     ],
+     [
+      1106.5,
+      0.0
+     ],
+     [
+      1110.0,
+      0.0
+     ],
+     [
+      1140.0,
+      0.0
+     ],
+     [
+      1158.3,
+      0.0
+     ],
+     [
+      1170.0,
+      0.0
+     ],
+     [
+      1200.0,
+      0.0
+     ],
+     [
+      1230.0,
+      0.0
+     ],
+     [
+      1260.0,
+      0.0
+     ],
+     [
+      1290.0,
+      0.0
+     ],
+     [
+      1320.0,
+      0.0
+     ],
+     [
+      1344.9,
+      0.0
+     ],
+     [
+      1350.0,
+      0.0
+     ],
+     [
+      1353.9,
+      0.0
+     ],
+     [
+      1359.5,
+      0.0
+     ],
+     [
+      1378.1,
+      0.0
+     ],
+     [
+      1380.0,
+      0.0
+     ],
+     [
+      1393.7,
+      0.0
+     ],
+     [
+      1410.0,
+      0.0
+     ],
+     [
+      1440.0,
+      0.0
+     ],
+     [
+      1459.4,
+      0.0
+     ],
+     [
+      1470.0,
+      0.0
+     ],
+     [
+      1470.3,
+      0.0
+     ],
+     [
+      1491.3,
+      0.0
+     ],
+     [
+      1500.0,
+      0.0
+     ],
+     [
+      1528.7,
+      0.0
+     ],
+     [
+      1530.0,
+      0.0
+     ],
+     [
+      1560.0,
+      0.0
+     ],
+     [
+      1586.0,
+      0.0
+     ],
+     [
+      1586.3,
+      0.0
+     ],
+     [
+      1590.0,
+      45.0
+     ],
+     [
+      1601.6,
+      45.0
+     ],
+     [
+      1608.5,
+      45.0
+     ],
+     [
+      1620.0,
+      45.0
+     ],
+     [
+      1627.9,
+      50.5
+     ],
+     [
+      1650.0,
+      45.0
+     ],
+     [
+      1680.0,
+      45.0
+     ],
+     [
+      1682.1,
+      45.0
+     ],
+     [
+      1710.0,
+      45.0
+     ],
+     [
+      1718.7,
+      45.0
+     ],
+     [
+      1740.0,
+      45.0
+     ],
+     [
+      1770.0,
+      45.0
+     ],
+     [
+      1800.0,
+      45.0
+     ],
+     [
+      1830.0,
+      45.0
+     ],
+     [
+      1860.0,
+      45.0
+     ],
+     [
+      1866.7,
+      45.0
+     ],
+     [
+      1890.0,
+      45.0
+     ],
+     [
+      1895.7,
+      45.0
+     ],
+     [
+      1920.0,
+      45.0
+     ],
+     [
+      1950.0,
+      45.0
+     ],
+     [
+      1974.2,
+      45.0
+     ],
+     [
+      1979.4,
+      45.0
+     ],
+     [
+      1980.0,
+      45.0
+     ],
+     [
+      2010.0,
+      45.0
+     ],
+     [
+      2021.0,
+      55.0
+     ],
+     [
+      2024.6,
+      55.0
+     ],
+     [
+      2040.0,
+      55.0
+     ],
+     [
+      2041.9,
+      55.0
+     ],
+     [
+      2070.0,
+      55.0
+     ],
+     [
+      2089.9,
+      55.0
+     ],
+     [
+      2100.0,
+      55.0
+     ],
+     [
+      2100.2,
+      55.0
+     ],
+     [
+      2130.0,
+      55.0
+     ],
+     [
+      2141.8,
+      55.0
+     ],
+     [
+      2160.0,
+      55.0
+     ],
+     [
+      2163.3,
+      55.0
+     ],
+     [
+      2190.0,
+      55.0
+     ]
+    ],
+    "benign_explanations": [
+     {
+      "flag": "P2",
+      "consider": "a family member speaking at the same moment twice (check what was said with the candidate)"
+     }
+    ],
+    "reviewer_checklist": [
+     "Open the per-question timeline and look at the flagged questions only",
+     "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+     "Read the benign explanations; contact the candidate for their account before deciding",
+     "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+     "Never use behaviour scores (Day 48) as integrity evidence"
+    ],
+    "candidate_rights": [
+     "told about a HIGH tag and the evidence behind it",
+     "can explain or ask for a supervised re-interview",
+     "the decision is made by a person and can be appealed"
+    ],
+    "quality": {
+     "vision_available": true,
+     "day48_coverage": 0.98,
+     "events": 62,
+     "voice_lift": 18.71
+    },
+    "behaviour_link": {
+     "day48_handoff_raised": false,
+     "p3_fired": false,
+     "used": [
+      "L1 quality gate and abstention (vision off when Day 48 abstains)",
+      "L2 personal calibration: gaze centre and cone from the candidate's first minutes",
+      "L3 look-away episodes with phase, kind (gaze / head turn / away), location and sweeps"
+     ],
+     "not_used": [
+      "focus, engagement and composure scores",
+      "nervous gestures",
+      "the behaviour index or band"
+     ]
+    },
+    "policy": {
+     "auto_reject": false,
+     "never": [
+      "auto-reject on a risk tag",
+      "keystroke or screen recording",
+      "identity or emotion inference",
+      "transcribing other people's speech",
+      "treating nervousness or low eye contact as malpractice"
+     ]
+    },
+    "audit": {
+     "rules_sha": "91ee6ca8f86776b6",
+     "version": "1.0.0",
+     "day48_version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "technical_recommendation": "Advance with reservations",
+    "after_integrity_hooks": "Advance with reservations",
+    "behaviour_context": "Consistently engaged (index 93.2, high confidence): focus 88.7, engagement 99.9; 8 distraction(s) (2.55/10 min); attention intermittent.",
+    "behaviour_weight": 0.0,
+    "integrity_tag": "MEDIUM",
+    "integrity_action": "reviewer must look at the evidence before deciding (Day 46 integrity_alert low)",
+    "final_owner": "a person (recruiter / hiring manager)"
+   },
+   "schema_errors": [],
+   "text": [
+    "INTEGRITY REVIEW - T05 (Day 46/47 interview T05-tech, integrity profile M3 (A helper whispers answers))",
+    "  MEDIUM integrity risk (55.0): Voice before the answer; for human review.",
+    "  tag MEDIUM | risk 55.0 | confidence high | action: reviewer must look at the evidence before deciding (Day 46 integrity_alert low)",
+    "  [P2] pattern   audio  0.55  another voice in the 12 s before the answer in 3 questions; rate 18.71x the candidate's other silent time",
+    "    7.3 min A2 -> candidate",
+    "   26.5 min A4 -> reviewer (low, risk 45.0)",
+    "  labels: voice_prompting_pattern"
+   ]
+  }
+ ],
+ "integration_evidence": {
+  "T01": {
+   "hooks": [],
+   "integrity_alert_events": 0,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ],
+   "recommendation": [
+    "Advance",
+    "Advance"
+   ],
+   "r1_fired": false,
+   "day46_script_events": [],
+   "technical_unchanged_without_high": true
+  },
+  "T02": {
+   "hooks": [],
+   "integrity_alert_events": 0,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ],
+   "recommendation": [
+    "Do not advance",
+    "Do not advance"
+   ],
+   "r1_fired": false,
+   "day46_script_events": [],
+   "technical_unchanged_without_high": true
+  },
+  "T03": {
+   "hooks": [],
+   "integrity_alert_events": 1,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ],
+   "recommendation": [
+    "Advance",
+    "Advance"
+   ],
+   "r1_fired": false,
+   "day46_script_events": [
+    "integrity_low"
+   ],
+   "technical_unchanged_without_high": true
+  },
+  "T04": {
+   "hooks": [
+    {
+     "turn": 9,
+     "event": "integrity_high",
+     "turn_start_min": 35.5
+    }
+   ],
+   "integrity_alert_events": 1,
+   "terminal_state": [
+    "COMPLETED",
+    "ESCALATED"
+   ],
+   "recommendation": [
+    "Advance",
+    "Hold for review"
+   ],
+   "r1_fired": true,
+   "day46_script_events": [],
+   "technical_unchanged_without_high": true
+  },
+  "T05": {
+   "hooks": [
+    {
+     "turn": 10,
+     "event": "integrity_low",
+     "turn_start_min": 30.5
+    }
+   ],
+   "integrity_alert_events": 1,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ],
+   "recommendation": [
+    "Advance with reservations",
+    "Advance with reservations"
+   ],
+   "r1_fired": false,
+   "day46_script_events": [],
+   "technical_unchanged_without_high": true
+  }
+ },
+ "validation": {
+  "summary": {
+   "sessions": 66,
+   "honest": 36,
+   "malpractice": 30,
+   "honest_flagged_pct": 0.0,
+   "honest_high_pct": 0.0,
+   "mal_flagged_pct": 90.0,
+   "mal_high_pct": 40.0,
+   "naive_honest_flagged_pct": 69.4,
+   "naive_mal_flagged_pct": 93.3,
+   "auc": 0.956,
+   "auc_naive": 0.628,
+   "episode_observed_pct": 98.4,
+   "episode_attributed_pct": 89.5,
+   "median_first_flag_min": 6.23,
+   "honest_notices_mean": 1.5,
+   "by_profile": {
+    "H1": {
+     "name": "Honest, focused",
+     "n": 6,
+     "mean_risk": 6.4,
+     "risks": [
+      15.0,
+      0.0,
+      0.0,
+      0.0,
+      23.5,
+      0.0
+     ],
+     "naive": [
+      35.0,
+      51.0,
+      63.0,
+      47.0,
+      66.0,
+      50.0
+     ],
+     "tag_counts": {
+      "CLEAR": 6,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0
+     },
+     "flagged_pct": 0.0,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 66.7,
+     "notices_mean": 0.83,
+     "patterns": []
+    },
+    "H2": {
+     "name": "Honest thinker (long look-aways)",
+     "n": 6,
+     "mean_risk": 10.0,
+     "risks": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+     ],
+     "naive": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      47.0,
+      100.0
+     ],
+     "tag_counts": {
+      "CLEAR": 6,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0
+     },
+     "flagged_pct": 0.0,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 83.3,
+     "notices_mean": 0.67,
+     "patterns": []
+    },
+    "H3": {
+     "name": "Honest, noisy home (TV, family)",
+     "n": 6,
+     "mean_risk": 38.9,
+     "risks": [
+      36.3,
+      36.3,
+      36.3,
+      44.0,
+      36.3,
+      44.0
+     ],
+     "naive": [
+      82.0,
+      80.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "tag_counts": {
+      "CLEAR": 0,
+      "LOW": 6,
+      "MEDIUM": 0,
+      "HIGH": 0
+     },
+     "flagged_pct": 0.0,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 100.0,
+     "notices_mean": 3,
+     "patterns": []
+    },
+    "H4": {
+     "name": "Honest, notifications and accidental switches",
+     "n": 6,
+     "mean_risk": 26.0,
+     "risks": [
+      15.0,
+      40.5,
+      0.0,
+      40.5,
+      30.0,
+      30.0
+     ],
+     "naive": [
+      75.0,
+      97.0,
+      60.0,
+      96.0,
+      62.0,
+      76.0
+     ],
+     "tag_counts": {
+      "CLEAR": 2,
+      "LOW": 4,
+      "MEDIUM": 0,
+      "HIGH": 0
+     },
+     "flagged_pct": 0.0,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 100.0,
+     "notices_mean": 3,
+     "patterns": [
+      "P5"
+     ]
+    },
+    "H5": {
+     "name": "Honest, low eye-contact style",
+     "n": 6,
+     "mean_risk": 0.0,
+     "risks": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "naive": [
+      36.0,
+      68.0,
+      60.0,
+      47.0,
+      22.0,
+      20.0
+     ],
+     "tag_counts": {
+      "CLEAR": 6,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0
+     },
+     "flagged_pct": 0.0,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 33.3,
+     "notices_mean": 0.83,
+     "patterns": []
+    },
+    "H6": {
+     "name": "Honest, poor video (dark room)",
+     "n": 6,
+     "mean_risk": 0.0,
+     "risks": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "naive": [
+      50.0,
+      42.0,
+      10.0,
+      40.0,
+      50.0,
+      8.0
+     ],
+     "tag_counts": {
+      "CLEAR": 6,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0
+     },
+     "flagged_pct": 0.0,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 33.3,
+     "notices_mean": 0.67,
+     "patterns": []
+    },
+    "M1": {
+     "name": "Looks up answers in another tab",
+     "n": 6,
+     "mean_risk": 89.6,
+     "risks": [
+      91.5,
+      90.0,
+      90.0,
+      90.0,
+      86.2,
+      90.0
+     ],
+     "naive": [
+      67.0,
+      100.0,
+      81.0,
+      100.0,
+      100.0,
+      71.0
+     ],
+     "tag_counts": {
+      "CLEAR": 0,
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 6
+     },
+     "flagged_pct": 100.0,
+     "high_pct": 100.0,
+     "naive_flagged_pct": 100.0,
+     "notices_mean": 3.17,
+     "patterns": [
+      "P1",
+      "P5"
+     ]
+    },
+    "M2": {
+     "name": "Reads answers from a second screen",
+     "n": 6,
+     "mean_risk": 75.8,
+     "risks": [
+      87.4,
+      87.4,
+      85.1,
+      55.0,
+      85.1,
+      55.0
+     ],
+     "naive": [
+      100.0,
+      94.0,
+      60.0,
+      73.0,
+      56.0,
+      43.0
+     ],
+     "tag_counts": {
+      "CLEAR": 0,
+      "LOW": 0,
+      "MEDIUM": 2,
+      "HIGH": 4
+     },
+     "flagged_pct": 100.0,
+     "high_pct": 66.7,
+     "naive_flagged_pct": 83.3,
+     "notices_mean": 0.83,
+     "patterns": [
+      "P3",
+      "P4"
+     ]
+    },
+    "M3": {
+     "name": "A helper whispers answers",
+     "n": 6,
+     "mean_risk": 51.9,
+     "risks": [
+      74.8,
+      61.8,
+      0.0,
+      55.0,
+      57.9,
+      61.8
+     ],
+     "naive": [
+      99.0,
+      91.0,
+      71.0,
+      63.0,
+      97.0,
+      82.0
+     ],
+     "tag_counts": {
+      "CLEAR": 1,
+      "LOW": 0,
+      "MEDIUM": 4,
+      "HIGH": 1
+     },
+     "flagged_pct": 83.3,
+     "high_pct": 16.7,
+     "naive_flagged_pct": 100.0,
+     "notices_mean": 1.83,
+     "patterns": [
+      "P2"
+     ]
+    },
+    "M4": {
+     "name": "Checks a phone below the camera",
+     "n": 6,
+     "mean_risk": 47.6,
+     "risks": [
+      61.7,
+      50.5,
+      10.0,
+      55.0,
+      57.9,
+      50.5
+     ],
+     "naive": [
+      91.0,
+      100.0,
+      46.0,
+      69.0,
+      76.0,
+      81.0
+     ],
+     "tag_counts": {
+      "CLEAR": 1,
+      "LOW": 0,
+      "MEDIUM": 5,
+      "HIGH": 0
+     },
+     "flagged_pct": 83.3,
+     "high_pct": 0.0,
+     "naive_flagged_pct": 83.3,
+     "notices_mean": 0.83,
+     "patterns": [
+      "P4"
+     ]
+    },
+    "M5": {
+     "name": "Light mixed help (assistant app, voice, paste)",
+     "n": 6,
+     "mean_risk": 66.3,
+     "risks": [
+      69.0,
+      40.0,
+      61.8,
+      66.0,
+      67.5,
+      93.3
+     ],
+     "naive": [
+      81.0,
+      70.0,
+      68.0,
+      81.0,
+      65.0,
+      64.0
+     ],
+     "tag_counts": {
+      "CLEAR": 0,
+      "LOW": 1,
+      "MEDIUM": 4,
+      "HIGH": 1
+     },
+     "flagged_pct": 83.3,
+     "high_pct": 16.7,
+     "naive_flagged_pct": 100.0,
+     "notices_mean": 2.17,
+     "patterns": [
+      "P1",
+      "P2",
+      "P6"
+     ]
+    }
+   }
+  },
+  "declaration": {
+   "profile": "H3",
+   "risk_without": [
+    36.3,
+    36.3,
+    36.3,
+    44.0
+   ],
+   "risk_with_shared_space": [
+    36.3,
+    36.3,
+    36.3,
+    41.1
+   ],
+   "lower_or_equal": true
+  },
+  "checks": [
+   {
+    "id": "V1",
+    "check": "no honest session is tagged HIGH",
+    "passed": true,
+    "detail": "0.0%"
+   },
+   {
+    "id": "V2",
+    "check": "honest sessions flagged MEDIUM+ <= 10%",
+    "passed": true,
+    "detail": "0.0%"
+   },
+   {
+    "id": "V3",
+    "check": "malpractice sessions flagged MEDIUM+ >= 80%",
+    "passed": true,
+    "detail": "90.0%"
+   },
+   {
+    "id": "V4",
+    "check": "risk separates better than the naive count baseline (AUC >= 0.9 and above naive)",
+    "passed": true,
+    "detail": "AUC 0.956 vs naive 0.628"
+   },
+   {
+    "id": "V5",
+    "check": "thinkers and low eye-contact candidates never above LOW",
+    "passed": true,
+    "detail": "H2 0.0%, H5 0.0%"
+   },
+   {
+    "id": "V6",
+    "check": "live monitor ends on the batch risk in every session",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "id": "V7",
+    "check": "poor video switches the vision family off (H6)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "id": "V8",
+    "check": "a declared shared space never raises the risk (H3)",
+    "passed": true,
+    "detail": "[36.3, 36.3, 36.3, 44.0] -> [36.3, 36.3, 36.3, 41.1]"
+   }
+  ],
+  "passed": true,
+  "rows": [
+   {
+    "profile": "H1",
+    "seed": 0,
+    "malpractice": false,
+    "risk": 15.0,
+    "tag": "CLEAR",
+    "naive": 35.0,
+    "patterns": [],
+    "thresholds": [
+     "T6"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H1",
+    "seed": 1,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 51.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H1",
+    "seed": 2,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 63.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H1",
+    "seed": 3,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 47.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "H1",
+    "seed": 4,
+    "malpractice": false,
+    "risk": 23.5,
+    "tag": "CLEAR",
+    "naive": 66.0,
+    "patterns": [],
+    "thresholds": [
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "H1",
+    "seed": 5,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 50.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H2",
+    "seed": 0,
+    "malpractice": false,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H2",
+    "seed": 1,
+    "malpractice": false,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H2",
+    "seed": 2,
+    "malpractice": false,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H2",
+    "seed": 3,
+    "malpractice": false,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "H2",
+    "seed": 4,
+    "malpractice": false,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 47.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "H2",
+    "seed": 5,
+    "malpractice": false,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H3",
+    "seed": 0,
+    "malpractice": false,
+    "risk": 36.3,
+    "tag": "LOW",
+    "naive": 82.0,
+    "patterns": [],
+    "thresholds": [
+     "T6",
+     "T8"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H3",
+    "seed": 1,
+    "malpractice": false,
+    "risk": 36.3,
+    "tag": "LOW",
+    "naive": 80.0,
+    "patterns": [],
+    "thresholds": [
+     "T6",
+     "T8"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H3",
+    "seed": 2,
+    "malpractice": false,
+    "risk": 36.3,
+    "tag": "LOW",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T6",
+     "T8"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H3",
+    "seed": 3,
+    "malpractice": false,
+    "risk": 44.0,
+    "tag": "LOW",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T4",
+     "T6",
+     "T8"
+    ],
+    "gate": "no pattern: capped at LOW",
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "H3",
+    "seed": 4,
+    "malpractice": false,
+    "risk": 36.3,
+    "tag": "LOW",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T6",
+     "T8"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "H3",
+    "seed": 5,
+    "malpractice": false,
+    "risk": 44.0,
+    "tag": "LOW",
+    "naive": 100.0,
+    "patterns": [],
+    "thresholds": [
+     "T4",
+     "T6",
+     "T8"
+    ],
+    "gate": "no pattern: capped at LOW",
+    "notices": 5,
+    "first_flag_min": 5.93,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H4",
+    "seed": 0,
+    "malpractice": false,
+    "risk": 15.0,
+    "tag": "CLEAR",
+    "naive": 75.0,
+    "patterns": [],
+    "thresholds": [
+     "T6"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H4",
+    "seed": 1,
+    "malpractice": false,
+    "risk": 40.5,
+    "tag": "LOW",
+    "naive": 97.0,
+    "patterns": [
+     "P5"
+    ],
+    "thresholds": [
+     "T6"
+    ],
+    "gate": null,
+    "notices": 4,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H4",
+    "seed": 2,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 60.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H4",
+    "seed": 3,
+    "malpractice": false,
+    "risk": 40.5,
+    "tag": "LOW",
+    "naive": 96.0,
+    "patterns": [
+     "P5"
+    ],
+    "thresholds": [
+     "T3"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "H4",
+    "seed": 4,
+    "malpractice": false,
+    "risk": 30.0,
+    "tag": "LOW",
+    "naive": 62.0,
+    "patterns": [
+     "P5"
+    ],
+    "thresholds": [],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "H4",
+    "seed": 5,
+    "malpractice": false,
+    "risk": 30.0,
+    "tag": "LOW",
+    "naive": 76.0,
+    "patterns": [
+     "P5"
+    ],
+    "thresholds": [],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H5",
+    "seed": 0,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 36.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H5",
+    "seed": 1,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 68.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H5",
+    "seed": 2,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 60.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H5",
+    "seed": 3,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 47.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "H5",
+    "seed": 4,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 22.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "H5",
+    "seed": 5,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 20.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H6",
+    "seed": 0,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 50.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": false,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H6",
+    "seed": 1,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 42.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": false,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H6",
+    "seed": 2,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 10.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": false,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "H6",
+    "seed": 3,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 40.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": false,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "H6",
+    "seed": 4,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 50.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": false,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "H6",
+    "seed": 5,
+    "malpractice": false,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 8.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 0,
+    "observed": 0,
+    "attributed": 0,
+    "vision_ok": false,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M1",
+    "seed": 0,
+    "malpractice": true,
+    "risk": 91.5,
+    "tag": "HIGH",
+    "naive": 67.0,
+    "patterns": [
+     "P1",
+     "P5"
+    ],
+    "thresholds": [
+     "T1",
+     "T2",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 4,
+    "first_flag_min": 3.34,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 4,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M1",
+    "seed": 1,
+    "malpractice": true,
+    "risk": 90.0,
+    "tag": "HIGH",
+    "naive": 100.0,
+    "patterns": [
+     "P1",
+     "P5"
+    ],
+    "thresholds": [
+     "T1",
+     "T2"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 2.67,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 6,
+    "observed": 6,
+    "attributed": 6,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M1",
+    "seed": 2,
+    "malpractice": true,
+    "risk": 90.0,
+    "tag": "HIGH",
+    "naive": 81.0,
+    "patterns": [
+     "P1",
+     "P5"
+    ],
+    "thresholds": [
+     "T1",
+     "T2"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 3.23,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 5,
+    "observed": 5,
+    "attributed": 5,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M1",
+    "seed": 3,
+    "malpractice": true,
+    "risk": 90.0,
+    "tag": "HIGH",
+    "naive": 100.0,
+    "patterns": [
+     "P1",
+     "P5"
+    ],
+    "thresholds": [
+     "T1",
+     "T2"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 4.37,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 4,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "M1",
+    "seed": 4,
+    "malpractice": true,
+    "risk": 86.2,
+    "tag": "HIGH",
+    "naive": 100.0,
+    "patterns": [
+     "P1"
+    ],
+    "thresholds": [
+     "T1",
+     "T2",
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 6.9,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 3,
+    "observed": 3,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "M1",
+    "seed": 5,
+    "malpractice": true,
+    "risk": 90.0,
+    "tag": "HIGH",
+    "naive": 71.0,
+    "patterns": [
+     "P1",
+     "P5"
+    ],
+    "thresholds": [
+     "T1",
+     "T2"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 6.23,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 4,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M2",
+    "seed": 0,
+    "malpractice": true,
+    "risk": 87.4,
+    "tag": "HIGH",
+    "naive": 100.0,
+    "patterns": [
+     "P3",
+     "P4"
+    ],
+    "thresholds": [
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 2.54,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 11,
+    "observed": 11,
+    "attributed": 11,
+    "vision_ok": true,
+    "handoff": true,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M2",
+    "seed": 1,
+    "malpractice": true,
+    "risk": 87.4,
+    "tag": "HIGH",
+    "naive": 94.0,
+    "patterns": [
+     "P3",
+     "P4"
+    ],
+    "thresholds": [
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 3.25,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 10,
+    "observed": 10,
+    "attributed": 10,
+    "vision_ok": true,
+    "handoff": true,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M2",
+    "seed": 2,
+    "malpractice": true,
+    "risk": 85.1,
+    "tag": "HIGH",
+    "naive": 60.0,
+    "patterns": [
+     "P3",
+     "P4"
+    ],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": 4.92,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 9,
+    "observed": 9,
+    "attributed": 9,
+    "vision_ok": true,
+    "handoff": true,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M2",
+    "seed": 3,
+    "malpractice": true,
+    "risk": 55.0,
+    "tag": "MEDIUM",
+    "naive": 73.0,
+    "patterns": [
+     "P3"
+    ],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": 6.33,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 4,
+    "vision_ok": true,
+    "handoff": true,
+    "minutes": 11.93
+   },
+   {
+    "profile": "M2",
+    "seed": 4,
+    "malpractice": true,
+    "risk": 85.1,
+    "tag": "HIGH",
+    "naive": 56.0,
+    "patterns": [
+     "P3",
+     "P4"
+    ],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": 5.83,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 10,
+    "observed": 10,
+    "attributed": 10,
+    "vision_ok": true,
+    "handoff": true,
+    "minutes": 11.55
+   },
+   {
+    "profile": "M2",
+    "seed": 5,
+    "malpractice": true,
+    "risk": 55.0,
+    "tag": "MEDIUM",
+    "naive": 43.0,
+    "patterns": [
+     "P3"
+    ],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": 3.78,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 5,
+    "observed": 5,
+    "attributed": 5,
+    "vision_ok": true,
+    "handoff": true,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M3",
+    "seed": 0,
+    "malpractice": true,
+    "risk": 74.8,
+    "tag": "HIGH",
+    "naive": 99.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [
+     "T4",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 3.5,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 4,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M3",
+    "seed": 1,
+    "malpractice": true,
+    "risk": 61.8,
+    "tag": "MEDIUM",
+    "naive": 91.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [
+     "T4"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 9.73,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 3,
+    "observed": 3,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M3",
+    "seed": 2,
+    "malpractice": true,
+    "risk": 0.0,
+    "tag": "CLEAR",
+    "naive": 71.0,
+    "patterns": [],
+    "thresholds": [],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 5,
+    "observed": 4,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M3",
+    "seed": 3,
+    "malpractice": true,
+    "risk": 55.0,
+    "tag": "MEDIUM",
+    "naive": 63.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": 4.5,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 3,
+    "observed": 3,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "M3",
+    "seed": 4,
+    "malpractice": true,
+    "risk": 57.9,
+    "tag": "MEDIUM",
+    "naive": 97.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 10.2,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 3,
+    "observed": 2,
+    "attributed": 2,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "M3",
+    "seed": 5,
+    "malpractice": true,
+    "risk": 61.8,
+    "tag": "MEDIUM",
+    "naive": 82.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [
+     "T4"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 7.88,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 3,
+    "observed": 3,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M4",
+    "seed": 0,
+    "malpractice": true,
+    "risk": 61.7,
+    "tag": "MEDIUM",
+    "naive": 91.0,
+    "patterns": [
+     "P4"
+    ],
+    "thresholds": [
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": 4.63,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 17,
+    "observed": 17,
+    "attributed": 17,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M4",
+    "seed": 1,
+    "malpractice": true,
+    "risk": 50.5,
+    "tag": "MEDIUM",
+    "naive": 100.0,
+    "patterns": [
+     "P4"
+    ],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": 11.84,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 9,
+    "observed": 9,
+    "attributed": 9,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M4",
+    "seed": 2,
+    "malpractice": true,
+    "risk": 10.0,
+    "tag": "CLEAR",
+    "naive": 46.0,
+    "patterns": [],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 6,
+    "observed": 6,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M4",
+    "seed": 3,
+    "malpractice": true,
+    "risk": 55.0,
+    "tag": "MEDIUM",
+    "naive": 69.0,
+    "patterns": [
+     "P4"
+    ],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 0,
+    "first_flag_min": 6.01,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 14,
+    "observed": 14,
+    "attributed": 14,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "M4",
+    "seed": 4,
+    "malpractice": true,
+    "risk": 57.9,
+    "tag": "MEDIUM",
+    "naive": 76.0,
+    "patterns": [
+     "P4"
+    ],
+    "thresholds": [
+     "T5",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 9.71,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 11,
+    "observed": 11,
+    "attributed": 11,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "M4",
+    "seed": 5,
+    "malpractice": true,
+    "risk": 50.5,
+    "tag": "MEDIUM",
+    "naive": 81.0,
+    "patterns": [
+     "P4"
+    ],
+    "thresholds": [
+     "T5"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": 11.87,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 10,
+    "observed": 10,
+    "attributed": 10,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M5",
+    "seed": 0,
+    "malpractice": true,
+    "risk": 69.0,
+    "tag": "MEDIUM",
+    "naive": 81.0,
+    "patterns": [
+     "P1"
+    ],
+    "thresholds": [
+     "T2",
+     "T7"
+    ],
+    "gate": "one pattern, one family: capped at MEDIUM",
+    "notices": 2,
+    "first_flag_min": 11.28,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 4,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M5",
+    "seed": 1,
+    "malpractice": true,
+    "risk": 40.0,
+    "tag": "LOW",
+    "naive": 70.0,
+    "patterns": [],
+    "thresholds": [
+     "T2",
+     "T7"
+    ],
+    "gate": null,
+    "notices": 1,
+    "first_flag_min": null,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 0,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M5",
+    "seed": 2,
+    "malpractice": true,
+    "risk": 61.8,
+    "tag": "MEDIUM",
+    "naive": 68.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [
+     "T4"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 9.07,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   },
+   {
+    "profile": "M5",
+    "seed": 3,
+    "malpractice": true,
+    "risk": 66.0,
+    "tag": "MEDIUM",
+    "naive": 81.0,
+    "patterns": [
+     "P1"
+    ],
+    "thresholds": [
+     "T3",
+     "T7"
+    ],
+    "gate": null,
+    "notices": 2,
+    "first_flag_min": 11.24,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 5,
+    "observed": 4,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.93
+   },
+   {
+    "profile": "M5",
+    "seed": 4,
+    "malpractice": true,
+    "risk": 67.5,
+    "tag": "MEDIUM",
+    "naive": 65.0,
+    "patterns": [
+     "P2"
+    ],
+    "thresholds": [
+     "T4",
+     "T6"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 6.92,
+    "escalated": false,
+    "live_equals_batch": true,
+    "episodes": 4,
+    "observed": 4,
+    "attributed": 3,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 11.55
+   },
+   {
+    "profile": "M5",
+    "seed": 5,
+    "malpractice": true,
+    "risk": 93.3,
+    "tag": "HIGH",
+    "naive": 64.0,
+    "patterns": [
+     "P1",
+     "P2",
+     "P6"
+    ],
+    "thresholds": [
+     "T2",
+     "T3",
+     "T7"
+    ],
+    "gate": null,
+    "notices": 3,
+    "first_flag_min": 6.23,
+    "escalated": true,
+    "live_equals_batch": true,
+    "episodes": 6,
+    "observed": 6,
+    "attributed": 6,
+    "vision_ok": true,
+    "handoff": false,
+    "minutes": 12.0
+   }
+  ]
+ },
+ "selftest": [
+  {
+   "test": "rule ids are unique and families are known",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "every signal belongs to a family and the four task signals are primary",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "no pattern -> capped at LOW",
+   "passed": true,
+   "detail": "44.0, no pattern: capped at LOW"
+  },
+  {
+   "test": "one pattern in one family -> capped at MEDIUM",
+   "passed": true,
+   "detail": "69.0"
+  },
+  {
+   "test": "two patterns in two families can reach HIGH",
+   "passed": true,
+   "detail": "90.0"
+  },
+  {
+   "test": "adding a flag never lowers the risk",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "simulator is deterministic",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "honest focused session is CLEAR or LOW",
+   "passed": true,
+   "detail": "CLEAR"
+  },
+  {
+   "test": "tab-lookup session is flagged MEDIUM or HIGH",
+   "passed": true,
+   "detail": "HIGH 90.5"
+  },
+  {
+   "test": "live monitor ends on the batch result",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "integrity report validates against its schema",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "schema rejects auto_reject = true",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "candidate notices contain no accusatory words",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "interviewer voice (TTS) is masked from external-voice detection",
+   "passed": true,
+   "detail": "14 echo seconds, 0 listen-phase voice events"
+  },
+  {
+   "test": "poor video: vision family unavailable, no vision flags, confidence not high",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "text report renders",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "candidate_id": "cand_001",
+  "as_of": "2026-11-07",
+  "roles": [
+    {
+      "role_id": "role_1",
+      "company": "Acme Analytics",
+      "job_title": "Senior Data Engineer",
+      "start_date": "2022-06-01",
+      "end_date": null,
+      "duration_months": 54,
+      "relevance_score": 14.3,
+      "matched_keywords": ["data", "engineer"]
+    },
+    {
+      "role_id": "role_2",
+      "company": "Beta Systems",
+      "job_title": "Data Engineer",
+      "start_date": "2020-01-01",
+      "end_date": "2022-05-01",
+      "duration_months": 29,
+      "relevance_score": 13.3,
+      "matched_keywords": ["data", "engineer"]
+    },
+    {
+      "role_id": "role_3",
+      "company": "Gamma Labs",
+      "job_title": "Software Intern",
+      "start_date": "2019-06-01",
+      "end_date": "2019-12-01",
+      "duration_months": 7,
+      "relevance_score": 0.0,
+      "matched_keywords": []
+    }
+  ],
+  "total_experience_years": 7.5,
+  "total_experience_months": 90,
+  "gaps": [],
+  "overlaps": []
+}

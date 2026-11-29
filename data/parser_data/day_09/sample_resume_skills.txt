@@ -1,0 +1,7 @@
+Pyhton, Javscript, js, React js, Node js, Expressjs, MongoDB, SQL
+Built a MERN stack app with REST APIs
+Machine Learning, Deep Learning, NLP, TensorFlow
+Docker, Kubernnetes, Git, AWS Cloud
+Deployed the platform on AWS.
+project managment, Agail project managment, stakeholder mgmt, negotiaton, strategic plannig
+Figma, UX design, Photshop, branding, content wrting

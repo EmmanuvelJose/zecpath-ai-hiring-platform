@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "interaction_id": "AISCR-SESS-JOB-000137-CAND-004821-9f2c1a",
+  "transcript_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a",
+  "candidate_id": "CAND-004821",
+  "job_id": "JOB-000137",
+  "session_summary": {
+    "total_questions_asked": 4,
+    "mandatory_answered": 3,
+    "optional_answered": 1,
+    "completion_rate": 0.75,
+    "overall_confidence": 0.797
+  },
+  "answers": [
+    {
+      "answer_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-ANS-001",
+      "question_id": "Q001",
+      "object_id": "AICONV-Q001",
+      "category": "Introduction",
+      "segment_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-SEG-001",
+      "extracted_value": "yeah, it's arjun mehta.",
+      "expected_answer_type": "text",
+      "validation_status": "valid",
+      "confidence_level": 0.91,
+      "confidence_band": "high",
+      "scoring_importance": 2,
+      "flags": []
+    },
+    {
+      "answer_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-ANS-002",
+      "question_id": "Q020",
+      "object_id": "AICONV-Q020",
+      "category": "Experience",
+      "segment_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-SEG-003",
+      "extracted_value": 5.0,
+      "expected_answer_type": "number",
+      "validation_status": "valid",
+      "confidence_level": 0.78,
+      "confidence_band": "medium",
+      "scoring_importance": 5,
+      "flags": []
+    },
+    {
+      "answer_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-ANS-003",
+      "question_id": "Q021",
+      "object_id": "AICONV-Q021",
+      "category": "Experience",
+      "segment_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-SEG-005",
+      "extracted_value": 3.0,
+      "expected_answer_type": "number",
+      "validation_status": "valid",
+      "confidence_level": 0.95,
+      "confidence_band": "high",
+      "scoring_importance": 5,
+      "flags": []
+    },
+    {
+      "answer_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-ANS-004",
+      "question_id": "Q041",
+      "object_id": "AICONV-Q041",
+      "category": "Location",
+      "segment_id": "TRX-SESS-JOB-000137-CAND-004821-9f2c1a-SEG-007",
+      "extracted_value": null,
+      "expected_answer_type": "boolean",
+      "validation_status": "needs_review",
+      "confidence_level": 0.55,
+      "confidence_band": "low",
+      "scoring_importance": 4,
+      "flags": [
+        "extraction_failed",
+        "low_asr_confidence"
+      ]
+    }
+  ],
+  "ai_screening_score": {
+    "category_scores": {
+      "Introduction": 40.0,
+      "Experience": 100.0,
+      "Location": 0.0
+    },
+    "overall_score": 46.7,
+    "recommendation": "manual_review"
+  },
+  "review_required": true
+}

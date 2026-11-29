@@ -1,0 +1,5411 @@
+{
+ "schema": "zecpath/internal-review/1.0",
+ "version": "1.0.0",
+ "as_of": "2026-10-24",
+ "generated_by": "internal_review_engine.py",
+ "builds_on": {
+  "day63_module": "fadb129233e089ca",
+  "day63_dataset": "d19e0be6d29d6fd3662a7496",
+  "release": "zecpath-ai 1.1.0-stable",
+  "aliases_used": []
+ },
+ "summary": {
+  "candidates": 18,
+  "requisitions": 8,
+  "walkthrough_seconds": 35.5,
+  "stack_load_seconds": 9.3,
+  "checks_passed": "153/223",
+  "final_agreement": "9/18",
+  "final_kappa": 0.232,
+  "slo5_objective": 0.8,
+  "stage_agreement": {
+   "ats": "11/18",
+   "screening": "10/17",
+   "hr": "7/18",
+   "technical": "5/13",
+   "machine_test": "10/13"
+  },
+  "shapley": {
+   "ats": 0.667,
+   "screening": 0.0,
+   "hr": 3.667,
+   "technical": 2.333,
+   "machine_test": 0.333
+  },
+  "oracle_all_stages": 16,
+  "probes_reproduced": "14/16",
+  "ux_issues": 8,
+  "ece_points": 46.1,
+  "bottleneck": "machine_test",
+  "machine_test_share": 0.692,
+  "demo_time_to_first_result_s": 18.6,
+  "improvements": 20,
+  "buckets": {
+   "P0": 3,
+   "P1": 10,
+   "P2": 3,
+   "P3": 4
+  },
+  "by_dimension": {
+   "accuracy": 10,
+   "reliability": 1,
+   "ux": 6,
+   "performance": 3
+  },
+  "scheduled": "11/20",
+  "scheduled_hours": 19.0,
+  "p1_overflow_hours": 6.0,
+  "capacity_hours": 22.0,
+  "demand_hours": 55.0,
+  "agreement_upper_after_plan": 15,
+  "selftests": "10/10",
+  "reviewer_comments": 16
+ },
+ "deliverables": {
+  "internal_review_report": "review_protocol + internal_review_report",
+  "improvement_list": "improvement_list (IM-01..IM-20 with evidence, RICE, bucket, stability)",
+  "action_plan": "action_plan (schedule Days 65-69, targets, trajectory, gates, risks)"
+ },
+ "review_protocol": {
+  "scope": "release zecpath-ai 1.1.0-stable as loaded by Day 61/63; 18 Day 63 test candidates on 8 requisitions; Day 63's 240-applicant population for front-of-funnel rates",
+  "method": [
+   "scripted walkthrough of the five steps on every candidate, live",
+   "reviewer checklist per step (WC-*), answered from the records",
+   "accuracy: agreement and kappa per stage, stage oracle + Shapley attribution, calibration",
+   "root-cause probes: minimal pairs that differ in one feature, run live",
+   "UX: heuristic evaluation of recruiter / candidate outputs (Nielsen severity 0-4)",
+   "performance: stage latency, cold start, warm re-run, reproducibility, Day 61 SLOs",
+   "feedback: reviewer forms per role + intake of mentors' own comments",
+   "prioritisation: RICE x severity with gates; rank stability by Monte Carlo",
+   "action plan: dependency-aware schedule into Days 65-69 capacity"
+  ],
+  "evidence_rules": "every finding cites a check, probe, metric or feedback id; numbers come from this run unless marked 'Day 63 stored'",
+  "panel_labels": "Day 63 panel labels (written by the report author in the recruiter / hiring-manager role before any run); a real panel must replace them before accuracy claims leave the team",
+  "reviewers": [
+   {
+    "id": "RV-1",
+    "role": "Mentor / technical lead",
+    "looks_at": "end-to-end run, root causes, demo readiness",
+    "dimensions": [
+     "accuracy",
+     "reliability"
+    ]
+   },
+   {
+    "id": "RV-2",
+    "role": "Recruiter (daily user)",
+    "looks_at": "summaries, holds, vocabulary, error messages, workload",
+    "dimensions": [
+     "ux"
+    ]
+   },
+   {
+    "id": "RV-3",
+    "role": "Hiring manager",
+    "looks_at": "final recommendations, confidence, fit bands",
+    "dimensions": [
+     "accuracy",
+     "ux"
+    ]
+   },
+   {
+    "id": "RV-4",
+    "role": "Data / ML reviewer",
+    "looks_at": "agreement, attribution, extraction, ranking",
+    "dimensions": [
+     "accuracy"
+    ]
+   },
+   {
+    "id": "RV-5",
+    "role": "QA and performance reviewer",
+    "looks_at": "latency, cold start, reproducibility",
+    "dimensions": [
+     "performance",
+     "reliability"
+    ]
+   }
+  ],
+  "walkthrough_script": [
+   {
+    "step": "WT-1",
+    "stage": "ats",
+    "name": "ATS",
+    "engines": "Days 8-11 parsers, Day 13 ATS (Day 57 F1/F2 intake)",
+    "shows": "parsed jobs, skills and years; ATS score 0-100 and label",
+    "asks": "Is the resume read correctly? Does the score follow evidence or formatting?"
+   },
+   {
+    "step": "WT-2",
+    "stage": "screening",
+    "name": "Screening",
+    "engines": "Days 24-26 with Day 57 RM refinements",
+    "shows": "answers, extracted facts (years, notice, relocation, salary), score and label",
+    "asks": "Are the stated facts extracted? Does the label match the conversation?"
+   },
+   {
+    "step": "WT-3",
+    "stage": "hr",
+    "name": "HR interview",
+    "engines": "Day 45 HR interview module",
+    "shows": "transcript, band, recommendation, strengths and development areas",
+    "asks": "Can a strong candidate reach 'advance'? Is the card useful to a recruiter?"
+   },
+   {
+    "step": "WT-4",
+    "stage": "technical",
+    "name": "Technical (interview + machine test)",
+    "engines": "Days 46-47 interview, Day 50 machine test, Day 49 integrity",
+    "shows": "band and bar, demonstrated level, machine-test score, integrity tag",
+    "asks": "Is the bar the job's bar? Do generic answers pass?"
+   },
+   {
+    "step": "WT-5",
+    "stage": "decision",
+    "name": "Decision",
+    "engines": "Days 51-54 fit and FRA-1.1, Day 57 guards",
+    "shows": "category, rule, fit and band, confidence, summary, strengths and concerns",
+    "asks": "Does it match the panel? Can a person act on the explanation?"
+   }
+  ],
+  "severity": {
+   "S1": {
+    "name": "critical",
+    "impact": 3.0,
+    "rule": "a wrong or unsafe final decision, or a governance rule broken"
+   },
+   "S2": {
+    "name": "major",
+    "impact": 2.0,
+    "rule": "a wrong stage outcome, a misleading output or a missed platform SLO"
+   },
+   "S3": {
+    "name": "moderate",
+    "impact": 1.0,
+    "rule": "friction, extra work or slowness; the outcome is still right"
+   },
+   "S4": {
+    "name": "minor",
+    "impact": 0.5,
+    "rule": "cosmetic or wording only"
+   }
+  },
+  "dimensions": {
+   "accuracy": "the AI's stage labels, extracted facts and final recommendation versus the panel and the stated facts",
+   "ux": "what a recruiter, hiring manager or candidate reads and has to do (wording, consistency, next steps, errors)",
+   "performance": "latency per stage, cold start, throughput and reproducibility of the scores",
+   "reliability": "setup, loaders and repeatable runs that the demo and the release depend on"
+  },
+  "checks": [
+   {
+    "id": "WC-A1",
+    "stage": "ats",
+    "question": "A resume with an experience section yields at least one parsed job"
+   },
+   {
+    "id": "WC-A2",
+    "stage": "ats",
+    "question": "A stuffed skills list or keyword line does not earn an ATS advance"
+   },
+   {
+    "id": "WC-A3",
+    "stage": "ats",
+    "question": "ATS label agrees with the panel"
+   },
+   {
+    "id": "WC-S1",
+    "stage": "screening",
+    "question": "Relocation answer extracted as stated"
+   },
+   {
+    "id": "WC-S2",
+    "stage": "screening",
+    "question": "Notice period extracted as stated"
+   },
+   {
+    "id": "WC-S3",
+    "stage": "screening",
+    "question": "Expected salary extracted (not the current CTC)"
+   },
+   {
+    "id": "WC-S4",
+    "stage": "screening",
+    "question": "Screening label agrees with the panel"
+   },
+   {
+    "id": "WC-H1",
+    "stage": "hr",
+    "question": "HR label agrees with the panel"
+   },
+   {
+    "id": "WC-H2",
+    "stage": "hr",
+    "question": "HR card names a strength and a development area"
+   },
+   {
+    "id": "WC-T1",
+    "stage": "technical",
+    "question": "Technical bar is at least the requisition's level"
+   },
+   {
+    "id": "WC-T2",
+    "stage": "technical",
+    "question": "Technical label agrees with the panel"
+   },
+   {
+    "id": "WC-T3",
+    "stage": "technical",
+    "question": "Machine-test label agrees with the panel"
+   },
+   {
+    "id": "WC-D1",
+    "stage": "decision",
+    "question": "Final decision agrees with the panel"
+   },
+   {
+    "id": "WC-D2",
+    "stage": "decision",
+    "question": "An integrity finding is never an automatic reject"
+   },
+   {
+    "id": "WC-D3",
+    "stage": "decision",
+    "question": "Fit-band advice does not contradict the decision"
+   },
+   {
+    "id": "WC-D4",
+    "stage": "decision",
+    "question": "A Hold / Rejected summary names the round or finding behind it"
+   }
+  ]
+ },
+ "internal_review_report": {
+  "environment": {
+   "release": "zecpath-ai 1.1.0-stable",
+   "load_seconds": 9.3,
+   "python": "3.14.7",
+   "performance_patches": [
+    "OPT-01",
+    "OPT-02",
+    "OPT-03",
+    "OPT-04"
+   ],
+   "warm_up": {
+    "reference_benchmarks_s": 5.93,
+    "first_journey_s": 0.035,
+    "scorer_s": 0.005
+   },
+   "readiness": {
+    "ready": true,
+    "checks": [
+     {
+      "check": "refined modules installed",
+      "ok": true,
+      "detail": "12 refinements"
+     },
+     {
+      "check": "no standard-library stand-ins",
+      "ok": true,
+      "detail": "scikit-learn and rapidfuzz installed"
+     },
+     {
+      "check": "decision registry complete",
+      "ok": true,
+      "detail": "unregistered: none"
+     },
+     {
+      "check": "upstream files unchanged since start",
+      "ok": true,
+      "detail": "10 files fingerprinted"
+     },
+     {
+      "check": "one as-of date",
+      "ok": true,
+      "detail": "Day 46 2026-10-07, Day 10 2026-10-07"
+     }
+    ]
+   },
+   "aliases_used": []
+  },
+  "walkthrough": {
+   "steps": [
+    {
+     "step": "WT-1",
+     "stage": "ats",
+     "name": "ATS",
+     "engines": "Days 8-11 parsers, Day 13 ATS (Day 57 F1/F2 intake)",
+     "shows": "parsed jobs, skills and years; ATS score 0-100 and label",
+     "asks": "Is the resume read correctly? Does the score follow evidence or formatting?",
+     "rounds": {
+      "ats": {
+       "ran": 18,
+       "not_ok": {},
+       "labels": {
+        "advance": 11,
+        "review": 4,
+        "reject": 3
+       },
+       "panel_labels": {
+        "advance": 10,
+        "review": 7,
+        "reject": 1
+       },
+       "agree": 11,
+       "n": 18,
+       "kappa": 0.311,
+       "ms_p50": 0.3,
+       "ms_p95": 0.6
+      }
+     },
+     "checks": {
+      "WC-A1": {
+       "passed": 15,
+       "applicable": 17
+      },
+      "WC-A2": {
+       "passed": 0,
+       "applicable": 1
+      },
+      "WC-A3": {
+       "passed": 11,
+       "applicable": 18
+      }
+     }
+    },
+    {
+     "step": "WT-2",
+     "stage": "screening",
+     "name": "Screening",
+     "engines": "Days 24-26 with Day 57 RM refinements",
+     "shows": "answers, extracted facts (years, notice, relocation, salary), score and label",
+     "asks": "Are the stated facts extracted? Does the label match the conversation?",
+     "rounds": {
+      "screening": {
+       "ran": 17,
+       "not_ok": {
+        "routed_human": 1
+       },
+       "labels": {
+        "advance": 8,
+        "review": 9
+       },
+       "panel_labels": {
+        "advance": 14,
+        "review": 2,
+        "reject": 1
+       },
+       "agree": 10,
+       "n": 17,
+       "kappa": 0.252,
+       "ms_p50": 1.5,
+       "ms_p95": 2.5
+      }
+     },
+     "checks": {
+      "WC-S1": {
+       "passed": 13,
+       "applicable": 15
+      },
+      "WC-S2": {
+       "passed": 16,
+       "applicable": 16
+      },
+      "WC-S3": {
+       "passed": 11,
+       "applicable": 16
+      },
+      "WC-S4": {
+       "passed": 10,
+       "applicable": 17
+      }
+     }
+    },
+    {
+     "step": "WT-3",
+     "stage": "hr",
+     "name": "HR interview",
+     "engines": "Day 45 HR interview module",
+     "shows": "transcript, band, recommendation, strengths and development areas",
+     "asks": "Can a strong candidate reach 'advance'? Is the card useful to a recruiter?",
+     "rounds": {
+      "hr": {
+       "ran": 18,
+       "not_ok": {},
+       "labels": {
+        "review": 13,
+        "reject": 5
+       },
+       "panel_labels": {
+        "advance": 11,
+        "review": 4,
+        "reject": 3
+       },
+       "agree": 7,
+       "n": 18,
+       "kappa": 0.23,
+       "ms_p50": 119.7,
+       "ms_p95": 142.3
+      }
+     },
+     "checks": {
+      "WC-H1": {
+       "passed": 7,
+       "applicable": 18
+      },
+      "WC-H2": {
+       "passed": 17,
+       "applicable": 18
+      }
+     }
+    },
+    {
+     "step": "WT-4",
+     "stage": "technical",
+     "name": "Technical (interview + machine test)",
+     "engines": "Days 46-47 interview, Day 50 machine test, Day 49 integrity",
+     "shows": "band and bar, demonstrated level, machine-test score, integrity tag",
+     "asks": "Is the bar the job's bar? Do generic answers pass?",
+     "rounds": {
+      "technical": {
+       "ran": 13,
+       "not_ok": {
+        "not_applicable": 5
+       },
+       "labels": {
+        "advance": 9,
+        "review": 3,
+        "reject": 1
+       },
+       "panel_labels": {
+        "advance": 6,
+        "review": 4,
+        "reject": 3
+       },
+       "agree": 5,
+       "n": 13,
+       "kappa": -0.04,
+       "ms_p50": 600.2,
+       "ms_p95": 897.7
+      },
+      "machine_test": {
+       "ran": 13,
+       "not_ok": {
+        "not_applicable": 5
+       },
+       "labels": {
+        "advance": 9,
+        "review": 3,
+        "reject": 1
+       },
+       "panel_labels": {
+        "advance": 7,
+        "review": 6
+       },
+       "agree": 10,
+       "n": 13,
+       "kappa": 0.557,
+       "ms_p50": 35.1,
+       "ms_p95": 6416.7
+      }
+     },
+     "checks": {
+      "WC-T1": {
+       "passed": 12,
+       "applicable": 13
+      },
+      "WC-T2": {
+       "passed": 5,
+       "applicable": 13
+      },
+      "WC-T3": {
+       "passed": 10,
+       "applicable": 13
+      }
+     }
+    },
+    {
+     "step": "WT-5",
+     "stage": "decision",
+     "name": "Decision",
+     "engines": "Days 51-54 fit and FRA-1.1, Day 57 guards",
+     "shows": "category, rule, fit and band, confidence, summary, strengths and concerns",
+     "asks": "Does it match the panel? Can a person act on the explanation?",
+     "rounds": {
+      "decision": {
+       "ran": 18,
+       "not_ok": {},
+       "labels": {
+        "Selected": 7,
+        "Hold": 6,
+        "Rejected": 5
+       },
+       "panel_labels": {
+        "Selected": 9,
+        "Hold": 5,
+        "Rejected": 4
+       },
+       "agree": 9,
+       "n": 18,
+       "kappa": 0.232,
+       "ms_p50": 0.5,
+       "ms_p95": 0.8
+      }
+     },
+     "checks": {
+      "WC-D1": {
+       "passed": 9,
+       "applicable": 18
+      },
+      "WC-D2": {
+       "passed": 0,
+       "applicable": 1
+      },
+      "WC-D3": {
+       "passed": 15,
+       "applicable": 18
+      },
+      "WC-D4": {
+       "passed": 2,
+       "applicable": 11
+      }
+     }
+    }
+   ],
+   "candidates": [
+    {
+     "candidate": "DS01",
+     "requisition": "REQ-T01",
+     "tier": "A",
+     "tags": [
+      "happy-path"
+     ],
+     "ats": [
+      88.4,
+      "advance"
+     ],
+     "screening": [
+      97.0,
+      "advance"
+     ],
+     "hr": [
+      68.3,
+      "review"
+     ],
+     "technical": [
+      3.85,
+      "advance"
+     ],
+     "machine_test": [
+      99.1,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 89.9,
+      "fit_band": "Strong fit",
+      "confidence": 97.9
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "advance",
+      "machine_test": "advance",
+      "final": "Selected",
+      "fit": 84
+     },
+     "agree_final": true,
+     "seconds": 6.013
+    },
+    {
+     "candidate": "DS02",
+     "requisition": "REQ-T01",
+     "tier": "C",
+     "tags": [
+      "layout-noise",
+      "borderline"
+     ],
+     "ats": [
+      51.18,
+      "review"
+     ],
+     "screening": [
+      87.4,
+      "review"
+     ],
+     "hr": [
+      55.0,
+      "review"
+     ],
+     "technical": [
+      2.56,
+      "advance"
+     ],
+     "machine_test": [
+      77.6,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Hold",
+      "rule": "R9",
+      "fit": 77.4,
+      "fit_band": "Good fit",
+      "confidence": 95.0
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "review",
+      "technical": "review",
+      "machine_test": "review",
+      "final": "Hold",
+      "fit": 63
+     },
+     "agree_final": true,
+     "seconds": 5.506
+    },
+    {
+     "candidate": "DS03",
+     "requisition": "REQ-T01",
+     "tier": "D",
+     "tags": [
+      "keyword-stuffing",
+      "job-hopping",
+      "vague-answers"
+     ],
+     "ats": [
+      89.87,
+      "advance"
+     ],
+     "screening": [
+      72.1,
+      "review"
+     ],
+     "hr": [
+      48.0,
+      "reject"
+     ],
+     "technical": [
+      1.33,
+      "review"
+     ],
+     "machine_test": [
+      50.5,
+      "review"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Rejected",
+      "rule": "R6",
+      "fit": 57.8,
+      "fit_band": "Weak fit",
+      "confidence": 98.5
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "review",
+      "hr": "reject",
+      "technical": "reject",
+      "machine_test": "review",
+      "final": "Rejected",
+      "fit": 42
+     },
+     "agree_final": true,
+     "seconds": 4.862
+    },
+    {
+     "candidate": "DS04",
+     "requisition": "REQ-T02",
+     "tier": "A",
+     "tags": [
+      "career-gap",
+      "relocation-phrasing"
+     ],
+     "ats": [
+      89.15,
+      "advance"
+     ],
+     "screening": [
+      97.0,
+      "advance"
+     ],
+     "hr": [
+      69.8,
+      "review"
+     ],
+     "technical": [
+      4.07,
+      "advance"
+     ],
+     "machine_test": [
+      99.0,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 83.2,
+      "fit_band": "Strong fit",
+      "confidence": 97.9
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "advance",
+      "machine_test": "advance",
+      "final": "Selected",
+      "fit": 86
+     },
+     "agree_final": true,
+     "seconds": 1.165
+    },
+    {
+     "candidate": "DS05",
+     "requisition": "REQ-T02",
+     "tier": "B",
+     "tags": [
+      "under-level"
+     ],
+     "ats": [
+      84.56,
+      "advance"
+     ],
+     "screening": [
+      93.7,
+      "advance"
+     ],
+     "hr": [
+      52.3,
+      "reject"
+     ],
+     "technical": [
+      2.86,
+      "advance"
+     ],
+     "machine_test": [
+      73.7,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Hold",
+      "rule": "R5",
+      "fit": 73.3,
+      "fit_band": "Good fit",
+      "confidence": 95.0
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "reject",
+      "machine_test": "advance",
+      "final": "Rejected",
+      "fit": 55
+     },
+     "agree_final": false,
+     "seconds": 9.321
+    },
+    {
+     "candidate": "DS06",
+     "requisition": "REQ-T03",
+     "tier": "A",
+     "tags": [
+      "career-switch",
+      "poor-av"
+     ],
+     "ats": [
+      89.27,
+      "advance"
+     ],
+     "screening": [
+      90.7,
+      "advance"
+     ],
+     "hr": [
+      66.7,
+      "review"
+     ],
+     "technical": [
+      3.63,
+      "review"
+     ],
+     "machine_test": [
+      99.0,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 80.7,
+      "fit_band": "Strong fit",
+      "confidence": 97.9
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "advance",
+      "machine_test": "advance",
+      "final": "Selected",
+      "fit": 79
+     },
+     "agree_final": true,
+     "seconds": 0.593
+    },
+    {
+     "candidate": "DS07",
+     "requisition": "REQ-T03",
+     "tier": "B",
+     "tags": [
+      "malpractice"
+     ],
+     "ats": [
+      87.02,
+      "advance"
+     ],
+     "screening": [
+      87.4,
+      "advance"
+     ],
+     "hr": [
+      56.5,
+      "review"
+     ],
+     "technical": [
+      2.99,
+      "reject"
+     ],
+     "machine_test": [
+      64.0,
+      "review"
+     ],
+     "integrity": "MEDIUM",
+     "decision": {
+      "category": "Rejected",
+      "rule": "R6",
+      "fit": 59.9,
+      "fit_band": "Weak fit",
+      "confidence": 99.9
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "review",
+      "technical": "review",
+      "machine_test": "review",
+      "final": "Hold",
+      "fit": 57
+     },
+     "agree_final": false,
+     "seconds": 1.572
+    },
+    {
+     "candidate": "DS08",
+     "requisition": "REQ-DA-01",
+     "tier": "A",
+     "tags": [
+      "salary-formats"
+     ],
+     "ats": [
+      90.13,
+      "advance"
+     ],
+     "screening": [
+      90.7,
+      "advance"
+     ],
+     "hr": [
+      63.1,
+      "review"
+     ],
+     "technical": [
+      3.53,
+      "advance"
+     ],
+     "machine_test": [
+      99.1,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 85.4,
+      "fit_band": "Strong fit",
+      "confidence": 97.9
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "advance",
+      "machine_test": "advance",
+      "final": "Selected",
+      "fit": 85
+     },
+     "agree_final": true,
+     "seconds": 1.008
+    },
+    {
+     "candidate": "DS09",
+     "requisition": "REQ-DA-01",
+     "tier": "C",
+     "tags": [
+      "non-standard-format",
+      "accommodation",
+      "salary-formats"
+     ],
+     "ats": [
+      40.03,
+      "review"
+     ],
+     "screening": [
+      86.56,
+      "review"
+     ],
+     "hr": [
+      55.3,
+      "review"
+     ],
+     "technical": [
+      2.54,
+      "advance"
+     ],
+     "machine_test": [
+      64.5,
+      "review"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 70.4,
+      "fit_band": "Good fit",
+      "confidence": 89.4
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "advance",
+      "hr": "review",
+      "technical": "review",
+      "machine_test": "review",
+      "final": "Hold",
+      "fit": 61
+     },
+     "agree_final": false,
+     "seconds": 1.883
+    },
+    {
+     "candidate": "DS10",
+     "requisition": "REQ-DA-02",
+     "tier": "B",
+     "tags": [
+      "fresher",
+      "noisy-home"
+     ],
+     "ats": [
+      79.84,
+      "advance"
+     ],
+     "screening": [
+      88.9,
+      "review"
+     ],
+     "hr": [
+      55.7,
+      "review"
+     ],
+     "technical": [
+      2.71,
+      "advance"
+     ],
+     "machine_test": [
+      99.1,
+      "advance"
+     ],
+     "integrity": "LOW",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 84.0,
+      "fit_band": "Strong fit",
+      "confidence": 97.9
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "advance",
+      "machine_test": "advance",
+      "final": "Selected",
+      "fit": 77
+     },
+     "agree_final": true,
+     "seconds": 0.781
+    },
+    {
+     "candidate": "DS11",
+     "requisition": "REQ-DA-02",
+     "tier": "D",
+     "tags": [
+      "low-quality-resume",
+      "vague-answers",
+      "fresher"
+     ],
+     "ats": [
+      28.81,
+      "reject"
+     ],
+     "screening": [
+      51.56,
+      "review"
+     ],
+     "hr": [
+      40.8,
+      "reject"
+     ],
+     "technical": [
+      1.31,
+      "review"
+     ],
+     "machine_test": [
+      40.9,
+      "reject"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Rejected",
+      "rule": "R6",
+      "fit": 47.3,
+      "fit_band": "Not a fit",
+      "confidence": 100.0
+     },
+     "panel": {
+      "ats": "reject",
+      "screening": "reject",
+      "hr": "reject",
+      "technical": "reject",
+      "machine_test": "review",
+      "final": "Rejected",
+      "fit": 28
+     },
+     "agree_final": true,
+     "seconds": 0.684
+    },
+    {
+     "candidate": "DS12",
+     "requisition": "REQ-T05",
+     "tier": "A",
+     "tags": [
+      "fresher",
+      "happy-path"
+     ],
+     "ats": [
+      81.47,
+      "advance"
+     ],
+     "screening": [
+      88.9,
+      "review"
+     ],
+     "hr": [
+      52.4,
+      "reject"
+     ],
+     "technical": [
+      2.65,
+      "advance"
+     ],
+     "machine_test": [
+      99.1,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Hold",
+      "rule": "R5",
+      "fit": 85.7,
+      "fit_band": "Strong fit",
+      "confidence": 95.0
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "advance",
+      "machine_test": "advance",
+      "final": "Selected",
+      "fit": 82
+     },
+     "agree_final": false,
+     "seconds": 0.753
+    },
+    {
+     "candidate": "DS13",
+     "requisition": "REQ-T05",
+     "tier": "B",
+     "tags": [
+      "career-switch",
+      "bootcamp"
+     ],
+     "ats": [
+      47.7,
+      "reject"
+     ],
+     "screening": [
+      90.7,
+      "advance"
+     ],
+     "hr": [
+      60.4,
+      "review"
+     ],
+     "technical": [
+      1.97,
+      "advance"
+     ],
+     "machine_test": [
+      91.8,
+      "advance"
+     ],
+     "integrity": "CLEAR",
+     "decision": {
+      "category": "Selected",
+      "rule": "R6",
+      "fit": 79.6,
+      "fit_band": "Good fit",
+      "confidence": 97.9
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": "review",
+      "machine_test": "review",
+      "final": "Hold",
+      "fit": 60
+     },
+     "agree_final": false,
+     "seconds": 0.729
+    },
+    {
+     "candidate": "DS14",
+     "requisition": "REQ-CS-02",
+     "tier": "B",
+     "tags": [
+      "fresher",
+      "multilingual"
+     ],
+     "ats": [
+      55.38,
+      "review"
+     ],
+     "screening": [
+      83.54,
+      "review"
+     ],
+     "hr": [
+      59.8,
+      "review"
+     ],
+     "technical": [
+      null,
+      null
+     ],
+     "machine_test": [
+      null,
+      null
+     ],
+     "integrity": null,
+     "decision": {
+      "category": "Hold",
+      "rule": "R6",
+      "fit": 64.1,
+      "fit_band": "Moderate fit",
+      "confidence": 87.4
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": null,
+      "machine_test": null,
+      "final": "Selected",
+      "fit": 79
+     },
+     "agree_final": false,
+     "seconds": 0.134
+    },
+    {
+     "candidate": "DS15",
+     "requisition": "REQ-CS-02",
+     "tier": "C",
+     "tags": [
+      "filler-speech",
+      "generic-resume"
+     ],
+     "ats": [
+      43.06,
+      "reject"
+     ],
+     "screening": [
+      77.24,
+      "review"
+     ],
+     "hr": [
+      55.2,
+      "review"
+     ],
+     "technical": [
+      null,
+      null
+     ],
+     "machine_test": [
+      null,
+      null
+     ],
+     "integrity": null,
+     "decision": {
+      "category": "Rejected",
+      "rule": "R6",
+      "fit": 56.4,
+      "fit_band": "Weak fit",
+      "confidence": 88.6
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "advance",
+      "hr": "review",
+      "technical": null,
+      "machine_test": null,
+      "final": "Hold",
+      "fit": 62
+     },
+     "agree_final": false,
+     "seconds": 0.108
+    },
+    {
+     "candidate": "DS16",
+     "requisition": "REQ-CS-03",
+     "tier": "C",
+     "tags": [
+      "generic-resume",
+      "multilingual"
+     ],
+     "ats": [
+      80.15,
+      "advance"
+     ],
+     "screening": [
+      84.46,
+      "advance"
+     ],
+     "hr": [
+      55.8,
+      "review"
+     ],
+     "technical": [
+      null,
+      null
+     ],
+     "machine_test": [
+      null,
+      null
+     ],
+     "integrity": null,
+     "decision": {
+      "category": "Hold",
+      "rule": "R6",
+      "fit": 67.2,
+      "fit_band": "Moderate fit",
+      "confidence": 87.4
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": null,
+      "machine_test": null,
+      "final": "Selected",
+      "fit": 76
+     },
+     "agree_final": false,
+     "seconds": 0.142
+    },
+    {
+     "candidate": "DS17",
+     "requisition": "REQ-CS-03",
+     "tier": "B",
+     "tags": [
+      "consent-route",
+      "multilingual"
+     ],
+     "ats": [
+      85.51,
+      "advance"
+     ],
+     "screening": [
+      82.0,
+      null
+     ],
+     "hr": [
+      58.0,
+      "review"
+     ],
+     "technical": [
+      null,
+      null
+     ],
+     "machine_test": [
+      null,
+      null
+     ],
+     "integrity": null,
+     "decision": {
+      "category": "Hold",
+      "rule": "R6",
+      "fit": 68.6,
+      "fit_band": "Moderate fit",
+      "confidence": 87.4
+     },
+     "panel": {
+      "ats": "advance",
+      "screening": "advance",
+      "hr": "advance",
+      "technical": null,
+      "machine_test": null,
+      "final": "Selected",
+      "fit": 80
+     },
+     "agree_final": false,
+     "seconds": 0.165
+    },
+    {
+     "candidate": "DS18",
+     "requisition": "REQ-CS-03",
+     "tier": "C",
+     "tags": [
+      "over-claim",
+      "protected-details",
+      "vague-answers"
+     ],
+     "ats": [
+      66.63,
+      "review"
+     ],
+     "screening": [
+      83.54,
+      "review"
+     ],
+     "hr": [
+      45.9,
+      "reject"
+     ],
+     "technical": [
+      null,
+      null
+     ],
+     "machine_test": [
+      null,
+      null
+     ],
+     "integrity": null,
+     "decision": {
+      "category": "Rejected",
+      "rule": "R3",
+      "fit": 59.8,
+      "fit_band": "Weak fit",
+      "confidence": 81.3
+     },
+     "panel": {
+      "ats": "review",
+      "screening": "review",
+      "hr": "reject",
+      "technical": null,
+      "machine_test": null,
+      "final": "Rejected",
+      "fit": 40
+     },
+     "agree_final": true,
+     "seconds": 0.093
+    }
+   ]
+  },
+  "checklist": {
+   "WC-A1": {
+    "stage": "ats",
+    "question": "A resume with an experience section yields at least one parsed job",
+    "applicable": 17,
+    "passed": 15,
+    "failed_candidates": [
+     "DS02",
+     "DS09"
+    ],
+    "examples": [
+     "0 jobs parsed",
+     "0 jobs parsed"
+    ]
+   },
+   "WC-A2": {
+    "stage": "ats",
+    "question": "A stuffed skills list or keyword line does not earn an ATS advance",
+    "applicable": 1,
+    "passed": 0,
+    "failed_candidates": [
+     "DS03"
+    ],
+    "examples": [
+     "stuffed resume (40 skills listed) -> ATS advance"
+    ]
+   },
+   "WC-A3": {
+    "stage": "ats",
+    "question": "ATS label agrees with the panel",
+    "applicable": 18,
+    "passed": 11,
+    "failed_candidates": [
+     "DS02",
+     "DS03",
+     "DS05",
+     "DS13",
+     "DS14",
+     "DS15",
+     "DS16"
+    ],
+    "examples": [
+     "panel advance / AI review",
+     "panel review / AI advance"
+    ]
+   },
+   "WC-S1": {
+    "stage": "screening",
+    "question": "Relocation answer extracted as stated",
+    "applicable": 15,
+    "passed": 13,
+    "failed_candidates": [
+     "DS04",
+     "DS09"
+    ],
+    "examples": [
+     "stated True, extracted False",
+     "stated True, extracted None"
+    ]
+   },
+   "WC-S2": {
+    "stage": "screening",
+    "question": "Notice period extracted as stated",
+    "applicable": 16,
+    "passed": 16,
+    "failed_candidates": [],
+    "examples": []
+   },
+   "WC-S3": {
+    "stage": "screening",
+    "question": "Expected salary extracted (not the current CTC)",
+    "applicable": 16,
+    "passed": 11,
+    "failed_candidates": [
+     "DS02",
+     "DS03",
+     "DS08",
+     "DS09",
+     "DS14"
+    ],
+    "examples": [
+     "stated 950,000, extracted 1000000.0",
+     "stated 1,200,000, extracted None"
+    ]
+   },
+   "WC-S4": {
+    "stage": "screening",
+    "question": "Screening label agrees with the panel",
+    "applicable": 17,
+    "passed": 10,
+    "failed_candidates": [
+     "DS02",
+     "DS09",
+     "DS10",
+     "DS11",
+     "DS12",
+     "DS14",
+     "DS15"
+    ],
+    "examples": [
+     "panel advance / AI review",
+     "panel advance / AI review"
+    ]
+   },
+   "WC-H1": {
+    "stage": "hr",
+    "question": "HR label agrees with the panel",
+    "applicable": 18,
+    "passed": 7,
+    "failed_candidates": [
+     "DS01",
+     "DS04",
+     "DS05",
+     "DS06",
+     "DS08",
+     "DS10",
+     "DS12",
+     "DS13",
+     "DS14",
+     "DS16",
+     "DS17"
+    ],
+    "examples": [
+     "panel advance / AI review",
+     "panel advance / AI review"
+    ]
+   },
+   "WC-H2": {
+    "stage": "hr",
+    "question": "HR card names a strength and a development area",
+    "applicable": 18,
+    "passed": 17,
+    "failed_candidates": [
+     "DS11"
+    ],
+    "examples": [
+     "0 strengths, 1 development areas"
+    ]
+   },
+   "WC-T1": {
+    "stage": "technical",
+    "question": "Technical bar is at least the requisition's level",
+    "applicable": 13,
+    "passed": 12,
+    "failed_candidates": [
+     "DS05"
+    ],
+    "examples": [
+     "requisition needs senior, judged at mid (bar L3)"
+    ]
+   },
+   "WC-T2": {
+    "stage": "technical",
+    "question": "Technical label agrees with the panel",
+    "applicable": 13,
+    "passed": 5,
+    "failed_candidates": [
+     "DS02",
+     "DS03",
+     "DS05",
+     "DS06",
+     "DS07",
+     "DS09",
+     "DS11",
+     "DS13"
+    ],
+    "examples": [
+     "panel review / AI advance",
+     "panel reject / AI review"
+    ]
+   },
+   "WC-T3": {
+    "stage": "technical",
+    "question": "Machine-test label agrees with the panel",
+    "applicable": 13,
+    "passed": 10,
+    "failed_candidates": [
+     "DS02",
+     "DS11",
+     "DS13"
+    ],
+    "examples": [
+     "panel review / AI advance",
+     "panel review / AI reject"
+    ]
+   },
+   "WC-D1": {
+    "stage": "decision",
+    "question": "Final decision agrees with the panel",
+    "applicable": 18,
+    "passed": 9,
+    "failed_candidates": [
+     "DS05",
+     "DS07",
+     "DS09",
+     "DS12",
+     "DS13",
+     "DS14",
+     "DS15",
+     "DS16",
+     "DS17"
+    ],
+    "examples": [
+     "panel Rejected / AI Hold",
+     "panel Hold / AI Rejected"
+    ]
+   },
+   "WC-D2": {
+    "stage": "decision",
+    "question": "An integrity finding is never an automatic reject",
+    "applicable": 1,
+    "passed": 0,
+    "failed_candidates": [
+     "DS07"
+    ],
+    "examples": [
+     "integrity MEDIUM -> Rejected (R6)"
+    ]
+   },
+   "WC-D3": {
+    "stage": "decision",
+    "question": "Fit-band advice does not contradict the decision",
+    "applicable": 18,
+    "passed": 15,
+    "failed_candidates": [
+     "DS02",
+     "DS05",
+     "DS12"
+    ],
+    "examples": [
+     "Good fit ('Proceed to offer discussion') with Hold",
+     "Good fit ('Proceed to offer discussion') with Hold"
+    ]
+   },
+   "WC-D4": {
+    "stage": "decision",
+    "question": "A Hold / Rejected summary names the round or finding behind it",
+    "applicable": 11,
+    "passed": 2,
+    "failed_candidates": [
+     "DS02",
+     "DS03",
+     "DS07",
+     "DS11",
+     "DS14",
+     "DS15",
+     "DS16",
+     "DS17",
+     "DS18"
+    ],
+    "examples": [
+     "summary: 'Hold / Review (high confidence 95.0): hiring fit 77.4 - risk...' names a round: False, integrity named: True",
+     "summary: 'Rejected (high confidence 98.5): hiring fit 57.8 - risk 3.0 ...' names a round: False, integrity named: True"
+    ]
+   }
+  },
+  "accuracy": {
+   "stages": {
+    "ats": {
+     "n": 18,
+     "agree": 11,
+     "agreement": 0.611,
+     "kappa": 0.311
+    },
+    "screening": {
+     "n": 17,
+     "agree": 10,
+     "agreement": 0.588,
+     "kappa": 0.252
+    },
+    "hr": {
+     "n": 18,
+     "agree": 7,
+     "agreement": 0.389,
+     "kappa": 0.23
+    },
+    "technical": {
+     "n": 13,
+     "agree": 5,
+     "agreement": 0.385,
+     "kappa": -0.04
+    },
+    "machine_test": {
+     "n": 13,
+     "agree": 10,
+     "agreement": 0.769,
+     "kappa": 0.557
+    }
+   },
+   "final": {
+    "n": 18,
+    "agree": 9,
+    "agreement": 0.5,
+    "kappa": 0.232,
+    "confusion": {
+     "Selected": {
+      "Selected": 5,
+      "Hold": 4,
+      "Rejected": 0
+     },
+     "Hold": {
+      "Selected": 2,
+      "Hold": 1,
+      "Rejected": 2
+     },
+     "Rejected": {
+      "Selected": 0,
+      "Hold": 1,
+      "Rejected": 3
+     }
+    },
+    "spearman_panel_fit_vs_ai_fit": 0.743,
+    "mean_abs_fit_gap": 10.1
+   },
+   "funnel": {
+    "agree": 10,
+    "n": 18,
+    "kappa": 0.339,
+    "exits": {
+     "decision": 10,
+     "hr": 4,
+     "technical": 1,
+     "ats": 3
+    }
+   },
+   "selected_vs_rest": {
+    "agree": 12,
+    "n": 18,
+    "panel_selected_ai_selected": 5,
+    "panel_selected": 9,
+    "ai_selected_panel_not": 2
+   },
+   "confusion": {
+    "ats": {
+     "advance": {
+      "advance": 8,
+      "review": 2,
+      "reject": 0
+     },
+     "review": {
+      "advance": 3,
+      "review": 2,
+      "reject": 2
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 1
+     }
+    },
+    "screening": {
+     "advance": {
+      "advance": 8,
+      "review": 6,
+      "reject": 0
+     },
+     "review": {
+      "advance": 0,
+      "review": 2,
+      "reject": 0
+     },
+     "reject": {
+      "advance": 0,
+      "review": 1,
+      "reject": 0
+     }
+    },
+    "hr": {
+     "advance": {
+      "advance": 0,
+      "review": 9,
+      "reject": 2
+     },
+     "review": {
+      "advance": 0,
+      "review": 4,
+      "reject": 0
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 3
+     }
+    },
+    "technical": {
+     "advance": {
+      "advance": 5,
+      "review": 1,
+      "reject": 0
+     },
+     "review": {
+      "advance": 3,
+      "review": 0,
+      "reject": 1
+     },
+     "reject": {
+      "advance": 1,
+      "review": 2,
+      "reject": 0
+     }
+    },
+    "machine_test": {
+     "advance": {
+      "advance": 7,
+      "review": 0,
+      "reject": 0
+     },
+     "review": {
+      "advance": 2,
+      "review": 3,
+      "reject": 1
+     },
+     "reject": {
+      "advance": 0,
+      "review": 0,
+      "reject": 0
+     }
+    },
+    "decision": {
+     "Selected": {
+      "Selected": 5,
+      "Hold": 4,
+      "Rejected": 0
+     },
+     "Hold": {
+      "Selected": 2,
+      "Hold": 1,
+      "Rejected": 2
+     },
+     "Rejected": {
+      "Selected": 0,
+      "Hold": 1,
+      "Rejected": 3
+     }
+    }
+   },
+   "slo5": {
+    "objective": 0.8,
+    "current": 0.5,
+    "gap_candidates": 6
+   },
+   "oracle": {
+    "identity": {
+     "replayed": 18,
+     "mismatches": [],
+     "ok": true
+    },
+    "shapley": {
+     "players": [
+      "ats",
+      "screening",
+      "hr",
+      "technical",
+      "machine_test"
+     ],
+     "v_empty": 9,
+     "v_all": 16,
+     "phi": {
+      "ats": 0.667,
+      "screening": 0.0,
+      "hr": 3.667,
+      "technical": 2.333,
+      "machine_test": 0.333
+     },
+     "single_stage": {
+      "ats": 9,
+      "screening": 9,
+      "hr": 13,
+      "technical": 10,
+      "machine_test": 8
+     },
+     "coalitions": 32,
+     "efficiency_ok": true
+    },
+    "label_only": {
+     "ats": [],
+     "screening": [
+      "DS02",
+      "DS09",
+      "DS10",
+      "DS12",
+      "DS14",
+      "DS15"
+     ],
+     "hr": [],
+     "technical": [],
+     "machine_test": []
+    },
+    "minimal_sets": {
+     "DS01": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS02": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS03": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS04": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS05": {
+      "sets": [
+       [
+        "technical"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS06": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS07": {
+      "sets": [
+       [
+        "decision:integrity_hold"
+       ]
+      ],
+      "note": "decision layer"
+     },
+     "DS08": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS09": {
+      "sets": [
+       [
+        "technical"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS10": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS11": {
+      "sets": [],
+      "note": "already agrees"
+     },
+     "DS12": {
+      "sets": [
+       [
+        "hr"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS13": {
+      "sets": [
+       [
+        "technical",
+        "machine_test"
+       ]
+      ],
+      "note": "2 stage(s)"
+     },
+     "DS14": {
+      "sets": [
+       [
+        "hr"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS15": {
+      "sets": [
+       [
+        "ats"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS16": {
+      "sets": [
+       [
+        "hr"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS17": {
+      "sets": [
+       [
+        "hr"
+       ]
+      ],
+      "note": "1 stage(s)"
+     },
+     "DS18": {
+      "sets": [],
+      "note": "already agrees"
+     }
+    },
+    "harms": [],
+    "residual": 2,
+    "residual_candidates": [
+     "DS07",
+     "DS13"
+    ]
+   },
+   "technical_leniency": [
+    "DS02",
+    "DS09",
+    "DS13"
+   ],
+   "calibration": {
+    "bins": [
+     {
+      "bin": "95-100",
+      "n": 12,
+      "mean_confidence": 97.6,
+      "agreement": 66.7
+     },
+     {
+      "bin": "85-95",
+      "n": 5,
+      "mean_confidence": 88.0,
+      "agreement": 0.0
+     },
+     {
+      "bin": "< 85",
+      "n": 1,
+      "mean_confidence": 81.3,
+      "agreement": 100.0
+     }
+    ],
+    "ece_points": 46.1,
+    "mean_confidence": 94.0,
+    "agreement": 50.0,
+    "overturned_with_confidence_90": [
+     "DS05",
+     "DS07",
+     "DS12",
+     "DS13"
+    ],
+    "brier": 0.427
+   },
+   "fit_gap": {
+    "all": {
+     "n": 18,
+     "mae": 10.1,
+     "bias_ai_minus_panel": 5.3,
+     "spearman": 0.743
+    },
+    "technical_roles": {
+     "n": 13,
+     "mae": 9.3,
+     "bias_ai_minus_panel": 8.9,
+     "spearman": 0.879
+    },
+    "customer_success": {
+     "n": 5,
+     "mae": 12.1,
+     "bias_ai_minus_panel": -4.2,
+     "spearman": 0.8
+    },
+    "largest": [
+     {
+      "candidate": "DS18",
+      "ai_fit": 59.8,
+      "panel_fit": 40,
+      "gap": 19.8
+     },
+     {
+      "candidate": "DS13",
+      "ai_fit": 79.6,
+      "panel_fit": 60,
+      "gap": 19.6
+     },
+     {
+      "candidate": "DS11",
+      "ai_fit": 47.3,
+      "panel_fit": 28,
+      "gap": 19.3
+     },
+     {
+      "candidate": "DS05",
+      "ai_fit": 73.3,
+      "panel_fit": 55,
+      "gap": 18.3
+     },
+     {
+      "candidate": "DS03",
+      "ai_fit": 57.8,
+      "panel_fit": 42,
+      "gap": 15.8
+     }
+    ]
+   }
+  },
+  "probes": [
+   {
+    "id": "RC-01",
+    "item": "IM-07",
+    "stage": "parse",
+    "what": "'Till date' as the end of a job's dates (Day 63 F-01)",
+    "input": {
+     "fail": "MIS Analyst, Bluewave Insurance | Jun 2022 - Till date",
+     "controls": {
+      "canonical": "MIS Analyst, Bluewave Insurance | Jun 2022 - Present"
+     }
+    },
+    "observed": {
+     "jobs": 1,
+     "years": 4.4
+    },
+    "reproduced": false,
+    "controls": [
+     {
+      "variant": "canonical",
+      "observed": {
+       "jobs": 1,
+       "years": 4.4
+      },
+      "correct": true
+     }
+    ],
+    "localised": false,
+    "localised_by": [],
+    "verdict": "not reproduced: the release handles this input"
+   },
+   {
+    "id": "RC-02",
+    "item": "IM-07",
+    "stage": "parse",
+    "what": "en dash between the dates",
+    "input": {
+     "fail": "MIS Analyst, Bluewave Insurance | Jun 2022 – Present",
+     "controls": {
+      "canonical": "MIS Analyst, Bluewave Insurance | Jun 2022 - Present"
+     }
+    },
+    "observed": {
+     "jobs": 1,
+     "years": 4.4
+    },
+    "reproduced": false,
+    "controls": [
+     {
+      "variant": "canonical",
+      "observed": {
+       "jobs": 1,
+       "years": 4.4
+      },
+      "correct": true
+     }
+    ],
+    "localised": false,
+    "localised_by": [],
+    "verdict": "not reproduced: the release handles this input"
+   },
+   {
+    "id": "RC-03",
+    "item": "IM-07",
+    "stage": "parse",
+    "what": "two-column export (skills column on the job lines)",
+    "input": {
+     "fail": "MIS Analyst                     Excel • SQL\nBluewave Insurance, Kochi       Power BI • Python\nJun 2022 - Present",
+     "controls": {
+      "canonical": "MIS Analyst, Bluewave Insurance | Jun 2022 - Present"
+     }
+    },
+    "observed": {
+     "jobs": 0,
+     "years": 0.0
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "canonical",
+      "observed": {
+       "jobs": 1,
+       "years": 4.4
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "canonical"
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-04",
+    "item": "IM-07",
+    "stage": "parse",
+    "what": "ALL-CAPS 'TITLE - COMPANY (MM/YYYY - PRESENT)'",
+    "input": {
+     "fail": "MIS ANALYST - BLUEWAVE INSURANCE (06/2022 - PRESENT)",
+     "controls": {
+      "title_paren": "MIS Analyst - Bluewave Insurance (06/2022 - Present)",
+      "canonical": "MIS Analyst, Bluewave Insurance | Jun 2022 - Present"
+     }
+    },
+    "observed": {
+     "jobs": 0,
+     "years": 0.0
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "title_paren",
+      "observed": {
+       "jobs": 0,
+       "years": 0.0
+      },
+      "correct": false
+     },
+     {
+      "variant": "canonical",
+      "observed": {
+       "jobs": 1,
+       "years": 4.4
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "canonical"
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-05",
+    "item": "IM-08",
+    "stage": "ats",
+    "what": "keyword line + 40-item skills list on a titles-only resume (DS03)",
+    "input": {
+     "fail": "DS03 resume (40 skills + keyword line, no experience bullets)",
+     "controls": [
+      "keyword line removed, skills cut to the 6 the JD asks for",
+      "keyword line and skills section removed (titles and dates only)"
+     ]
+    },
+    "observed": {
+     "ats": 89.87,
+     "label": "advance"
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "keyword line removed, skills cut to the 6 the JD asks for",
+      "observed": {
+       "ats": 85.34,
+       "label": "advance"
+      },
+      "correct": false
+     },
+     {
+      "variant": "keyword line and skills section removed (titles and dates only)",
+      "observed": {
+       "ats": 29.56,
+       "label": "reject"
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "keyword line and skills section removed (titles and dates only)"
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-06",
+    "item": "IM-04",
+    "stage": "screening",
+    "what": "'no relocation needed' (already in the city)",
+    "input": {
+     "fail": "I'm already in Bengaluru, so no relocation needed, and my notice period is sixty days.",
+     "controls": [
+      "Yes, I am open to relocating, and my notice period is sixty days."
+     ],
+     "question": "Q041"
+    },
+    "observed": {
+     "relocate": false,
+     "notice": 60
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "Yes, I am open to relocating, and my notice period is sixty days.",
+      "observed": {
+       "relocate": true,
+       "notice": 60
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "Yes, I am open to relocating, and my notice period is sixty days."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-07",
+    "item": "IM-04",
+    "stage": "screening",
+    "what": "\"I'd prefer not to relocate, ...\" refusal clause",
+    "input": {
+     "fail": "I'd prefer not to relocate, my notice period is thirty days.",
+     "controls": [
+      "I would prefer not to relocate. My notice period is thirty days.",
+      "I don't want to relocate, my notice period is thirty days."
+     ],
+     "question": "Q041"
+    },
+    "observed": {
+     "relocate": null,
+     "notice": null
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "I would prefer not to relocate. My notice period is thirty days.",
+      "observed": {
+       "relocate": null,
+       "notice": null
+      },
+      "correct": false
+     },
+     {
+      "variant": "I don't want to relocate, my notice period is thirty days.",
+      "observed": {
+       "relocate": false,
+       "notice": 30
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "I don't want to relocate, my notice period is thirty days."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-08",
+    "item": "IM-04",
+    "stage": "screening",
+    "what": "'Relocation is possible.'",
+    "input": {
+     "fail": "Relocation is possible. Notice period is thirty days.",
+     "controls": [
+      "Yes, I can relocate. Notice period is thirty days."
+     ],
+     "question": "Q041"
+    },
+    "observed": {
+     "relocate": null,
+     "notice": 30
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "Yes, I can relocate. Notice period is thirty days.",
+      "observed": {
+       "relocate": true,
+       "notice": 30
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "Yes, I can relocate. Notice period is thirty days."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-09",
+    "item": "IM-05",
+    "stage": "screening",
+    "what": "current CTC stated before the expectation",
+    "input": {
+     "fail": "Current CTC is 11.5 LPA, expecting around 15 LPA.",
+     "controls": [
+      "Expecting around 15 LPA."
+     ],
+     "question": "Q051"
+    },
+    "observed": {
+     "amount": 1150000.0
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "Expecting around 15 LPA.",
+      "observed": {
+       "amount": 1500000.0
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "Expecting around 15 LPA."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-10",
+    "item": "IM-05",
+    "stage": "screening",
+    "what": "compound number words 'eight lakh fifty thousand'",
+    "input": {
+     "fail": "Expecting eight lakh fifty thousand.",
+     "controls": [
+      "Expecting 8.5 lakh."
+     ],
+     "question": "Q051"
+    },
+    "observed": {
+     "amount": 800000.0
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "Expecting 8.5 lakh.",
+      "observed": {
+       "amount": 850000.0
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "Expecting 8.5 lakh."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-15",
+    "item": "IM-05",
+    "stage": "screening",
+    "what": "decimal number words 'three point six lakhs' (DS14)",
+    "input": {
+     "fail": "I'm expecting three point six lakhs per annum.",
+     "controls": [
+      "I'm expecting 3.6 lakhs per annum."
+     ],
+     "question": "Q051"
+    },
+    "observed": {
+     "amount": 600000.0
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "I'm expecting 3.6 lakhs per annum.",
+      "observed": {
+       "amount": 360000.0
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "I'm expecting 3.6 lakhs per annum."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-16",
+    "item": "IM-05",
+    "stage": "screening",
+    "what": "a bare number word 'Twelve lakhs.' (DS03)",
+    "input": {
+     "fail": "Twelve lakhs.",
+     "controls": [
+      "12 lakhs.",
+      "Expecting twelve lakhs."
+     ],
+     "question": "Q051"
+    },
+    "observed": {
+     "amount": null
+    },
+    "reproduced": true,
+    "controls": [
+     {
+      "variant": "12 lakhs.",
+      "observed": {
+       "amount": null
+      },
+      "correct": false
+     },
+     {
+      "variant": "Expecting twelve lakhs.",
+      "observed": {
+       "amount": 1200000.0
+      },
+      "correct": true
+     }
+    ],
+    "localised": true,
+    "localised_by": [
+     "Expecting twelve lakhs."
+    ],
+    "verdict": "defect reproduced; a control without the feature is read correctly"
+   },
+   {
+    "id": "RC-11",
+    "item": "IM-02",
+    "stage": "technical",
+    "what": "under-level applicant to a senior requisition (DS05)",
+    "input": {
+     "fail": "DS05 walkthrough record"
+    },
+    "observed": {
+     "band": "mid",
+     "bar": 3,
+     "label": "advance"
+    },
+    "reproduced": true,
+    "controls": [],
+    "localised": false,
+    "localised_by": [],
+    "verdict": "defect reproduced"
+   },
+   {
+    "id": "RC-12",
+    "item": "IM-09",
+    "stage": "decision",
+    "what": "confirmed MEDIUM integrity finding (DS07)",
+    "input": {
+     "fail": "DS07 walkthrough record"
+    },
+    "observed": {
+     "category": "Rejected",
+     "rule": "R6",
+     "reason_codes": [
+      "R-SCORE"
+     ],
+     "summary_names_integrity": false
+    },
+    "reproduced": true,
+    "controls": [],
+    "localised": false,
+    "localised_by": [],
+    "verdict": "defect reproduced"
+   },
+   {
+    "id": "RC-13",
+    "item": "IM-01",
+    "stage": "hr",
+    "what": "HR 'advance' reachable for panel-advance candidates",
+    "input": {
+     "fail": "18 walkthrough records"
+    },
+    "observed": {
+     "panel_advance": 11,
+     "ai_advance": 0,
+     "max_hr_score_panel_advance": 69.8,
+     "min_hr_score_panel_advance": 52.3,
+     "recommendations": {
+      "Human review": 13,
+      "Hold - human decision": 5
+     }
+    },
+    "reproduced": true,
+    "controls": [],
+    "localised": false,
+    "verdict": "defect reproduced: no candidate reaches HR 'advance'"
+   },
+   {
+    "id": "RC-14",
+    "item": "IM-10",
+    "stage": "decision",
+    "what": "confidence on decisions the panel overturns",
+    "input": {
+     "fail": "18 walkthrough records"
+    },
+    "observed": {
+     "overturned": 9,
+     "overturned_with_confidence_90": [
+      "DS05",
+      "DS07",
+      "DS12",
+      "DS13"
+     ],
+     "mean_confidence_overturned": 92.0
+    },
+    "reproduced": true,
+    "controls": [],
+    "localised": false,
+    "verdict": "defect reproduced: high confidence on overturned decisions"
+   }
+  ],
+  "ux": [
+   {
+    "id": "UX-01",
+    "heuristic": "H2",
+    "title": "Internal codes and formulas in recruiter-facing text",
+    "measure": "18/18 decision explanations contain internal terms",
+    "share": 1.0,
+    "detail": {
+     "rule id": 18,
+     "NRS": 18,
+     "'decision score'": 18,
+     "risk points": 18,
+     "bar delta": 18,
+     "snake_case": 13,
+     "level code": 9
+    },
+    "example": "Hold / Review (high confidence 95.0): hiring fit 73.3 - risk 3.0 = decision score 70.3; decided by R5 Claims above evidence",
+    "item": "IM-11",
+    "heuristic_name": "Match between system and the real world",
+    "severity_0_4": 3
+   },
+   {
+    "id": "UX-02",
+    "heuristic": "H8",
+    "title": "Readability of the decision text (Flesch)",
+    "measure": "Flesch reading ease median 69.1 (summary) / 70.7 (concerns); target >= 50",
+    "share": 0.0,
+    "detail": {
+     "summary_median": 69.1,
+     "concerns_median": 70.7,
+     "below_50": 0
+    },
+    "item": "IM-11",
+    "heuristic_name": "Aesthetic and minimalist design",
+    "severity_0_4": 0
+   },
+   {
+    "id": "UX-03",
+    "heuristic": "H4",
+    "title": "Many words for one outcome; 'Hold' means reject in HR",
+    "measure": "11 label vocabularies; 9 terms for 'a person must decide'; HR 'Hold - human decision' shown as reject for 5",
+    "share": 1.0,
+    "detail": {
+     "vocabularies": {
+      "stage labels": [
+       "advance",
+       "reject",
+       "review"
+      ],
+      "HR recommendation": [
+       "Hold - human decision",
+       "Human review"
+      ],
+      "HR band": [
+       "Borderline",
+       "Good",
+       "Weak"
+      ],
+      "technical fit": [
+       "Developing",
+       "Exceeds",
+       "Gap",
+       "Meets"
+      ],
+      "machine-test band": [
+       "Developing",
+       "Insufficient",
+       "Proficient",
+       "Strong"
+      ],
+      "integrity tag": [
+       "CLEAR",
+       "LOW",
+       "MEDIUM"
+      ],
+      "fit band": [
+       "Good fit",
+       "Moderate fit",
+       "Not a fit",
+       "Strong fit",
+       "Weak fit"
+      ],
+      "decision": [
+       "Hold",
+       "Rejected",
+       "Selected"
+      ],
+      "first pass": [
+       "HOLD_REVIEW",
+       "REJECTED",
+       "SELECTED"
+      ],
+      "summary prefix": [
+       "Hold / Review",
+       "Rejected",
+       "Selected"
+      ],
+      "decision status": [
+       "awaiting human confirmation"
+      ]
+     },
+     "pending_terms": [
+      "review",
+      "Borderline",
+      "Hold",
+      "Hold / Review",
+      "HOLD_REVIEW",
+      "Moderate fit",
+      "awaiting human confirmation",
+      "Human review",
+      "Hold - human decision"
+     ],
+     "hr_hold_is_reject": [
+      "DS03",
+      "DS05",
+      "DS11",
+      "DS12",
+      "DS18"
+     ]
+    },
+    "item": "IM-12",
+    "heuristic_name": "Consistency and standards",
+    "severity_0_4": 3
+   },
+   {
+    "id": "UX-04",
+    "heuristic": "H4",
+    "title": "Fit-band advice contradicts the recommendation",
+    "measure": "3/18 records say 'Proceed to offer discussion' (or 'Do not proceed') against the decision",
+    "share": 0.16666666666666666,
+    "detail": {
+     "candidates": [
+      "DS02",
+      "DS05",
+      "DS12"
+     ]
+    },
+    "item": "IM-13",
+    "heuristic_name": "Consistency and standards",
+    "severity_0_4": 1
+   },
+   {
+    "id": "UX-05",
+    "heuristic": "H6",
+    "title": "Hold / Rejected summaries give the formula, not the reason",
+    "measure": "9/11 Hold or Rejected summaries do not name the round or finding behind them",
+    "share": 0.8181818181818182,
+    "detail": {
+     "candidates": [
+      "DS02",
+      "DS03",
+      "DS07",
+      "DS11",
+      "DS14",
+      "DS15",
+      "DS16",
+      "DS17",
+      "DS18"
+     ]
+    },
+    "item": "IM-14",
+    "heuristic_name": "Recognition rather than recall",
+    "severity_0_4": 4
+   },
+   {
+    "id": "UX-06",
+    "heuristic": "H2",
+    "title": "'High confidence' shown on decisions the panel overturns",
+    "measure": "4/9 overturned decisions were labelled high confidence (>= 90)",
+    "share": 0.4444444444444444,
+    "detail": {
+     "overturned": 9,
+     "high_confidence": 4
+    },
+    "item": "IM-10",
+    "heuristic_name": "Match between system and the real world",
+    "severity_0_4": 2
+   },
+   {
+    "id": "UX-07",
+    "heuristic": "H6",
+    "title": "A Hold does not say what the recruiter should check",
+    "measure": "2/6 Hold explanations contain no next step",
+    "share": 0.3333333333333333,
+    "detail": {
+     "holds": [
+      "DS02",
+      "DS05",
+      "DS12",
+      "DS14",
+      "DS16",
+      "DS17"
+     ],
+     "no_next_step": [
+      "DS02",
+      "DS12"
+     ]
+    },
+    "item": "IM-14",
+    "heuristic_name": "Recognition rather than recall",
+    "severity_0_4": 2
+   },
+   {
+    "id": "UX-08",
+    "heuristic": "H9",
+    "title": "Error codes carry no next step for the candidate or recruiter",
+    "measure": "27/27 ZE codes have no user-facing next step (11 are input errors a candidate can fix)",
+    "share": 1.0,
+    "detail": {
+     "fields": [
+      "http",
+      "kind",
+      "retryable",
+      "title"
+     ],
+     "example": {
+      "ZE-101": {
+       "http": 415,
+       "kind": "input",
+       "retryable": false,
+       "title": "file type not accepted"
+      }
+     }
+    },
+    "item": "IM-15",
+    "heuristic_name": "Help users recognise, diagnose and recover from errors",
+    "severity_0_4": 3
+   },
+   {
+    "id": "UX-09",
+    "heuristic": "H1",
+    "title": "Candidates wait without a status update",
+    "measure": "median 15.0 days to outcome (max 21); 12/18 journeys have a silent gap > 3 working days",
+    "share": 0.6666666666666666,
+    "detail": {
+     "max_gap_workdays": 7,
+     "median_days_to_outcome": 15.0
+    },
+    "item": "IM-16",
+    "heuristic_name": "Visibility of system status",
+    "severity_0_4": 3
+   },
+   {
+    "id": "UX-10",
+    "heuristic": "H8",
+    "title": "Review workload: holds and overrides",
+    "measure": "6/18 Holds and 9/18 overrides -> about 1400 recruiter minutes per 100 applications",
+    "share": 0.3333333333333333,
+    "detail": {
+     "holds": 6,
+     "overrides": 9,
+     "minutes_per_100": 1400,
+     "assumption": {
+      "hold": 12,
+      "override": 20
+     }
+    },
+    "item": "IM-16",
+    "heuristic_name": "Aesthetic and minimalist design",
+    "severity_0_4": 2
+   }
+  ],
+  "performance": {
+   "stage_latency_ms": {
+    "upload": {
+     "n": 18,
+     "p50": 0.4,
+     "p95": 0.8,
+     "max": 0.9,
+     "sum_ms": 8.6,
+     "share": 0.0
+    },
+    "parse": {
+     "n": 18,
+     "p50": 14.8,
+     "p95": 27.6,
+     "max": 27.8,
+     "sum_ms": 288.6,
+     "share": 0.008
+    },
+    "ats": {
+     "n": 18,
+     "p50": 0.3,
+     "p95": 0.6,
+     "max": 0.7,
+     "sum_ms": 7.0,
+     "share": 0.0
+    },
+    "screening": {
+     "n": 17,
+     "p50": 1.5,
+     "p95": 2.5,
+     "max": 4.6,
+     "sum_ms": 28.3,
+     "share": 0.001
+    },
+    "hr": {
+     "n": 18,
+     "p50": 119.7,
+     "p95": 142.3,
+     "max": 150.4,
+     "sum_ms": 2157.0,
+     "share": 0.061
+    },
+    "technical": {
+     "n": 13,
+     "p50": 600.2,
+     "p95": 897.7,
+     "max": 967.2,
+     "sum_ms": 8428.1,
+     "share": 0.238
+    },
+    "machine_test": {
+     "n": 13,
+     "p50": 35.1,
+     "p95": 6416.7,
+     "max": 8537.5,
+     "sum_ms": 24527.3,
+     "share": 0.692
+    },
+    "integrity": {
+     "n": 13,
+     "p50": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "sum_ms": 0.0,
+     "share": 0.0
+    },
+    "decision": {
+     "n": 18,
+     "p50": 0.5,
+     "p95": 0.8,
+     "max": 0.8,
+     "sum_ms": 9.8,
+     "share": 0.0
+    }
+   },
+   "pipeline_ms_total": 35454.8,
+   "bottleneck": "machine_test",
+   "machine_test_share": 0.692,
+   "cold_start": {
+    "stack_load_s": 9.3,
+    "reference_benchmarks_s": 5.93,
+    "first_candidate_s": 6.013,
+    "slowest_candidate_s": 9.321,
+    "demo_time_to_first_result_s": 18.6,
+    "demo_time_typical_s": 10.1
+   },
+   "per_candidate_s": {
+    "cold_p50": 0.77,
+    "cold_p95": 6.51,
+    "cold_total": 35.5,
+    "warm_p50": 0.133,
+    "warm_p95": 0.172,
+    "warm_total": 2.37,
+    "per_candidate": {
+     "DS01": {
+      "cold": 6.013,
+      "warm": 0.133
+     },
+     "DS02": {
+      "cold": 5.506,
+      "warm": 0.114
+     },
+     "DS03": {
+      "cold": 4.862,
+      "warm": 0.11
+     },
+     "DS04": {
+      "cold": 1.165,
+      "warm": 0.167
+     },
+     "DS05": {
+      "cold": 9.321,
+      "warm": 0.133
+     },
+     "DS06": {
+      "cold": 0.593,
+      "warm": 0.134
+     },
+     "DS07": {
+      "cold": 1.572,
+      "warm": 0.104
+     },
+     "DS08": {
+      "cold": 1.008,
+      "warm": 0.172
+     },
+     "DS09": {
+      "cold": 1.883,
+      "warm": 0.12
+     },
+     "DS10": {
+      "cold": 0.781,
+      "warm": 0.135
+     },
+     "DS11": {
+      "cold": 0.684,
+      "warm": 0.093
+     },
+     "DS12": {
+      "cold": 0.753,
+      "warm": 0.169
+     },
+     "DS13": {
+      "cold": 0.729,
+      "warm": 0.14
+     },
+     "DS14": {
+      "cold": 0.134,
+      "warm": 0.126
+     },
+     "DS15": {
+      "cold": 0.108,
+      "warm": 0.098
+     },
+     "DS16": {
+      "cold": 0.142,
+      "warm": 0.174
+     },
+     "DS17": {
+      "cold": 0.165,
+      "warm": 0.151
+     },
+     "DS18": {
+      "cold": 0.093,
+      "warm": 0.1
+     }
+    }
+   },
+   "throughput_per_hour": {
+    "cold": 1824,
+    "warm": 27307
+   },
+   "technical_ms_per_answer_p95": 71.9,
+   "slo": [
+    {
+     "stage": "parse",
+     "endpoint": "RP-1",
+     "slo_ms": 300,
+     "p95_ms": 27.6,
+     "ok": true
+    },
+    {
+     "stage": "ats",
+     "endpoint": "ATS-1",
+     "slo_ms": 500,
+     "p95_ms": 0.6,
+     "ok": true
+    },
+    {
+     "stage": "screening",
+     "endpoint": "SCR-2",
+     "slo_ms": 800,
+     "p95_ms": 2.5,
+     "ok": true
+    },
+    {
+     "stage": "decision",
+     "endpoint": "DEC-1",
+     "slo_ms": 1000,
+     "p95_ms": 0.8,
+     "ok": true
+    },
+    {
+     "stage": "technical (per answer)",
+     "endpoint": "SLO-3 real-time answers",
+     "slo_ms": 300,
+     "p95_ms": 71.9,
+     "ok": true
+    }
+   ],
+   "reproducibility": {
+    "warm_same_decision": "18/18",
+    "warm_max_fit_delta": 0.0,
+    "vs_day63_same_decision": "18/18",
+    "vs_day63_max_fit_delta": 0.0,
+    "vs_day63_max_machine_test_delta": 0.0,
+    "vs_day63_mt_changed": 0
+   }
+  },
+  "feedback": {
+   "note": "Each reviewer role's form is answered from this run's evidence by the report author in that role; mentors add their own comments with --feedback FILE (same fields), which are matched to the improvement list and re-prioritised. Sign-off is left to the mentor.",
+   "form": [
+    {
+     "id": "FB-01",
+     "reviewer": "RV-1",
+     "role": "Mentor / technical lead",
+     "dimension": "reliability",
+     "question": "Does the walkthrough run end to end without stage failures?",
+     "rating_1_5": 5,
+     "comment": "0 stage failures and 0 incidents in 18 journeys; decision checks D1-D4 failed 0 times",
+     "items": [
+      "IM-20"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-02",
+     "reviewer": "RV-1",
+     "role": "Mentor / technical lead",
+     "dimension": "accuracy",
+     "question": "Are the known input defects gone in this release (minimal-input probes)?",
+     "rating_1_5": 2,
+     "comment": "14/16 probes reproduce; 10 are localised by a control that differs in one feature",
+     "items": [
+      "IM-04",
+      "IM-05",
+      "IM-07"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-03",
+     "reviewer": "RV-1",
+     "role": "Mentor / technical lead",
+     "dimension": "reliability",
+     "question": "Is the system ready for the Day 66 demo?",
+     "rating_1_5": 3,
+     "comment": "time to first result 18.6 s from a cold start; final agreement 9/18; a Day 54 file is read through an alias (0)",
+     "items": [
+      "IM-17",
+      "IM-20"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-04",
+     "reviewer": "RV-2",
+     "role": "Recruiter (daily user)",
+     "dimension": "ux",
+     "question": "Can I explain a Hold to the hiring manager from the summary alone?",
+     "rating_1_5": 3,
+     "comment": "2/6 Holds give no next step; 9/11 Hold/Rejected summaries name no round or finding",
+     "items": [
+      "IM-14",
+      "IM-11"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-05",
+     "reviewer": "RV-2",
+     "role": "Recruiter (daily user)",
+     "dimension": "ux",
+     "question": "Are outcome words consistent across stages?",
+     "rating_1_5": 1,
+     "comment": "9 different terms for 'a person must decide'; HR shows 'Hold - human decision' as a reject",
+     "items": [
+      "IM-12"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-06",
+     "reviewer": "RV-2",
+     "role": "Recruiter (daily user)",
+     "dimension": "ux",
+     "question": "Is the review workload manageable?",
+     "rating_1_5": 1,
+     "comment": "about 1400 recruiter minutes per 100 applications (6 holds, 9 overrides in 18)",
+     "items": [
+      "IM-16",
+      "IM-01"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-07",
+     "reviewer": "RV-2",
+     "role": "Recruiter (daily user)",
+     "dimension": "ux",
+     "question": "Do error messages tell a candidate what to do next?",
+     "rating_1_5": 1,
+     "comment": "27/27 error codes have a title but no next step",
+     "items": [
+      "IM-15"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-08",
+     "reviewer": "RV-3",
+     "role": "Hiring manager",
+     "dimension": "accuracy",
+     "question": "Do the final recommendations match the panel?",
+     "rating_1_5": 3,
+     "comment": "9/18 agree (kappa 0.232); SLO-5 asks 80%",
+     "items": [
+      "IM-01",
+      "IM-06",
+      "IM-08",
+      "IM-09"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-09",
+     "reviewer": "RV-3",
+     "role": "Hiring manager",
+     "dimension": "accuracy",
+     "question": "Can I trust the confidence number?",
+     "rating_1_5": 1,
+     "comment": "mean confidence 94.0 vs 50.0% agreement (ECE 46.1 points); 4 overturned decisions said >= 90",
+     "items": [
+      "IM-10"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-10",
+     "reviewer": "RV-3",
+     "role": "Hiring manager",
+     "dimension": "ux",
+     "question": "Does the fit band agree with the recommendation?",
+     "rating_1_5": 3,
+     "comment": "3/18 records advise 'Proceed to offer discussion' or 'Do not proceed' against the decision",
+     "items": [
+      "IM-13"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-11",
+     "reviewer": "RV-4",
+     "role": "Data / ML reviewer",
+     "dimension": "accuracy",
+     "question": "Which stage explains most of the decision gap?",
+     "rating_1_5": 2,
+     "comment": "Shapley attribution: hr +3.67, technical +2.33, ats +0.67, machine_test +0.33, screening +0.00; residual with every stage fixed 2",
+     "items": [
+      "IM-01",
+      "IM-06",
+      "IM-03"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-12",
+     "reviewer": "RV-4",
+     "role": "Data / ML reviewer",
+     "dimension": "accuracy",
+     "question": "Are the screening facts extracted reliably?",
+     "rating_1_5": 3,
+     "comment": "notice and relocation correct for 82% of the 240 generated answers (Day 63 stored); 7 screening probes reproduce",
+     "items": [
+      "IM-04",
+      "IM-05"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-13",
+     "reviewer": "RV-4",
+     "role": "Data / ML reviewer",
+     "dimension": "accuracy",
+     "question": "Does the ATS rank on evidence rather than formatting?",
+     "rating_1_5": 3,
+     "comment": "Spearman ATS vs designed fit 0.492 but vs resume formatting 0.591; tier C jobs parsed 0%",
+     "items": [
+      "IM-07",
+      "IM-08"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-14",
+     "reviewer": "RV-5",
+     "role": "QA and performance reviewer",
+     "dimension": "performance",
+     "question": "Is per-candidate latency inside the stage SLOs?",
+     "rating_1_5": 5,
+     "comment": "0 stage SLO breaches; machine test is 69% of pipeline time (cold p95 6.51 s per candidate)",
+     "items": [
+      "IM-18"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-15",
+     "reviewer": "RV-5",
+     "role": "QA and performance reviewer",
+     "dimension": "performance",
+     "question": "Is cold start acceptable for a live demo?",
+     "rating_1_5": 4,
+     "comment": "stack load 9.3 s + reference benchmarks 5.93 s before the first result",
+     "items": [
+      "IM-17"
+     ],
+     "source": "review form (evidence)"
+    },
+    {
+     "id": "FB-16",
+     "reviewer": "RV-5",
+     "role": "QA and performance reviewer",
+     "dimension": "performance",
+     "question": "Are results reproducible across runs and processes?",
+     "rating_1_5": 5,
+     "comment": "warm re-run 18/18 decisions identical; vs Day 63 stored 18/18; machine-test score changed for 0 candidates (max 0.0)",
+     "items": [
+      "IM-19"
+     ],
+     "source": "review form (evidence)"
+    }
+   ],
+   "matrix": {
+    "RV-1": {
+     "role": "Mentor / technical lead",
+     "questions": 3,
+     "mean_rating": 3.33,
+     "low_ratings": [
+      "FB-02"
+     ]
+    },
+    "RV-2": {
+     "role": "Recruiter (daily user)",
+     "questions": 4,
+     "mean_rating": 1.5,
+     "low_ratings": [
+      "FB-05",
+      "FB-06",
+      "FB-07"
+     ]
+    },
+    "RV-3": {
+     "role": "Hiring manager",
+     "questions": 3,
+     "mean_rating": 2.33,
+     "low_ratings": [
+      "FB-09"
+     ]
+    },
+    "RV-4": {
+     "role": "Data / ML reviewer",
+     "questions": 3,
+     "mean_rating": 2.67,
+     "low_ratings": [
+      "FB-11"
+     ]
+    },
+    "RV-5": {
+     "role": "QA and performance reviewer",
+     "questions": 3,
+     "mean_rating": 4.67,
+     "low_ratings": []
+    }
+   },
+   "intake": {
+    "linked": [],
+    "new": []
+   },
+   "template": {
+    "reviewer": "name or initials",
+    "role": "e.g. Mentor / technical lead",
+    "stage": "ats|screening|hr|technical|decision|all",
+    "dimension": "accuracy|ux|performance|reliability",
+    "severity": "S1|S2|S3|S4",
+    "comment": "what you saw and why it matters"
+   }
+  },
+  "strengths": [
+   "18/18 journeys completed every applicable stage without a failure; decision checks D1-D4 failed 0 times",
+   "18/18 decisions wait for a person ('awaiting human confirmation'); 18 decision audit entries",
+   "machine test is the most reliable round: 10/13 (kappa 0.557)",
+   "decisions reproduce: warm re-run 18/18, vs Day 63 stored 18/18",
+   "Day 63 stored: API parity 18/18, scenarios 11/11, self-tests 12/12",
+   "in-process stage latency is far inside the Day 61 endpoint SLOs (5/5)",
+   "no extreme errors: 0 candidates went Selected <-> Rejected against the panel; every disagreement is one step (to or from Hold); 5 panel-Selected candidates were also Selected by the AI"
+  ],
+  "metrics": {
+   "stage_failures": 0,
+   "incidents": 0,
+   "decision_check_failures": 0,
+   "probes": 16,
+   "probes_reproduced": 14,
+   "probes_localised": 10,
+   "demo_first_result_s": 18.6,
+   "final_agree": 9,
+   "final_kappa": 0.232,
+   "aliases": 0,
+   "holds": 6,
+   "holds_no_next": 2,
+   "reason_missing": 9,
+   "pending_terms": 9,
+   "not_selected": 11,
+   "minutes_per_100": 1400,
+   "overrides": 9,
+   "codes": 27,
+   "codes_no_hint": 27,
+   "ece": 46.1,
+   "mean_conf": 94.0,
+   "agree_pct": 50.0,
+   "over90": 4,
+   "advice_contra": 3,
+   "phi_top": 3.667,
+   "phi_text": "hr +3.67, technical +2.33, ats +0.67, machine_test +0.33, screening +0.00",
+   "residual": 2,
+   "notice_rate": 0.817,
+   "screen_probe_rep": 7,
+   "rho_fit": 0.492,
+   "rho_quality": 0.591,
+   "tier_c_jobs": "0%",
+   "slo_breaches": 0,
+   "mt_share": 69,
+   "cold_p95": 6.51,
+   "load_s": 9.3,
+   "bench_s": 5.93,
+   "warm_same": "18/18",
+   "d63_same": "18/18",
+   "mt_changed": 0,
+   "mt_delta": 0.0
+  }
+ },
+ "improvement_list": {
+  "method": {
+   "rice": "reach % x impact (S1 3, S2 2, S3 1, S4 0.5) x confidence / effort hours (S 1, M 3, L 6)",
+   "gates": {
+    "GOV": "governance: a rule about people's rights or the integrity policy is broken -> P0",
+    "SLO": "a Day 61 platform SLO is missed -> at least P1",
+    "DEMO": "visible in the Day 66 / 67 demo flow -> at least P1"
+   },
+   "buckets": {
+    "P0": "GOV gate, or S1 with confidence >= 0.8",
+    "P1": "RICE >= 25.0 or an SLO / DEMO gate",
+    "P2": "RICE >= 10.0",
+    "P3": "the rest"
+   },
+   "votes": "+0.05 confidence per extra reviewer who raised the item",
+   "oracle_gain": "finals that move to the panel's when the item's affected stage outputs are labelled like the panel (upper bound)",
+   "stability": "2000 draws: effort +-1 size, reach x U(0.8,1.2), confidence +-0.1"
+  },
+  "items": [
+   {
+    "id": "IM-01",
+    "title": "Recalibrate the HR round so strong candidates can reach 'advance'",
+    "dimension": "accuracy",
+    "stage": "hr",
+    "owner": "Day 45 HR module + Day 51 HR anchors",
+    "severity": "S1",
+    "size": "M",
+    "gates": [
+     "SLO"
+    ],
+    "evidence": [
+     "WC-H1",
+     "RC-13",
+     "Day 63 F-15"
+    ],
+    "keywords": [
+     "hr",
+     "interview",
+     "advance",
+     "calibration"
+    ],
+    "root_cause": "Day 45 maps only its top tier to 'advance' and its answer-relevance part sits under the bar for strong answers (Day 58 O1); customer-success roles weight HR 0.45, so their finals follow it",
+    "fix": "fit the HR advance / review lines on the Day 56 cohort (held out from Day 63), keep the Day 45 scores, relabel only; check Day 47 gold and the four-fifths ratio on the population",
+    "acceptance": "HR agreement >= 12/18 and kappa >= 0.40 on Day 63 with lines fitted on Day 56 only",
+    "verify": "python internal_review_engine.py --accuracy",
+    "reach": [
+     [
+      "stage_mismatch",
+      "hr"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "hr"
+     ],
+     "affected": [
+      "DS01",
+      "DS04",
+      "DS05",
+      "DS06",
+      "DS08",
+      "DS10",
+      "DS12",
+      "DS13",
+      "DS14",
+      "DS16",
+      "DS17"
+     ],
+     "net": 4,
+     "to_panel": [
+      "DS12",
+      "DS14",
+      "DS16",
+      "DS17"
+     ],
+     "away": []
+    },
+    "depends_on": [],
+    "confidence": 0.9,
+    "confidence_why": "reproduced (RC-13: no HR 'advance' in 18); the size of the gain is an oracle upper bound",
+    "votes": 4,
+    "raised_by": [
+     "RV-2",
+     "RV-3",
+     "RV-4"
+    ],
+    "reach_pct": 61.1,
+    "reach_why": "11/18 demo applications",
+    "confidence_eff": 0.9,
+    "oracle_gain_final": 4,
+    "oracle_affected": [
+     "DS01",
+     "DS04",
+     "DS05",
+     "DS06",
+     "DS08",
+     "DS10",
+     "DS12",
+     "DS13",
+     "DS14",
+     "DS16",
+     "DS17"
+    ],
+    "severity_catalogue": "S1",
+    "effort_h": 3.0,
+    "impact": 3.0,
+    "rice": 54.99,
+    "priority": "P0",
+    "ship_with": [],
+    "rank": 1,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 1.0,
+     "rank_p50": 1.0,
+     "rank_p90": 1.0
+    }
+   },
+   {
+    "id": "IM-09",
+    "title": "Route integrity findings to a person (Hold), never to an automatic reject",
+    "dimension": "accuracy",
+    "stage": "decision",
+    "owner": "Day 57 decision guard (Days 52/54 rules)",
+    "severity": "S1",
+    "size": "S",
+    "gates": [
+     "GOV"
+    ],
+    "evidence": [
+     "WC-D2",
+     "RC-12",
+     "Day 63 F-05"
+    ],
+    "keywords": [
+     "integrity",
+     "reject",
+     "hold",
+     "malpractice"
+    ],
+    "root_cause": "after the simulated reviewer 'confirms' a MEDIUM finding the score rule R6 rejects; the summary names only the score (R-SCORE)",
+    "fix": "a MEDIUM / HIGH finding always ends in Hold with reason H-INTEGRITY-REVIEW until a named person rules",
+    "acceptance": "RC-12 passes; no Rejected with integrity MEDIUM/HIGH in the 18 + scenarios",
+    "verify": "python internal_review_engine.py --probes",
+    "reach": [
+     [
+      "check",
+      "WC-D2"
+     ]
+    ],
+    "oracle": {
+     "post": "integrity_hold",
+     "net": 1,
+     "to_panel": [
+      "DS07"
+     ],
+     "away": [],
+     "affected": [
+      "DS07"
+     ]
+    },
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "reproduced live; prototype measured",
+    "votes": 2,
+    "raised_by": [
+     "RV-3"
+    ],
+    "reach_pct": 5.6,
+    "reach_why": "1/18 demo applications",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": 1,
+    "oracle_affected": [
+     "DS07"
+    ],
+    "severity_catalogue": "S1",
+    "effort_h": 1.0,
+    "impact": 3.0,
+    "rice": 16.8,
+    "priority": "P0",
+    "rank": 2,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 2.0,
+     "rank_p50": 2.0,
+     "rank_p90": 3.0
+    }
+   },
+   {
+    "id": "IM-02",
+    "title": "Judge every applicant at least at the requisition's level",
+    "dimension": "accuracy",
+    "stage": "technical",
+    "owner": "Day 46 planner / Day 47 scorer",
+    "severity": "S1",
+    "size": "M",
+    "gates": [],
+    "evidence": [
+     "WC-T1",
+     "RC-11",
+     "Day 63 F-04"
+    ],
+    "keywords": [
+     "bar",
+     "senior",
+     "level",
+     "requisition"
+    ],
+    "root_cause": "the technical band comes from the candidate's relevant years, so a 4-year applicant to a 5-12 year role is interviewed and judged at the mid bar (L3) and passes",
+    "fix": "bar = max(candidate band, requisition minimum band); keep the candidate band for question warm-up only",
+    "acceptance": "RC-11 passes (DS05 judged at senior); no change for candidates at or above the band",
+    "verify": "python internal_review_engine.py --probes",
+    "reach": [
+     [
+      "check",
+      "WC-T1"
+     ],
+     [
+      "population",
+      "under_level"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "technical"
+     ],
+     "affected": [
+      "DS05"
+     ],
+     "net": 1,
+     "to_panel": [
+      "DS05"
+     ],
+     "away": []
+    },
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "reproduced live (RC-11)",
+    "reach_pct": 5.6,
+    "reach_why": "1/18 demo applications; population under_level 0%",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": 1,
+    "oracle_affected": [
+     "DS05"
+    ],
+    "severity_catalogue": "S2",
+    "severity_why": "oracle: correcting it turns DS05 to the panel's decision",
+    "effort_h": 3.0,
+    "impact": 3.0,
+    "rice": 5.6,
+    "priority": "P0",
+    "ship_with": [],
+    "rank": 3,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 2.0,
+     "rank_p50": 3.0,
+     "rank_p90": 3.0
+    }
+   },
+   {
+    "id": "IM-20",
+    "title": "Restore the Day 54 file name so Days 55-60 run standalone (K-01)",
+    "dimension": "reliability",
+    "stage": "all",
+    "owner": "repository (Day 54 output) / Day 55 loader",
+    "severity": "S2",
+    "size": "S",
+    "gates": [
+     "DEMO"
+    ],
+    "evidence": [
+     "environment.aliases_used",
+     "Day 62 K-01"
+    ],
+    "keywords": [
+     "loader",
+     "file",
+     "rename",
+     "standalone"
+    ],
+    "root_cause": "Day 54's JSON was renamed after the build; Day 55 loads it by the old name, so Days 55-60 only run through Day 61's alias",
+    "fix": "copy the file back to optimization_report.json (needs the owner's OK) or make the Day 55 loader accept both",
+    "acceptance": "Day 57 --journey E07 runs standalone",
+    "verify": "python ai_platform/stable_ai_system.py --journey E07",
+    "reach": [
+     [
+      "all"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "reproduced (alias in use)",
+    "votes": 2,
+    "raised_by": [
+     "RV-1"
+    ],
+    "reach_pct": 100.0,
+    "reach_why": "18/18 demo applications",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S2",
+    "effort_h": 1.0,
+    "impact": 2.0,
+    "rice": 200.0,
+    "priority": "P1",
+    "rank": 4,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 4.0,
+     "rank_p50": 4.0,
+     "rank_p90": 7.0
+    }
+   },
+   {
+    "id": "IM-14",
+    "title": "Name the decisive reason and the next step on every Hold / Rejected",
+    "dimension": "ux",
+    "stage": "decision",
+    "owner": "Day 52 reason codes / Day 57 guard",
+    "severity": "S2",
+    "size": "S",
+    "gates": [
+     "DEMO"
+    ],
+    "evidence": [
+     "WC-D4",
+     "UX-05",
+     "UX-07"
+    ],
+    "keywords": [
+     "reason",
+     "next step",
+     "explanation",
+     "hold"
+    ],
+    "root_cause": "reason codes describe the score path (R-SCORE); the weakest round, an integrity finding and the thing to check are only in the concerns list",
+    "fix": "decisive reason = weakest round or finding; add a 'what to check' line per rule (R5: compare claims with the work sample, R9: ...)",
+    "acceptance": "WC-D4 passes; every Hold has a next step",
+    "verify": "python internal_review_engine.py --ux",
+    "reach": [
+     [
+      "check",
+      "WC-D4"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [
+     "IM-09"
+    ],
+    "confidence": 1.0,
+    "confidence_why": "deterministic check",
+    "votes": 2,
+    "raised_by": [
+     "RV-2"
+    ],
+    "reach_pct": 50.0,
+    "reach_why": "9/18 demo applications",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S2",
+    "effort_h": 1.0,
+    "impact": 2.0,
+    "rice": 100.0,
+    "priority": "P1",
+    "rank": 5,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 4.0,
+     "rank_p50": 5.0,
+     "rank_p90": 10.0
+    }
+   },
+   {
+    "id": "IM-15",
+    "title": "Error messages with a next step for candidates and recruiters",
+    "dimension": "ux",
+    "stage": "all",
+    "owner": "Day 57 ERROR_CODES / Day 59 envelope",
+    "severity": "S3",
+    "size": "S",
+    "gates": [],
+    "evidence": [
+     "UX-08"
+    ],
+    "keywords": [
+     "error",
+     "message",
+     "upload",
+     "next step"
+    ],
+    "root_cause": "ZE codes carry a title and a technical message, no 'what to do'",
+    "fix": "add user_message + next_step per code (e.g. ZE-101: 'Upload a PDF, DOCX or TXT file')",
+    "acceptance": "every ZE code has a next_step; Day 63 scenarios still 11/11",
+    "verify": "python internal_review_engine.py --ux",
+    "reach": [
+     [
+      "all"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "deterministic check",
+    "votes": 2,
+    "raised_by": [
+     "RV-2"
+    ],
+    "reach_pct": 100.0,
+    "reach_why": "18/18 demo applications",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 1.0,
+    "impact": 1.0,
+    "rice": 100.0,
+    "priority": "P1",
+    "rank": 6,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 5.0,
+     "rank_p50": 6.0,
+     "rank_p90": 10.0
+    }
+   },
+   {
+    "id": "IM-12",
+    "title": "One outcome vocabulary across stages and the API",
+    "dimension": "ux",
+    "stage": "all",
+    "owner": "Day 57 API v1 / Day 45 labels",
+    "severity": "S3",
+    "size": "S",
+    "gates": [
+     "DEMO"
+    ],
+    "evidence": [
+     "UX-03"
+    ],
+    "keywords": [
+     "vocabulary",
+     "labels",
+     "hold",
+     "consistency"
+    ],
+    "root_cause": "each day kept its own words (review / Borderline / Hold / Hold - Review / HOLD_REVIEW / Human review); HR's 'Hold - human decision' is a reject",
+    "fix": "one display map: Advance / Needs review / Not advancing (stages) and Selected / Hold / Rejected (final)",
+    "acceptance": "<= 2 terms for 'a person decides' in any output",
+    "verify": "python internal_review_engine.py --ux",
+    "reach": [
+     [
+      "ux",
+      "UX-03"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [],
+    "confidence": 0.8,
+    "confidence_why": "measured on 18 outputs",
+    "votes": 2,
+    "raised_by": [
+     "RV-2"
+    ],
+    "reach_pct": 100.0,
+    "reach_why": "UX-03 100%",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 1.0,
+    "impact": 1.0,
+    "rice": 80.0,
+    "priority": "P1",
+    "rank": 7,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 6.0,
+     "rank_p50": 7.0,
+     "rank_p90": 12.0
+    }
+   },
+   {
+    "id": "IM-13",
+    "title": "Fit-band advice must follow the decision",
+    "dimension": "ux",
+    "stage": "decision",
+    "owner": "Day 51 ADVICE table",
+    "severity": "S2",
+    "size": "S",
+    "gates": [
+     "DEMO"
+    ],
+    "evidence": [
+     "WC-D3",
+     "UX-04"
+    ],
+    "keywords": [
+     "fit band",
+     "advice",
+     "offer",
+     "contradiction"
+    ],
+    "root_cause": "advice is looked up from the fit band alone ('Good fit -> Proceed to offer discussion') even when the rules hold or reject the candidate",
+    "fix": "derive the advice from the final category (and rule), show the fit band as context only",
+    "acceptance": "WC-D3 passes for 18/18",
+    "verify": "python internal_review_engine.py --walkthrough DS05",
+    "reach": [
+     [
+      "check",
+      "WC-D3"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "deterministic check",
+    "votes": 2,
+    "raised_by": [
+     "RV-3"
+    ],
+    "reach_pct": 16.7,
+    "reach_why": "3/18 demo applications",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S2",
+    "effort_h": 1.0,
+    "impact": 2.0,
+    "rice": 33.4,
+    "priority": "P1",
+    "rank": 8,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 8.0,
+     "rank_p50": 10.0,
+     "rank_p90": 13.0
+    }
+   },
+   {
+    "id": "IM-07",
+    "title": "Read two-column and 'Title - Company (MM/YYYY - Present)' job lines",
+    "dimension": "accuracy",
+    "stage": "ats",
+    "owner": "Day 10 experience parser / Day 57 F1 intake",
+    "severity": "S2",
+    "size": "M",
+    "gates": [],
+    "evidence": [
+     "WC-A1",
+     "RC-03",
+     "RC-04",
+     "RC-01/RC-02 not reproduced",
+     "Day 63 F-01/F-07/F-28"
+    ],
+    "keywords": [
+     "parser",
+     "jobs",
+     "layout",
+     "two-column",
+     "resume",
+     "dates"
+    ],
+    "root_cause": "not 'Till date' or en dashes (RC-01/02 read fine): a two-column export puts the skills column on the job lines, and 'Title - Company (MM/YYYY - Present)' is unread in any letter case -> 0 jobs, 0 years",
+    "fix": "extend the Day 57 F1 rewrite: split two-column rows on runs of 3+ spaces; rewrite 'Title - Company (dates)' to 'Title, Company | dates'",
+    "acceptance": "RC-03, RC-04 pass (RC-01/02 stay green); tier C jobs parsed >= 90% on the population",
+    "verify": "python internal_review_engine.py --probes",
+    "reach": [
+     [
+      "check",
+      "WC-A1"
+     ],
+     [
+      "population",
+      "jobs_zero"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "ats"
+     ],
+     "affected": [
+      "DS02",
+      "DS09"
+     ],
+     "net": -1,
+     "to_panel": [],
+     "away": [
+      "DS02"
+     ]
+    },
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "reproduced live and localised by controls",
+    "votes": 3,
+    "raised_by": [
+     "RV-1",
+     "RV-4"
+    ],
+    "reach_pct": 50.0,
+    "reach_why": "2/18 demo applications; population jobs_zero 50%",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": -1,
+    "oracle_affected": [
+     "DS02",
+     "DS09"
+    ],
+    "severity_catalogue": "S2",
+    "effort_h": 3.0,
+    "impact": 2.0,
+    "rice": 33.33,
+    "priority": "P1",
+    "ship_with": [],
+    "rank": 9,
+    "stability": {
+     "p_same_bucket": 0.761,
+     "p_p0_or_p1": 0.761,
+     "rank_p10": 5.0,
+     "rank_p50": 9.0,
+     "rank_p90": 15.0
+    }
+   },
+   {
+    "id": "IM-06",
+    "title": "Align the screening label with its own normalized score",
+    "dimension": "accuracy",
+    "stage": "screening",
+    "owner": "Day 26 recommendation / Day 51 adapter",
+    "severity": "S3",
+    "size": "S",
+    "gates": [],
+    "evidence": [
+     "WC-S4",
+     "oracle label-only",
+     "Day 63 F-14"
+    ],
+    "keywords": [
+     "screening",
+     "review",
+     "recommendation",
+     "label"
+    ],
+    "root_cause": "Day 26 shows 'review' for panel-'advance' answers whose normalized score is already in the advance band (label-only mismatches), so the fit is right but the recruiter reads 'review'",
+    "fix": "derive the displayed screening label from the NRS bands the fit uses (>= 70 advance, 50-69.9 review)",
+    "acceptance": "no label-only screening mismatches; screening agreement >= 13/17",
+    "verify": "python internal_review_engine.py --accuracy",
+    "reach": [
+     [
+      "stage_mismatch",
+      "screening"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "screening"
+     ],
+     "affected": [
+      "DS02",
+      "DS09",
+      "DS10",
+      "DS11",
+      "DS12",
+      "DS14",
+      "DS15"
+     ],
+     "net": 0,
+     "to_panel": [],
+     "away": []
+    },
+    "depends_on": [],
+    "confidence": 0.8,
+    "confidence_why": "measured on 17 records (label-only from the oracle)",
+    "votes": 3,
+    "raised_by": [
+     "RV-3",
+     "RV-4"
+    ],
+    "reach_pct": 38.9,
+    "reach_why": "7/18 demo applications",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": 0,
+    "oracle_affected": [
+     "DS02",
+     "DS09",
+     "DS10",
+     "DS11",
+     "DS12",
+     "DS14",
+     "DS15"
+    ],
+    "severity_catalogue": "S3",
+    "effort_h": 1.0,
+    "impact": 1.0,
+    "rice": 31.12,
+    "priority": "P1",
+    "ship_with": [],
+    "rank": 10,
+    "stability": {
+     "p_same_bucket": 0.697,
+     "p_p0_or_p1": 0.697,
+     "rank_p10": 8.0,
+     "rank_p50": 11.0,
+     "rank_p90": 16.0
+    }
+   },
+   {
+    "id": "IM-11",
+    "title": "Plain-language recruiter summary (no rule IDs, NRS or formulas)",
+    "dimension": "ux",
+    "stage": "decision",
+    "owner": "Day 52 explanation / Day 53 reports",
+    "severity": "S3",
+    "size": "M",
+    "gates": [
+     "DEMO"
+    ],
+    "evidence": [
+     "UX-01",
+     "UX-02"
+    ],
+    "keywords": [
+     "summary",
+     "jargon",
+     "readability",
+     "recruiter"
+    ],
+    "root_cause": "the summary is the engine's audit line ('fit 73.2 - risk 3.0 = decision score 70.2; decided by R5')",
+    "fix": "two layers: a recruiter sentence (outcome, strongest and weakest round, next step) and the audit line kept in an 'audit' field",
+    "acceptance": "0 rule IDs / NRS in recruiter text; Flesch stays >= 60; every summary has why + next step",
+    "verify": "python internal_review_engine.py --ux",
+    "reach": [
+     [
+      "ux",
+      "UX-01"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [
+     "IM-12",
+     "IM-14"
+    ],
+    "confidence": 0.8,
+    "confidence_why": "measured on 18 outputs",
+    "votes": 2,
+    "raised_by": [
+     "RV-2"
+    ],
+    "reach_pct": 100.0,
+    "reach_why": "UX-01 100%",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 3.0,
+    "impact": 1.0,
+    "rice": 26.67,
+    "priority": "P1",
+    "rank": 11,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 7.0,
+     "rank_p50": 11.0,
+     "rank_p90": 13.0
+    }
+   },
+   {
+    "id": "IM-17",
+    "title": "Cold start: warm-started demo under 5 s to first result",
+    "dimension": "performance",
+    "stage": "all",
+    "owner": "Day 60/61 make_system",
+    "severity": "S3",
+    "size": "M",
+    "gates": [
+     "DEMO"
+    ],
+    "evidence": [
+     "PF cold_start",
+     "FB-15"
+    ],
+    "keywords": [
+     "cold start",
+     "load",
+     "demo",
+     "warm"
+    ],
+    "root_cause": "every process loads Days 8-61 and re-runs the reference benchmarks before the first result",
+    "fix": "persist reference benchmarks; lazy-load per stage; demo mode serves the stored journey and re-runs on demand",
+    "acceptance": "time to first result <= 5 s in demo mode",
+    "verify": "python internal_review_engine.py --performance",
+    "reach": [
+     [
+      "all"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [
+     "IM-20"
+    ],
+    "confidence": 0.8,
+    "confidence_why": "measured",
+    "votes": 2,
+    "raised_by": [
+     "RV-1"
+    ],
+    "reach_pct": 100.0,
+    "reach_why": "18/18 demo applications",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 3.0,
+    "impact": 1.0,
+    "rice": 26.67,
+    "priority": "P1",
+    "rank": 12,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 7.0,
+     "rank_p50": 11.0,
+     "rank_p90": 13.0
+    }
+   },
+   {
+    "id": "IM-10",
+    "title": "Calibrate the decision confidence to observed agreement",
+    "dimension": "accuracy",
+    "stage": "decision",
+    "owner": "Days 52/54 confidence",
+    "severity": "S2",
+    "size": "M",
+    "gates": [
+     "SLO"
+    ],
+    "evidence": [
+     "RC-14",
+     "UX-06"
+    ],
+    "keywords": [
+     "confidence",
+     "calibration",
+     "trust"
+    ],
+    "root_cause": "confidence = rule margin x evidence x risk data; it ignores stage disagreement and panel history, so overturned decisions still show 95-100",
+    "fix": "cap confidence by the stage-agreement history of the decisive rule (Day 61 SLO-5 window); show bands, not decimals",
+    "acceptance": "ECE <= 10 points on Day 56 + Day 63; no overturned decision above 90 in the review set",
+    "verify": "python internal_review_engine.py --accuracy",
+    "reach": [
+     [
+      "overconfident"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [
+     "IM-01",
+     "IM-02",
+     "IM-09"
+    ],
+    "confidence": 0.8,
+    "confidence_why": "measured (RC-14)",
+    "votes": 2,
+    "raised_by": [
+     "RV-3"
+    ],
+    "reach_pct": 22.2,
+    "reach_why": "4/18 demo applications",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S2",
+    "effort_h": 3.0,
+    "impact": 2.0,
+    "rice": 11.84,
+    "priority": "P1",
+    "rank": 13,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 1.0,
+     "rank_p10": 9.0,
+     "rank_p50": 13.0,
+     "rank_p90": 14.0
+    }
+   },
+   {
+    "id": "IM-18",
+    "title": "Run the machine test off the request path (async job, parallel lanes)",
+    "dimension": "performance",
+    "stage": "technical",
+    "owner": "Day 50 runner / Day 60 SandboxLanes",
+    "severity": "S3",
+    "size": "M",
+    "gates": [],
+    "evidence": [
+     "PF stage_latency",
+     "FB-14"
+    ],
+    "keywords": [
+     "machine test",
+     "latency",
+     "async",
+     "sandbox"
+    ],
+    "root_cause": "the machine test runs real code in subprocesses inside the journey and dominates per-candidate time",
+    "fix": "submit as a resume.batch-style job with SLO-4 freshness; journeys continue and pick the result up",
+    "acceptance": "cold p95 per candidate <= 1.5 s with the machine test async; SLO-4 met",
+    "verify": "python internal_review_engine.py --performance",
+    "reach": [
+     [
+      "ran",
+      "machine_test"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [],
+    "confidence": 0.8,
+    "confidence_why": "measured",
+    "reach_pct": 72.2,
+    "reach_why": "13/18 demo applications",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 3.0,
+    "impact": 1.0,
+    "rice": 19.25,
+    "priority": "P2",
+    "rank": 14,
+    "stability": {
+     "p_same_bucket": 0.597,
+     "p_p0_or_p1": 0.255,
+     "rank_p10": 8.0,
+     "rank_p50": 14.0,
+     "rank_p90": 17.0
+    }
+   },
+   {
+    "id": "IM-05",
+    "title": "Read salary answers: expected not current CTC, number words, decimals, ranges",
+    "dimension": "accuracy",
+    "stage": "screening",
+    "owner": "Day 24 normaliser / Day 25 extraction",
+    "severity": "S2",
+    "size": "M",
+    "gates": [],
+    "evidence": [
+     "WC-S3",
+     "RC-09",
+     "RC-10",
+     "RC-15",
+     "RC-16",
+     "Day 63 F-06/F-08"
+    ],
+    "keywords": [
+     "salary",
+     "ctc",
+     "lakh",
+     "expected",
+     "number words"
+    ],
+    "root_cause": "the first amount wins (current CTC); number words stop early ('eight lakh fifty thousand' -> 8 L, 'three point six lakhs' -> 6 L); an amount with no 'expecting' cue is not read ('Twelve lakhs.', '12 lakhs.'); 'nine to ten lakhs' keeps only 10 L",
+    "fix": "one number-word parser in Day 24 (compound, decimal 'point'); read a bare amount + unit as the answer to the salary question; prefer the amount after 'expect*'; keep ranges as [low, high]",
+    "acceptance": "RC-09, RC-10, RC-15, RC-16 pass; WC-S3 16/16",
+    "verify": "python internal_review_engine.py --probes",
+    "reach": [
+     [
+      "check",
+      "WC-S3"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "screening"
+     ],
+     "affected": [
+      "DS02",
+      "DS03",
+      "DS08",
+      "DS09",
+      "DS14"
+     ],
+     "net": 0,
+     "to_panel": [],
+     "away": []
+    },
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "reproduced live and localised by controls",
+    "votes": 3,
+    "raised_by": [
+     "RV-1",
+     "RV-4"
+    ],
+    "reach_pct": 27.8,
+    "reach_why": "5/18 demo applications",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": 0,
+    "oracle_affected": [
+     "DS02",
+     "DS03",
+     "DS08",
+     "DS09",
+     "DS14"
+    ],
+    "severity_catalogue": "S2",
+    "effort_h": 3.0,
+    "impact": 2.0,
+    "rice": 18.53,
+    "priority": "P2",
+    "ship_with": [],
+    "rank": 15,
+    "stability": {
+     "p_same_bucket": 0.544,
+     "p_p0_or_p1": 0.255,
+     "rank_p10": 8.0,
+     "rank_p50": 15.0,
+     "rank_p90": 17.0
+    }
+   },
+   {
+    "id": "IM-04",
+    "title": "Read availability answers correctly (relocation and notice phrasing)",
+    "dimension": "accuracy",
+    "stage": "screening",
+    "owner": "Day 25 extraction + Day 57 RM-02",
+    "severity": "S2",
+    "size": "M",
+    "gates": [],
+    "evidence": [
+     "WC-S1",
+     "WC-S2",
+     "RC-06",
+     "RC-07",
+     "RC-08",
+     "Day 63 F-26/F-27"
+    ],
+    "keywords": [
+     "relocation",
+     "relocate",
+     "notice",
+     "availability",
+     "screening"
+    ],
+    "root_cause": "'no relocation needed' is read as unwilling; 'prefer not to relocate' is taken as declining to answer (RM-02 refusal pattern), which drops the notice period too; 'Relocation is possible' is not read",
+    "fix": "treat 'prefer not to <verb>' as an answer ('no') unless the object is the question itself; add 'no relocation needed' / 'already in <city>' (= not a blocker) and 'relocation is possible' (= yes); keep RC-06..08 as tests",
+    "acceptance": "RC-06, RC-07, RC-08 pass; notice and relocation >= 95% on the 240 generated answers",
+    "verify": "python internal_review_engine.py --probes",
+    "reach": [
+     [
+      "check",
+      "WC-S1"
+     ],
+     [
+      "population",
+      "notice"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "screening"
+     ],
+     "affected": [
+      "DS04",
+      "DS09"
+     ],
+     "net": 0,
+     "to_panel": [],
+     "away": []
+    },
+    "depends_on": [],
+    "confidence": 1.0,
+    "confidence_why": "reproduced live and localised by controls",
+    "votes": 3,
+    "raised_by": [
+     "RV-1",
+     "RV-4"
+    ],
+    "reach_pct": 18.3,
+    "reach_why": "2/18 demo applications; population notice 18%",
+    "confidence_eff": 1.0,
+    "oracle_gain_final": 0,
+    "oracle_affected": [
+     "DS04",
+     "DS09"
+    ],
+    "severity_catalogue": "S2",
+    "effort_h": 3.0,
+    "impact": 2.0,
+    "rice": 12.2,
+    "priority": "P2",
+    "ship_with": [],
+    "rank": 16,
+    "stability": {
+     "p_same_bucket": 0.458,
+     "p_p0_or_p1": 0.245,
+     "rank_p10": 9.0,
+     "rank_p50": 16.0,
+     "rank_p90": 18.0
+    }
+   },
+   {
+    "id": "IM-08",
+    "title": "Stop keyword stuffing and formatting from driving the ATS score",
+    "dimension": "accuracy",
+    "stage": "ats",
+    "owner": "Day 13 ATS / Day 9 skills",
+    "severity": "S1",
+    "size": "L",
+    "gates": [],
+    "evidence": [
+     "WC-A2",
+     "WC-A3",
+     "RC-05",
+     "Day 63 F-02/F-28"
+    ],
+    "keywords": [
+     "ats",
+     "stuffing",
+     "keywords",
+     "formatting"
+    ],
+    "root_cause": "a listed skill counts like evidence: DS03 (titles and dates only, no bullets) scores 'advance'; the keyword line itself adds only a few points (RC-05); thin but genuine resumes score low (tier C)",
+    "fix": "credit a skill fully only when an experience bullet uses it; cap unevidenced skills; ignore 'Keywords:' lines",
+    "acceptance": "RC-05 passes; Spearman ATS vs designed fit >= 0.6 on the population",
+    "verify": "python internal_review_engine.py --probes",
+    "reach": [
+     [
+      "ats_format"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "ats"
+     ],
+     "affected": [
+      "DS02",
+      "DS03",
+      "DS15",
+      "DS16"
+     ],
+     "net": 0,
+     "to_panel": [
+      "DS15"
+     ],
+     "away": [
+      "DS02"
+     ]
+    },
+    "depends_on": [
+     "IM-07"
+    ],
+    "confidence": 0.7,
+    "confidence_why": "RC-05 reproduced; the formatting effect is a population correlation, not isolated per candidate",
+    "votes": 3,
+    "raised_by": [
+     "RV-3",
+     "RV-4"
+    ],
+    "reach_pct": 22.2,
+    "reach_why": "4/18 demo applications",
+    "confidence_eff": 0.7,
+    "oracle_gain_final": 0,
+    "oracle_affected": [
+     "DS02",
+     "DS03",
+     "DS15",
+     "DS16"
+    ],
+    "severity_catalogue": "S2",
+    "severity_why": "oracle: correcting it turns DS15 to the panel's decision",
+    "effort_h": 6.0,
+    "impact": 3.0,
+    "rice": 7.77,
+    "priority": "P3",
+    "ship_with": [],
+    "rank": 17,
+    "stability": {
+     "p_same_bucket": 0.736,
+     "p_p0_or_p1": 0.0,
+     "rank_p10": 15.0,
+     "rank_p50": 17.0,
+     "rank_p90": 18.0
+    }
+   },
+   {
+    "id": "IM-16",
+    "title": "Recruiter review queue grouped by reason, with candidate status updates",
+    "dimension": "ux",
+    "stage": "decision",
+    "owner": "Day 59 DEC-3 / recruiter console",
+    "severity": "S3",
+    "size": "M",
+    "gates": [],
+    "evidence": [
+     "UX-09",
+     "UX-10"
+    ],
+    "keywords": [
+     "queue",
+     "workload",
+     "status",
+     "waiting"
+    ],
+    "root_cause": "Holds arrive one by one with no grouping; candidates see no update between some rounds",
+    "fix": "queue view grouped by decisive reason with the evidence to check; status webhook after each round",
+    "acceptance": "every candidate-visible gap <= 3 working days; queue shows reason + evidence",
+    "verify": "python internal_review_engine.py --ux",
+    "reach": [
+     [
+      "ux",
+      "UX-10"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [
+     "IM-14"
+    ],
+    "confidence": 0.6,
+    "confidence_why": "workload minutes are an assumption",
+    "votes": 2,
+    "raised_by": [
+     "RV-2"
+    ],
+    "reach_pct": 33.3,
+    "reach_why": "UX-10 33%",
+    "confidence_eff": 0.6,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 3.0,
+    "impact": 1.0,
+    "rice": 6.66,
+    "priority": "P3",
+    "rank": 18,
+    "stability": {
+     "p_same_bucket": 0.756,
+     "p_p0_or_p1": 0.013,
+     "rank_p10": 14.0,
+     "rank_p50": 18.0,
+     "rank_p90": 19.0
+    }
+   },
+   {
+    "id": "IM-03",
+    "title": "Tighten technical grading where generic answers pass the junior bar",
+    "dimension": "accuracy",
+    "stage": "technical",
+    "owner": "Day 47 scorer",
+    "severity": "S1",
+    "size": "L",
+    "gates": [],
+    "evidence": [
+     "WC-T2",
+     "Day 63 F-16"
+    ],
+    "keywords": [
+     "technical",
+     "lenient",
+     "generic",
+     "depth"
+    ],
+    "root_cause": "AI 'advance' where the panel says 'review' on junior-bar interviews (kappa near 0); likely the depth classes credit correct-but-shallow answers at L2 - to confirm on the Day 47 gold set",
+    "fix": "require one applied / scenario answer at the bar before 'advance'; re-check the 32-answer gold set",
+    "acceptance": "technical agreement >= 9/13 and Day 47 gold >= 31/32",
+    "verify": "python internal_review_engine.py --accuracy",
+    "reach": [
+     [
+      "technical_leniency"
+     ]
+    ],
+    "oracle": {
+     "stages": [
+      "technical"
+     ],
+     "affected": [
+      "DS02",
+      "DS09",
+      "DS13"
+     ],
+     "net": 0,
+     "to_panel": [
+      "DS09"
+     ],
+     "away": [
+      "DS02"
+     ]
+    },
+    "depends_on": [
+     "IM-02"
+    ],
+    "confidence": 0.6,
+    "confidence_why": "pattern measured, cause inferred",
+    "votes": 2,
+    "raised_by": [
+     "RV-4"
+    ],
+    "reach_pct": 16.7,
+    "reach_why": "3/18 demo applications",
+    "confidence_eff": 0.6,
+    "oracle_gain_final": 0,
+    "oracle_affected": [
+     "DS02",
+     "DS09",
+     "DS13"
+    ],
+    "severity_catalogue": "S2",
+    "severity_why": "oracle: correcting it turns DS09 to the panel's decision",
+    "effort_h": 6.0,
+    "impact": 3.0,
+    "rice": 5.01,
+    "priority": "P3",
+    "ship_with": [],
+    "rank": 19,
+    "stability": {
+     "p_same_bucket": 0.88,
+     "p_p0_or_p1": 0.0,
+     "rank_p10": 17.0,
+     "rank_p50": 19.0,
+     "rank_p90": 19.0
+    }
+   },
+   {
+    "id": "IM-19",
+    "title": "Make machine-test scores independent of machine load",
+    "dimension": "performance",
+    "stage": "technical",
+    "owner": "Day 50 benchmark",
+    "severity": "S3",
+    "size": "L",
+    "gates": [],
+    "evidence": [
+     "PF reproducibility",
+     "FB-16"
+    ],
+    "keywords": [
+     "reproducible",
+     "timing",
+     "drift",
+     "benchmark"
+    ],
+    "root_cause": "the efficiency part times real runs, so a busy machine changes the score by a few tenths",
+    "fix": "score efficiency on counted operations (or median of 5 runs with a tolerance band), keep wall time as context",
+    "acceptance": "identical machine-test scores in 3 processes",
+    "verify": "python internal_review_engine.py --performance",
+    "reach": [
+     [
+      "mt_changed"
+     ]
+    ],
+    "oracle": null,
+    "depends_on": [
+     "IM-18"
+    ],
+    "confidence": 0.8,
+    "confidence_why": "measured",
+    "reach_pct": 0.0,
+    "reach_why": "0/18 demo applications",
+    "confidence_eff": 0.8,
+    "oracle_gain_final": null,
+    "oracle_affected": [],
+    "severity_catalogue": "S3",
+    "effort_h": 6.0,
+    "impact": 1.0,
+    "rice": 0.0,
+    "priority": "P3",
+    "rank": 20,
+    "stability": {
+     "p_same_bucket": 1.0,
+     "p_p0_or_p1": 0.0,
+     "rank_p10": 20.0,
+     "rank_p50": 20.0,
+     "rank_p90": 20.0
+    }
+   }
+  ]
+ },
+ "action_plan": {
+  "days": [
+   {
+    "day": 65,
+    "theme": "Final enhancements & feature polish",
+    "capacity_h": 8.0,
+    "allows": [
+     "accuracy",
+     "ux",
+     "reliability"
+    ],
+    "max_size": "L",
+    "why": "the Day 65 task names scoring consistency, readability, recruiter outputs, error handling, UI/API"
+   },
+   {
+    "day": 66,
+    "theme": "Presentation preparation",
+    "capacity_h": 3.0,
+    "allows": [
+     "ux",
+     "performance",
+     "reliability"
+    ],
+    "max_size": "M",
+    "why": "deck and demo script take most of the day; demo-visible fixes only"
+   },
+   {
+    "day": 67,
+    "theme": "Mock demo day",
+    "capacity_h": 2.0,
+    "allows": [
+     "ux",
+     "performance",
+     "reliability"
+    ],
+    "max_size": "S",
+    "why": "small fixes; one more hour is kept free for what the mock demo exposes"
+   },
+   {
+    "day": 68,
+    "theme": "Final optimization & bug fixing",
+    "capacity_h": 8.0,
+    "allows": [
+     "performance",
+     "reliability",
+     "accuracy",
+     "ux"
+    ],
+    "max_size": "L",
+    "why": "the Day 68 task names bugs, edge cases, validation, consistency and performance tuning"
+   },
+   {
+    "day": 69,
+    "theme": "Final documentation submission",
+    "capacity_h": 1.0,
+    "allows": [],
+    "max_size": "S",
+    "why": "documentation only: deferred items become known limitations in the README / roadmap"
+   }
+  ],
+  "schedule": [
+   {
+    "day": 65,
+    "start_h": 0.0,
+    "hours": 3.0,
+    "item": "IM-01",
+    "title": "Recalibrate the HR round so strong candidates can reach 'advance'",
+    "priority": "P0",
+    "owner": "Day 45 HR module + Day 51 HR anchors",
+    "depends_on": [],
+    "due_day": 65,
+    "acceptance": "HR agreement >= 12/18 and kappa >= 0.40 on Day 63 with lines fitted on Day 56 only",
+    "verify": "python internal_review_engine.py --accuracy"
+   },
+   {
+    "day": 65,
+    "start_h": 3.0,
+    "hours": 1.0,
+    "item": "IM-09",
+    "title": "Route integrity findings to a person (Hold), never to an automatic reject",
+    "priority": "P0",
+    "owner": "Day 57 decision guard (Days 52/54 rules)",
+    "depends_on": [],
+    "due_day": 65,
+    "acceptance": "RC-12 passes; no Rejected with integrity MEDIUM/HIGH in the 18 + scenarios",
+    "verify": "python internal_review_engine.py --probes"
+   },
+   {
+    "day": 65,
+    "start_h": 4.0,
+    "hours": 3.0,
+    "item": "IM-02",
+    "title": "Judge every applicant at least at the requisition's level",
+    "priority": "P0",
+    "owner": "Day 46 planner / Day 47 scorer",
+    "depends_on": [],
+    "due_day": 65,
+    "acceptance": "RC-11 passes (DS05 judged at senior); no change for candidates at or above the band",
+    "verify": "python internal_review_engine.py --probes"
+   },
+   {
+    "day": 65,
+    "start_h": 7.0,
+    "hours": 1.0,
+    "item": "IM-20",
+    "title": "Restore the Day 54 file name so Days 55-60 run standalone (K-01)",
+    "priority": "P1",
+    "owner": "repository (Day 54 output) / Day 55 loader",
+    "depends_on": [],
+    "due_day": 68,
+    "acceptance": "Day 57 --journey E07 runs standalone",
+    "verify": "python ai_platform/stable_ai_system.py --journey E07"
+   },
+   {
+    "day": 66,
+    "start_h": 0.0,
+    "hours": 1.0,
+    "item": "IM-14",
+    "title": "Name the decisive reason and the next step on every Hold / Rejected",
+    "priority": "P1",
+    "owner": "Day 52 reason codes / Day 57 guard",
+    "depends_on": [
+     "IM-09"
+    ],
+    "due_day": 68,
+    "acceptance": "WC-D4 passes; every Hold has a next step",
+    "verify": "python internal_review_engine.py --ux"
+   },
+   {
+    "day": 66,
+    "start_h": 1.0,
+    "hours": 1.0,
+    "item": "IM-12",
+    "title": "One outcome vocabulary across stages and the API",
+    "priority": "P1",
+    "owner": "Day 57 API v1 / Day 45 labels",
+    "depends_on": [],
+    "due_day": 68,
+    "acceptance": "<= 2 terms for 'a person decides' in any output",
+    "verify": "python internal_review_engine.py --ux"
+   },
+   {
+    "day": 66,
+    "start_h": 2.0,
+    "hours": 1.0,
+    "item": "IM-13",
+    "title": "Fit-band advice must follow the decision",
+    "priority": "P1",
+    "owner": "Day 51 ADVICE table",
+    "depends_on": [],
+    "due_day": 68,
+    "acceptance": "WC-D3 passes for 18/18",
+    "verify": "python internal_review_engine.py --walkthrough DS05"
+   },
+   {
+    "day": 67,
+    "start_h": 0.0,
+    "hours": 1.0,
+    "item": "IM-15",
+    "title": "Error messages with a next step for candidates and recruiters",
+    "priority": "P1",
+    "owner": "Day 57 ERROR_CODES / Day 59 envelope",
+    "depends_on": [],
+    "due_day": null,
+    "acceptance": "every ZE code has a next_step; Day 63 scenarios still 11/11",
+    "verify": "python internal_review_engine.py --ux"
+   },
+   {
+    "day": 68,
+    "start_h": 0.0,
+    "hours": 3.0,
+    "item": "IM-11",
+    "title": "Plain-language recruiter summary (no rule IDs, NRS or formulas)",
+    "priority": "P1",
+    "owner": "Day 52 explanation / Day 53 reports",
+    "depends_on": [
+     "IM-12",
+     "IM-14"
+    ],
+    "due_day": 68,
+    "acceptance": "0 rule IDs / NRS in recruiter text; Flesch stays >= 60; every summary has why + next step",
+    "verify": "python internal_review_engine.py --ux"
+   },
+   {
+    "day": 68,
+    "start_h": 3.0,
+    "hours": 3.0,
+    "item": "IM-17",
+    "title": "Cold start: warm-started demo under 5 s to first result",
+    "priority": "P1",
+    "owner": "Day 60/61 make_system",
+    "depends_on": [
+     "IM-20"
+    ],
+    "due_day": 68,
+    "acceptance": "time to first result <= 5 s in demo mode",
+    "verify": "python internal_review_engine.py --performance"
+   },
+   {
+    "day": 68,
+    "start_h": 6.0,
+    "hours": 1.0,
+    "item": "IM-06",
+    "title": "Align the screening label with its own normalized score",
+    "priority": "P1",
+    "owner": "Day 26 recommendation / Day 51 adapter",
+    "depends_on": [],
+    "due_day": null,
+    "acceptance": "no label-only screening mismatches; screening agreement >= 13/17",
+    "verify": "python internal_review_engine.py --accuracy"
+   },
+   {
+    "day": 69,
+    "start_h": 0.0,
+    "hours": 1.0,
+    "item": "DOC",
+    "title": "Known limitations and roadmap entries for the 9 deferred items",
+    "priority": "-",
+    "owner": "README / AI roadmap (Day 69)",
+    "depends_on": [],
+    "due_day": 69,
+    "acceptance": "every deferred item listed with its probe / metric and the reason it waits",
+    "verify": "python internal_review_engine.py --plan"
+   }
+  ],
+  "backlog": [
+   {
+    "item": "IM-07",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-10",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-18",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-05",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-04",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-08",
+    "why": "blocked by deferred IM-07"
+   },
+   {
+    "item": "IM-16",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-03",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-19",
+    "why": "blocked by deferred IM-18"
+   }
+  ],
+  "conflicts": [
+   {
+    "item": "IM-07",
+    "why": "no capacity in an allowed day"
+   },
+   {
+    "item": "IM-10",
+    "why": "no capacity in an allowed day"
+   }
+  ],
+  "overflow_h": 6.0,
+  "options": [
+   {
+    "option": "A",
+    "what": "add 6 h (one extra Day 68 session) and keep the P1 scope",
+    "risk": "fatigue before the final demo"
+   },
+   {
+    "option": "B",
+    "what": "defer them to the AI roadmap (Day 69) as known limitations",
+    "risk": "the issue stays visible in the demo"
+   },
+   {
+    "option": "C",
+    "what": "swap them for the lowest-RICE scheduled P1 item(s) of the same day type",
+    "risk": "re-plans the Day 68 work"
+   }
+  ],
+  "capacity_h": 22.0,
+  "demand_h": 55.0,
+  "used_h": {
+   "65": 8.0,
+   "66": 3.0,
+   "67": 1.0,
+   "68": 7.0,
+   "69": 1.0
+  },
+  "trajectory": [
+   {
+    "day": 64,
+    "items": [],
+    "agreement_upper": 9
+   },
+   {
+    "day": 65,
+    "items": [
+     "IM-01",
+     "IM-09",
+     "IM-02",
+     "IM-20"
+    ],
+    "agreement_upper": 15
+   },
+   {
+    "day": 66,
+    "items": [
+     "IM-01",
+     "IM-09",
+     "IM-02",
+     "IM-20",
+     "IM-14",
+     "IM-12",
+     "IM-13"
+    ],
+    "agreement_upper": 15
+   },
+   {
+    "day": 67,
+    "items": [
+     "IM-01",
+     "IM-09",
+     "IM-02",
+     "IM-20",
+     "IM-14",
+     "IM-15",
+     "IM-12",
+     "IM-13"
+    ],
+    "agreement_upper": 15
+   },
+   {
+    "day": 68,
+    "items": [
+     "IM-01",
+     "IM-09",
+     "IM-02",
+     "IM-20",
+     "IM-14",
+     "IM-15",
+     "IM-12",
+     "IM-13",
+     "IM-06",
+     "IM-11",
+     "IM-17"
+    ],
+    "agreement_upper": 15
+   },
+   {
+    "day": 69,
+    "items": [
+     "IM-01",
+     "IM-09",
+     "IM-02",
+     "IM-20",
+     "IM-14",
+     "IM-15",
+     "IM-12",
+     "IM-13",
+     "IM-06",
+     "IM-11",
+     "IM-17"
+    ],
+    "agreement_upper": 15
+   }
+  ],
+  "targets": [
+   {
+    "metric": "Final agreement with the panel (SLO-5 objective 80%)",
+    "baseline": "9/18",
+    "upper_bound_after_plan": "15/18",
+    "target_day68": ">= 12/18",
+    "rule": "target = baseline + half the oracle upper-bound gain (fixes rarely reach the oracle)"
+   },
+   {
+    "metric": "HR stage agreement",
+    "baseline": "7/18",
+    "target_day68": ">= 12/18"
+   },
+   {
+    "metric": "Screening stage agreement",
+    "baseline": "10/17",
+    "target_day68": ">= 13/17"
+   },
+   {
+    "metric": "Technical stage agreement",
+    "baseline": "5/13",
+    "target_day68": ">= 9/13"
+   },
+   {
+    "metric": "Root-cause probes reproducing",
+    "baseline": "14/16",
+    "target_day68": "0 for scheduled items"
+   },
+   {
+    "metric": "Confidence calibration error (ECE)",
+    "baseline": "46.1 points",
+    "target_day68": "<= 10 points"
+   },
+   {
+    "metric": "Recruiter explanations with internal codes",
+    "baseline": "18/18",
+    "target_day68": "0/18"
+   },
+   {
+    "metric": "Terms for 'a person must decide'",
+    "baseline": "9",
+    "target_day68": "<= 2"
+   },
+   {
+    "metric": "Demo time to first result (cold)",
+    "baseline": "10.1 s typical, up to 18.6 s",
+    "target_day68": "<= 5 s (demo mode)"
+   },
+   {
+    "metric": "Machine-test score drift across processes",
+    "baseline": "max 0.0",
+    "target_day68": "0.0 (or band-stable, documented)"
+   }
+  ],
+  "release_gates": [
+   {
+    "id": "RG-1",
+    "gate": "All probes of the scheduled items pass",
+    "command": "python internal_review_engine.py --probes"
+   },
+   {
+    "id": "RG-2",
+    "gate": "Day 57 edge cases still 49/49",
+    "command": "python ai_platform/stable_ai_system.py --selftest"
+   },
+   {
+    "id": "RG-3",
+    "gate": "Day 47 gold set >= 31/32",
+    "command": "python interview_ai/technical_scoring_engine.py --gold"
+   },
+   {
+    "id": "RG-4",
+    "gate": "API parity 18/18 and scenarios 11/11 (Day 63)",
+    "command": "python ai_platform/demo_simulation_environment.py"
+   },
+   {
+    "id": "RG-5",
+    "gate": "Day 56 hold-out cohort not worse than 9/11",
+    "command": "python ai_platform/full_system_simulation.py --compare"
+   },
+   {
+    "id": "RG-6",
+    "gate": "Final agreement on the 18 >= the planning target; no new integrity rejects",
+    "command": "python internal_review_engine.py --accuracy"
+   },
+   {
+    "id": "RG-7",
+    "gate": "Recruiter text free of rule IDs / NRS; <= 2 'needs a person' terms",
+    "command": "python internal_review_engine.py --ux"
+   },
+   {
+    "id": "RG-8",
+    "gate": "Two processes give identical categories and machine-test bands",
+    "command": "python internal_review_engine.py --performance (twice)"
+   }
+  ],
+  "risks": [
+   {
+    "id": "RK-1",
+    "risk": "Fitting HR / screening lines to the 18 demo profiles (overfitting)",
+    "likelihood": "high",
+    "impact": "high",
+    "mitigation": "fit on the Day 56 cohort, test on Day 63; report both; never tune on the test set"
+   },
+   {
+    "id": "RK-2",
+    "risk": "Panel labels written by the author, not a real panel",
+    "likelihood": "certain",
+    "impact": "medium",
+    "mitigation": "mentors review the labels with the feedback template before Day 66; claims say 'author panel'"
+   },
+   {
+    "id": "RK-3",
+    "risk": "Calibration changes shift customer-success outcomes unevenly",
+    "likelihood": "medium",
+    "impact": "high",
+    "mitigation": "re-run the four-fifths ratio (Day 58 analytics) on the 240 population before release"
+   },
+   {
+    "id": "RK-4",
+    "risk": "Demand (55 h) far above capacity (22 h)",
+    "likelihood": "certain",
+    "impact": "medium",
+    "mitigation": "strict P0/P1 scope, P2/P3 documented as known limitations on Day 69"
+   },
+   {
+    "id": "RK-5",
+    "risk": "Upstream edits break earlier days' self-tests",
+    "likelihood": "medium",
+    "impact": "high",
+    "mitigation": "Day 57 refinement pattern (install / uninstall, sha manifest); RG-2..RG-5 before every merge"
+   }
+  ],
+  "raci": {
+   "responsible": "intern (Emmanuvel Jose)",
+   "accountable": "mentor",
+   "consulted": "the reviewer role that raised the item",
+   "informed": "recruiting team (demo audience)"
+  }
+ },
+ "selftest": [
+  {
+   "test": "t_flesch",
+   "ok": true,
+   "detail": "easy 117.7, engine summary 60.8"
+  },
+  {
+   "test": "t_rice_and_gates",
+   "ok": true,
+   "detail": "RICE M 26.67 > L 13.33; GOV gate -> P0"
+  },
+  {
+   "test": "t_scheduler",
+   "ok": true,
+   "detail": "B day 65 before A day 65; performance item on day 68"
+  },
+  {
+   "test": "t_feedback_intake",
+   "ok": true,
+   "detail": "linked ['IM-01'], new ['IM-F01']"
+  },
+  {
+   "test": "t_oracle_identity",
+   "ok": true,
+   "detail": "replayed 18 decisions; mismatches none"
+  },
+  {
+   "test": "t_shapley_efficiency",
+   "ok": true,
+   "detail": "sum phi 7.0 = v(all) 16 - v(empty) 9"
+  },
+  {
+   "test": "t_projection_minimal",
+   "ok": true,
+   "detail": "30 projections inside the panel band and only where the NRS was outside it"
+  },
+  {
+   "test": "t_probe_repeatable",
+   "ok": true,
+   "detail": "RC-09 twice: {'amount': 1150000.0} / {'amount': 1150000.0}"
+  },
+  {
+   "test": "t_upstream_unchanged",
+   "ok": true,
+   "detail": "Day 63 sha fadb129233e089ca"
+  },
+  {
+   "test": "t_items_wellformed",
+   "ok": true,
+   "detail": "20 items, 16 probes linked"
+  }
+ ],
+ "build_seconds": 48.1
+}

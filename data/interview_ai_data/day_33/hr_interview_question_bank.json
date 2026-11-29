@@ -1,0 +1,307 @@
+{
+  "categories": [
+    "self_introduction",
+    "career_journey",
+    "strengths_weaknesses",
+    "teamwork_culture_fit",
+    "career_goals",
+    "availability_commitment"
+  ],
+  "role_dimensions": {
+    "experience_level": [
+      "fresher",
+      "experienced"
+    ],
+    "role_type": [
+      "technical",
+      "non_technical"
+    ]
+  },
+  "template_count_total": 11,
+  "by_category": {
+    "self_introduction": {
+      "template_count": 1,
+      "stages": [
+        "introduction"
+      ],
+      "role_differentiated_templates": [
+        "INTRO-01"
+      ],
+      "role_neutral_templates": []
+    },
+    "career_journey": {
+      "template_count": 2,
+      "stages": [
+        "core",
+        "role_based"
+      ],
+      "role_differentiated_templates": [
+        "CJ-ROLE-01"
+      ],
+      "role_neutral_templates": [
+        "CJ-CORE-01"
+      ]
+    },
+    "strengths_weaknesses": {
+      "template_count": 2,
+      "stages": [
+        "core",
+        "role_based"
+      ],
+      "role_differentiated_templates": [
+        "SW-ROLE-01"
+      ],
+      "role_neutral_templates": [
+        "SW-CORE-01"
+      ]
+    },
+    "teamwork_culture_fit": {
+      "template_count": 2,
+      "stages": [
+        "core",
+        "role_based"
+      ],
+      "role_differentiated_templates": [
+        "TC-ROLE-01"
+      ],
+      "role_neutral_templates": [
+        "TC-CORE-01"
+      ]
+    },
+    "career_goals": {
+      "template_count": 2,
+      "stages": [
+        "core",
+        "role_based"
+      ],
+      "role_differentiated_templates": [
+        "CG-ROLE-01"
+      ],
+      "role_neutral_templates": [
+        "CG-CORE-01"
+      ]
+    },
+    "availability_commitment": {
+      "template_count": 2,
+      "stages": [
+        "closing"
+      ],
+      "role_differentiated_templates": [
+        "AC-CLOSE-01"
+      ],
+      "role_neutral_templates": [
+        "AC-CLOSE-02"
+      ]
+    }
+  },
+  "templates": [
+    {
+      "template_id": "INTRO-01",
+      "category": "self_introduction",
+      "stage": "introduction",
+      "base_text": "Tell me a little about yourself and your professional background.",
+      "variants": {
+        "fresher+technical": "Walk me through your academic background and the technical skills you've built so far.",
+        "fresher+non_technical": "Walk me through your academic background and what drew you to this field.",
+        "experienced+technical": "Walk me through your career so far, focusing on your current technical role.",
+        "experienced+non_technical": "Walk me through your career so far and what you're currently responsible for."
+      },
+      "has_follow_up": true,
+      "follow_up_template": "Thanks - could you highlight the one achievement from that you're most proud of?"
+    },
+    {
+      "template_id": "CJ-CORE-01",
+      "category": "career_journey",
+      "stage": "core",
+      "base_text": "Tell me about your career journey so far and what led you to apply for this role.",
+      "variants": {},
+      "has_follow_up": true,
+      "follow_up_template": "What was the single biggest turning point in that journey?"
+    },
+    {
+      "template_id": "CJ-ROLE-01",
+      "category": "career_journey",
+      "stage": "role_based",
+      "base_text": "Tell me more about the most significant project on your journey so far.",
+      "variants": {
+        "fresher+technical": "Which academic or personal project are you most proud of, and what technology did it use?",
+        "fresher+non_technical": "Which internship, college activity, or project best reflects the career path you want?",
+        "experienced+technical": "Walk me through the most technically challenging project you've owned end-to-end.",
+        "experienced+non_technical": "Walk me through a business outcome you personally drove in your last role."
+      },
+      "has_follow_up": true,
+      "follow_up_template": "What was your specific, individual contribution to that - not the team's?"
+    },
+    {
+      "template_id": "SW-CORE-01",
+      "category": "strengths_weaknesses",
+      "stage": "core",
+      "base_text": "What would you say is your greatest strength, and where do you feel you still need to grow?",
+      "variants": {},
+      "has_follow_up": true,
+      "follow_up_template": "Can you give one specific, real example that shows that strength in action?"
+    },
+    {
+      "template_id": "SW-ROLE-01",
+      "category": "strengths_weaknesses",
+      "stage": "role_based",
+      "base_text": "Which of your professional skills gives you the biggest edge, and which one are you actively improving?",
+      "variants": {
+        "fresher+technical": "Which technical skill did you learn fastest during your studies, and which one still needs work?",
+        "fresher+non_technical": "Which soft skill do you rely on most as a fresher, and which one are you building?",
+        "experienced+technical": "Which technical skill are you strongest in today, and which one are you actively upskilling in?",
+        "experienced+non_technical": "Which business or people skill gives you the biggest edge, and which one are you refining?"
+      },
+      "has_follow_up": true,
+      "follow_up_template": "How are you actively working on the improvement area you just mentioned?"
+    },
+    {
+      "template_id": "TC-CORE-01",
+      "category": "teamwork_culture_fit",
+      "stage": "core",
+      "base_text": "Tell me about a time you worked closely with a team - what was your role in it?",
+      "variants": {},
+      "has_follow_up": true,
+      "follow_up_template": "Was there any conflict in that team, and how was it resolved?"
+    },
+    {
+      "template_id": "TC-ROLE-01",
+      "category": "teamwork_culture_fit",
+      "stage": "role_based",
+      "base_text": "How do you typically handle a disagreement with a colleague over how something should be done?",
+      "variants": {
+        "fresher+technical": "In a group project, how did you handle a teammate disagreeing with your technical approach?",
+        "fresher+non_technical": "In a group project or internship, how did you handle a disagreement about how to split the work?",
+        "experienced+technical": "How do you handle disagreements with a teammate over a technical/architecture decision?",
+        "experienced+non_technical": "How do you handle disagreements with a colleague or stakeholder over how a task should be run?"
+      },
+      "has_follow_up": true,
+      "follow_up_template": "Looking back, would you handle it differently today?"
+    },
+    {
+      "template_id": "CG-CORE-01",
+      "category": "career_goals",
+      "stage": "core",
+      "base_text": "Where do you see yourself professionally over the next few years?",
+      "variants": {},
+      "has_follow_up": true,
+      "follow_up_template": "What is the first concrete step you're taking toward that right now?"
+    },
+    {
+      "template_id": "CG-ROLE-01",
+      "category": "career_goals",
+      "stage": "role_based",
+      "base_text": "What are you hoping to build or achieve in your next role specifically?",
+      "variants": {
+        "fresher+technical": "What technical skills or certifications are you planning to build in your first year?",
+        "fresher+non_technical": "What kind of business skills are you hoping to build early in your career?",
+        "experienced+technical": "What kind of technical scope or ownership are you looking for in your next role?",
+        "experienced+non_technical": "What kind of business impact are you looking to make in your next role?"
+      },
+      "has_follow_up": true,
+      "follow_up_template": "Why is that particular goal the right next step for you, specifically?"
+    },
+    {
+      "template_id": "AC-CLOSE-01",
+      "category": "availability_commitment",
+      "stage": "closing",
+      "base_text": "What is your current notice period, and how soon could you join if selected?",
+      "variants": {
+        "fresher+technical": "As a fresher, how soon would you be able to join if selected?",
+        "fresher+non_technical": "As a fresher, how soon would you be able to join if selected?"
+      },
+      "has_follow_up": true,
+      "follow_up_template": "Is that joining date firm, or could it move earlier or later?"
+    },
+    {
+      "template_id": "AC-CLOSE-02",
+      "category": "availability_commitment",
+      "stage": "closing",
+      "base_text": "Do you have any commitments - current employer, education, or otherwise - that could affect your joining timeline?",
+      "variants": {},
+      "has_follow_up": true,
+      "follow_up_template": "Have you already discussed this timeline with them?"
+    }
+  ],
+  "phase_plan": [
+    {
+      "phase": "introduction",
+      "slots": [
+        {
+          "category": "self_introduction",
+          "stage": "introduction"
+        }
+      ]
+    },
+    {
+      "phase": "core_hr",
+      "slots": [
+        {
+          "category": "career_journey",
+          "stage": "core"
+        },
+        {
+          "category": "strengths_weaknesses",
+          "stage": "core"
+        },
+        {
+          "category": "teamwork_culture_fit",
+          "stage": "core"
+        },
+        {
+          "category": "career_goals",
+          "stage": "core"
+        }
+      ]
+    },
+    {
+      "phase": "role_based_evaluation",
+      "slots": [
+        {
+          "category": "career_journey",
+          "stage": "role_based"
+        },
+        {
+          "category": "strengths_weaknesses",
+          "stage": "role_based"
+        },
+        {
+          "category": "teamwork_culture_fit",
+          "stage": "role_based"
+        },
+        {
+          "category": "career_goals",
+          "stage": "role_based"
+        }
+      ]
+    },
+    {
+      "phase": "closing",
+      "slots": [
+        {
+          "category": "availability_commitment",
+          "stage": "closing"
+        },
+        {
+          "category": "availability_commitment",
+          "stage": "closing"
+        }
+      ]
+    }
+  ],
+  "follow_up_engine_config": {
+    "min_words_adequate": 12,
+    "vague_phrases": [
+      "not sure",
+      "i guess",
+      "maybe",
+      "hard to say",
+      "don't know",
+      "i don't really know",
+      "something like that",
+      "kind of",
+      "sort of"
+    ]
+  },
+  "system_version": "1.0.0-design"
+}

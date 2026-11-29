@@ -1,0 +1,37 @@
+{
+  "n_resumes": 3000,
+  "timing": {
+    "old_pipeline_s": 5.2794,
+    "old_avg_ms_per_resume": 1.76,
+    "new_pipeline_cold_cache_s": 1.6987,
+    "new_cold_avg_ms_per_resume": 0.566,
+    "new_pipeline_warm_cache_s": 1.1395,
+    "new_warm_avg_ms_per_resume": 0.38,
+    "new_pipeline_batched_threaded_s": 3.4422,
+    "speedup_cold_x": 3.11,
+    "speedup_warm_x": 4.63,
+    "speedup_batched_x": 1.53
+  },
+  "memory": {
+    "naive_load_all_peak_kb": 7100.4,
+    "streaming_batch_peak_kb": 490.8,
+    "memory_reduction_pct": 93.1
+  },
+  "stage_breakdown": {
+    "TextExtractor.extract": {
+      "calls": 9000,
+      "total_s": 1.536,
+      "avg_ms": 0.171
+    },
+    "EntityDetector.detect": {
+      "calls": 12000,
+      "total_s": 5.6932,
+      "avg_ms": 0.474
+    },
+    "ATSEngine.process_one": {
+      "calls": 6000,
+      "total_s": 2.8316,
+      "avg_ms": 0.472
+    }
+  }
+}

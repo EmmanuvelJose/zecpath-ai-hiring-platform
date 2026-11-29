@@ -1,0 +1,3651 @@
+{
+  "meta": {
+    "model": "communication_scoring_model",
+    "version": "1.0.0",
+    "day": 35,
+    "data": "Synthetic transcripts written for this report; no real candidate data.",
+    "scale": "0-100 for every component and the overall score; null = not assessable",
+    "weights": {
+      "fluency": 0.2,
+      "grammar": 0.2,
+      "vocabulary": 0.15,
+      "clarity": 0.2,
+      "filler_control": 0.1,
+      "structure": 0.15
+    },
+    "bands": [
+      {
+        "min": 85,
+        "label": "Excellent"
+      },
+      {
+        "min": 70,
+        "label": "Proficient"
+      },
+      {
+        "min": 55,
+        "label": "Adequate"
+      },
+      {
+        "min": 40,
+        "label": "Developing"
+      },
+      {
+        "min": 0,
+        "label": "Limited"
+      }
+    ],
+    "normalization_layers": {
+      "dialect_tolerance": true,
+      "transcript_aware": true,
+      "punctuation_aware": true,
+      "pace_neutral": true,
+      "length_robust_diversity": true,
+      "reliability_shrinkage": true,
+      "type_equating": true,
+      "stt_error_discount": true,
+      "filler_free_zone": true
+    },
+    "calibration_note": "Curve anchors and TYPE_REF question-type priors are initial design values, not fitted to rated interview data."
+  },
+  "candidates": [
+    {
+      "candidate": "CAND-3501",
+      "label": "Strong, structured communicator",
+      "overall_score": 92.7,
+      "band": "Excellent",
+      "component_scores": {
+        "fluency": 99.3,
+        "grammar": 93.0,
+        "vocabulary": 86.8,
+        "clarity": 87.6,
+        "filler_control": 99.1,
+        "structure": 91.8
+      },
+      "evidence_reliability": 1.0,
+      "total_words": 283,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "strengths": [
+        "Speaks in connected, complete sentences",
+        "Accurate, clean grammar",
+        "Varied, precise vocabulary",
+        "Clear, specific explanations",
+        "Very few filler words",
+        "Well-organised answers"
+      ],
+      "development_areas": [],
+      "filler_summary": {
+        "assessable": true,
+        "total": 1,
+        "per_100_words": 0.35,
+        "top": [
+          [
+            "so",
+            1
+          ]
+        ]
+      },
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Tell us about a time you resolved a disagreement in your team.",
+          "question_type": "teamwork_culture_fit",
+          "framework": "STAR",
+          "word_count": 82,
+          "sentence_count": 5,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 120.0,
+          "overall": 93.8,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 91.2,
+              "type_offset": 0.0,
+              "normalized": 91.2
+            },
+            "vocabulary": {
+              "raw": 90.8,
+              "type_offset": 0.0,
+              "normalized": 90.8
+            },
+            "clarity": {
+              "raw": 90.5,
+              "type_offset": 1.0,
+              "normalized": 91.5
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 88.1,
+              "type_offset": 3.0,
+              "normalized": 91.1
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 5,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 2.44,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 64.6
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.952,
+              "diversity_measure": "MATTR-25",
+              "content_words": 49,
+              "unique_content_words": 47,
+              "long_word_share": 0.408,
+              "subscores": {
+                "diversity": 100.0,
+                "sophistication": 77.0
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 16.4,
+              "specific_details": 3,
+              "numbers": 3,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 2,
+              "and_per_100w": 2.44,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 66.6,
+                "precision": 100.0,
+                "reasoning": 81.3,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "STAR",
+              "found": {
+                "situation": 0,
+                "task": 1,
+                "action": 2,
+                "result": 3
+              },
+              "missing": [],
+              "units": 5,
+              "transition_markers": 1,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 40.7,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q2",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "framework": "PPF",
+          "word_count": 64,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 116.4,
+          "overall": 93.1,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "grammar": {
+              "raw": 96.9,
+              "type_offset": -1.0,
+              "normalized": 95.9
+            },
+            "vocabulary": {
+              "raw": 89.4,
+              "type_offset": 2.0,
+              "normalized": 91.4
+            },
+            "clarity": {
+              "raw": 85.1,
+              "type_offset": -1.0,
+              "normalized": 84.1
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "structure": {
+              "raw": 100.0,
+              "type_offset": -5.0,
+              "normalized": 95.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 3.12,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 87.5
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.897,
+              "diversity_measure": "MATTR-25",
+              "content_words": 34,
+              "unique_content_words": 34,
+              "long_word_share": 0.588,
+              "subscores": {
+                "diversity": 82.3,
+                "sophistication": 100.0
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 16.0,
+              "specific_details": 2,
+              "numbers": 2,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 1,
+              "and_per_100w": 3.12,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 61.2,
+                "precision": 100.0,
+                "reasoning": 52.1,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "PPF",
+              "found": {
+                "present": 0,
+                "past": 1,
+                "future": 2
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 3,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 100.0,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q3",
+          "question": "What is your biggest strength?",
+          "question_type": "strengths_weaknesses",
+          "framework": "PREP",
+          "word_count": 63,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 130.3,
+          "overall": 92.8,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 84.1,
+              "type_offset": 0.0,
+              "normalized": 84.1
+            },
+            "vocabulary": {
+              "raw": 91.1,
+              "type_offset": 1.0,
+              "normalized": 92.1
+            },
+            "clarity": {
+              "raw": 85.3,
+              "type_offset": 1.0,
+              "normalized": 86.3
+            },
+            "filler_control": {
+              "raw": 99.2,
+              "type_offset": 0.0,
+              "normalized": 99.2
+            },
+            "structure": {
+              "raw": 100.0,
+              "type_offset": 1.0,
+              "normalized": 100.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 1.59,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 36.2
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.913,
+              "diversity_measure": "MATTR-25",
+              "content_words": 35,
+              "unique_content_words": 35,
+              "long_word_share": 0.486,
+              "subscores": {
+                "diversity": 87.6,
+                "sophistication": 96.4
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 15.8,
+              "specific_details": 2,
+              "numbers": 1,
+              "examples": 1,
+              "vague_expressions": 0,
+              "reasoning_connectives": 1,
+              "and_per_100w": 3.17,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 61.7,
+                "precision": 100.0,
+                "reasoning": 52.9,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 1,
+              "per_100_words": 1.59,
+              "by_category": {
+                "starter": 1
+              },
+              "top": [
+                [
+                  "so",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "starter",
+                  "text": "so"
+                }
+              ],
+              "per_minute": 2.07
+            },
+            "structure": {
+              "framework": "PREP",
+              "found": {
+                "point": 0,
+                "reason": 1,
+                "example": 2,
+                "point_close": 3
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 3,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 100.0,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q4",
+          "question": "Explain how you would design a rate limiter.",
+          "question_type": "technical",
+          "framework": "WHW",
+          "word_count": 74,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 148.0,
+          "overall": 91.0,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 3.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "vocabulary": {
+              "raw": 67.8,
+              "type_offset": 6.0,
+              "normalized": 73.8
+            },
+            "clarity": {
+              "raw": 84.5,
+              "type_offset": 3.0,
+              "normalized": 87.5
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 1.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 80.0,
+              "type_offset": 3.0,
+              "normalized": 83.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 5.41,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 100.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.919,
+              "diversity_measure": "MATTR-25",
+              "content_words": 46,
+              "unique_content_words": 42,
+              "long_word_share": 0.239,
+              "subscores": {
+                "diversity": 89.7,
+                "sophistication": 34.8
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 18.5,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 2,
+              "and_per_100w": 1.35,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 100.0,
+                "reasoning": 90.1,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "WHW",
+              "found": {
+                "what": 0,
+                "how": 1,
+                "why_result": 2
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 100.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3502",
+      "label": "Good, with minor grammar slips and fillers",
+      "overall_score": 83.7,
+      "band": "Proficient",
+      "component_scores": {
+        "fluency": 99.3,
+        "grammar": 78.8,
+        "vocabulary": 68.7,
+        "clarity": 76.6,
+        "filler_control": 98.3,
+        "structure": 83.8
+      },
+      "evidence_reliability": 1.0,
+      "total_words": 237,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "strengths": [
+        "Speaks in connected, complete sentences",
+        "Very few filler words",
+        "Well-organised answers"
+      ],
+      "development_areas": [],
+      "filler_summary": {
+        "assessable": true,
+        "total": 3,
+        "per_100_words": 1.27,
+        "top": [
+          [
+            "so",
+            1
+          ],
+          [
+            "you know",
+            1
+          ],
+          [
+            "um",
+            1
+          ]
+        ]
+      },
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Tell us about a time you resolved a disagreement in your team.",
+          "question_type": "teamwork_culture_fit",
+          "framework": "STAR",
+          "word_count": 64,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 112.9,
+          "overall": 81.9,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 67.6,
+              "type_offset": 0.0,
+              "normalized": 67.6
+            },
+            "vocabulary": {
+              "raw": 65.9,
+              "type_offset": 0.0,
+              "normalized": 65.9
+            },
+            "clarity": {
+              "raw": 66.6,
+              "type_offset": 1.0,
+              "normalized": 67.6
+            },
+            "filler_control": {
+              "raw": 99.4,
+              "type_offset": 0.0,
+              "normalized": 99.4
+            },
+            "structure": {
+              "raw": 97.5,
+              "type_offset": 3.0,
+              "normalized": 100.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [
+                {
+                  "rule": "subject_verb_agreement",
+                  "text": "we was",
+                  "sentence": 0
+                }
+              ],
+              "tolerated_variants": [],
+              "error_count": 1,
+              "errors_per_100w": 1.56,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 1.56,
+              "subscores": {
+                "accuracy": 81.2,
+                "clean_sentences": 75.0,
+                "range": 35.4
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.868,
+              "diversity_measure": "MATTR-25",
+              "content_words": 31,
+              "unique_content_words": 30,
+              "long_word_share": 0.323,
+              "subscores": {
+                "diversity": 72.7,
+                "sophistication": 55.6
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 16.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 1,
+              "reasoning_connectives": 0,
+              "and_per_100w": 6.25,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 84.4,
+                "reasoning": 0.0,
+                "cohesion": 93.8
+              }
+            },
+            "filler_control": {
+              "count": 1,
+              "per_100_words": 1.56,
+              "by_category": {
+                "starter": 1
+              },
+              "top": [
+                [
+                  "so",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "starter",
+                  "text": "so"
+                }
+              ],
+              "per_minute": 1.76
+            },
+            "structure": {
+              "framework": "STAR",
+              "found": {
+                "situation": 0,
+                "task": 1,
+                "action": 0,
+                "result": 2
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 3,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 83.3,
+                "transitions": 100.0,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q2",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "framework": "PPF",
+          "word_count": 55,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 122.2,
+          "overall": 79.1,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": -1.0,
+              "normalized": 74.0
+            },
+            "vocabulary": {
+              "raw": 58.2,
+              "type_offset": 2.0,
+              "normalized": 60.2
+            },
+            "clarity": {
+              "raw": 72.4,
+              "type_offset": -1.0,
+              "normalized": 71.4
+            },
+            "filler_control": {
+              "raw": 97.1,
+              "type_offset": -3.0,
+              "normalized": 94.1
+            },
+            "structure": {
+              "raw": 86.1,
+              "type_offset": -5.0,
+              "normalized": 81.1
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.853,
+              "diversity_measure": "MATTR-25",
+              "content_words": 29,
+              "unique_content_words": 28,
+              "long_word_share": 0.276,
+              "subscores": {
+                "diversity": 67.6,
+                "sophistication": 44.0
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 13.8,
+              "specific_details": 2,
+              "numbers": 2,
+              "examples": 0,
+              "vague_expressions": 1,
+              "reasoning_connectives": 0,
+              "and_per_100w": 7.27,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 66.4,
+                "precision": 81.8,
+                "reasoning": 0.0,
+                "cohesion": 88.6
+              }
+            },
+            "filler_control": {
+              "count": 1,
+              "per_100_words": 1.82,
+              "by_category": {
+                "discourse": 1
+              },
+              "top": [
+                [
+                  "you know",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "discourse",
+                  "text": "you know"
+                }
+              ],
+              "per_minute": 2.22
+            },
+            "structure": {
+              "framework": "PPF",
+              "found": {
+                "present": 0,
+                "past": 0,
+                "future": 3
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 1,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 60.6,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q3",
+          "question": "What is your biggest strength?",
+          "question_type": "strengths_weaknesses",
+          "framework": "PREP",
+          "word_count": 59,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 118.0,
+          "overall": 95.2,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 99.1,
+              "type_offset": 0.0,
+              "normalized": 99.1
+            },
+            "vocabulary": {
+              "raw": 88.5,
+              "type_offset": 1.0,
+              "normalized": 89.5
+            },
+            "clarity": {
+              "raw": 89.4,
+              "type_offset": 1.0,
+              "normalized": 90.4
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 91.3,
+              "type_offset": 1.0,
+              "normalized": 92.3
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 3.39,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 96.3
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.928,
+              "diversity_measure": "MATTR-25",
+              "content_words": 28,
+              "unique_content_words": 27,
+              "long_word_share": 0.429,
+              "subscores": {
+                "diversity": 92.7,
+                "sophistication": 82.1
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 14.8,
+              "specific_details": 1,
+              "numbers": 0,
+              "examples": 1,
+              "vague_expressions": 0,
+              "reasoning_connectives": 2,
+              "and_per_100w": 1.69,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 46.9,
+                "precision": 100.0,
+                "reasoning": 100.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "PREP",
+              "found": {
+                "point": 0,
+                "reason": 1,
+                "example": 2,
+                "point_close": 3
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 1,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 56.5,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q4",
+          "question": "What is a REST API?",
+          "question_type": "technical",
+          "framework": "WHW",
+          "word_count": 59,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 126.4,
+          "overall": 78.3,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 3.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": 0.0,
+              "normalized": 75.0
+            },
+            "vocabulary": {
+              "raw": 53.0,
+              "type_offset": 6.0,
+              "normalized": 59.0
+            },
+            "clarity": {
+              "raw": 74.4,
+              "type_offset": 3.0,
+              "normalized": 77.4
+            },
+            "filler_control": {
+              "raw": 98.2,
+              "type_offset": 1.0,
+              "normalized": 99.2
+            },
+            "structure": {
+              "raw": 57.3,
+              "type_offset": 3.0,
+              "normalized": 60.3
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 1,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.854,
+              "diversity_measure": "MATTR-25",
+              "content_words": 27,
+              "unique_content_words": 26,
+              "long_word_share": 0.222,
+              "subscores": {
+                "diversity": 68.0,
+                "sophistication": 30.6
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 14.8,
+              "specific_details": 1,
+              "numbers": 1,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 0,
+              "and_per_100w": 3.39,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 46.9,
+                "precision": 100.0,
+                "reasoning": 0.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 1,
+              "per_100_words": 1.69,
+              "by_category": {
+                "sound": 1
+              },
+              "top": [
+                [
+                  "um",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "sound",
+                  "text": "um"
+                }
+              ],
+              "per_minute": 2.14
+            },
+            "structure": {
+              "framework": "WHW",
+              "found": {
+                "what": 0,
+                "how": 0
+              },
+              "missing": [
+                "why_result"
+              ],
+              "units": 4,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 66.7,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3503",
+      "label": "Hesitant, fragmented delivery",
+      "overall_score": 54.6,
+      "band": "Developing",
+      "component_scores": {
+        "fluency": 48.0,
+        "grammar": 77.9,
+        "vocabulary": 61.4,
+        "clarity": 61.0,
+        "filler_control": 14.8,
+        "structure": 43.6
+      },
+      "evidence_reliability": 1.0,
+      "total_words": 165,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "strengths": [],
+      "development_areas": [
+        "Finish sentences before starting new ones; avoid restarts and trailing off",
+        "Replace fillers (um, uh, you know) with a short silent pause",
+        "Organise answers with the expected framework (most often missing: situation, task)"
+      ],
+      "filler_summary": {
+        "assessable": true,
+        "total": 21,
+        "per_100_words": 12.73,
+        "top": [
+          [
+            "uh",
+            6
+          ],
+          [
+            "um",
+            5
+          ],
+          [
+            "you know",
+            3
+          ],
+          [
+            "basically",
+            2
+          ],
+          [
+            "like",
+            2
+          ]
+        ]
+      },
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Tell us about a time you resolved a disagreement in your team.",
+          "question_type": "teamwork_culture_fit",
+          "framework": "STAR",
+          "word_count": 49,
+          "sentence_count": 6,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 56.5,
+          "overall": 53.6,
+          "band": "Developing",
+          "scores": {
+            "fluency": {
+              "raw": 41.5,
+              "type_offset": 0.0,
+              "normalized": 41.5
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": 0.0,
+              "normalized": 75.0
+            },
+            "vocabulary": {
+              "raw": 78.1,
+              "type_offset": 0.0,
+              "normalized": 78.1
+            },
+            "clarity": {
+              "raw": 58.8,
+              "type_offset": 1.0,
+              "normalized": 59.8
+            },
+            "filler_control": {
+              "raw": 40.0,
+              "type_offset": 0.0,
+              "normalized": 40.0
+            },
+            "structure": {
+              "raw": 14.7,
+              "type_offset": 3.0,
+              "normalized": 17.7
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 2,
+                "false_starts": 0,
+                "hesitations": 2,
+                "pauses": 0,
+                "trailing_off": 2
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 2,
+              "subscores": {
+                "continuity": 20.8,
+                "completeness": 66.7
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.88,
+              "diversity_measure": "MATTR-25",
+              "content_words": 19,
+              "unique_content_words": 19,
+              "long_word_share": 0.421,
+              "subscores": {
+                "diversity": 76.7,
+                "sophistication": 80.3
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 8.2,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 3,
+              "reasoning_connectives": 0,
+              "and_per_100w": 2.04,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 38.8,
+                "reasoning": 0.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 4,
+              "per_100_words": 8.16,
+              "by_category": {
+                "sound": 2,
+                "discourse": 2
+              },
+              "top": [
+                [
+                  "um",
+                  1
+                ],
+                [
+                  "uh",
+                  1
+                ],
+                [
+                  "you know",
+                  1
+                ],
+                [
+                  "basically",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "sound",
+                  "text": "um"
+                },
+                {
+                  "category": "sound",
+                  "text": "uh"
+                },
+                {
+                  "category": "discourse",
+                  "text": "you know"
+                },
+                {
+                  "category": "discourse",
+                  "text": "basically"
+                }
+              ],
+              "per_minute": 4.62
+            },
+            "structure": {
+              "framework": "STAR",
+              "found": {
+                "result": 2
+              },
+              "missing": [
+                "situation",
+                "task",
+                "action"
+              ],
+              "units": 6,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 25.0,
+                "order": null,
+                "transitions": 0.0,
+                "closure": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q2",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "framework": "PPF",
+          "word_count": 44,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 60.0,
+          "overall": 53.4,
+          "band": "Developing",
+          "scores": {
+            "fluency": {
+              "raw": 54.2,
+              "type_offset": -3.0,
+              "normalized": 51.2
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": -1.0,
+              "normalized": 74.0
+            },
+            "vocabulary": {
+              "raw": 38.7,
+              "type_offset": 2.0,
+              "normalized": 40.7
+            },
+            "clarity": {
+              "raw": 57.8,
+              "type_offset": -1.0,
+              "normalized": 56.8
+            },
+            "filler_control": {
+              "raw": 0.0,
+              "type_offset": -3.0,
+              "normalized": 0.0
+            },
+            "structure": {
+              "raw": 77.3,
+              "type_offset": -5.0,
+              "normalized": 72.3
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 1,
+                "false_starts": 0,
+                "hesitations": 4,
+                "pauses": 1,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 16.7,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.76,
+              "diversity_measure": "MATTR-25",
+              "content_words": 15,
+              "unique_content_words": 14,
+              "long_word_share": 0.267,
+              "subscores": {
+                "diversity": 36.7,
+                "sophistication": 41.7
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 11.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 2,
+              "reasoning_connectives": 0,
+              "and_per_100w": 9.09,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 54.5,
+                "reasoning": 0.0,
+                "cohesion": 79.5
+              }
+            },
+            "filler_control": {
+              "count": 6,
+              "per_100_words": 13.64,
+              "by_category": {
+                "sound": 4,
+                "discourse": 2
+              },
+              "top": [
+                [
+                  "uh",
+                  2
+                ],
+                [
+                  "um",
+                  2
+                ],
+                [
+                  "like",
+                  1
+                ],
+                [
+                  "you know",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "sound",
+                  "text": "uh"
+                },
+                {
+                  "category": "sound",
+                  "text": "um"
+                },
+                {
+                  "category": "sound",
+                  "text": "uh"
+                },
+                {
+                  "category": "discourse",
+                  "text": "like"
+                },
+                {
+                  "category": "discourse",
+                  "text": "you know"
+                },
+                {
+                  "category": "sound",
+                  "text": "um"
+                }
+              ],
+              "per_minute": 8.18
+            },
+            "structure": {
+              "framework": "PPF",
+              "found": {
+                "past": 1,
+                "future": 3
+              },
+              "missing": [
+                "present"
+              ],
+              "units": 4,
+              "transition_markers": 2,
+              "subscores": {
+                "coverage": 66.7,
+                "order": 100.0,
+                "transitions": 100.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q3",
+          "question": "What is your biggest strength?",
+          "question_type": "strengths_weaknesses",
+          "framework": "PREP",
+          "word_count": 38,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 0.95,
+          "pace_wpm": 57.0,
+          "overall": 47.6,
+          "band": "Developing",
+          "scores": {
+            "fluency": {
+              "raw": 43.6,
+              "type_offset": 0.0,
+              "normalized": 44.7
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": 0.0,
+              "normalized": 74.5
+            },
+            "vocabulary": {
+              "raw": 44.2,
+              "type_offset": 1.0,
+              "normalized": 46.2
+            },
+            "clarity": {
+              "raw": 60.5,
+              "type_offset": 1.0,
+              "normalized": 61.6
+            },
+            "filler_control": {
+              "raw": 0.0,
+              "type_offset": 0.0,
+              "normalized": 3.3
+            },
+            "structure": {
+              "raw": 25.3,
+              "type_offset": 1.0,
+              "normalized": 28.2
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 4,
+                "pauses": 0,
+                "trailing_off": 1
+              },
+              "complete_sentences": 3,
+              "incomplete_sentences": 1,
+              "subscores": {
+                "continuity": 18.0,
+                "completeness": 75.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.778,
+              "diversity_measure": "MATTR-25",
+              "content_words": 14,
+              "unique_content_words": 14,
+              "long_word_share": 0.286,
+              "subscores": {
+                "diversity": 42.7,
+                "sophistication": 46.4
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 9.5,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 2,
+              "reasoning_connectives": 0,
+              "and_per_100w": 2.63,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 47.4,
+                "reasoning": 0.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 5,
+              "per_100_words": 13.16,
+              "by_category": {
+                "sound": 3,
+                "discourse": 1,
+                "stall": 1
+              },
+              "top": [
+                [
+                  "hmm",
+                  1
+                ],
+                [
+                  "i mean",
+                  1
+                ],
+                [
+                  "um",
+                  1
+                ],
+                [
+                  "uh",
+                  1
+                ],
+                [
+                  "i don't know how to say",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "sound",
+                  "text": "hmm"
+                },
+                {
+                  "category": "discourse",
+                  "text": "i mean"
+                },
+                {
+                  "category": "sound",
+                  "text": "um"
+                },
+                {
+                  "category": "sound",
+                  "text": "uh"
+                },
+                {
+                  "category": "stall",
+                  "text": "i don't know how to say"
+                }
+              ],
+              "per_minute": 7.5
+            },
+            "structure": {
+              "framework": "PREP",
+              "found": {
+                "point": 0
+              },
+              "missing": [
+                "reason",
+                "example",
+                "point_close"
+              ],
+              "units": 4,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 25.0,
+                "order": null,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q4",
+          "question": "Explain how you would design a rate limiter.",
+          "question_type": "technical",
+          "framework": "WHW",
+          "word_count": 34,
+          "sentence_count": 3,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 0.85,
+          "pace_wpm": 53.7,
+          "overall": 65.5,
+          "band": "Adequate",
+          "scores": {
+            "fluency": {
+              "raw": 52.7,
+              "type_offset": 3.0,
+              "normalized": 57.1
+            },
+            "grammar": {
+              "raw": 95.3,
+              "type_offset": 0.0,
+              "normalized": 90.8
+            },
+            "vocabulary": {
+              "raw": 78.1,
+              "type_offset": 6.0,
+              "normalized": 81.2
+            },
+            "clarity": {
+              "raw": 65.1,
+              "type_offset": 3.0,
+              "normalized": 67.7
+            },
+            "filler_control": {
+              "raw": 0.0,
+              "type_offset": 1.0,
+              "normalized": 10.6
+            },
+            "structure": {
+              "raw": 57.3,
+              "type_offset": 3.0,
+              "normalized": 61.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [
+            "short answer (34 words): scores pulled toward 65 (reliability 0.85)"
+          ],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 1,
+                "false_starts": 0,
+                "hesitations": 3,
+                "pauses": 1,
+                "trailing_off": 0
+              },
+              "complete_sentences": 3,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 14.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 2.94,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 81.4
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.857,
+              "diversity_measure": "MATTR-25",
+              "content_words": 15,
+              "unique_content_words": 14,
+              "long_word_share": 0.467,
+              "subscores": {
+                "diversity": 69.0,
+                "sophistication": 91.7
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 11.3,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 1,
+              "reasoning_connectives": 0,
+              "and_per_100w": 0.0,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 70.6,
+                "reasoning": 0.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 6,
+              "per_100_words": 17.65,
+              "by_category": {
+                "sound": 3,
+                "discourse": 3
+              },
+              "top": [
+                [
+                  "uh",
+                  2
+                ],
+                [
+                  "um",
+                  1
+                ],
+                [
+                  "like",
+                  1
+                ],
+                [
+                  "you know",
+                  1
+                ],
+                [
+                  "basically",
+                  1
+                ]
+              ],
+              "spans": [
+                {
+                  "category": "sound",
+                  "text": "um"
+                },
+                {
+                  "category": "sound",
+                  "text": "uh"
+                },
+                {
+                  "category": "discourse",
+                  "text": "like"
+                },
+                {
+                  "category": "discourse",
+                  "text": "you know"
+                },
+                {
+                  "category": "discourse",
+                  "text": "basically"
+                },
+                {
+                  "category": "sound",
+                  "text": "uh"
+                }
+              ],
+              "per_minute": 9.47
+            },
+            "structure": {
+              "framework": "WHW",
+              "found": {
+                "what": 0,
+                "how": 2
+              },
+              "missing": [
+                "why_result"
+              ],
+              "units": 3,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 66.7,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3504",
+      "label": "Articulate; Indian-English usage; low ASR confidence",
+      "overall_score": 88.4,
+      "band": "Excellent",
+      "component_scores": {
+        "fluency": 99.4,
+        "grammar": 82.3,
+        "vocabulary": 77.8,
+        "clarity": 83.7,
+        "filler_control": 99.4,
+        "structure": 91.4
+      },
+      "evidence_reliability": 1.0,
+      "total_words": 252,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "strengths": [
+        "Speaks in connected, complete sentences",
+        "Accurate, clean grammar",
+        "Clear, specific explanations",
+        "Very few filler words",
+        "Well-organised answers"
+      ],
+      "development_areas": [],
+      "filler_summary": {
+        "assessable": true,
+        "total": 0,
+        "per_100_words": 0.0,
+        "top": []
+      },
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Tell us about a time you resolved a disagreement in your team.",
+          "question_type": "teamwork_culture_fit",
+          "framework": "STAR",
+          "word_count": 80,
+          "sentence_count": 5,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 106.7,
+          "overall": 89.0,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 81.2,
+              "type_offset": 0.0,
+              "normalized": 81.2
+            },
+            "vocabulary": {
+              "raw": 76.0,
+              "type_offset": 0.0,
+              "normalized": 76.0
+            },
+            "clarity": {
+              "raw": 81.0,
+              "type_offset": 1.0,
+              "normalized": 82.0
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 96.7,
+              "type_offset": 3.0,
+              "normalized": 99.7
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 5,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [
+                {
+                  "rule": "prepone",
+                  "text": "preponed",
+                  "sentence": 2
+                },
+                {
+                  "rule": "discuss_about",
+                  "text": "discussed about",
+                  "sentence": 2
+                }
+              ],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 0.85,
+              "subordinate_clauses_per_100w": 1.25,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 25.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.836,
+              "diversity_measure": "MATTR-25",
+              "content_words": 39,
+              "unique_content_words": 36,
+              "long_word_share": 0.487,
+              "subscores": {
+                "diversity": 62.1,
+                "sophistication": 96.8
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 16.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 1,
+              "reasoning_connectives": 2,
+              "and_per_100w": 3.75,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 87.5,
+                "reasoning": 83.3,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "STAR",
+              "found": {
+                "situation": 0,
+                "task": 0,
+                "action": 2,
+                "result": 3
+              },
+              "missing": [],
+              "units": 5,
+              "transition_markers": 2,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 83.3,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q2",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "framework": "PPF",
+          "word_count": 52,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 104.0,
+          "overall": 83.7,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": -1.0,
+              "normalized": 74.0
+            },
+            "vocabulary": {
+              "raw": 85.9,
+              "type_offset": 2.0,
+              "normalized": 87.9
+            },
+            "clarity": {
+              "raw": 82.5,
+              "type_offset": -1.0,
+              "normalized": 81.5
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "structure": {
+              "raw": 74.0,
+              "type_offset": -5.0,
+              "normalized": 69.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [
+                {
+                  "rule": "stative_progressive",
+                  "text": "am having six years",
+                  "sentence": 0
+                },
+                {
+                  "rule": "progressive_with_since",
+                  "text": "am working with python since 2019",
+                  "sentence": 0
+                }
+              ],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 0.9,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.899,
+              "diversity_measure": "MATTR-25",
+              "content_words": 26,
+              "unique_content_words": 26,
+              "long_word_share": 0.462,
+              "subscores": {
+                "diversity": 82.9,
+                "sophistication": 90.4
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 13.0,
+              "specific_details": 3,
+              "numbers": 3,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 0,
+              "and_per_100w": 3.85,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 87.7,
+                "precision": 100.0,
+                "reasoning": 0.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "PPF",
+              "found": {
+                "present": 0,
+                "past": 0,
+                "future": 3
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q3",
+          "question": "What is your biggest strength?",
+          "question_type": "strengths_weaknesses",
+          "framework": "PREP",
+          "word_count": 55,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 103.1,
+          "overall": 90.0,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": 0.0,
+              "normalized": 75.0
+            },
+            "vocabulary": {
+              "raw": 78.3,
+              "type_offset": 1.0,
+              "normalized": 79.3
+            },
+            "clarity": {
+              "raw": 89.6,
+              "type_offset": 1.0,
+              "normalized": 90.6
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 100.0,
+              "type_offset": 1.0,
+              "normalized": 100.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 0.87,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.888,
+              "diversity_measure": "MATTR-25",
+              "content_words": 27,
+              "unique_content_words": 27,
+              "long_word_share": 0.407,
+              "subscores": {
+                "diversity": 79.2,
+                "sophistication": 76.9
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 13.8,
+              "specific_details": 1,
+              "numbers": 0,
+              "examples": 1,
+              "vague_expressions": 0,
+              "reasoning_connectives": 2,
+              "and_per_100w": 1.82,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 48.2,
+                "precision": 100.0,
+                "reasoning": 100.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "PREP",
+              "found": {
+                "point": 0,
+                "reason": 1,
+                "example": 2,
+                "point_close": 3
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 2,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 100.0,
+                "transitions": 100.0,
+                "closure": 100.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q4",
+          "question": "What is caching?",
+          "question_type": "technical",
+          "framework": "WHW",
+          "word_count": 65,
+          "sentence_count": 4,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 114.7,
+          "overall": 90.0,
+          "band": "Excellent",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 3.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 96.5,
+              "type_offset": 0.0,
+              "normalized": 96.5
+            },
+            "vocabulary": {
+              "raw": 64.7,
+              "type_offset": 6.0,
+              "normalized": 70.7
+            },
+            "clarity": {
+              "raw": 78.7,
+              "type_offset": 3.0,
+              "normalized": 81.7
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 1.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 89.0,
+              "type_offset": 3.0,
+              "normalized": 92.0
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 4,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 0.92,
+              "subordinate_clauses_per_100w": 3.08,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 85.9
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.857,
+              "diversity_measure": "MATTR-25",
+              "content_words": 30,
+              "unique_content_words": 24,
+              "long_word_share": 0.333,
+              "subscores": {
+                "diversity": 68.9,
+                "sophistication": 58.3
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 16.2,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 1,
+              "and_per_100w": 4.62,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 100.0,
+                "reasoning": 51.3,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "WHW",
+              "found": {
+                "what": 0,
+                "how": 1,
+                "why_result": 0
+              },
+              "missing": [],
+              "units": 4,
+              "transition_markers": 2,
+              "subscores": {
+                "coverage": 100.0,
+                "order": 66.7,
+                "transitions": 100.0,
+                "closure": 60.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3505",
+      "label": "Very brief answers, clean ASR transcript",
+      "overall_score": 70.1,
+      "band": "Proficient",
+      "component_scores": {
+        "fluency": 78.4,
+        "grammar": 70.8,
+        "vocabulary": 70.9,
+        "clarity": 68.6,
+        "filler_control": null,
+        "structure": 59.8
+      },
+      "evidence_reliability": 0.31,
+      "total_words": 46,
+      "human_review_recommended": true,
+      "review_reasons": [
+        "insufficient evidence: only 46 words across all answers"
+      ],
+      "strengths": [],
+      "development_areas": [
+        "Organise answers with the expected framework (most often missing: task, result)"
+      ],
+      "filler_summary": {
+        "assessable": false
+      },
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Tell us about a time you resolved a disagreement in your team.",
+          "question_type": "teamwork_culture_fit",
+          "framework": "STAR",
+          "word_count": 18,
+          "sentence_count": 2,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 0.45,
+          "pace_wpm": 120.0,
+          "overall": 71.8,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 80.8
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": 0.0,
+              "normalized": 69.5
+            },
+            "vocabulary": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 80.8
+            },
+            "clarity": {
+              "raw": 70.4,
+              "type_offset": 1.0,
+              "normalized": 67.9
+            },
+            "filler_control": {
+              "raw": null,
+              "type_offset": 0.0,
+              "normalized": null
+            },
+            "structure": {
+              "raw": 49.0,
+              "type_offset": 3.0,
+              "normalized": 59.2
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2222,
+            "grammar": 0.2222,
+            "vocabulary": 0.1667,
+            "clarity": 0.2222,
+            "structure": 0.1667
+          },
+          "excluded": [
+            "filler_control"
+          ],
+          "notes": [
+            "clean transcript: filler_control excluded; fluency uses completeness only",
+            "short answer (18 words): scores pulled toward 65 (reliability 0.45)"
+          ],
+          "evidence": {
+            "fluency": {
+              "breaks": null,
+              "complete_sentences": 2,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": null,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 1.0,
+              "diversity_measure": "MATTR-25",
+              "content_words": 10,
+              "unique_content_words": 10,
+              "long_word_share": 0.5,
+              "subscores": {
+                "diversity": 100.0,
+                "sophistication": 100.0
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 9.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 0,
+              "and_per_100w": 5.56,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 100.0,
+                "reasoning": 0.0,
+                "cohesion": 97.2
+              }
+            },
+            "filler_control": {
+              "count": null,
+              "note": "clean transcript: fillers already removed by ASR"
+            },
+            "structure": {
+              "framework": "STAR",
+              "found": {
+                "situation": 0,
+                "action": 1
+              },
+              "missing": [
+                "task",
+                "result"
+              ],
+              "units": 2,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 50.0,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q2",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "framework": "PPF",
+          "word_count": 16,
+          "sentence_count": 2,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 0.4,
+          "pace_wpm": 137.1,
+          "overall": 67.2,
+          "band": "Adequate",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 77.8
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": -1.0,
+              "normalized": 68.6
+            },
+            "vocabulary": {
+              "raw": 47.5,
+              "type_offset": 2.0,
+              "normalized": 58.8
+            },
+            "clarity": {
+              "raw": 71.0,
+              "type_offset": -1.0,
+              "normalized": 67.0
+            },
+            "filler_control": {
+              "raw": null,
+              "type_offset": 0.0,
+              "normalized": null
+            },
+            "structure": {
+              "raw": 57.3,
+              "type_offset": -5.0,
+              "normalized": 59.9
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2222,
+            "grammar": 0.2222,
+            "vocabulary": 0.1667,
+            "clarity": 0.2222,
+            "structure": 0.1667
+          },
+          "excluded": [
+            "filler_control"
+          ],
+          "notes": [
+            "clean transcript: filler_control excluded; fluency uses completeness only",
+            "short answer (16 words): scores pulled toward 65 (reliability 0.40)"
+          ],
+          "evidence": {
+            "fluency": {
+              "breaks": null,
+              "complete_sentences": 2,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": null,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.75,
+              "diversity_measure": "MATTR-25",
+              "content_words": 8,
+              "unique_content_words": 7,
+              "long_word_share": 0.375,
+              "subscores": {
+                "diversity": 33.3,
+                "sophistication": 68.8
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 8.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 0,
+              "and_per_100w": 0.0,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 100.0,
+                "reasoning": 0.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": null,
+              "note": "clean transcript: fillers already removed by ASR"
+            },
+            "structure": {
+              "framework": "PPF",
+              "found": {
+                "present": 0,
+                "future": 1
+              },
+              "missing": [
+                "past"
+              ],
+              "units": 2,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 66.7,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q3",
+          "question": "What is your biggest strength?",
+          "question_type": "strengths_weaknesses",
+          "framework": "PREP",
+          "word_count": 12,
+          "sentence_count": 1,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 0.3,
+          "pace_wpm": 120.0,
+          "overall": 71.5,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 75.5
+            },
+            "grammar": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 75.5
+            },
+            "vocabulary": {
+              "raw": 87.5,
+              "type_offset": 1.0,
+              "normalized": 72.0
+            },
+            "clarity": {
+              "raw": 86.0,
+              "type_offset": 1.0,
+              "normalized": 71.6
+            },
+            "filler_control": {
+              "raw": null,
+              "type_offset": 0.0,
+              "normalized": null
+            },
+            "structure": {
+              "raw": 49.0,
+              "type_offset": 1.0,
+              "normalized": 60.5
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2222,
+            "grammar": 0.2222,
+            "vocabulary": 0.1667,
+            "clarity": 0.2222,
+            "structure": 0.1667
+          },
+          "excluded": [
+            "filler_control"
+          ],
+          "notes": [
+            "clean transcript: filler_control excluded; fluency uses completeness only",
+            "short answer (12 words): scores pulled toward 65 (reliability 0.30)"
+          ],
+          "evidence": {
+            "fluency": {
+              "breaks": null,
+              "complete_sentences": 1,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": null,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 8.33,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 100.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 1.0,
+              "diversity_measure": "MATTR-25",
+              "content_words": 8,
+              "unique_content_words": 8,
+              "long_word_share": 0.375,
+              "subscores": {
+                "diversity": 100.0,
+                "sophistication": 68.8
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 12.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 1,
+              "and_per_100w": 0.0,
+              "subscores": {
+                "sentence_fit": 100.0,
+                "detail": 30.0,
+                "precision": 100.0,
+                "reasoning": 100.0,
+                "cohesion": 100.0
+              }
+            },
+            "filler_control": {
+              "count": null,
+              "note": "clean transcript: fillers already removed by ASR"
+            },
+            "structure": {
+              "framework": "PREP",
+              "found": {
+                "point": 0,
+                "reason": 0
+              },
+              "missing": [
+                "example",
+                "point_close"
+              ],
+              "units": 1,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 50.0,
+                "order": 100.0,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "CAND-3506",
+      "label": "Verbose, rambling, unpunctuated ASR text",
+      "overall_score": 67.5,
+      "band": "Adequate",
+      "component_scores": {
+        "fluency": 99.1,
+        "grammar": 70.5,
+        "vocabulary": 53.3,
+        "clarity": 41.6,
+        "filler_control": 99.1,
+        "structure": 49.1
+      },
+      "evidence_reliability": 1.0,
+      "total_words": 169,
+      "human_review_recommended": false,
+      "review_reasons": [],
+      "strengths": [
+        "Speaks in connected, complete sentences",
+        "Very few filler words"
+      ],
+      "development_areas": [
+        "Vary word choice; replace repeated words with precise terms",
+        "Add specifics (numbers, examples) and replace vague words like 'things' or 'stuff'",
+        "Organise answers with the expected framework (most often missing: task, action)"
+      ],
+      "filler_summary": {
+        "assessable": true,
+        "total": 0,
+        "per_100_words": 0.0,
+        "top": []
+      },
+      "responses": [
+        {
+          "id": "Q1",
+          "question": "Tell us about a time you resolved a disagreement in your team.",
+          "question_type": "teamwork_culture_fit",
+          "framework": "STAR",
+          "word_count": 75,
+          "sentence_count": 1,
+          "punctuated": false,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 107.1,
+          "overall": 65.8,
+          "band": "Adequate",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 61.5,
+              "type_offset": 0.0,
+              "normalized": 61.5
+            },
+            "vocabulary": {
+              "raw": 53.0,
+              "type_offset": 0.0,
+              "normalized": 53.0
+            },
+            "clarity": {
+              "raw": 37.8,
+              "type_offset": 1.0,
+              "normalized": 38.8
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 48.8,
+              "type_offset": 3.0,
+              "normalized": 51.8
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [
+            "unpunctuated transcript: sentence-based signals skipped, structure on 18-word segments"
+          ],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 0,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": null
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": null,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.734,
+              "diversity_measure": "MATTR-25",
+              "content_words": 26,
+              "unique_content_words": 19,
+              "long_word_share": 0.462,
+              "subscores": {
+                "diversity": 28.0,
+                "sophistication": 90.4
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": null,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 4,
+              "reasoning_connectives": 0,
+              "and_per_100w": 12.0,
+              "subscores": {
+                "sentence_fit": null,
+                "detail": 30.0,
+                "precision": 46.7,
+                "reasoning": 0.0,
+                "cohesion": 65.0
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "STAR",
+              "found": {
+                "situation": 0
+              },
+              "missing": [
+                "task",
+                "action",
+                "result"
+              ],
+              "units": 6,
+              "transition_markers": 3,
+              "subscores": {
+                "coverage": 25.0,
+                "order": null,
+                "transitions": 100.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q2",
+          "question": "Please introduce yourself.",
+          "question_type": "self_introduction",
+          "framework": "PPF",
+          "word_count": 49,
+          "sentence_count": 1,
+          "punctuated": false,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 98.0,
+          "overall": 76.3,
+          "band": "Proficient",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "grammar": {
+              "raw": 81.3,
+              "type_offset": -1.0,
+              "normalized": 80.3
+            },
+            "vocabulary": {
+              "raw": 72.2,
+              "type_offset": 2.0,
+              "normalized": 74.2
+            },
+            "clarity": {
+              "raw": 51.7,
+              "type_offset": -1.0,
+              "normalized": 50.7
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": -3.0,
+              "normalized": 97.0
+            },
+            "structure": {
+              "raw": 70.9,
+              "type_offset": -5.0,
+              "normalized": 65.9
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [
+            "unpunctuated transcript: sentence-based signals skipped, structure on 18-word segments"
+          ],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 0,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": null
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 2.04,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": null,
+                "range": 51.4
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.811,
+              "diversity_measure": "MATTR-25",
+              "content_words": 23,
+              "unique_content_words": 21,
+              "long_word_share": 0.565,
+              "subscores": {
+                "diversity": 53.7,
+                "sophistication": 100.0
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": null,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 2,
+              "reasoning_connectives": 1,
+              "and_per_100w": 14.29,
+              "subscores": {
+                "sentence_fit": null,
+                "detail": 30.0,
+                "precision": 59.2,
+                "reasoning": 68.0,
+                "cohesion": 53.6
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "PPF",
+              "found": {
+                "past": 0,
+                "future": 2
+              },
+              "missing": [
+                "present"
+              ],
+              "units": 4,
+              "transition_markers": 1,
+              "subscores": {
+                "coverage": 66.7,
+                "order": 100.0,
+                "transitions": 68.0,
+                "closure": 60.0
+              }
+            }
+          }
+        },
+        {
+          "id": "Q3",
+          "question": "What is your biggest strength?",
+          "question_type": "strengths_weaknesses",
+          "framework": "PREP",
+          "word_count": 45,
+          "sentence_count": 1,
+          "punctuated": true,
+          "inaudible_segments": 0,
+          "reliability": 1.0,
+          "pace_wpm": 100.0,
+          "overall": 60.9,
+          "band": "Adequate",
+          "scores": {
+            "fluency": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "grammar": {
+              "raw": 75.0,
+              "type_offset": 0.0,
+              "normalized": 75.0
+            },
+            "vocabulary": {
+              "raw": 30.0,
+              "type_offset": 1.0,
+              "normalized": 31.0
+            },
+            "clarity": {
+              "raw": 35.4,
+              "type_offset": 1.0,
+              "normalized": 36.4
+            },
+            "filler_control": {
+              "raw": 100.0,
+              "type_offset": 0.0,
+              "normalized": 100.0
+            },
+            "structure": {
+              "raw": 25.3,
+              "type_offset": 1.0,
+              "normalized": 26.3
+            }
+          },
+          "weights_used": {
+            "fluency": 0.2,
+            "grammar": 0.2,
+            "vocabulary": 0.15,
+            "clarity": 0.2,
+            "filler_control": 0.1,
+            "structure": 0.15
+          },
+          "excluded": [],
+          "notes": [],
+          "evidence": {
+            "fluency": {
+              "breaks": {
+                "repeats": 0,
+                "false_starts": 0,
+                "hesitations": 0,
+                "pauses": 0,
+                "trailing_off": 0
+              },
+              "complete_sentences": 1,
+              "incomplete_sentences": 0,
+              "subscores": {
+                "continuity": 100.0,
+                "completeness": 100.0
+              }
+            },
+            "grammar": {
+              "errors": [],
+              "tolerated_variants": [],
+              "error_count": 0,
+              "errors_per_100w": 0.0,
+              "asr_discount": 1.0,
+              "subordinate_clauses_per_100w": 0.0,
+              "subscores": {
+                "accuracy": 100.0,
+                "clean_sentences": 100.0,
+                "range": 0.0
+              }
+            },
+            "vocabulary": {
+              "diversity_index": 0.571,
+              "diversity_measure": "MATTR-25",
+              "content_words": 15,
+              "unique_content_words": 15,
+              "long_word_share": 0.4,
+              "subscores": {
+                "diversity": 0.0,
+                "sophistication": 75.0
+              }
+            },
+            "clarity": {
+              "avg_sentence_words": 45.0,
+              "specific_details": 0,
+              "numbers": 0,
+              "examples": 0,
+              "vague_expressions": 0,
+              "reasoning_connectives": 0,
+              "and_per_100w": 15.56,
+              "subscores": {
+                "sentence_fit": 0.0,
+                "detail": 30.0,
+                "precision": 100.0,
+                "reasoning": 0.0,
+                "cohesion": 47.2
+              }
+            },
+            "filler_control": {
+              "count": 0,
+              "per_100_words": 0.0,
+              "by_category": {},
+              "top": [],
+              "spans": [],
+              "per_minute": 0.0
+            },
+            "structure": {
+              "framework": "PREP",
+              "found": {
+                "point": 0
+              },
+              "missing": [
+                "reason",
+                "example",
+                "point_close"
+              ],
+              "units": 1,
+              "transition_markers": 0,
+              "subscores": {
+                "coverage": 25.0,
+                "order": null,
+                "transitions": 0.0,
+                "closure": 60.0
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "bias_counterfactual_audit": {
+    "pairs": [
+      {
+        "pair": "Dialect variants",
+        "factor": "Regional English usage (same content, same skill)",
+        "naive": {
+          "score_a": 79.1,
+          "score_b": 69.6,
+          "gap": -9.5
+        },
+        "normalized": {
+          "score_a": 81.1,
+          "score_b": 81.6,
+          "gap": 0.5
+        }
+      },
+      {
+        "pair": "Transcript style",
+        "factor": "ASR removes fillers ('clean') vs verbatim",
+        "naive": {
+          "score_a": 79.3,
+          "score_b": 84.3,
+          "gap": 5.0
+        },
+        "normalized": {
+          "score_a": 84.3,
+          "score_b": 86.6,
+          "gap": 2.3
+        }
+      },
+      {
+        "pair": "Punctuation",
+        "factor": "ASR returns text without punctuation",
+        "naive": {
+          "score_a": 89.9,
+          "score_b": 84.9,
+          "gap": -5.0
+        },
+        "normalized": {
+          "score_a": 93.8,
+          "score_b": 92.2,
+          "gap": -1.6
+        }
+      },
+      {
+        "pair": "Speaking pace",
+        "factor": "Slow vs fast delivery of identical words (accent / language / disability)",
+        "naive": {
+          "score_a": 87.5,
+          "score_b": 85.2,
+          "gap": -2.3
+        },
+        "normalized": {
+          "score_a": 91.0,
+          "score_b": 91.0,
+          "gap": 0.0
+        }
+      }
+    ],
+    "mean_abs_gap_naive": 5.45,
+    "mean_abs_gap_normalized": 1.1
+  }
+}

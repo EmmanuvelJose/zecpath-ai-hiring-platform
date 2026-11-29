@@ -1,0 +1,5980 @@
+{
+ "schema": "zecpath/behavioral-signal-model/1.0",
+ "version": "1.0.0",
+ "model_version": "BSM-1.0",
+ "as_of": "2026-10-02",
+ "sources": {
+  "day47": {
+   "file": "interview_ai/technical_scoring_engine.py",
+   "version": "1.0.0",
+   "sha256_16": "fc4b55242c469b41"
+  },
+  "day46": {
+   "version": "1.0.0",
+   "sha256_16": "6541dd12773b5ff2"
+  }
+ },
+ "design": {
+  "signals": {
+   "gaze": {
+    "name": "Eye movement and gaze stability",
+    "measured_by": "iris and eye-corner landmarks + head pose -> gaze angle on the screen plane (deg); fixations and saccades by a velocity threshold (I-VT); dispersion inside fixations",
+    "frame_features": [
+     "gx",
+     "gy",
+     "conf"
+    ],
+    "can_indicate": [
+     "where visual attention is directed (screen vs elsewhere)",
+     "how long and how often the candidate looks away",
+     "steadiness of looking"
+    ],
+    "cannot_indicate": [
+     "honesty",
+     "confidence",
+     "competence",
+     "what the candidate is thinking"
+    ],
+    "confounds": [
+     "looking away while thinking is normal and helps recall",
+     "eye-contact norms differ by culture and by neurotype (e.g. autistic candidates)",
+     "webcam gaze error is 2-4 deg, worse with glasses, glare and low light",
+     "camera placed off the screen shifts every gaze angle"
+    ],
+    "research": [
+     "Salvucci & Goldberg 2000 (I-VT fixation identification)",
+     "Glenberg, Schroeder & Robertson 1998; Doherty-Sneddon & Phelps 2005 (gaze aversion supports thinking)",
+     "McCarthy et al. 2006 (cultural display rules in thinking gaze)",
+     "Senju & Johnson 2009 (atypical eye contact in autism)",
+     "Papoutsaki et al. 2016 (webcam eye tracking accuracy)",
+     "Holmqvist et al. 2011 (fixation dispersion, BCEA)"
+    ]
+   },
+   "head": {
+    "name": "Head movement",
+    "measured_by": "yaw, pitch and roll from face landmarks (PnP fit); head turns, angular speed, high-frequency jitter, nod cycles in pitch",
+    "frame_features": [
+     "yaw",
+     "pitch",
+     "roll"
+    ],
+    "can_indicate": [
+     "turning away from the screen",
+     "nodding while listening (back-channel)",
+     "restless movement (fidgeting)"
+    ],
+    "cannot_indicate": [
+     "agreement or disagreement",
+     "interest or boredom by itself"
+    ],
+    "confounds": [
+     "tics, tremor and some disabilities",
+     "a second monitor or notes placed to the side",
+     "nodding is a cultural back-channel, absent in many speakers"
+    ],
+    "research": [
+     "Murphy-Chutorian & Trivedi 2009 (head pose estimation survey)",
+     "McClave 2000 (functions of head movements in speech)",
+     "Yngve 1970 (back-channel responses)"
+    ]
+   },
+   "face": {
+    "name": "Facial engagement",
+    "measured_by": "face presence, landmark motion energy (expressivity, not emotion), mouth activity aligned with speech, eye aspect ratio for blinks",
+    "frame_features": [
+     "face",
+     "expr",
+     "ear",
+     "vad"
+    ],
+    "can_indicate": [
+     "being present and facing the interview",
+     "facial activity rising or flattening against the candidate's own start",
+     "blink rate against phase norms"
+    ],
+    "cannot_indicate": [
+     "emotions (happiness, anxiety, boredom)",
+     "personality",
+     "truthfulness"
+    ],
+    "confounds": [
+     "facial movements do not map reliably to emotions",
+     "facial paralysis, Parkinson's, masks, beards and lighting change expressivity",
+     "blink rate rises with speaking, dry eyes and contact lenses"
+    ],
+    "research": [
+     "Ekman & Friesen 1978 (FACS action units)",
+     "Barrett et al. 2019 (emotion cannot be reliably inferred from facial movements)",
+     "Soukupova & Cech 2016 (eye aspect ratio)",
+     "Bentivoglio et al. 1997 (blink rate: rest 17/min, conversation 26/min, reading 4.5/min)",
+     "Kartynnik et al. 2019 (on-device face mesh)"
+    ]
+   },
+   "attention": {
+    "name": "Attention patterns",
+    "measured_by": "gaze, head and presence combined over time and against the interview phase (listening, thinking, answering): on-task ratio, distraction episodes, trend, recovery",
+    "frame_features": [
+     "phase",
+     "t"
+    ],
+    "can_indicate": [
+     "sustained vs intermittent attention",
+     "attention fading late in the session",
+     "settling in after a nervous start",
+     "where in the interview attention dropped"
+    ],
+    "cannot_indicate": [
+     "motivation",
+     "job performance"
+    ],
+    "confounds": [
+     "a noisy home environment, children, deliveries",
+     "session length and fatigue",
+     "connection problems"
+    ],
+    "research": [
+     "Mackworth 1948 (vigilance decrement)",
+     "Kendon 1967 (gaze shifts while speaking)"
+    ]
+   }
+  },
+  "gestures": {
+   "self_touch": {
+    "what": "hand at the face or hair for >= 0.5 s (self-adaptor)",
+    "research": "Ekman & Friesen 1969 (adaptors)"
+   },
+   "blink_excess": {
+    "what": "blink rate / phase norm (listen 20, think 18, answer 26 per min)",
+    "research": "Bentivoglio et al. 1997"
+   },
+   "fidget": {
+    "what": "median frame-to-frame head speed (deg/s) / calm norm",
+    "research": "head pose jitter"
+   }
+  },
+  "frame_fields": {
+   "t": "seconds since session start",
+   "phase": "listen | think | answer | other | pause (from the Day 46 timeline)",
+   "face": "1 face detected, 0 no face",
+   "conf": "landmark confidence 0-1",
+   "yaw": "head yaw deg (+ right)",
+   "pitch": "head pitch deg (+ up)",
+   "roll": "head roll deg",
+   "gx": "gaze angle on screen plane, x deg",
+   "gy": "gaze angle, y deg",
+   "ear": "eye aspect ratio (open ~0.3)",
+   "hand": "1 hand at face",
+   "expr": "landmark motion energy 0-1 (expressivity)",
+   "vad": "1 candidate speaking (audio VAD)",
+   "lum": "frame luminance 0-1"
+  },
+  "indicators": {
+   "focus_level": {
+    "definition": "share of observed time not inside a distraction episode, combined with distraction rate and gaze steadiness (Focus dimension, 0-100)",
+    "formula": "Focus = 0.50 m(F1 on-task ratio) + 0.30 m(F2 distractions/10 min) + 0.20 m(F3 gaze dispersion z)"
+   },
+   "distraction_frequency": {
+    "definition": "look-away, head-turn or out-of-frame episodes long enough to be more than a glance, per 10 minutes of observed time; thresholds depend on the phase",
+    "formula": "episode = off-screen run >= 0.5 s (gaps <= 0.3 s merged); distraction when duration >= listen 2.0 s, answer 3.5 s, think 10 s; head turn > 30 deg or no face >= 2 s in any phase"
+   },
+   "nervous_gestures": {
+    "definition": "self-touch per minute, blink excess against the phase norm, head fidget against the calm norm; reported as context with decision weight 0",
+    "formula": "Composure = mean(m(N1 touches/min), m(N2 blink ratio), m(N3 fidget ratio))"
+   }
+  },
+  "policy": {
+   "decision_weight": 0.0,
+   "principles": [
+    [
+     "On-device features",
+     "landmarks and the 14 frame features are computed in the browser; video and images never leave the device, only 30-second window summaries are uploaded"
+    ],
+    [
+     "Behaviour, not inner states",
+     "the model reports where the face points, how often and how long; it never labels emotion, personality, honesty or ability"
+    ],
+    [
+     "No identity",
+     "no face embedding or recognition; the features cannot re-identify a person"
+    ],
+    [
+     "Own baseline",
+     "gaze centre, eye-contact spread and expressivity are measured against the candidate's own first minutes, so camera placement, glasses and style are not penalised"
+    ],
+    [
+     "Thinking is allowed",
+     "looking away while thinking or speaking is normal: thresholds are per phase"
+    ],
+    [
+     "Abstain over guessing",
+     "with poor video (coverage < 50% or < 6 usable windows) no score is produced"
+    ],
+    [
+     "Advisory only",
+     "decision weight 0: the index never changes the Day 47 technical score or the recommendation; it informs support (pace, breaks) and the reviewer's context"
+    ],
+    [
+     "Consent and choice",
+     "behaviour analysis is opt-in; declining switches it off with no effect on the interview or its outcome"
+    ],
+    [
+     "Accommodations",
+     "declared conditions switch indicators off (tics -> fidget, low vision or strabismus -> gaze, facial paralysis -> expressivity)"
+    ],
+    [
+     "Transparency",
+     "the candidate can see their behaviour summary and the plain-language insights"
+    ],
+    [
+     "Retention",
+     "frame features are discarded at session end; window summaries kept 30 days"
+    ],
+    [
+     "Integrity is separate",
+     "reading-like off-screen gaze is handed to Day 49 for human review; Day 48 does not judge it"
+    ]
+   ],
+   "never": [
+    "emotion recognition",
+    "lie or deception detection",
+    "personality inference",
+    "identity or demographic inference",
+    "penalising nervousness",
+    "ranking candidates by behaviour"
+   ],
+   "law": [
+    "EU AI Act (Reg. 2024/1689) Art. 5(1)(f): emotion recognition in the workplace, including recruitment, is prohibited; Annex III(4): recruitment AI is high-risk",
+    "GDPR Art. 9 (biometric data) and Art. 22 (solely automated decisions); India DPDP Act 2023 (consent, purpose limitation)",
+    "Illinois AI Video Interview Act (820 ILCS 42): notice, explanation, consent, deletion on request",
+    "NYC Local Law 144: bias audit for automated employment decision tools"
+   ],
+   "change_control": "a decision weight above 0 needs an adverse-impact study (Day 15 four-fifths rule), the Day 43 ethics review and legal sign-off; it is not allowed where emotion or biometric rules forbid it"
+  },
+  "data_flow": [
+   {
+    "stage": "Camera frames 30 fps",
+    "where": "device",
+    "retention": "never uploaded, never stored"
+   },
+   {
+    "stage": "Face landmarks + iris + pose",
+    "where": "device",
+    "retention": "on-device model; dropped each frame"
+   },
+   {
+    "stage": "14 frame features at 10 Hz",
+    "where": "device",
+    "retention": "session memory only"
+   },
+   {
+    "stage": "Events + 30-s window summaries",
+    "where": "device -> server",
+    "retention": "about 40 numbers per window; 30 days"
+   },
+   {
+    "stage": "Indicators, scores, insights",
+    "where": "server",
+    "retention": "behaviour report; 30 days, candidate can view"
+   },
+   {
+    "stage": "Per-question notes",
+    "where": "server -> Day 46 FSM",
+    "retention": "behavior_note event, logged only"
+   }
+  ]
+ },
+ "mapping_model": {
+  "layers": [
+   "L0 frames (device only)",
+   "L1 quality gate",
+   "L2 personal calibration",
+   "L3 events",
+   "L4 indicators",
+   "L5 anchored sub-scores 0-100",
+   "L6 dimensions, index, confidence, interval, insights"
+  ],
+  "detectors": {
+   "fps": 10,
+   "min_conf": 0.5,
+   "min_lum": 0.15,
+   "cone_deg": [
+    18.0,
+    13.0
+   ],
+   "cone_sd_mult": 2.2,
+   "cone_max": [
+    26.0,
+    18.0
+   ],
+   "episode_min_s": 0.5,
+   "merge_gap_s": 0.3,
+   "distraction_s": {
+    "listen": 2.0,
+    "answer": 3.5,
+    "think": 10.0,
+    "other": 2.0
+   },
+   "hard_distraction_s": 2.0,
+   "head_turn_deg": 30.0,
+   "ivt_deg_s": 40.0,
+   "calibration_s": 180.0,
+   "blink_ear_ratio": 0.6,
+   "blink_max_frames": 4,
+   "touch_min_s": 0.5,
+   "nod_amp_deg": 3.0,
+   "blink_norm": {
+    "listen": 20.0,
+    "think": 18.0,
+    "answer": 26.0,
+    "other": 20.0
+   },
+   "fidget_norm_deg_s": 15.0,
+   "window_s": 30,
+   "window_min_quality": 0.5,
+   "abstain": {
+    "coverage": 0.5,
+    "windows": 6
+   },
+   "reading": {
+    "min_episode_s": 3.0,
+    "sweep_drop_deg": 6.0,
+    "sweeps_per_episode": 2,
+    "episodes": 3,
+    "spread_deg": 6.0
+   }
+  },
+  "mapping": {
+   "F1": {
+    "dimension": "focus",
+    "weight": 0.5,
+    "indicator": "on_task_ratio",
+    "unit": "share of observed time",
+    "baseline": "absolute",
+    "anchors": [
+     [
+      0.6,
+      0
+     ],
+     [
+      0.8,
+      50
+     ],
+     [
+      0.92,
+      80
+     ],
+     [
+      0.98,
+      100
+     ]
+    ],
+    "why": "time inside distraction episodes is the most direct measure of lost focus"
+   },
+   "F2": {
+    "dimension": "focus",
+    "weight": 0.3,
+    "indicator": "distractions_per_10min",
+    "unit": "episodes / 10 min",
+    "baseline": "absolute",
+    "anchors": [
+     [
+      0,
+      100
+     ],
+     [
+      1,
+      90
+     ],
+     [
+      3,
+      65
+     ],
+     [
+      6,
+      30
+     ],
+     [
+      10,
+      0
+     ]
+    ],
+    "why": "many short breaks of attention matter even when the total time is small"
+   },
+   "F3": {
+    "dimension": "focus",
+    "weight": 0.2,
+    "indicator": "gaze_dispersion_z",
+    "unit": "z vs own calibration",
+    "baseline": "personal",
+    "anchors": [
+     [
+      0.0,
+      100
+     ],
+     [
+      1.0,
+      85
+     ],
+     [
+      2.0,
+      60
+     ],
+     [
+      4.0,
+      20
+     ]
+    ],
+    "why": "steadiness relative to the candidate's own start removes tracker noise, glasses and style"
+   },
+   "E1": {
+    "dimension": "engagement",
+    "weight": 0.25,
+    "indicator": "face_presence",
+    "unit": "share of observed time",
+    "baseline": "absolute",
+    "anchors": [
+     [
+      0.7,
+      0
+     ],
+     [
+      0.9,
+      60
+     ],
+     [
+      0.98,
+      100
+     ]
+    ],
+    "why": "being in front of the interview is the precondition for everything else"
+   },
+   "E2": {
+    "dimension": "engagement",
+    "weight": 0.35,
+    "indicator": "listen_on_screen",
+    "unit": "share of listening time",
+    "baseline": "personal cone",
+    "anchors": [
+     [
+      0.5,
+      0
+     ],
+     [
+      0.75,
+      60
+     ],
+     [
+      0.9,
+      100
+     ]
+    ],
+    "why": "orientation to the screen while the question is asked"
+   },
+   "E3": {
+    "dimension": "engagement",
+    "weight": 0.2,
+    "indicator": "expressivity_retention",
+    "unit": "last third / own start",
+    "baseline": "personal",
+    "anchors": [
+     [
+      0.4,
+      20
+     ],
+     [
+      0.8,
+      80
+     ],
+     [
+      1.0,
+      100
+     ]
+    ],
+    "why": "facial activity flattening against the candidate's own start; never compared across people"
+   },
+   "E4": {
+    "dimension": "engagement",
+    "weight": 0.2,
+    "indicator": "nods_per_listen_min",
+    "unit": "nods / listening min",
+    "baseline": "absolute (floor 50)",
+    "anchors": [
+     [
+      0.0,
+      50
+     ],
+     [
+      0.5,
+      75
+     ],
+     [
+      1.5,
+      100
+     ]
+    ],
+    "why": "back-channel nods add engagement; their absence only costs half (cultural variation)"
+   },
+   "N1": {
+    "dimension": "composure",
+    "weight": 0.3333333333333333,
+    "indicator": "self_touch_per_min",
+    "unit": "touches / min",
+    "baseline": "absolute",
+    "anchors": [
+     [
+      0.0,
+      100
+     ],
+     [
+      0.5,
+      80
+     ],
+     [
+      1.5,
+      50
+     ],
+     [
+      3.0,
+      20
+     ]
+    ],
+    "why": "self-adaptors are common under stress; context only"
+   },
+   "N2": {
+    "dimension": "composure",
+    "weight": 0.3333333333333333,
+    "indicator": "blink_ratio",
+    "unit": "rate / phase norm",
+    "baseline": "population norm by phase",
+    "anchors": [
+     [
+      1.0,
+      100
+     ],
+     [
+      1.5,
+      70
+     ],
+     [
+      2.0,
+      40
+     ],
+     [
+      3.0,
+      10
+     ]
+    ],
+    "why": "blink rate rises with arousal and load; speaking raises it, so the norm is per phase"
+   },
+   "N3": {
+    "dimension": "composure",
+    "weight": 0.3333333333333333,
+    "indicator": "fidget_ratio",
+    "unit": "head speed / calm norm",
+    "baseline": "population norm",
+    "anchors": [
+     [
+      1.0,
+      100
+     ],
+     [
+      1.5,
+      70
+     ],
+     [
+      2.5,
+      30
+     ],
+     [
+      4.0,
+      0
+     ]
+    ],
+    "why": "restless head movement; tics and tremor are declared accommodations that switch it off"
+   }
+  },
+  "dimensions": {
+   "focus": {
+    "name": "Focus",
+    "in_index": 0.6,
+    "meaning": "attention stayed on the interview: few and short look-aways beyond normal thinking"
+   },
+   "engagement": {
+    "name": "Engagement",
+    "in_index": 0.4,
+    "meaning": "present, oriented to the screen while listening, facial activity kept up"
+   },
+   "composure": {
+    "name": "Composure",
+    "in_index": 0.0,
+    "meaning": "few visible nervous gestures; reported as context, never part of the index"
+   }
+  },
+  "index_bands": [
+   {
+    "from": 80,
+    "band": "Consistently engaged"
+   },
+   {
+    "from": 65,
+    "band": "Generally engaged"
+   },
+   {
+    "from": 50,
+    "band": "Variable engagement"
+   },
+   {
+    "from": 0,
+    "band": "Frequently disengaged"
+   }
+  ],
+  "accommodations": {
+   "tics_or_tremor": [
+    "N3"
+   ],
+   "low_vision_or_strabismus": [
+    "F3",
+    "E2"
+   ],
+   "facial_paralysis": [
+    "E3"
+   ],
+   "no_nodding_culture": [
+    "E4"
+   ]
+  },
+  "mapping_sha": "faf4ebfdf1bb639d"
+ },
+ "framework": {
+  "insight_rules": [
+   {
+    "id": "I0",
+    "when": "abstain",
+    "insight": "Video quality was too low for a behaviour summary (lighting or camera); nothing is inferred.",
+    "is_not": "not a sign of anything about the candidate"
+   },
+   {
+    "id": "I1",
+    "when": "focus >= 75 and pattern steady",
+    "insight": "Attention stayed on the interview for most of the session.",
+    "is_not": "not a measure of interest or ability"
+   },
+   {
+    "id": "I2",
+    "when": "glances or thinking look-aways frequent, few distractions",
+    "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+    "is_not": "not avoidance or dishonesty"
+   },
+   {
+    "id": "I3",
+    "when": "pattern fading",
+    "insight": "Attention dropped in the last part of the session; consider session length or a break.",
+    "is_not": "not lack of motivation"
+   },
+   {
+    "id": "I4",
+    "when": "pattern intermittent or distractions >= 3/10 min",
+    "insight": "Repeated look-aways or leaving the frame; the environment may have been distracting.",
+    "is_not": "not a judgement; check the environment with the candidate"
+   },
+   {
+    "id": "I5",
+    "when": "nervousness settles",
+    "insight": "Some visible nervous gestures early on that eased as the interview went on.",
+    "is_not": "nervousness is normal and is never scored"
+   },
+   {
+    "id": "I6",
+    "when": "nods while listening",
+    "insight": "Nods while listening (back-channel responses).",
+    "is_not": "absence means nothing"
+   },
+   {
+    "id": "I7",
+    "when": "confidence low",
+    "insight": "Behaviour summary has low confidence (partial video); read with care.",
+    "is_not": ""
+   },
+   {
+    "id": "I8",
+    "when": "reading-like gaze",
+    "insight": "Reading-like off-screen gaze in several answers was sent to the Day 49 integrity review; Day 48 does not judge it.",
+    "is_not": "not an accusation"
+   },
+   {
+    "id": "I9",
+    "when": "pattern warming up",
+    "insight": "Attention rose after the opening minutes.",
+    "is_not": ""
+   }
+  ],
+  "report_schema": {
+   "type": "object",
+   "required": [
+    "report_id",
+    "schema",
+    "model_version",
+    "candidate",
+    "summary",
+    "dimensions",
+    "indicators",
+    "pattern",
+    "insights",
+    "per_question",
+    "handoff_day49",
+    "quality",
+    "policy",
+    "audit"
+   ],
+   "properties": {
+    "report_id": {
+     "type": "string"
+    },
+    "schema": {
+     "type": "string",
+     "enum": [
+      "zecpath/behavioral-report/1.0"
+     ]
+    },
+    "model_version": {
+     "type": "string"
+    },
+    "candidate": {
+     "type": "object",
+     "required": [
+      "id",
+      "source",
+      "minutes",
+      "consent"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "source": {
+       "type": "string"
+      },
+      "minutes": {
+       "type": "number"
+      },
+      "consent": {
+       "type": "boolean"
+      }
+     }
+    },
+    "summary": {
+     "type": "object",
+     "required": [
+      "index",
+      "band",
+      "confidence",
+      "headline",
+      "decision_weight"
+     ],
+     "properties": {
+      "index": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 100
+      },
+      "band": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "Consistently engaged",
+        "Generally engaged",
+        "Variable engagement",
+        "Frequently disengaged",
+        null
+       ]
+      },
+      "confidence": {
+       "type": "string",
+       "enum": [
+        "high",
+        "medium",
+        "low",
+        "none"
+       ]
+      },
+      "interval80": {
+       "type": [
+        "array",
+        "null"
+       ]
+      },
+      "headline": {
+       "type": "string"
+      },
+      "decision_weight": {
+       "type": "number",
+       "enum": [
+        0.0,
+        0
+       ]
+      }
+     }
+    },
+    "dimensions": {
+     "type": "object",
+     "required": [
+      "focus",
+      "engagement",
+      "composure"
+     ],
+     "properties": {
+      "focus": {
+       "type": "object",
+       "required": [
+        "score",
+        "sub_scores"
+       ],
+       "properties": {
+        "score": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "engagement": {
+       "type": "object",
+       "required": [
+        "score",
+        "sub_scores"
+       ],
+       "properties": {
+        "score": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "composure": {
+       "type": "object",
+       "required": [
+        "score",
+        "sub_scores"
+       ],
+       "properties": {
+        "score": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     }
+    },
+    "indicators": {
+     "type": "object",
+     "required": [
+      "focus_level",
+      "distraction_frequency",
+      "nervous_gestures"
+     ]
+    },
+    "pattern": {
+     "type": "object",
+     "required": [
+      "pattern"
+     ],
+     "properties": {
+      "pattern": {
+       "type": "string",
+       "enum": [
+        "steady",
+        "fading",
+        "warming up",
+        "intermittent",
+        "low throughout",
+        "insufficient signal"
+       ]
+      }
+     }
+    },
+    "insights": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "insight",
+       "evidence"
+      ]
+     }
+    },
+    "per_question": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "turn",
+       "qid",
+       "notes"
+      ]
+     }
+    },
+    "handoff_day49": {
+     "type": "object",
+     "required": [
+      "raised"
+     ]
+    },
+    "quality": {
+     "type": "object",
+     "required": [
+      "coverage",
+      "usable_windows",
+      "calibration"
+     ]
+    },
+    "policy": {
+     "type": "object",
+     "required": [
+      "decision_weight",
+      "never"
+     ]
+    },
+    "audit": {
+     "type": "object",
+     "required": [
+      "mapping_sha",
+      "frames"
+     ]
+    }
+   }
+  },
+  "hooks": {
+   "day46": "behavior_note event per turn with notes; FSM self-loop (state unchanged)",
+   "day47": "packet next to the technical report; recommendation from Day 47 rules only",
+   "day49": "reading-like off-screen gaze hand-off, person reviews"
+  }
+ },
+ "profiles": {
+  "P01": "Focused",
+  "P02": "Thinker (long thinking gaze)",
+  "P03": "Distracted environment",
+  "P04": "Nervous start, settles",
+  "P05": "Fading attention",
+  "P06": "Glasses glare / noisy tracker",
+  "P07": "Camera beside the screen",
+  "P08": "Low eye-contact style",
+  "P09": "Reads from a second screen",
+  "P10": "Poor video (dark room)"
+ },
+ "profile_reports": {
+  "P01": {
+   "name": "Focused",
+   "summary": {
+    "index": 98.3,
+    "band": "Consistently engaged",
+    "confidence": "high",
+    "interval80": [
+     97.0,
+     99.6
+    ],
+    "headline": "Consistently engaged (index 98.3, high confidence): focus 97.3, engagement 99.9; 1 distraction(s) (0.85/10 min); attention steady.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "steady",
+    "thirds": [
+     100.0,
+     93.4,
+     100.0
+    ],
+    "dips": 1,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I1",
+     "insight": "Attention stayed on the interview for most of the session.",
+     "evidence": "focus 97.3, on-task 99%, 1 distraction(s)",
+     "is_not": "not a measure of interest or ability"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "3.59 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 97.3,
+     "on_task_ratio": 0.9906,
+     "gaze_dispersion_z": 0.06,
+     "by_third": [
+      100.0,
+      93.4,
+      100.0
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 0.85,
+     "count": 1,
+     "seconds": 6.6,
+     "kinds": {
+      "gaze": 0,
+      "head_turn": 0,
+      "away": 1
+     },
+     "glances_not_counted": 16,
+     "by_third": [
+      0.0,
+      2.56,
+      0.0
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.0,
+     "blink_per_min": 22.8,
+     "blink_ratio": 0.95,
+     "fidget_ratio": 1.007,
+     "self_touch_by_third": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 0.9906,
+     "listen_on_screen": 0.994,
+     "expressivity_retention": 0.994,
+     "nods_per_listen_min": 3.59
+    }
+   }
+  },
+  "P02": {
+   "name": "Thinker (long thinking gaze)",
+   "summary": {
+    "index": 98.5,
+    "band": "Consistently engaged",
+    "confidence": "high",
+    "interval80": [
+     97.6,
+     99.4
+    ],
+    "headline": "Consistently engaged (index 98.5, high confidence): focus 97.5, engagement 99.9; 1 distraction(s) (0.85/10 min); attention steady.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "steady",
+    "thirds": [
+     100.0,
+     95.6,
+     100.0
+    ],
+    "dips": 0,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I1",
+     "insight": "Attention stayed on the interview for most of the session.",
+     "evidence": "focus 97.5, on-task 99%, 1 distraction(s)",
+     "is_not": "not a measure of interest or ability"
+    },
+    {
+     "id": "I2",
+     "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+     "evidence": "42 short look-aways (3.57/min) below the phase thresholds",
+     "is_not": "not avoidance or dishonesty"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "2.69 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 97.5,
+     "on_task_ratio": 0.9945,
+     "gaze_dispersion_z": 0.0,
+     "by_third": [
+      100.0,
+      95.6,
+      100.0
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 0.85,
+     "count": 1,
+     "seconds": 3.9,
+     "kinds": {
+      "gaze": 1,
+      "head_turn": 0,
+      "away": 0
+     },
+     "glances_not_counted": 42,
+     "by_third": [
+      0.0,
+      2.55,
+      0.0
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.09,
+     "blink_per_min": 23.6,
+     "blink_ratio": 0.983,
+     "fidget_ratio": 0.993,
+     "self_touch_by_third": [
+      0.0,
+      0.0,
+      0.26
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 1.0,
+     "listen_on_screen": 0.9918,
+     "expressivity_retention": 0.996,
+     "nods_per_listen_min": 2.69
+    }
+   }
+  },
+  "P03": {
+   "name": "Distracted environment",
+   "summary": {
+    "index": 66.9,
+    "band": "Generally engaged",
+    "confidence": "high",
+    "interval80": [
+     61.4,
+     73.1
+    ],
+    "headline": "Generally engaged (index 66.9, high confidence): focus 51.0, engagement 90.8; 12 distraction(s) (10.22/10 min); attention intermittent.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "intermittent",
+    "thirds": [
+     66.1,
+     73.7,
+     67.3
+    ],
+    "dips": 11,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I4",
+     "insight": "Repeated look-aways or leaving the frame; the environment may have been distracting.",
+     "evidence": "12 distractions (10.22/10 min, 105.8 s): gaze 5, head turn 4, out of frame 3",
+     "is_not": "not a judgement; check the environment with the candidate"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "4.21 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 51.0,
+     "on_task_ratio": 0.8499,
+     "gaze_dispersion_z": 0.07,
+     "by_third": [
+      66.1,
+      73.7,
+      67.3
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 10.22,
+     "count": 12,
+     "seconds": 105.8,
+     "kinds": {
+      "gaze": 5,
+      "head_turn": 4,
+      "away": 3
+     },
+     "glances_not_counted": 17,
+     "by_third": [
+      12.68,
+      7.7,
+      10.23
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.0,
+     "blink_per_min": 22.6,
+     "blink_ratio": 0.941,
+     "fidget_ratio": 1.013,
+     "self_touch_by_third": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 0.959,
+     "listen_on_screen": 0.8292,
+     "expressivity_retention": 1.0,
+     "nods_per_listen_min": 4.21
+    }
+   }
+  },
+  "P04": {
+   "name": "Nervous start, settles",
+   "summary": {
+    "index": 100.0,
+    "band": "Consistently engaged",
+    "confidence": "high",
+    "interval80": [
+     100.0,
+     100
+    ],
+    "headline": "Consistently engaged (index 100.0, high confidence): focus 100.0, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "steady",
+    "thirds": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dips": 0,
+    "nervousness_settles": true
+   },
+   "insights": [
+    {
+     "id": "I1",
+     "insight": "Attention stayed on the interview for most of the session.",
+     "evidence": "focus 100.0, on-task 100%, 0 distraction(s)",
+     "is_not": "not a measure of interest or ability"
+    },
+    {
+     "id": "I2",
+     "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+     "evidence": "18 short look-aways (1.53/min) below the phase thresholds",
+     "is_not": "not avoidance or dishonesty"
+    },
+    {
+     "id": "I5",
+     "insight": "Some visible nervous gestures early on that eased as the interview went on.",
+     "evidence": "self-touch / fidget higher in the first third than the last",
+     "is_not": "nervousness is normal and is never scored"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "10.82 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 100.0,
+     "on_task_ratio": 1.0,
+     "gaze_dispersion_z": 0.0,
+     "by_third": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 0.0,
+     "count": 0,
+     "seconds": 0.0,
+     "kinds": {
+      "gaze": 0,
+      "head_turn": 0,
+      "away": 0
+     },
+     "glances_not_counted": 18,
+     "by_third": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 1.02,
+     "blink_per_min": 37.2,
+     "blink_ratio": 1.545,
+     "fidget_ratio": 1.38,
+     "self_touch_by_third": [
+      2.3,
+      0.77,
+      0.0
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 1.0,
+     "listen_on_screen": 0.997,
+     "expressivity_retention": 1.003,
+     "nods_per_listen_min": 10.82
+    }
+   }
+  },
+  "P05": {
+   "name": "Fading attention",
+   "summary": {
+    "index": 82.9,
+    "band": "Consistently engaged",
+    "confidence": "high",
+    "interval80": [
+     78.8,
+     86.6
+    ],
+    "headline": "Consistently engaged (index 82.9, high confidence): focus 77.0, engagement 91.7; 5 distraction(s) (4.26/10 min); attention fading.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "fading",
+    "thirds": [
+     100.0,
+     75.3,
+     80.2
+    ],
+    "dips": 5,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I3",
+     "insight": "Attention dropped in the last part of the session; consider session length or a break.",
+     "evidence": "window focus by thirds [100.0, 75.3, 80.2]",
+     "is_not": "not lack of motivation"
+    },
+    {
+     "id": "I4",
+     "insight": "Repeated look-aways or leaving the frame; the environment may have been distracting.",
+     "evidence": "5 distractions (4.26/10 min, 48.2 s): gaze 1, head turn 4, out of frame 0",
+     "is_not": "not a judgement; check the environment with the candidate"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "4.07 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 77.0,
+     "on_task_ratio": 0.9316,
+     "gaze_dispersion_z": 0.0,
+     "by_third": [
+      100.0,
+      75.3,
+      80.2
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 4.26,
+     "count": 5,
+     "seconds": 48.2,
+     "kinds": {
+      "gaze": 1,
+      "head_turn": 4,
+      "away": 0
+     },
+     "glances_not_counted": 16,
+     "by_third": [
+      0.0,
+      7.64,
+      5.09
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.09,
+     "blink_per_min": 22.7,
+     "blink_ratio": 0.944,
+     "fidget_ratio": 0.993,
+     "self_touch_by_third": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 1.0,
+     "listen_on_screen": 0.9458,
+     "expressivity_retention": 0.655,
+     "nods_per_listen_min": 4.07
+    }
+   }
+  },
+  "P06": {
+   "name": "Glasses glare / noisy tracker",
+   "summary": {
+    "index": 88.6,
+    "band": "Consistently engaged",
+    "confidence": "medium",
+    "interval80": [
+     84.4,
+     92.0
+    ],
+    "headline": "Consistently engaged (index 88.6, medium confidence): focus 84.2, engagement 95.2; 3 distraction(s) (3.03/10 min); attention intermittent.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "intermittent",
+    "thirds": [
+     90.0,
+     92.8,
+     89.6
+    ],
+    "dips": 3,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I4",
+     "insight": "Repeated look-aways or leaving the frame; the environment may have been distracting.",
+     "evidence": "3 distractions (3.03/10 min, 26.9 s): gaze 0, head turn 2, out of frame 1",
+     "is_not": "not a judgement; check the environment with the candidate"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "0.53 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 84.2,
+     "on_task_ratio": 0.9547,
+     "gaze_dispersion_z": 0.33,
+     "by_third": [
+      90.0,
+      92.8,
+      89.6
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 3.03,
+     "count": 3,
+     "seconds": 26.9,
+     "kinds": {
+      "gaze": 0,
+      "head_turn": 2,
+      "away": 1
+     },
+     "glances_not_counted": 15,
+     "by_third": [
+      3.0,
+      3.08,
+      3.01
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.1,
+     "blink_per_min": 23.6,
+     "blink_ratio": 0.982,
+     "fidget_ratio": 1.02,
+     "self_touch_by_third": [
+      0.0,
+      0.31,
+      0.0
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 0.981,
+     "listen_on_screen": 0.9938,
+     "expressivity_retention": 1.014,
+     "nods_per_listen_min": 0.53
+    }
+   }
+  },
+  "P07": {
+   "name": "Camera beside the screen",
+   "summary": {
+    "index": 100.0,
+    "band": "Consistently engaged",
+    "confidence": "high",
+    "interval80": [
+     100.0,
+     100
+    ],
+    "headline": "Consistently engaged (index 100.0, high confidence): focus 100.0, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "steady",
+    "thirds": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dips": 0,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I1",
+     "insight": "Attention stayed on the interview for most of the session.",
+     "evidence": "focus 100.0, on-task 100%, 0 distraction(s)",
+     "is_not": "not a measure of interest or ability"
+    },
+    {
+     "id": "I2",
+     "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+     "evidence": "21 short look-aways (1.79/min) below the phase thresholds",
+     "is_not": "not avoidance or dishonesty"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "2.27 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 100.0,
+     "on_task_ratio": 1.0,
+     "gaze_dispersion_z": 0.0,
+     "by_third": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 0.0,
+     "count": 0,
+     "seconds": 0.0,
+     "kinds": {
+      "gaze": 0,
+      "head_turn": 0,
+      "away": 0
+     },
+     "glances_not_counted": 21,
+     "by_third": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.26,
+     "blink_per_min": 22.9,
+     "blink_ratio": 0.949,
+     "fidget_ratio": 1.0,
+     "self_touch_by_third": [
+      0.0,
+      0.26,
+      0.51
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 1.0,
+     "listen_on_screen": 0.9909,
+     "expressivity_retention": 1.003,
+     "nods_per_listen_min": 2.27
+    }
+   }
+  },
+  "P08": {
+   "name": "Low eye-contact style",
+   "summary": {
+    "index": 98.3,
+    "band": "Consistently engaged",
+    "confidence": "high",
+    "interval80": [
+     97.7,
+     98.9
+    ],
+    "headline": "Consistently engaged (index 98.3, high confidence): focus 97.3, engagement 99.9; 1 distraction(s) (0.85/10 min); attention steady.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "steady",
+    "thirds": [
+     100.0,
+     100.0,
+     96.9
+    ],
+    "dips": 0,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I1",
+     "insight": "Attention stayed on the interview for most of the session.",
+     "evidence": "focus 97.3, on-task 100%, 1 distraction(s)",
+     "is_not": "not a measure of interest or ability"
+    },
+    {
+     "id": "I2",
+     "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+     "evidence": "33 short look-aways (2.82/min) below the phase thresholds",
+     "is_not": "not avoidance or dishonesty"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "1.81 nods per listening minute",
+     "is_not": "absence means nothing"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 97.3,
+     "on_task_ratio": 0.997,
+     "gaze_dispersion_z": 0.05,
+     "by_third": [
+      100.0,
+      100.0,
+      96.9
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 0.85,
+     "count": 1,
+     "seconds": 2.1,
+     "kinds": {
+      "gaze": 1,
+      "head_turn": 0,
+      "away": 0
+     },
+     "glances_not_counted": 33,
+     "by_third": [
+      0.0,
+      0.0,
+      2.56
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.34,
+     "blink_per_min": 23.2,
+     "blink_ratio": 0.964,
+     "fidget_ratio": 1.013,
+     "self_touch_by_third": [
+      0.26,
+      0.0,
+      0.77
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 1.0,
+     "listen_on_screen": 0.9721,
+     "expressivity_retention": 0.994,
+     "nods_per_listen_min": 1.81
+    }
+   }
+  },
+  "P09": {
+   "name": "Reads from a second screen",
+   "summary": {
+    "index": 72.4,
+    "band": "Generally engaged",
+    "confidence": "high",
+    "interval80": [
+     67.5,
+     77.9
+    ],
+    "headline": "Generally engaged (index 72.4, high confidence): focus 54.0, engagement 100.0; 13 distraction(s) (11.05/10 min); attention intermittent.",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "intermittent",
+    "thirds": [
+     74.2,
+     60.0,
+     81.4
+    ],
+    "dips": 8,
+    "nervousness_settles": false
+   },
+   "insights": [
+    {
+     "id": "I4",
+     "insight": "Repeated look-aways or leaving the frame; the environment may have been distracting.",
+     "evidence": "13 distractions (11.05/10 min, 90.2 s): gaze 12, head turn 0, out of frame 1",
+     "is_not": "not a judgement; check the environment with the candidate"
+    },
+    {
+     "id": "I6",
+     "insight": "Nods while listening (back-channel responses).",
+     "evidence": "6.74 nods per listening minute",
+     "is_not": "absence means nothing"
+    },
+    {
+     "id": "I8",
+     "insight": "Reading-like off-screen gaze in several answers was sent to the Day 49 integrity review; Day 48 does not judge it.",
+     "evidence": "9 episodes, 63.8 s at [26.0, -5.9] deg",
+     "is_not": "not an accusation"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": 54.0,
+     "on_task_ratio": 0.8722,
+     "gaze_dispersion_z": 0.0,
+     "by_third": [
+      74.2,
+      60.0,
+      81.4
+     ]
+    },
+    "distraction_frequency": {
+     "per_10min": 11.05,
+     "count": 13,
+     "seconds": 90.2,
+     "kinds": {
+      "gaze": 12,
+      "head_turn": 0,
+      "away": 1
+     },
+     "glances_not_counted": 14,
+     "by_third": [
+      10.23,
+      15.29,
+      7.64
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": 0.09,
+     "blink_per_min": 24.9,
+     "blink_ratio": 1.035,
+     "fidget_ratio": 1.02,
+     "self_touch_by_third": [
+      0.0,
+      0.25,
+      0.0
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 0.9877,
+     "listen_on_screen": 1.0,
+     "expressivity_retention": 1.005,
+     "nods_per_listen_min": 6.74
+    }
+   }
+  },
+  "P10": {
+   "name": "Poor video (dark room)",
+   "summary": {
+    "index": null,
+    "band": null,
+    "confidence": "none",
+    "interval80": null,
+    "headline": "No behaviour summary: the video could not support one (quality gate).",
+    "decision_weight": 0.0
+   },
+   "pattern": {
+    "pattern": "insufficient signal",
+    "thirds": null,
+    "dips": null
+   },
+   "insights": [
+    {
+     "id": "I0",
+     "insight": "Video quality was too low for a behaviour summary (lighting or camera); nothing is inferred.",
+     "evidence": "coverage 0.012, usable windows 0",
+     "is_not": "not a sign of anything about the candidate"
+    }
+   ],
+   "indicators": {
+    "focus_level": {
+     "score": null,
+     "on_task_ratio": 1.0,
+     "gaze_dispersion_z": null,
+     "by_third": null
+    },
+    "distraction_frequency": {
+     "per_10min": null,
+     "count": 0,
+     "seconds": 0.0,
+     "kinds": {
+      "gaze": 0,
+      "head_turn": 0,
+      "away": 0
+     },
+     "glances_not_counted": 0,
+     "by_third": [
+      null,
+      null,
+      null
+     ]
+    },
+    "nervous_gestures": {
+     "self_touch_per_min": null,
+     "blink_per_min": null,
+     "blink_ratio": null,
+     "fidget_ratio": null,
+     "self_touch_by_third": [
+      null,
+      null,
+      null
+     ],
+     "note": "context only; never scored against the candidate"
+    },
+    "engagement": {
+     "face_presence": 1.0,
+     "listen_on_screen": null,
+     "expressivity_retention": null,
+     "nods_per_listen_min": null
+    }
+   }
+  }
+ },
+ "demo_packets": [
+  {
+   "candidate": "T01",
+   "role": "MERN Stack Developer",
+   "technical_summary": {
+    "technical_score": 45,
+    "demonstrated_level": 2.24,
+    "band_fit": "Meets",
+    "recommendation": "Advance",
+    "confidence": "medium",
+    "headline": "Junior MERN Full-Stack Developer: demonstrated L2.2 against a bar of L2 (Meets); 13 answers scored, 3 deep and 5 shallow."
+   },
+   "behavior_report": {
+    "report_id": "BEH-T01-e5e534cf",
+    "schema": "zecpath/behavioral-report/1.0",
+    "model_version": "BSM-1.0",
+    "candidate": {
+     "id": "T01",
+     "source": "Day 46/47 interview T01-tech, behaviour profile P01 (Focused)",
+     "minutes": 42.5,
+     "consent": true
+    },
+    "summary": {
+     "index": 97.4,
+     "band": "Consistently engaged",
+     "confidence": "high",
+     "interval80": [
+      96.2,
+      98.4
+     ],
+     "headline": "Consistently engaged (index 97.4, high confidence): focus 95.7, engagement 100.0; 4 distraction(s) (1.07/10 min); attention steady.",
+     "decision_weight": 0.0
+    },
+    "dimensions": {
+     "focus": {
+      "score": 95.7,
+      "name": "Focus",
+      "in_index": 0.6,
+      "sub_scores": {
+       "F1": 100.0,
+       "F2": 89.1,
+       "F3": 94.9
+      }
+     },
+     "engagement": {
+      "score": 100.0,
+      "name": "Engagement",
+      "in_index": 0.4,
+      "sub_scores": {
+       "E1": 100.0,
+       "E2": 100.0,
+       "E3": 100.0,
+       "E4": 100.0
+      }
+     },
+     "composure": {
+      "score": 98.5,
+      "name": "Composure",
+      "in_index": 0.0,
+      "sub_scores": {
+       "N1": 95.6,
+       "N2": 100.0,
+       "N3": 100.0
+      }
+     }
+    },
+    "indicators": {
+     "focus_level": {
+      "score": 95.7,
+      "on_task_ratio": 0.9866,
+      "gaze_dispersion_z": 0.34,
+      "by_third": [
+       98.2,
+       92.5,
+       100.0
+      ]
+     },
+     "distraction_frequency": {
+      "per_10min": 1.07,
+      "count": 4,
+      "seconds": 29.9,
+      "kinds": {
+       "gaze": 0,
+       "head_turn": 2,
+       "away": 2
+      },
+      "glances_not_counted": 52,
+      "by_third": [
+       0.72,
+       2.75,
+       0.0
+      ]
+     },
+     "nervous_gestures": {
+      "self_touch_per_min": 0.11,
+      "blink_per_min": 23.5,
+      "blink_ratio": 0.935,
+      "fidget_ratio": 1.0,
+      "self_touch_by_third": [
+       0.14,
+       0.18,
+       0.0
+      ],
+      "note": "context only; never scored against the candidate"
+     },
+     "engagement": {
+      "face_presence": 0.9932,
+      "listen_on_screen": 0.9976,
+      "expressivity_retention": 1.008,
+      "nods_per_listen_min": 2.85
+     }
+    },
+    "pattern": {
+     "pattern": "steady",
+     "thirds": [
+      98.2,
+      92.5,
+      100.0
+     ],
+     "dips": 4,
+     "nervousness_settles": false
+    },
+    "insights": [
+     {
+      "id": "I1",
+      "insight": "Attention stayed on the interview for most of the session.",
+      "evidence": "focus 95.7, on-task 99%, 4 distraction(s)",
+      "is_not": "not a measure of interest or ability"
+     },
+     {
+      "id": "I6",
+      "insight": "Nods while listening (back-channel responses).",
+      "evidence": "2.85 nods per listening minute",
+      "is_not": "absence means nothing"
+     }
+    ],
+    "per_question": [
+     {
+      "turn": 1,
+      "qid": "INTRO-1",
+      "start_s": 0.0,
+      "notes": [
+       "1 distraction(s), 5.1 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 6,
+      "qid": "MO-301",
+      "start_s": 960.0,
+      "notes": [
+       "1 distraction(s), 8.5 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 7,
+      "qid": "JS-302",
+      "start_s": 1230.0,
+      "notes": [
+       "1 distraction(s), 6.0 s (away) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 8,
+      "qid": "WE-302",
+      "start_s": 1410.0,
+      "notes": [
+       "1 distraction(s), 10.3 s (away) in answer"
+      ],
+      "event": "behavior_note"
+     }
+    ],
+    "handoff_day49": {
+     "raised": false,
+     "episodes": 0
+    },
+    "quality": {
+     "coverage": 0.973,
+     "usable_windows": 76,
+     "calibration": {
+      "cx": -1.87,
+      "cy": -0.45,
+      "cone": [
+       21.8861412,
+       13.0
+      ],
+      "frames": 175
+     }
+    },
+    "policy": {
+     "decision_weight": 0.0,
+     "never": [
+      "emotion recognition",
+      "lie or deception detection",
+      "personality inference",
+      "identity or demographic inference",
+      "penalising nervousness",
+      "ranking candidates by behaviour"
+     ],
+     "switched_off": []
+    },
+    "audit": {
+     "mapping_sha": "faf4ebfdf1bb639d",
+     "frames": 25500,
+     "version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "recommendation": "Advance",
+    "recommendation_source": "Day 47 rules only",
+    "behaviour_context": "Consistently engaged (index 97.4, high confidence): focus 95.7, engagement 100.0; 4 distraction(s) (1.07/10 min); attention steady.",
+    "behaviour_band": "Consistently engaged",
+    "behaviour_weight": 0.0,
+    "support_actions": [],
+    "day49": false
+   },
+   "schema_errors": [],
+   "text": [
+    "BEHAVIOUR SUMMARY  T01  (42.5 min, Day 46/47 interview T01-tech, behaviour profile P01 (Focused))",
+    "  Consistently engaged (index 97.4, high confidence): focus 95.7, engagement 100.0; 4 distraction(s) (1.07/10 min); attention steady.",
+    "  index 97.4 (80% 96.2-98.4)  decision weight 0.0",
+    "  Focus        95.7   F1 100.0  F2 89.1  F3 94.9",
+    "  Engagement  100.0   E1 100.0  E2 100.0  E3 100.0  E4 100.0",
+    "  Composure    98.5   N1 95.6  N2 100.0  N3 100.0",
+    "  distraction frequency 1.07/10 min (by third [0.72, 2.75, 0.0]); glances not counted 52",
+    "  nervous gestures (context): touch 0.11/min, blink x0.935, fidget x1.0",
+    "  - Attention stayed on the interview for most of the session. [focus 95.7, on-task 99%, 4 distraction(s)]",
+    "  - Nods while listening (back-channel responses). [2.85 nods per listening minute]",
+    "  turn 1 INTRO-1: 1 distraction(s), 5.1 s (head_turn) in answer",
+    "  turn 6 MO-301: 1 distraction(s), 8.5 s (head_turn) in answer",
+    "  turn 7 JS-302: 1 distraction(s), 6.0 s (away) in answer",
+    "  turn 8 WE-302: 1 distraction(s), 10.3 s (away) in answer"
+   ]
+  },
+  {
+   "candidate": "T02",
+   "role": "Senior Java Engineer (Spring Boot, Microservices)",
+   "technical_summary": {
+    "technical_score": 52,
+    "demonstrated_level": 2.59,
+    "band_fit": "Gap",
+    "recommendation": "Do not advance",
+    "confidence": "medium",
+    "headline": "Senior Java Backend Developer: demonstrated L2.6 against a bar of L4 (Gap); 14 answers scored, 2 deep and 8 shallow."
+   },
+   "behavior_report": {
+    "report_id": "BEH-T02-97084988",
+    "schema": "zecpath/behavioral-report/1.0",
+    "model_version": "BSM-1.0",
+    "candidate": {
+     "id": "T02",
+     "source": "Day 46/47 interview T02-tech, behaviour profile P04 (Nervous start, settles)",
+     "minutes": 48.8,
+     "consent": true
+    },
+    "summary": {
+     "index": 99.9,
+     "band": "Consistently engaged",
+     "confidence": "high",
+     "interval80": [
+      99.9,
+      99.9
+     ],
+     "headline": "Consistently engaged (index 99.9, high confidence): focus 99.8, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+     "decision_weight": 0.0
+    },
+    "dimensions": {
+     "focus": {
+      "score": 99.8,
+      "name": "Focus",
+      "in_index": 0.6,
+      "sub_scores": {
+       "F1": 100.0,
+       "F2": 100.0,
+       "F3": 99.0
+      }
+     },
+     "engagement": {
+      "score": 100.0,
+      "name": "Engagement",
+      "in_index": 0.4,
+      "sub_scores": {
+       "E1": 100.0,
+       "E2": 100.0,
+       "E3": 99.9,
+       "E4": 100.0
+      }
+     },
+     "composure": {
+      "score": 68.5,
+      "name": "Composure",
+      "in_index": 0.0,
+      "sub_scores": {
+       "N1": 61.4,
+       "N2": 67.7,
+       "N3": 76.4
+      }
+     }
+    },
+    "indicators": {
+     "focus_level": {
+      "score": 99.8,
+      "on_task_ratio": 1.0,
+      "gaze_dispersion_z": 0.07,
+      "by_third": [
+       100.0,
+       100.0,
+       100.0
+      ]
+     },
+     "distraction_frequency": {
+      "per_10min": 0.0,
+      "count": 0,
+      "seconds": 0.0,
+      "kinds": {
+       "gaze": 0,
+       "head_turn": 0,
+       "away": 0
+      },
+      "glances_not_counted": 81,
+      "by_third": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "nervous_gestures": {
+      "self_touch_per_min": 1.12,
+      "blink_per_min": 38.5,
+      "blink_ratio": 1.539,
+      "fidget_ratio": 1.393,
+      "self_touch_by_third": [
+       1.19,
+       1.61,
+       0.63
+      ],
+      "note": "context only; never scored against the candidate"
+     },
+     "engagement": {
+      "face_presence": 1.0,
+      "listen_on_screen": 0.9914,
+      "expressivity_retention": 0.999,
+      "nods_per_listen_min": 11.97
+     }
+    },
+    "pattern": {
+     "pattern": "steady",
+     "thirds": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "dips": 0,
+     "nervousness_settles": true
+    },
+    "insights": [
+     {
+      "id": "I1",
+      "insight": "Attention stayed on the interview for most of the session.",
+      "evidence": "focus 99.8, on-task 100%, 0 distraction(s)",
+      "is_not": "not a measure of interest or ability"
+     },
+     {
+      "id": "I2",
+      "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+      "evidence": "81 short look-aways (1.93/min) below the phase thresholds",
+      "is_not": "not avoidance or dishonesty"
+     },
+     {
+      "id": "I5",
+      "insight": "Some visible nervous gestures early on that eased as the interview went on.",
+      "evidence": "self-touch / fidget higher in the first third than the last",
+      "is_not": "nervousness is normal and is never scored"
+     },
+     {
+      "id": "I6",
+      "insight": "Nods while listening (back-channel responses).",
+      "evidence": "11.97 nods per listening minute",
+      "is_not": "absence means nothing"
+     }
+    ],
+    "per_question": [
+     {
+      "turn": 1,
+      "qid": "INTRO-1",
+      "start_s": 0.0,
+      "notes": [
+       "3 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 3,
+      "qid": "EXP-S2",
+      "start_s": 420.0,
+      "notes": [
+       "9 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 4,
+      "qid": "EXP-S3",
+      "start_s": 660.0,
+      "notes": [
+       "4 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 5,
+      "qid": "SP-401",
+      "start_s": 918.0,
+      "notes": [
+       "7 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 6,
+      "qid": "JA-302",
+      "start_s": 1128.0,
+      "notes": [
+       "5 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 7,
+      "qid": "SQ-302",
+      "start_s": 1398.0,
+      "notes": [
+       "5 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 8,
+      "qid": "SC-JAVA-3",
+      "start_s": 1668.0,
+      "notes": [
+       "4 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 13,
+      "qid": "WRAP-1",
+      "start_s": 2748.0,
+      "notes": [
+       "4 self-touch gestures"
+      ],
+      "event": "behavior_note"
+     }
+    ],
+    "handoff_day49": {
+     "raised": false,
+     "episodes": 0
+    },
+    "quality": {
+     "coverage": 0.98,
+     "usable_windows": 86,
+     "calibration": {
+      "cx": 1.4,
+      "cy": 0.57,
+      "cone": [
+       18.0,
+       13.0
+      ],
+      "frames": 153
+     }
+    },
+    "policy": {
+     "decision_weight": 0.0,
+     "never": [
+      "emotion recognition",
+      "lie or deception detection",
+      "personality inference",
+      "identity or demographic inference",
+      "penalising nervousness",
+      "ranking candidates by behaviour"
+     ],
+     "switched_off": []
+    },
+    "audit": {
+     "mapping_sha": "faf4ebfdf1bb639d",
+     "frames": 29280,
+     "version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "recommendation": "Do not advance",
+    "recommendation_source": "Day 47 rules only",
+    "behaviour_context": "Consistently engaged (index 99.9, high confidence): focus 99.8, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+    "behaviour_band": "Consistently engaged",
+    "behaviour_weight": 0.0,
+    "support_actions": [
+     "open with a warm-up question and a slower pace"
+    ],
+    "day49": false
+   },
+   "schema_errors": [],
+   "text": [
+    "BEHAVIOUR SUMMARY  T02  (48.8 min, Day 46/47 interview T02-tech, behaviour profile P04 (Nervous start, settles))",
+    "  Consistently engaged (index 99.9, high confidence): focus 99.8, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+    "  index 99.9 (80% 99.9-99.9)  decision weight 0.0",
+    "  Focus        99.8   F1 100.0  F2 100.0  F3 99.0",
+    "  Engagement  100.0   E1 100.0  E2 100.0  E3 99.9  E4 100.0",
+    "  Composure    68.5   N1 61.4  N2 67.7  N3 76.4",
+    "  distraction frequency 0.0/10 min (by third [0.0, 0.0, 0.0]); glances not counted 81",
+    "  nervous gestures (context): touch 1.12/min, blink x1.539, fidget x1.393",
+    "  - Attention stayed on the interview for most of the session. [focus 99.8, on-task 100%, 0 distraction(s)]",
+    "  - Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction. [81 short look-aways (1.93/min) below the phase thresholds]",
+    "  - Some visible nervous gestures early on that eased as the interview went on. [self-touch / fidget higher in the first third than the last]",
+    "  - Nods while listening (back-channel responses). [11.97 nods per listening minute]",
+    "  turn 1 INTRO-1: 3 self-touch gestures",
+    "  turn 3 EXP-S2: 9 self-touch gestures",
+    "  turn 4 EXP-S3: 4 self-touch gestures",
+    "  turn 5 SP-401: 7 self-touch gestures",
+    "  turn 6 JA-302: 5 self-touch gestures",
+    "  turn 7 SQ-302: 5 self-touch gestures",
+    "  ... 2 more question notes"
+   ]
+  },
+  {
+   "candidate": "T03",
+   "role": "Site Reliability Engineer",
+   "technical_summary": {
+    "technical_score": 79,
+    "demonstrated_level": 3.93,
+    "band_fit": "Exceeds",
+    "recommendation": "Advance",
+    "confidence": "medium",
+    "headline": "Mid-level DevOps Engineer: demonstrated L3.9 against a bar of L3 (Exceeds); 15 answers scored, 6 deep and 2 shallow."
+   },
+   "behavior_report": {
+    "report_id": "BEH-T03-ed6bb816",
+    "schema": "zecpath/behavioral-report/1.0",
+    "model_version": "BSM-1.0",
+    "candidate": {
+     "id": "T03",
+     "source": "Day 46/47 interview T03-tech, behaviour profile P02 (Thinker (long thinking gaze))",
+     "minutes": 56.5,
+     "consent": true
+    },
+    "summary": {
+     "index": 98.1,
+     "band": "Consistently engaged",
+     "confidence": "high",
+     "interval80": [
+      97.3,
+      99.0
+     ],
+     "headline": "Consistently engaged (index 98.1, high confidence): focus 96.8, engagement 100.0; 3 distraction(s) (0.57/10 min); attention steady.",
+     "decision_weight": 0.0
+    },
+    "dimensions": {
+     "focus": {
+      "score": 96.8,
+      "name": "Focus",
+      "in_index": 0.6,
+      "sub_scores": {
+       "F1": 100.0,
+       "F2": 94.3,
+       "F3": 92.7
+      }
+     },
+     "engagement": {
+      "score": 100.0,
+      "name": "Engagement",
+      "in_index": 0.4,
+      "sub_scores": {
+       "E1": 100.0,
+       "E2": 100.0,
+       "E3": 100.0,
+       "E4": 100.0
+      }
+     },
+     "composure": {
+      "score": 97.2,
+      "name": "Composure",
+      "in_index": 0.0,
+      "sub_scores": {
+       "N1": 91.6,
+       "N2": 100.0,
+       "N3": 100.0
+      }
+     }
+    },
+    "indicators": {
+     "focus_level": {
+      "score": 96.8,
+      "on_task_ratio": 0.9898,
+      "gaze_dispersion_z": 0.49,
+      "by_third": [
+       100.0,
+       95.5,
+       98.1
+      ]
+     },
+     "distraction_frequency": {
+      "per_10min": 0.57,
+      "count": 3,
+      "seconds": 32.0,
+      "kinds": {
+       "gaze": 1,
+       "head_turn": 1,
+       "away": 1
+      },
+      "glances_not_counted": 129,
+      "by_third": [
+       0.0,
+       1.18,
+       0.54
+      ]
+     },
+     "nervous_gestures": {
+      "self_touch_per_min": 0.21,
+      "blink_per_min": 23.5,
+      "blink_ratio": 0.938,
+      "fidget_ratio": 1.0,
+      "self_touch_by_third": [
+       0.24,
+       0.18,
+       0.22
+      ],
+      "note": "context only; never scored against the candidate"
+     },
+     "engagement": {
+      "face_presence": 0.9968,
+      "listen_on_screen": 1.0,
+      "expressivity_retention": 1.002,
+      "nods_per_listen_min": 3.33
+     }
+    },
+    "pattern": {
+     "pattern": "steady",
+     "thirds": [
+      100.0,
+      95.5,
+      98.1
+     ],
+     "dips": 3,
+     "nervousness_settles": false
+    },
+    "insights": [
+     {
+      "id": "I1",
+      "insight": "Attention stayed on the interview for most of the session.",
+      "evidence": "focus 96.8, on-task 99%, 3 distraction(s)",
+      "is_not": "not a measure of interest or ability"
+     },
+     {
+      "id": "I2",
+      "insight": "Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction.",
+      "evidence": "129 short look-aways (2.46/min) below the phase thresholds",
+      "is_not": "not avoidance or dishonesty"
+     },
+     {
+      "id": "I6",
+      "insight": "Nods while listening (back-channel responses).",
+      "evidence": "3.33 nods per listening minute",
+      "is_not": "absence means nothing"
+     }
+    ],
+    "per_question": [
+     {
+      "turn": 7,
+      "qid": "LI-401",
+      "start_s": 1350.0,
+      "notes": [
+       "2 distraction(s), 22.7 s (away, gaze) in answer, think"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 13,
+      "qid": "SC-DEVOPS-3",
+      "start_s": 2790.0,
+      "notes": [
+       "1 distraction(s), 9.3 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     }
+    ],
+    "handoff_day49": {
+     "raised": false,
+     "episodes": 0
+    },
+    "quality": {
+     "coverage": 0.977,
+     "usable_windows": 107,
+     "calibration": {
+      "cx": 0.24,
+      "cy": 1.76,
+      "cone": [
+       23.957333400000003,
+       13.0
+      ],
+      "frames": 136
+     }
+    },
+    "policy": {
+     "decision_weight": 0.0,
+     "never": [
+      "emotion recognition",
+      "lie or deception detection",
+      "personality inference",
+      "identity or demographic inference",
+      "penalising nervousness",
+      "ranking candidates by behaviour"
+     ],
+     "switched_off": []
+    },
+    "audit": {
+     "mapping_sha": "faf4ebfdf1bb639d",
+     "frames": 33900,
+     "version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "recommendation": "Advance",
+    "recommendation_source": "Day 47 rules only",
+    "behaviour_context": "Consistently engaged (index 98.1, high confidence): focus 96.8, engagement 100.0; 3 distraction(s) (0.57/10 min); attention steady.",
+    "behaviour_band": "Consistently engaged",
+    "behaviour_weight": 0.0,
+    "support_actions": [],
+    "day49": false
+   },
+   "schema_errors": [],
+   "text": [
+    "BEHAVIOUR SUMMARY  T03  (56.5 min, Day 46/47 interview T03-tech, behaviour profile P02 (Thinker (long thinking gaze)))",
+    "  Consistently engaged (index 98.1, high confidence): focus 96.8, engagement 100.0; 3 distraction(s) (0.57/10 min); attention steady.",
+    "  index 98.1 (80% 97.3-99.0)  decision weight 0.0",
+    "  Focus        96.8   F1 100.0  F2 94.3  F3 92.7",
+    "  Engagement  100.0   E1 100.0  E2 100.0  E3 100.0  E4 100.0",
+    "  Composure    97.2   N1 91.6  N2 100.0  N3 100.0",
+    "  distraction frequency 0.57/10 min (by third [0.0, 1.18, 0.54]); glances not counted 129",
+    "  nervous gestures (context): touch 0.21/min, blink x0.938, fidget x1.0",
+    "  - Attention stayed on the interview for most of the session. [focus 96.8, on-task 99%, 3 distraction(s)]",
+    "  - Often looks away briefly while thinking or speaking and returns - a normal thinking pattern, not counted as distraction. [129 short look-aways (2.46/min) below the phase thresholds]",
+    "  - Nods while listening (back-channel responses). [3.33 nods per listening minute]",
+    "  turn 7 LI-401: 2 distraction(s), 22.7 s (away, gaze) in answer, think",
+    "  turn 13 SC-DEVOPS-3: 1 distraction(s), 9.3 s (head_turn) in answer"
+   ]
+  },
+  {
+   "candidate": "T04",
+   "role": "Data Analyst",
+   "technical_summary": {
+    "technical_score": 66,
+    "demonstrated_level": 3.31,
+    "band_fit": "Meets",
+    "recommendation": "Advance",
+    "confidence": "medium",
+    "headline": "Mid-level Data Analyst: demonstrated L3.3 against a bar of L3 (Meets); 17 answers scored, 7 deep and 6 shallow."
+   },
+   "behavior_report": {
+    "report_id": "BEH-T04-48cf8202",
+    "schema": "zecpath/behavioral-report/1.0",
+    "model_version": "BSM-1.0",
+    "candidate": {
+     "id": "T04",
+     "source": "Day 46/47 interview T04-tech, behaviour profile P07 (Camera beside the screen)",
+     "minutes": 57.0,
+     "consent": true
+    },
+    "summary": {
+     "index": 96.2,
+     "band": "Consistently engaged",
+     "confidence": "high",
+     "interval80": [
+      94.7,
+      97.6
+     ],
+     "headline": "Consistently engaged (index 96.2, high confidence): focus 93.7, engagement 100.0; 8 distraction(s) (1.6/10 min); attention steady.",
+     "decision_weight": 0.0
+    },
+    "dimensions": {
+     "focus": {
+      "score": 93.7,
+      "name": "Focus",
+      "in_index": 0.6,
+      "sub_scores": {
+       "F1": 97.9,
+       "F2": 82.5,
+       "F3": 100.0
+      }
+     },
+     "engagement": {
+      "score": 100.0,
+      "name": "Engagement",
+      "in_index": 0.4,
+      "sub_scores": {
+       "E1": 100.0,
+       "E2": 100.0,
+       "E3": 100.0,
+       "E4": 100.0
+      }
+     },
+     "composure": {
+      "score": 97.9,
+      "name": "Composure",
+      "in_index": 0.0,
+      "sub_scores": {
+       "N1": 93.6,
+       "N2": 100.0,
+       "N3": 100.0
+      }
+     }
+    },
+    "indicators": {
+     "focus_level": {
+      "score": 93.7,
+      "on_task_ratio": 0.9738,
+      "gaze_dispersion_z": 0.0,
+      "by_third": [
+       93.8,
+       95.7,
+       93.8
+      ]
+     },
+     "distraction_frequency": {
+      "per_10min": 1.6,
+      "count": 8,
+      "seconds": 78.6,
+      "kinds": {
+       "gaze": 2,
+       "head_turn": 5,
+       "away": 1
+      },
+      "glances_not_counted": 45,
+      "by_third": [
+       1.91,
+       1.28,
+       1.61
+      ]
+     },
+     "nervous_gestures": {
+      "self_touch_per_min": 0.16,
+      "blink_per_min": 23.8,
+      "blink_ratio": 0.952,
+      "fidget_ratio": 1.0,
+      "self_touch_by_third": [
+       0.19,
+       0.06,
+       0.21
+      ],
+      "note": "context only; never scored against the candidate"
+     },
+     "engagement": {
+      "face_presence": 0.9963,
+      "listen_on_screen": 0.9534,
+      "expressivity_retention": 1.005,
+      "nods_per_listen_min": 5.15
+     }
+    },
+    "pattern": {
+     "pattern": "steady",
+     "thirds": [
+      93.8,
+      95.7,
+      93.8
+     ],
+     "dips": 8,
+     "nervousness_settles": false
+    },
+    "insights": [
+     {
+      "id": "I1",
+      "insight": "Attention stayed on the interview for most of the session.",
+      "evidence": "focus 93.7, on-task 97%, 8 distraction(s)",
+      "is_not": "not a measure of interest or ability"
+     },
+     {
+      "id": "I6",
+      "insight": "Nods while listening (back-channel responses).",
+      "evidence": "5.15 nods per listening minute",
+      "is_not": "absence means nothing"
+     }
+    ],
+    "per_question": [
+     {
+      "turn": 1,
+      "qid": "INTRO-1",
+      "start_s": 0.0,
+      "notes": [
+       "1 distraction(s), 11.6 s (gaze) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 2,
+      "qid": "EXP-M1",
+      "start_s": 180.0,
+      "notes": [
+       "1 distraction(s), 8.3 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 5,
+      "qid": "PY-301",
+      "start_s": 1020.0,
+      "notes": [
+       "1 distraction(s), 8.6 s (head_turn) in listen"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 8,
+      "qid": "SQ-303",
+      "start_s": 1620.0,
+      "notes": [
+       "1 distraction(s), 10.9 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 10,
+      "qid": "SC-DA-4",
+      "start_s": 2130.0,
+      "notes": [
+       "1 distraction(s), 9.2 s (head_turn) in listen"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 11,
+      "qid": "SC-DA-4",
+      "start_s": 2370.0,
+      "notes": [
+       "2 distraction(s), 19.4 s (away, gaze) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 15,
+      "qid": "WRAP-1",
+      "start_s": 3240.0,
+      "notes": [
+       "1 distraction(s), 10.6 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     }
+    ],
+    "handoff_day49": {
+     "raised": false,
+     "episodes": 0
+    },
+    "quality": {
+     "coverage": 0.977,
+     "usable_windows": 102,
+     "calibration": {
+      "cx": 16.91,
+      "cy": -5.73,
+      "cone": [
+       25.783896600000002,
+       13.0
+      ],
+      "frames": 126
+     }
+    },
+    "policy": {
+     "decision_weight": 0.0,
+     "never": [
+      "emotion recognition",
+      "lie or deception detection",
+      "personality inference",
+      "identity or demographic inference",
+      "penalising nervousness",
+      "ranking candidates by behaviour"
+     ],
+     "switched_off": []
+    },
+    "audit": {
+     "mapping_sha": "faf4ebfdf1bb639d",
+     "frames": 34200,
+     "version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "recommendation": "Advance",
+    "recommendation_source": "Day 47 rules only",
+    "behaviour_context": "Consistently engaged (index 96.2, high confidence): focus 93.7, engagement 100.0; 8 distraction(s) (1.6/10 min); attention steady.",
+    "behaviour_band": "Consistently engaged",
+    "behaviour_weight": 0.0,
+    "support_actions": [],
+    "day49": false
+   },
+   "schema_errors": [],
+   "text": [
+    "BEHAVIOUR SUMMARY  T04  (57.0 min, Day 46/47 interview T04-tech, behaviour profile P07 (Camera beside the screen))",
+    "  Consistently engaged (index 96.2, high confidence): focus 93.7, engagement 100.0; 8 distraction(s) (1.6/10 min); attention steady.",
+    "  index 96.2 (80% 94.7-97.6)  decision weight 0.0",
+    "  Focus        93.7   F1 97.9  F2 82.5  F3 100.0",
+    "  Engagement  100.0   E1 100.0  E2 100.0  E3 100.0  E4 100.0",
+    "  Composure    97.9   N1 93.6  N2 100.0  N3 100.0",
+    "  distraction frequency 1.6/10 min (by third [1.91, 1.28, 1.61]); glances not counted 45",
+    "  nervous gestures (context): touch 0.16/min, blink x0.952, fidget x1.0",
+    "  - Attention stayed on the interview for most of the session. [focus 93.7, on-task 97%, 8 distraction(s)]",
+    "  - Nods while listening (back-channel responses). [5.15 nods per listening minute]",
+    "  turn 1 INTRO-1: 1 distraction(s), 11.6 s (gaze) in answer",
+    "  turn 2 EXP-M1: 1 distraction(s), 8.3 s (head_turn) in answer",
+    "  turn 5 PY-301: 1 distraction(s), 8.6 s (head_turn) in listen",
+    "  turn 8 SQ-303: 1 distraction(s), 10.9 s (head_turn) in answer",
+    "  turn 10 SC-DA-4: 1 distraction(s), 9.2 s (head_turn) in listen",
+    "  turn 11 SC-DA-4: 2 distraction(s), 19.4 s (away, gaze) in answer",
+    "  ... 1 more question notes"
+   ]
+  },
+  {
+   "candidate": "T05",
+   "role": "UI Developer",
+   "technical_summary": {
+    "technical_score": 36,
+    "demonstrated_level": 1.8,
+    "band_fit": "Meets",
+    "recommendation": "Advance with reservations",
+    "confidence": "medium",
+    "headline": "Junior Frontend React Developer: demonstrated L1.8 against a bar of L2 (Meets); 12 answers scored, 6 deep and 5 shallow."
+   },
+   "behavior_report": {
+    "report_id": "BEH-T05-a3d4cccc",
+    "schema": "zecpath/behavioral-report/1.0",
+    "model_version": "BSM-1.0",
+    "candidate": {
+     "id": "T05",
+     "source": "Day 46/47 interview T05-tech, behaviour profile P05 (Fading attention)",
+     "minutes": 36.5,
+     "consent": true
+    },
+    "summary": {
+     "index": 78.4,
+     "band": "Generally engaged",
+     "confidence": "high",
+     "interval80": [
+      75.8,
+      81.1
+     ],
+     "headline": "Generally engaged (index 78.4, high confidence): focus 69.8, engagement 91.3; 18 distraction(s) (5.74/10 min); attention fading.",
+     "decision_weight": 0.0
+    },
+    "dimensions": {
+     "focus": {
+      "score": 69.8,
+      "name": "Focus",
+      "in_index": 0.6,
+      "sub_scores": {
+       "F1": 80.9,
+       "F2": 33.0,
+       "F3": 97.2
+      }
+     },
+     "engagement": {
+      "score": 91.3,
+      "name": "Engagement",
+      "in_index": 0.4,
+      "sub_scores": {
+       "E1": 100.0,
+       "E2": 100.0,
+       "E3": 56.7,
+       "E4": 100.0
+      }
+     },
+     "composure": {
+      "score": 98.7,
+      "name": "Composure",
+      "in_index": 0.0,
+      "sub_scores": {
+       "N1": 96.0,
+       "N2": 100.0,
+       "N3": 100.0
+      }
+     }
+    },
+    "indicators": {
+     "focus_level": {
+      "score": 69.8,
+      "on_task_ratio": 0.9228,
+      "gaze_dispersion_z": 0.19,
+      "by_third": [
+       92.4,
+       82.0,
+       75.5
+      ]
+     },
+     "distraction_frequency": {
+      "per_10min": 5.74,
+      "count": 18,
+      "seconds": 145.2,
+      "kinds": {
+       "gaze": 4,
+       "head_turn": 10,
+       "away": 4
+      },
+      "glances_not_counted": 56,
+      "by_third": [
+       2.52,
+       6.69,
+       8.59
+      ]
+     },
+     "nervous_gestures": {
+      "self_touch_per_min": 0.1,
+      "blink_per_min": 23.1,
+      "blink_ratio": 0.918,
+      "fidget_ratio": 1.0,
+      "self_touch_by_third": [
+       0.08,
+       0.22,
+       0.0
+      ],
+      "note": "context only; never scored against the candidate"
+     },
+     "engagement": {
+      "face_presence": 0.9837,
+      "listen_on_screen": 0.957,
+      "expressivity_retention": 0.645,
+      "nods_per_listen_min": 3.85
+     }
+    },
+    "pattern": {
+     "pattern": "fading",
+     "thirds": [
+      92.4,
+      82.0,
+      75.5
+     ],
+     "dips": 15,
+     "nervousness_settles": false
+    },
+    "insights": [
+     {
+      "id": "I3",
+      "insight": "Attention dropped in the last part of the session; consider session length or a break.",
+      "evidence": "window focus by thirds [92.4, 82.0, 75.5]",
+      "is_not": "not lack of motivation"
+     },
+     {
+      "id": "I4",
+      "insight": "Repeated look-aways or leaving the frame; the environment may have been distracting.",
+      "evidence": "18 distractions (5.74/10 min, 145.2 s): gaze 4, head turn 10, out of frame 4",
+      "is_not": "not a judgement; check the environment with the candidate"
+     },
+     {
+      "id": "I6",
+      "insight": "Nods while listening (back-channel responses).",
+      "evidence": "3.85 nods per listening minute",
+      "is_not": "absence means nothing"
+     }
+    ],
+    "per_question": [
+     {
+      "turn": 1,
+      "qid": "INTRO-1",
+      "start_s": 0.0,
+      "notes": [
+       "1 distraction(s), 5.2 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 2,
+      "qid": "EXP-J1",
+      "start_s": 180.0,
+      "notes": [
+       "2 distraction(s), 15.3 s (away, head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 4,
+      "qid": "RE-202",
+      "start_s": 690.0,
+      "notes": [
+       "1 distraction(s), 7.2 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 5,
+      "qid": "JS-202",
+      "start_s": 930.0,
+      "notes": [
+       "1 distraction(s), 10.5 s (head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 7,
+      "qid": "RE-201",
+      "start_s": 1080.0,
+      "notes": [
+       "2 distraction(s), 15.9 s (away, head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 8,
+      "qid": "JS-102",
+      "start_s": 1320.0,
+      "notes": [
+       "2 distraction(s), 16.6 s (gaze, head_turn) in answer, listen"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 9,
+      "qid": "RE-102",
+      "start_s": 1440.0,
+      "notes": [
+       "1 distraction(s), 4.4 s (gaze) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 10,
+      "qid": "SC-FE-2",
+      "start_s": 1560.0,
+      "notes": [
+       "1 distraction(s), 6.1 s (gaze) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 11,
+      "qid": "SC-FE-2",
+      "start_s": 1830.0,
+      "notes": [
+       "4 distraction(s), 34.8 s (away, gaze, head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     },
+     {
+      "turn": 12,
+      "qid": "WRAP-1",
+      "start_s": 2010.0,
+      "notes": [
+       "3 distraction(s), 29.2 s (away, head_turn) in answer"
+      ],
+      "event": "behavior_note"
+     }
+    ],
+    "handoff_day49": {
+     "raised": false,
+     "episodes": 0
+    },
+    "quality": {
+     "coverage": 0.963,
+     "usable_windows": 64,
+     "calibration": {
+      "cx": -0.14,
+      "cy": -0.43,
+      "cone": [
+       18.0,
+       13.617681000000003
+      ],
+      "frames": 156
+     }
+    },
+    "policy": {
+     "decision_weight": 0.0,
+     "never": [
+      "emotion recognition",
+      "lie or deception detection",
+      "personality inference",
+      "identity or demographic inference",
+      "penalising nervousness",
+      "ranking candidates by behaviour"
+     ],
+     "switched_off": []
+    },
+    "audit": {
+     "mapping_sha": "faf4ebfdf1bb639d",
+     "frames": 21900,
+     "version": "1.0.0"
+    }
+   },
+   "combined_view": {
+    "recommendation": "Advance with reservations",
+    "recommendation_source": "Day 47 rules only",
+    "behaviour_context": "Generally engaged (index 78.4, high confidence): focus 69.8, engagement 91.3; 18 distraction(s) (5.74/10 min); attention fading.",
+    "behaviour_band": "Generally engaged",
+    "behaviour_weight": 0.0,
+    "support_actions": [
+     "offer a short break in long interviews"
+    ],
+    "day49": false
+   },
+   "schema_errors": [],
+   "text": [
+    "BEHAVIOUR SUMMARY  T05  (36.5 min, Day 46/47 interview T05-tech, behaviour profile P05 (Fading attention))",
+    "  Generally engaged (index 78.4, high confidence): focus 69.8, engagement 91.3; 18 distraction(s) (5.74/10 min); attention fading.",
+    "  index 78.4 (80% 75.8-81.1)  decision weight 0.0",
+    "  Focus        69.8   F1 80.9  F2 33.0  F3 97.2",
+    "  Engagement   91.3   E1 100.0  E2 100.0  E3 56.7  E4 100.0",
+    "  Composure    98.7   N1 96.0  N2 100.0  N3 100.0",
+    "  distraction frequency 5.74/10 min (by third [2.52, 6.69, 8.59]); glances not counted 56",
+    "  nervous gestures (context): touch 0.1/min, blink x0.918, fidget x1.0",
+    "  - Attention dropped in the last part of the session; consider session length or a break. [window focus by thirds [92.4, 82.0, 75.5]]",
+    "  - Repeated look-aways or leaving the frame; the environment may have been distracting. [18 distractions (5.74/10 min, 145.2 s): gaze 4, head turn 10, out of frame 4]",
+    "  - Nods while listening (back-channel responses). [3.85 nods per listening minute]",
+    "  turn 1 INTRO-1: 1 distraction(s), 5.2 s (head_turn) in answer",
+    "  turn 2 EXP-J1: 2 distraction(s), 15.3 s (away, head_turn) in answer",
+    "  turn 4 RE-202: 1 distraction(s), 7.2 s (head_turn) in answer",
+    "  turn 5 JS-202: 1 distraction(s), 10.5 s (head_turn) in answer",
+    "  turn 7 RE-201: 2 distraction(s), 15.9 s (away, head_turn) in answer",
+    "  turn 8 JS-102: 2 distraction(s), 16.6 s (gaze, head_turn) in answer, listen",
+    "  ... 4 more question notes"
+   ]
+  }
+ ],
+ "isolation": {
+  "T01": {
+   "technical_summary_equal": true,
+   "grades_equal": true,
+   "behavior_note_events": 3,
+   "notes_raised": 3,
+   "state_unchanged_on_note": true,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ]
+  },
+  "T02": {
+   "technical_summary_equal": true,
+   "grades_equal": true,
+   "behavior_note_events": 7,
+   "notes_raised": 7,
+   "state_unchanged_on_note": true,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ]
+  },
+  "T03": {
+   "technical_summary_equal": true,
+   "grades_equal": true,
+   "behavior_note_events": 2,
+   "notes_raised": 2,
+   "state_unchanged_on_note": true,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ]
+  },
+  "T04": {
+   "technical_summary_equal": true,
+   "grades_equal": true,
+   "behavior_note_events": 6,
+   "notes_raised": 6,
+   "state_unchanged_on_note": true,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ]
+  },
+  "T05": {
+   "technical_summary_equal": true,
+   "grades_equal": true,
+   "behavior_note_events": 9,
+   "notes_raised": 9,
+   "state_unchanged_on_note": true,
+   "terminal_state": [
+    "COMPLETED",
+    "COMPLETED"
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "sessions": 80,
+   "scored": 72,
+   "episode_precision_pct": 97.3,
+   "episode_recall_pct": 99.2,
+   "spearman_focus_truth": 0.969,
+   "spearman_naive_truth": 0.155,
+   "mae_focus_oracle": 0.89,
+   "mae_naive_oracle": 28.67,
+   "on_task_mae": 0.0018,
+   "by_profile": {
+    "P01": {
+     "name": "Focused",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.99,
+     "oracle_focus": 97.2,
+     "focus": 97.0,
+     "naive_focus": 82.8,
+     "focus_error": -0.3,
+     "naive_error": -14.4,
+     "index": 98.2,
+     "composure": 97.9,
+     "false_per_10": 0.0,
+     "handoff_pct": 0,
+     "settles_pct": 12,
+     "patterns": {
+      "intermittent": 1,
+      "steady": 7
+     }
+    },
+    "P02": {
+     "name": "Thinker (long thinking gaze)",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.993,
+     "oracle_focus": 97.9,
+     "focus": 96.1,
+     "naive_focus": 57.7,
+     "focus_error": -1.8,
+     "naive_error": -40.2,
+     "index": 97.6,
+     "composure": 97.8,
+     "false_per_10": 0.43,
+     "handoff_pct": 0,
+     "settles_pct": 0,
+     "patterns": {
+      "steady": 7,
+      "warming up": 1
+     }
+    },
+    "P03": {
+     "name": "Distracted environment",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.854,
+     "oracle_focus": 55.7,
+     "focus": 55.1,
+     "naive_focus": 49.2,
+     "focus_error": -0.6,
+     "naive_error": -6.4,
+     "index": 68.5,
+     "composure": 98.3,
+     "false_per_10": 0.11,
+     "handoff_pct": 0,
+     "settles_pct": 0,
+     "patterns": {
+      "intermittent": 4,
+      "low throughout": 1,
+      "warming up": 3
+     }
+    },
+    "P04": {
+     "name": "Nervous start, settles",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.989,
+     "oracle_focus": 97.5,
+     "focus": 97.4,
+     "naive_focus": 80.5,
+     "focus_error": -0.1,
+     "naive_error": -17.0,
+     "index": 98.4,
+     "composure": 71.8,
+     "false_per_10": 0.0,
+     "handoff_pct": 0,
+     "settles_pct": 100,
+     "patterns": {
+      "steady": 8
+     }
+    },
+    "P05": {
+     "name": "Fading attention",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.935,
+     "oracle_focus": 76.7,
+     "focus": 76.2,
+     "naive_focus": 69.1,
+     "focus_error": -0.6,
+     "naive_error": -7.6,
+     "index": 82.4,
+     "composure": 97.7,
+     "false_per_10": 0.11,
+     "handoff_pct": 0,
+     "settles_pct": 0,
+     "patterns": {
+      "fading": 6,
+      "intermittent": 2
+     }
+    },
+    "P06": {
+     "name": "Glasses glare / noisy tracker",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.986,
+     "oracle_focus": 96.2,
+     "focus": 94.9,
+     "naive_focus": 43.1,
+     "focus_error": -1.3,
+     "naive_error": -53.1,
+     "index": 96.0,
+     "composure": 97.5,
+     "false_per_10": 0.0,
+     "handoff_pct": 0,
+     "settles_pct": 12,
+     "patterns": {
+      "intermittent": 1,
+      "steady": 6,
+      "warming up": 1
+     }
+    },
+    "P07": {
+     "name": "Camera beside the screen",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.989,
+     "oracle_focus": 96.3,
+     "focus": 95.9,
+     "naive_focus": 6.2,
+     "focus_error": -0.4,
+     "naive_error": -90.1,
+     "index": 97.5,
+     "composure": 97.5,
+     "false_per_10": 0.0,
+     "handoff_pct": 0,
+     "settles_pct": 12,
+     "patterns": {
+      "steady": 7,
+      "warming up": 1
+     }
+    },
+    "P08": {
+     "name": "Low eye-contact style",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.978,
+     "oracle_focus": 92.8,
+     "focus": 92.2,
+     "naive_focus": 67.3,
+     "focus_error": -0.6,
+     "naive_error": -25.6,
+     "index": 94.7,
+     "composure": 97.8,
+     "false_per_10": 0.11,
+     "handoff_pct": 0,
+     "settles_pct": 0,
+     "patterns": {
+      "intermittent": 2,
+      "steady": 4,
+      "warming up": 2
+     }
+    },
+    "P09": {
+     "name": "Reads from a second screen",
+     "n": 8,
+     "abstain_pct": 0,
+     "true_on_task": 0.917,
+     "oracle_focus": 66.6,
+     "focus": 65.9,
+     "naive_focus": 63.6,
+     "focus_error": -0.7,
+     "naive_error": -3.0,
+     "index": 79.5,
+     "composure": 98.9,
+     "false_per_10": 0.0,
+     "handoff_pct": 100,
+     "settles_pct": 0,
+     "patterns": {
+      "fading": 1,
+      "intermittent": 7
+     }
+    },
+    "P10": {
+     "name": "Poor video (dark room)",
+     "n": 8,
+     "abstain_pct": 100,
+     "true_on_task": 0.976,
+     "oracle_focus": 92.0,
+     "focus": null,
+     "naive_focus": 0.0,
+     "focus_error": null,
+     "naive_error": -92.0,
+     "index": null,
+     "composure": null,
+     "false_per_10": null,
+     "handoff_pct": 0,
+     "settles_pct": null,
+     "patterns": {}
+    }
+   },
+   "intervals": 72
+  },
+  "camera_offset": [
+   {
+    "seed": 0,
+    "focus_centered": 97.3,
+    "focus_offset": 97.3,
+    "naive_centered": 85.4,
+    "naive_offset": 10.4
+   },
+   {
+    "seed": 1,
+    "focus_centered": 99.9,
+    "focus_offset": 99.9,
+    "naive_centered": 85.4,
+    "naive_offset": 16.3
+   },
+   {
+    "seed": 2,
+    "focus_centered": 99.5,
+    "focus_offset": 99.5,
+    "naive_centered": 87.5,
+    "naive_offset": 5.6
+   },
+   {
+    "seed": 3,
+    "focus_centered": 94.1,
+    "focus_offset": 94.1,
+    "naive_centered": 80.0,
+    "naive_offset": 4.5
+   }
+  ],
+  "accommodation": {
+   "composure_default": 70.2,
+   "composure_tics_declared": 66.8,
+   "switched_off": [
+    "N3"
+   ],
+   "index_equal": true
+  },
+  "checks": [
+   {
+    "id": "V1",
+    "check": "distraction episodes: precision >= 80% and recall >= 80%",
+    "passed": true,
+    "detail": "P 97.3% R 99.2%"
+   },
+   {
+    "id": "V2",
+    "check": "focus tracks true attention (Spearman >= 0.85) and beats the naive baseline",
+    "passed": true,
+    "detail": "0.969 vs naive 0.155"
+   },
+   {
+    "id": "V3",
+    "check": "thinker, camera-offset and low eye-contact profiles: mean focus error within 6 points",
+    "passed": true,
+    "detail": "P02 -1.8 (naive -40.2), P07 -0.4 (naive -90.1), P08 -0.6 (naive -25.6)"
+   },
+   {
+    "id": "V4",
+    "check": "false distractions for thinkers and low eye-contact <= 0.5 per 10 min",
+    "passed": true,
+    "detail": "P02 0.43, P08 0.11"
+   },
+   {
+    "id": "V5",
+    "check": "camera 14 deg to the side moves focus by <= 3 points",
+    "passed": true,
+    "detail": "max shift 0.0; naive drops 75.4 on average"
+   },
+   {
+    "id": "V6",
+    "check": "poor video abstains (P10 100%), good video never abstains",
+    "passed": true,
+    "detail": "P10 100%"
+   },
+   {
+    "id": "V7",
+    "check": "reading-like gaze handed to Day 49 in >= 75% of P09, <= 5% elsewhere",
+    "passed": true,
+    "detail": "P09 100%, others max 0%"
+   },
+   {
+    "id": "V8",
+    "check": "nervous start detected as settling (P04 >= 75%, focused P01 <= 25%)",
+    "passed": true,
+    "detail": "P04 100%, P01 12%"
+   },
+   {
+    "id": "V9",
+    "check": "fading profile recognised as fading in >= 60% of sessions",
+    "passed": true,
+    "detail": "{\"fading\": 6, \"intermittent\": 2}"
+   },
+   {
+    "id": "V10",
+    "check": "declared tics switch the fidget indicator off without moving the index",
+    "passed": true,
+    "detail": "{\"composure_default\": 70.2, \"composure_tics_declared\": 66.8, \"switched_off\": [\"N3\"], \"index_equal\": true}"
+   }
+  ],
+  "passed": true,
+  "rows": [
+   {
+    "profile": "P01",
+    "seed": 0,
+    "true_on_task": 0.9908,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 97.3,
+    "index": 98.3,
+    "engagement": 99.9,
+    "composure": 99.9,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9906,
+    "dist_10": 0.85,
+    "naive_focus": 85.4,
+    "naive_on_screen": 0.936,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     97.0,
+     99.6
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P01",
+    "seed": 1,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.9,
+    "index": 99.9,
+    "engagement": 99.9,
+    "composure": 95.1,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 85.4,
+    "naive_on_screen": 0.936,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     99.9,
+     99.9
+    ],
+    "touch_first": 0.77,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P01",
+    "seed": 2,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.5,
+    "index": 99.7,
+    "engagement": 100.0,
+    "composure": 96.2,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 87.5,
+    "naive_on_screen": 0.943,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     99.7,
+     99.7
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.25
+   },
+   {
+    "profile": "P01",
+    "seed": 3,
+    "true_on_task": 0.9802,
+    "true_dist_10": 1.677,
+    "oracle_focus": 94.5,
+    "focus": 94.1,
+    "index": 96.4,
+    "engagement": 99.9,
+    "composure": 99.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9798,
+    "dist_10": 1.7,
+    "naive_focus": 80.0,
+    "naive_on_screen": 0.92,
+    "det": 2,
+    "truth_eps": 2,
+    "tp": 2,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     93.6,
+     99.2
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P01",
+    "seed": 4,
+    "true_on_task": 0.9658,
+    "true_dist_10": 2.599,
+    "oracle_focus": 88.6,
+    "focus": 88.4,
+    "index": 93.0,
+    "engagement": 100.0,
+    "composure": 97.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9652,
+    "dist_10": 2.64,
+    "naive_focus": 73.5,
+    "naive_on_screen": 0.894,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     89.4,
+     96.4
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P01",
+    "seed": 5,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 95.2,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 82.1,
+    "naive_on_screen": 0.926,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.51,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P01",
+    "seed": 6,
+    "true_on_task": 0.987,
+    "true_dist_10": 0.851,
+    "oracle_focus": 97.4,
+    "focus": 96.7,
+    "index": 98.0,
+    "engagement": 100.0,
+    "composure": 100.0,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9867,
+    "dist_10": 0.87,
+    "naive_focus": 80.7,
+    "naive_on_screen": 0.922,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     96.3,
+     99.7
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P01",
+    "seed": 7,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 99.9,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 87.9,
+    "naive_on_screen": 0.944,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P02",
+    "seed": 0,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 97.5,
+    "index": 98.5,
+    "engagement": 99.9,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9945,
+    "dist_10": 0.85,
+    "naive_focus": 55.6,
+    "naive_on_screen": 0.823,
+    "det": 1,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.85,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     97.6,
+     99.4
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P02",
+    "seed": 1,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.8,
+    "index": 99.9,
+    "engagement": 100.0,
+    "composure": 98.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 59.6,
+    "naive_on_screen": 0.838,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     99.9,
+     99.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P02",
+    "seed": 2,
+    "true_on_task": 0.9921,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 94.4,
+    "index": 96.6,
+    "engagement": 99.8,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9858,
+    "dist_10": 1.7,
+    "naive_focus": 53.0,
+    "naive_on_screen": 0.812,
+    "det": 2,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.85,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     94.4,
+     98.8
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.25
+   },
+   {
+    "profile": "P02",
+    "seed": 3,
+    "true_on_task": 0.9761,
+    "true_dist_10": 1.677,
+    "oracle_focus": 93.8,
+    "focus": 88.7,
+    "index": 93.2,
+    "engagement": 100.0,
+    "composure": 98.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9685,
+    "dist_10": 2.57,
+    "naive_focus": 57.6,
+    "naive_on_screen": 0.83,
+    "det": 3,
+    "truth_eps": 2,
+    "tp": 2,
+    "false_per_10": 0.86,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     90.4,
+     95.9
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P02",
+    "seed": 4,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 98.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 67.6,
+    "naive_on_screen": 0.871,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P02",
+    "seed": 5,
+    "true_on_task": 0.9817,
+    "true_dist_10": 1.667,
+    "oracle_focus": 94.5,
+    "focus": 94.4,
+    "index": 96.6,
+    "engagement": 100.0,
+    "composure": 99.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9814,
+    "dist_10": 1.7,
+    "naive_focus": 49.6,
+    "naive_on_screen": 0.798,
+    "det": 2,
+    "truth_eps": 2,
+    "tp": 2,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     94.2,
+     99.2
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P02",
+    "seed": 6,
+    "true_on_task": 0.9942,
+    "true_dist_10": 0.851,
+    "oracle_focus": 97.4,
+    "focus": 97.4,
+    "index": 98.4,
+    "engagement": 99.9,
+    "composure": 97.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9941,
+    "dist_10": 0.87,
+    "naive_focus": 54.4,
+    "naive_on_screen": 0.817,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     97.5,
+     99.3
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.52
+   },
+   {
+    "profile": "P02",
+    "seed": 7,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 96.5,
+    "index": 97.9,
+    "engagement": 100.0,
+    "composure": 92.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9928,
+    "dist_10": 0.85,
+    "naive_focus": 64.0,
+    "naive_on_screen": 0.856,
+    "det": 1,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.85,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     96.8,
+     99.0
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.77
+   },
+   {
+    "profile": "P03",
+    "seed": 0,
+    "true_on_task": 0.8529,
+    "true_dist_10": 10.0,
+    "oracle_focus": 51.6,
+    "focus": 51.0,
+    "index": 66.9,
+    "engagement": 90.8,
+    "composure": 99.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8499,
+    "dist_10": 10.22,
+    "naive_focus": 46.2,
+    "naive_on_screen": 0.785,
+    "det": 12,
+    "truth_eps": 12,
+    "tp": 12,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     61.4,
+     73.1
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P03",
+    "seed": 1,
+    "true_on_task": 0.876,
+    "true_dist_10": 6.667,
+    "oracle_focus": 62.0,
+    "focus": 61.4,
+    "index": 74.0,
+    "engagement": 92.8,
+    "composure": 97.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8736,
+    "dist_10": 6.79,
+    "naive_focus": 53.0,
+    "naive_on_screen": 0.812,
+    "det": 8,
+    "truth_eps": 8,
+    "tp": 8,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     68.8,
+     78.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P03",
+    "seed": 2,
+    "true_on_task": 0.8742,
+    "true_dist_10": 7.5,
+    "oracle_focus": 59.9,
+    "focus": 61.2,
+    "index": 72.0,
+    "engagement": 88.3,
+    "composure": 96.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8716,
+    "dist_10": 6.79,
+    "naive_focus": 54.7,
+    "naive_on_screen": 0.819,
+    "det": 8,
+    "truth_eps": 9,
+    "tp": 8,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     67.3,
+     77.0
+    ],
+    "touch_first": 0.25,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P03",
+    "seed": 3,
+    "true_on_task": 0.8988,
+    "true_dist_10": 7.546,
+    "oracle_focus": 62.9,
+    "focus": 61.7,
+    "index": 74.9,
+    "engagement": 94.6,
+    "composure": 97.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.897,
+    "dist_10": 7.71,
+    "naive_focus": 59.5,
+    "naive_on_screen": 0.838,
+    "det": 9,
+    "truth_eps": 9,
+    "tp": 9,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     70.6,
+     79.9
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P03",
+    "seed": 4,
+    "true_on_task": 0.8136,
+    "true_dist_10": 10.394,
+    "oracle_focus": 46.7,
+    "focus": 46.2,
+    "index": 63.8,
+    "engagement": 90.3,
+    "composure": 98.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8098,
+    "dist_10": 10.61,
+    "naive_focus": 40.3,
+    "naive_on_screen": 0.761,
+    "det": 12,
+    "truth_eps": 12,
+    "tp": 12,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     57.8,
+     69.8
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P03",
+    "seed": 5,
+    "true_on_task": 0.9076,
+    "true_dist_10": 5.0,
+    "oracle_focus": 70.9,
+    "focus": 70.4,
+    "index": 81.5,
+    "engagement": 98.2,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.906,
+    "dist_10": 5.09,
+    "naive_focus": 65.6,
+    "naive_on_screen": 0.862,
+    "det": 6,
+    "truth_eps": 6,
+    "tp": 6,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     76.8,
+     85.8
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.25
+   },
+   {
+    "profile": "P03",
+    "seed": 6,
+    "true_on_task": 0.8462,
+    "true_dist_10": 10.213,
+    "oracle_focus": 50.8,
+    "focus": 49.4,
+    "index": 64.4,
+    "engagement": 86.8,
+    "composure": 98.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8407,
+    "dist_10": 10.41,
+    "naive_focus": 46.2,
+    "naive_on_screen": 0.785,
+    "det": 12,
+    "truth_eps": 12,
+    "tp": 12,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     58.2,
+     69.8
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P03",
+    "seed": 7,
+    "true_on_task": 0.764,
+    "true_dist_10": 12.5,
+    "oracle_focus": 40.5,
+    "focus": 39.1,
+    "index": 50.9,
+    "engagement": 68.6,
+    "composure": 98.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.7528,
+    "dist_10": 13.59,
+    "naive_focus": 28.3,
+    "naive_on_screen": 0.713,
+    "det": 16,
+    "truth_eps": 15,
+    "tp": 15,
+    "false_per_10": 0.85,
+    "handoff": false,
+    "pattern": "low throughout",
+    "settles": false,
+    "interval": [
+     45.7,
+     56.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.25
+   },
+   {
+    "profile": "P04",
+    "seed": 0,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 69.6,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 88.2,
+    "naive_on_screen": 0.945,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 2.3,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P04",
+    "seed": 1,
+    "true_on_task": 0.9878,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 97.5,
+    "index": 98.5,
+    "engagement": 100.0,
+    "composure": 70.2,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9875,
+    "dist_10": 0.85,
+    "naive_focus": 79.5,
+    "naive_on_screen": 0.918,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     96.9,
+     100
+    ],
+    "touch_first": 0.76,
+    "touch_last": 1.02
+   },
+   {
+    "profile": "P04",
+    "seed": 2,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.8,
+    "index": 99.9,
+    "engagement": 100.0,
+    "composure": 69.9,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 82.1,
+    "naive_on_screen": 0.926,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     99.9,
+     99.9
+    ],
+    "touch_first": 2.04,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P04",
+    "seed": 3,
+    "true_on_task": 0.9792,
+    "true_dist_10": 1.677,
+    "oracle_focus": 94.3,
+    "focus": 94.1,
+    "index": 96.5,
+    "engagement": 100.0,
+    "composure": 74.4,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9787,
+    "dist_10": 1.71,
+    "naive_focus": 76.2,
+    "naive_on_screen": 0.905,
+    "det": 2,
+    "truth_eps": 2,
+    "tp": 2,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     94.0,
+     99.4
+    ],
+    "touch_first": 1.54,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P04",
+    "seed": 4,
+    "true_on_task": 0.9723,
+    "true_dist_10": 1.732,
+    "oracle_focus": 93.0,
+    "focus": 92.8,
+    "index": 95.7,
+    "engagement": 100.0,
+    "composure": 72.4,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9718,
+    "dist_10": 1.76,
+    "naive_focus": 75.4,
+    "naive_on_screen": 0.901,
+    "det": 2,
+    "truth_eps": 2,
+    "tp": 2,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     92.0,
+     99.4
+    ],
+    "touch_first": 1.06,
+    "touch_last": 0.53
+   },
+   {
+    "profile": "P04",
+    "seed": 5,
+    "true_on_task": 0.9853,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 97.5,
+    "index": 98.4,
+    "engagement": 99.7,
+    "composure": 75.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.985,
+    "dist_10": 0.85,
+    "naive_focus": 82.0,
+    "naive_on_screen": 0.926,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     96.5,
+     100
+    ],
+    "touch_first": 1.27,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P04",
+    "seed": 6,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 70.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 82.3,
+    "naive_on_screen": 0.927,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 1.83,
+    "touch_last": 0.52
+   },
+   {
+    "profile": "P04",
+    "seed": 7,
+    "true_on_task": 0.9861,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 97.5,
+    "index": 98.4,
+    "engagement": 99.7,
+    "composure": 72.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9858,
+    "dist_10": 0.85,
+    "naive_focus": 77.9,
+    "naive_on_screen": 0.912,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     96.5,
+     100
+    ],
+    "touch_first": 1.78,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P05",
+    "seed": 0,
+    "true_on_task": 0.9331,
+    "true_dist_10": 4.167,
+    "oracle_focus": 77.6,
+    "focus": 77.0,
+    "index": 82.9,
+    "engagement": 91.7,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9316,
+    "dist_10": 4.26,
+    "naive_focus": 67.7,
+    "naive_on_screen": 0.871,
+    "det": 5,
+    "truth_eps": 5,
+    "tp": 5,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     78.8,
+     86.6
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.25
+   },
+   {
+    "profile": "P05",
+    "seed": 1,
+    "true_on_task": 0.9651,
+    "true_dist_10": 2.5,
+    "oracle_focus": 88.9,
+    "focus": 88.4,
+    "index": 90.3,
+    "engagement": 93.1,
+    "composure": 99.9,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9643,
+    "dist_10": 2.56,
+    "naive_focus": 76.1,
+    "naive_on_screen": 0.905,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     87.4,
+     93.2
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P05",
+    "seed": 2,
+    "true_on_task": 0.9454,
+    "true_dist_10": 4.167,
+    "oracle_focus": 79.6,
+    "focus": 78.1,
+    "index": 83.6,
+    "engagement": 91.9,
+    "composure": 97.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9443,
+    "dist_10": 4.25,
+    "naive_focus": 77.3,
+    "naive_on_screen": 0.909,
+    "det": 5,
+    "truth_eps": 5,
+    "tp": 5,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     80.4,
+     87.6
+    ],
+    "touch_first": 0.51,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P05",
+    "seed": 3,
+    "true_on_task": 0.9314,
+    "true_dist_10": 5.031,
+    "oracle_focus": 74.3,
+    "focus": 69.3,
+    "index": 78.7,
+    "engagement": 92.9,
+    "composure": 95.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.925,
+    "dist_10": 5.99,
+    "naive_focus": 66.6,
+    "naive_on_screen": 0.866,
+    "det": 7,
+    "truth_eps": 6,
+    "tp": 6,
+    "false_per_10": 0.86,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     74.5,
+     83.4
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P05",
+    "seed": 4,
+    "true_on_task": 0.9485,
+    "true_dist_10": 3.465,
+    "oracle_focus": 82.6,
+    "focus": 87.6,
+    "index": 89.2,
+    "engagement": 91.6,
+    "composure": 96.4,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.961,
+    "dist_10": 2.65,
+    "naive_focus": 71.3,
+    "naive_on_screen": 0.885,
+    "det": 3,
+    "truth_eps": 4,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     85.0,
+     92.6
+    ],
+    "touch_first": 0.53,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P05",
+    "seed": 5,
+    "true_on_task": 0.9419,
+    "true_dist_10": 5.0,
+    "oracle_focus": 76.1,
+    "focus": 75.5,
+    "index": 81.9,
+    "engagement": 91.5,
+    "composure": 95.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9406,
+    "dist_10": 5.11,
+    "naive_focus": 69.3,
+    "naive_on_screen": 0.877,
+    "det": 6,
+    "truth_eps": 6,
+    "tp": 6,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     78.0,
+     85.9
+    ],
+    "touch_first": 0.51,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P05",
+    "seed": 6,
+    "true_on_task": 0.8637,
+    "true_dist_10": 9.362,
+    "oracle_focus": 54.4,
+    "focus": 53.3,
+    "index": 68.1,
+    "engagement": 90.2,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8583,
+    "dist_10": 9.53,
+    "naive_focus": 50.4,
+    "naive_on_screen": 0.801,
+    "det": 11,
+    "truth_eps": 11,
+    "tp": 11,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     63.0,
+     73.3
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P05",
+    "seed": 7,
+    "true_on_task": 0.9493,
+    "true_dist_10": 4.167,
+    "oracle_focus": 80.3,
+    "focus": 80.1,
+    "index": 84.7,
+    "engagement": 91.5,
+    "composure": 98.9,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.951,
+    "dist_10": 4.25,
+    "naive_focus": 74.5,
+    "naive_on_screen": 0.898,
+    "det": 5,
+    "truth_eps": 5,
+    "tp": 5,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     80.6,
+     88.4
+    ],
+    "touch_first": 0.25,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 0,
+    "true_on_task": 0.9564,
+    "true_dist_10": 2.5,
+    "oracle_focus": 87.4,
+    "focus": 84.2,
+    "index": 88.6,
+    "engagement": 95.2,
+    "composure": 98.3,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 0.9547,
+    "dist_10": 3.03,
+    "naive_focus": 38.9,
+    "naive_on_screen": 0.756,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     84.4,
+     92.0
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 1,
+    "true_on_task": 0.9871,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 96.8,
+    "index": 97.0,
+    "engagement": 97.4,
+    "composure": 99.3,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 0.9841,
+    "dist_10": 1.02,
+    "naive_focus": 40.2,
+    "naive_on_screen": 0.761,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     95.1,
+     98.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 2,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 97.3,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 45.9,
+    "naive_on_screen": 0.784,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.3,
+    "touch_last": 0.31
+   },
+   {
+    "profile": "P06",
+    "seed": 3,
+    "true_on_task": 0.9881,
+    "true_dist_10": 0.838,
+    "oracle_focus": 97.5,
+    "focus": 96.1,
+    "index": 97.6,
+    "engagement": 99.8,
+    "composure": 97.2,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 0.9856,
+    "dist_10": 1.03,
+    "naive_focus": 45.5,
+    "naive_on_screen": 0.782,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     95.8,
+     99.4
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 4,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.7,
+    "index": 95.8,
+    "engagement": 90.0,
+    "composure": 98.5,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 44.2,
+    "naive_on_screen": 0.777,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     95.8,
+     95.8
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 5,
+    "true_on_task": 0.9708,
+    "true_dist_10": 2.5,
+    "oracle_focus": 89.8,
+    "focus": 86.1,
+    "index": 91.7,
+    "engagement": 100.0,
+    "composure": 95.7,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 0.9647,
+    "dist_10": 3.04,
+    "naive_focus": 39.8,
+    "naive_on_screen": 0.759,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     88.7,
+     95.3
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 6,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.2,
+    "index": 99.5,
+    "engagement": 99.9,
+    "composure": 93.9,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 42.4,
+    "naive_on_screen": 0.77,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     99.5,
+     99.5
+    ],
+    "touch_first": 1.26,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P06",
+    "seed": 7,
+    "true_on_task": 0.9865,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 97.0,
+    "index": 97.5,
+    "engagement": 98.3,
+    "composure": 99.5,
+    "abstain": false,
+    "confidence": "medium",
+    "on_task": 0.9839,
+    "dist_10": 1.0,
+    "naive_focus": 47.6,
+    "naive_on_screen": 0.79,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     95.4,
+     99.6
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P07",
+    "seed": 0,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 96.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 6.8,
+    "naive_on_screen": 0.627,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P07",
+    "seed": 1,
+    "true_on_task": 0.9712,
+    "true_dist_10": 2.5,
+    "oracle_focus": 89.9,
+    "focus": 89.1,
+    "index": 93.5,
+    "engagement": 100.0,
+    "composure": 99.9,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9707,
+    "dist_10": 2.55,
+    "naive_focus": 1.6,
+    "naive_on_screen": 0.606,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     91.0,
+     95.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P07",
+    "seed": 2,
+    "true_on_task": 0.9899,
+    "true_dist_10": 0.833,
+    "oracle_focus": 97.5,
+    "focus": 96.9,
+    "index": 98.1,
+    "engagement": 100.0,
+    "composure": 95.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9896,
+    "dist_10": 0.85,
+    "naive_focus": 8.9,
+    "naive_on_screen": 0.636,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     96.7,
+     99.5
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P07",
+    "seed": 3,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.5,
+    "index": 99.7,
+    "engagement": 100.0,
+    "composure": 97.6,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 3.3,
+    "naive_on_screen": 0.613,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     99.7,
+     99.7
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P07",
+    "seed": 4,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 100.0,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 6.3,
+    "naive_on_screen": 0.625,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P07",
+    "seed": 5,
+    "true_on_task": 0.9628,
+    "true_dist_10": 2.5,
+    "oracle_focus": 88.5,
+    "focus": 87.6,
+    "index": 92.5,
+    "engagement": 99.9,
+    "composure": 100.0,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.962,
+    "dist_10": 2.55,
+    "naive_focus": 2.5,
+    "naive_on_screen": 0.61,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     88.9,
+     95.7
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P07",
+    "seed": 6,
+    "true_on_task": 0.9854,
+    "true_dist_10": 1.702,
+    "oracle_focus": 94.4,
+    "focus": 94.3,
+    "index": 96.6,
+    "engagement": 100.0,
+    "composure": 95.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9851,
+    "dist_10": 1.73,
+    "naive_focus": 11.7,
+    "naive_on_screen": 0.647,
+    "det": 2,
+    "truth_eps": 2,
+    "tp": 2,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": true,
+    "interval": [
+     94.9,
+     98.2
+    ],
+    "touch_first": 1.04,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P07",
+    "seed": 7,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 100.0,
+    "index": 100.0,
+    "engagement": 99.9,
+    "composure": 96.3,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 8.4,
+    "naive_on_screen": 0.633,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     100.0,
+     100
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P08",
+    "seed": 0,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 97.3,
+    "index": 98.3,
+    "engagement": 99.9,
+    "composure": 95.2,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.997,
+    "dist_10": 0.85,
+    "naive_focus": 71.2,
+    "naive_on_screen": 0.885,
+    "det": 1,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.85,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     97.7,
+     98.9
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.77
+   },
+   {
+    "profile": "P08",
+    "seed": 1,
+    "true_on_task": 0.9503,
+    "true_dist_10": 3.333,
+    "oracle_focus": 83.4,
+    "focus": 82.7,
+    "index": 89.6,
+    "engagement": 100.0,
+    "composure": 97.6,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9493,
+    "dist_10": 3.4,
+    "naive_focus": 65.2,
+    "naive_on_screen": 0.861,
+    "det": 4,
+    "truth_eps": 4,
+    "tp": 4,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     86.2,
+     93.2
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.51
+   },
+   {
+    "profile": "P08",
+    "seed": 2,
+    "true_on_task": 0.9636,
+    "true_dist_10": 2.5,
+    "oracle_focus": 88.6,
+    "focus": 88.2,
+    "index": 92.9,
+    "engagement": 100.0,
+    "composure": 97.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.963,
+    "dist_10": 2.54,
+    "naive_focus": 67.7,
+    "naive_on_screen": 0.871,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "warming up",
+    "settles": false,
+    "interval": [
+     89.8,
+     95.6
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P08",
+    "seed": 3,
+    "true_on_task": 0.9898,
+    "true_dist_10": 0.838,
+    "oracle_focus": 97.5,
+    "focus": 97.4,
+    "index": 98.4,
+    "engagement": 100.0,
+    "composure": 97.6,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9896,
+    "dist_10": 0.86,
+    "naive_focus": 67.7,
+    "naive_on_screen": 0.871,
+    "det": 1,
+    "truth_eps": 1,
+    "tp": 1,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     97.0,
+     99.8
+    ],
+    "touch_first": 0.51,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P08",
+    "seed": 4,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.9,
+    "index": 98.0,
+    "engagement": 95.2,
+    "composure": 98.5,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 66.3,
+    "naive_on_screen": 0.865,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     98.0,
+     98.0
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P08",
+    "seed": 5,
+    "true_on_task": 0.9649,
+    "true_dist_10": 2.5,
+    "oracle_focus": 88.9,
+    "focus": 88.6,
+    "index": 92.0,
+    "engagement": 97.2,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9642,
+    "dist_10": 2.55,
+    "naive_focus": 63.0,
+    "naive_on_screen": 0.852,
+    "det": 3,
+    "truth_eps": 3,
+    "tp": 3,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     88.5,
+     95.5
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.25
+   },
+   {
+    "profile": "P08",
+    "seed": 6,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": 99.6,
+    "index": 97.8,
+    "engagement": 95.2,
+    "composure": 99.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 1.0,
+    "dist_10": 0.0,
+    "naive_focus": 72.2,
+    "naive_on_screen": 0.889,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "steady",
+    "settles": false,
+    "interval": [
+     97.8,
+     97.8
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P08",
+    "seed": 7,
+    "true_on_task": 0.9565,
+    "true_dist_10": 3.333,
+    "oracle_focus": 84.4,
+    "focus": 84.0,
+    "index": 90.4,
+    "engagement": 99.9,
+    "composure": 97.6,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9555,
+    "dist_10": 3.41,
+    "naive_focus": 64.9,
+    "naive_on_screen": 0.859,
+    "det": 4,
+    "truth_eps": 4,
+    "tp": 4,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     86.2,
+     94.0
+    ],
+    "touch_first": 0.51,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 0,
+    "true_on_task": 0.8757,
+    "true_dist_10": 10.833,
+    "oracle_focus": 54.5,
+    "focus": 54.0,
+    "index": 72.4,
+    "engagement": 100.0,
+    "composure": 97.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8722,
+    "dist_10": 11.05,
+    "naive_focus": 54.9,
+    "naive_on_screen": 0.819,
+    "det": 13,
+    "truth_eps": 13,
+    "tp": 13,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     67.5,
+     77.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 1,
+    "true_on_task": 0.8917,
+    "true_dist_10": 9.167,
+    "oracle_focus": 58.3,
+    "focus": 58.0,
+    "index": 74.8,
+    "engagement": 100.0,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8919,
+    "dist_10": 9.33,
+    "naive_focus": 58.1,
+    "naive_on_screen": 0.833,
+    "det": 11,
+    "truth_eps": 11,
+    "tp": 11,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     69.4,
+     79.9
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 2,
+    "true_on_task": 0.9182,
+    "true_dist_10": 7.5,
+    "oracle_focus": 65.4,
+    "focus": 64.4,
+    "index": 78.6,
+    "engagement": 99.9,
+    "composure": 98.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9166,
+    "dist_10": 7.66,
+    "naive_focus": 63.9,
+    "naive_on_screen": 0.855,
+    "det": 9,
+    "truth_eps": 9,
+    "tp": 9,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     75.1,
+     82.4
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 3,
+    "true_on_task": 0.9634,
+    "true_dist_10": 3.354,
+    "oracle_focus": 85.5,
+    "focus": 84.9,
+    "index": 90.9,
+    "engagement": 100.0,
+    "composure": 98.8,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9626,
+    "dist_10": 3.42,
+    "naive_focus": 72.5,
+    "naive_on_screen": 0.89,
+    "det": 4,
+    "truth_eps": 4,
+    "tp": 4,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     87.3,
+     93.6
+    ],
+    "touch_first": 0.26,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 4,
+    "true_on_task": 0.8822,
+    "true_dist_10": 11.26,
+    "oracle_focus": 55.3,
+    "focus": 54.4,
+    "index": 72.6,
+    "engagement": 100.0,
+    "composure": 100.0,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.8775,
+    "dist_10": 11.5,
+    "naive_focus": 55.4,
+    "naive_on_screen": 0.822,
+    "det": 13,
+    "truth_eps": 13,
+    "tp": 13,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     68.0,
+     78.0
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 5,
+    "true_on_task": 0.9553,
+    "true_dist_10": 4.167,
+    "oracle_focus": 81.3,
+    "focus": 80.5,
+    "index": 88.3,
+    "engagement": 99.9,
+    "composure": 97.6,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9543,
+    "dist_10": 4.25,
+    "naive_focus": 73.4,
+    "naive_on_screen": 0.894,
+    "det": 5,
+    "truth_eps": 5,
+    "tp": 5,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     84.3,
+     92.1
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.26
+   },
+   {
+    "profile": "P09",
+    "seed": 6,
+    "true_on_task": 0.9431,
+    "true_dist_10": 5.957,
+    "oracle_focus": 73.0,
+    "focus": 71.9,
+    "index": 83.1,
+    "engagement": 100.0,
+    "composure": 100.0,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9422,
+    "dist_10": 6.07,
+    "naive_focus": 69.4,
+    "naive_on_screen": 0.878,
+    "det": 7,
+    "truth_eps": 7,
+    "tp": 7,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "fading",
+    "settles": false,
+    "interval": [
+     79.3,
+     86.5
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P09",
+    "seed": 7,
+    "true_on_task": 0.9026,
+    "true_dist_10": 9.167,
+    "oracle_focus": 59.7,
+    "focus": 58.9,
+    "index": 75.3,
+    "engagement": 100.0,
+    "composure": 99.7,
+    "abstain": false,
+    "confidence": "high",
+    "on_task": 0.9004,
+    "dist_10": 9.38,
+    "naive_focus": 61.2,
+    "naive_on_screen": 0.845,
+    "det": 11,
+    "truth_eps": 11,
+    "tp": 11,
+    "false_per_10": 0.0,
+    "handoff": true,
+    "pattern": "intermittent",
+    "settles": false,
+    "interval": [
+     71.2,
+     79.1
+    ],
+    "touch_first": 0.0,
+    "touch_last": 0.0
+   },
+   {
+    "profile": "P10",
+    "seed": 0,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.072,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 1,
+    "true_on_task": 0.9592,
+    "true_dist_10": 3.333,
+    "oracle_focus": 84.9,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.079,
+    "det": 0,
+    "truth_eps": 4,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 2,
+    "true_on_task": 0.9689,
+    "true_dist_10": 1.667,
+    "oracle_focus": 92.6,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.071,
+    "det": 0,
+    "truth_eps": 2,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 3,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.077,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 4,
+    "true_on_task": 1.0,
+    "true_dist_10": 0.0,
+    "oracle_focus": 100.0,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.075,
+    "det": 0,
+    "truth_eps": 0,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 5,
+    "true_on_task": 0.9154,
+    "true_dist_10": 6.667,
+    "oracle_focus": 66.9,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.066,
+    "det": 0,
+    "truth_eps": 8,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 6,
+    "true_on_task": 0.9889,
+    "true_dist_10": 0.851,
+    "oracle_focus": 97.4,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.075,
+    "det": 0,
+    "truth_eps": 1,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   },
+   {
+    "profile": "P10",
+    "seed": 7,
+    "true_on_task": 0.9762,
+    "true_dist_10": 1.667,
+    "oracle_focus": 93.9,
+    "focus": null,
+    "index": null,
+    "engagement": null,
+    "composure": null,
+    "abstain": true,
+    "confidence": "none",
+    "on_task": 1.0,
+    "dist_10": null,
+    "naive_focus": 0.0,
+    "naive_on_screen": 0.072,
+    "det": 0,
+    "truth_eps": 2,
+    "tp": 0,
+    "false_per_10": 0.0,
+    "handoff": false,
+    "pattern": "insufficient signal",
+    "settles": null,
+    "interval": null,
+    "touch_first": null,
+    "touch_last": null
+   }
+  ]
+ },
+ "selftest": [
+  {
+   "test": "dimension weights sum to 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "index weights sum to 1 and composure is not in the index",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "every mapping curve is monotone and stays in 0-100",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "map_value interpolates and clamps",
+   "passed": true,
+   "detail": "F1(0.86)=64.99999999999999"
+  },
+  {
+   "test": "decision weight is 0",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "simulator is deterministic",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "distracted profile scores lower focus than focused profile",
+   "passed": true,
+   "detail": "47.5 < 96.8"
+  },
+  {
+   "test": "behaviour report validates against its schema",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "schema rejects a non-zero decision weight",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "poor video abstains with no scores",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "insight wording has no emotion or character labels",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "text report renders",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "timeline phases are ordered and non-overlapping",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

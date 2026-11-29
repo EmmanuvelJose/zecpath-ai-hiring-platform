@@ -1,0 +1,78 @@
+[
+  {
+    "job_id": "JD-BE-01",
+    "title": "Backend Engineer",
+    "category": "tech",
+    "required_skills": [
+      "python",
+      "sql",
+      "fastapi",
+      "docker",
+      "kubernetes"
+    ],
+    "preferred_skills": [
+      "aws",
+      "terraform"
+    ],
+    "min_years": 3.0,
+    "required_degree": "bachelor",
+    "text": "Backend Engineer. Build and operate distributed Python services with FastAPI, containerised with Docker and orchestrated on Kubernetes. Strong SQL and relational data modelling. Experience running services on AWS and managing infrastructure as code with Terraform is a plus. You will own service reliability, API design and database performance."
+  },
+  {
+    "job_id": "JD-DA-02",
+    "title": "Data Analyst",
+    "category": "tech",
+    "required_skills": [
+      "sql",
+      "excel",
+      "python",
+      "tableau",
+      "statistics"
+    ],
+    "preferred_skills": [
+      "powerbi",
+      "r"
+    ],
+    "min_years": 2.0,
+    "required_degree": "bachelor",
+    "text": "Data Analyst. Turn raw business data into decisions. Advanced SQL, Excel modelling, Python for analysis, and dashboarding in Tableau. Solid grounding in statistics and experiment design. Power BI and R welcome. You will partner with product and finance on reporting."
+  },
+  {
+    "job_id": "JD-HR-03",
+    "title": "HR Business Partner",
+    "category": "non_tech",
+    "required_skills": [
+      "recruitment",
+      "employee relations",
+      "hr policy",
+      "onboarding",
+      "stakeholder management"
+    ],
+    "preferred_skills": [
+      "hris",
+      "labour law"
+    ],
+    "min_years": 4.0,
+    "required_degree": "bachelor",
+    "text": "HR Business Partner. Own recruitment and employee relations for a business unit. Draft and apply HR policy, run onboarding, and manage senior stakeholders. Familiarity with HRIS platforms and Indian labour law preferred. You will advise managers on people decisions."
+  },
+  {
+    "job_id": "JD-SE-04",
+    "title": "Sales Executive",
+    "category": "non_tech",
+    "required_skills": [
+      "b2b sales",
+      "crm",
+      "negotiation",
+      "lead generation",
+      "pipeline management"
+    ],
+    "preferred_skills": [
+      "salesforce",
+      "forecasting"
+    ],
+    "min_years": 2.0,
+    "required_degree": null,
+    "text": "Sales Executive. Own a B2B pipeline end to end: lead generation, qualification, negotiation and close. Disciplined CRM hygiene and accurate pipeline management. Salesforce and forecasting experience preferred. You will carry a quota and report weekly on pipeline."
+  }
+]

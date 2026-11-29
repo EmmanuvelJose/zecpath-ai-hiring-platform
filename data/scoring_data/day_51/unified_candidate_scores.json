@@ -1,0 +1,3237 @@
+{
+  "schema": "zecpath/cross-round-aggregation/1.0",
+  "version": "1.0.0",
+  "model_version": "HFS-1.0",
+  "as_of": "2026-10-04",
+  "sources": {
+    "day13": {
+      "file": "ats_engine/ats_scoring_engine.py",
+      "sha256_16": "39209e817c33354f"
+    },
+    "day26": {
+      "file": "screening_ai/screening_scoring_engine.py",
+      "sha256_16": "77f67d35972de56f"
+    },
+    "day45": {
+      "file": "data/interview_ai_data/day_45/hr_interview_demo_handover.json",
+      "sha256_16": "48fcf6dcfb89b494"
+    },
+    "day46": {
+      "file": "interview_ai/technical_interview_blueprint.py",
+      "sha256_16": "6541dd12773b5ff2"
+    },
+    "day47": {
+      "file": "data/interview_ai_data/day_47/technical_evaluation_reports.json",
+      "sha256_16": "8b792a21ebe5dc40"
+    },
+    "day50": {
+      "file": "data/interview_ai_data/day_50/machine_test_scoring_model.json",
+      "sha256_16": "d43f4134059b4dbf"
+    }
+  },
+  "framework": {
+    "rounds": {
+      "ats": {
+        "name": "ATS resume match",
+        "day": 13,
+        "native": "Day 13 ATS score 0-100",
+        "anchors": [
+          [
+            0,
+            0
+          ],
+          [
+            52,
+            50
+          ],
+          [
+            72,
+            70
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "anchor_source": "Day 32 ATS decision engine: review 52, advance 72",
+        "kind": "claimed"
+      },
+      "screening": {
+        "name": "AI screening call",
+        "day": 26,
+        "native": "Day 26 overall score 0-100",
+        "anchors": [
+          [
+            0,
+            0
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            75,
+            70
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "anchor_source": "Day 26 recommendation thresholds: hold 50, advance 75",
+        "kind": "stated"
+      },
+      "hr": {
+        "name": "HR interview",
+        "day": 45,
+        "native": "Day 45 HR score 0-100",
+        "anchors": [
+          [
+            0,
+            0
+          ],
+          [
+            55,
+            50
+          ],
+          [
+            70,
+            70
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "anchor_source": "Day 45 scorecard: review at 55, advance at 70",
+        "kind": "demonstrated"
+      },
+      "technical": {
+        "name": "Technical interview",
+        "day": 47,
+        "native": "Day 47 demonstrated level minus the band bar (levels)",
+        "anchors": [
+          [
+            -3.0,
+            0
+          ],
+          [
+            -1.0,
+            50
+          ],
+          [
+            -0.25,
+            70
+          ],
+          [
+            0.5,
+            85
+          ],
+          [
+            1.5,
+            100
+          ]
+        ],
+        "anchor_source": "Day 47 fit cuts: developing -1.0, meets -0.25, exceeds +0.5",
+        "kind": "demonstrated"
+      },
+      "machine_test": {
+        "name": "Machine test",
+        "day": 50,
+        "native": "Day 50 session score 0-100",
+        "anchors": [
+          [
+            0,
+            0
+          ],
+          [
+            45,
+            50
+          ],
+          [
+            65,
+            70
+          ],
+          [
+            80,
+            85
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "anchor_source": "Day 50 bands: Developing 45, Proficient 65, Strong 80",
+        "kind": "demonstrated"
+      }
+    },
+    "normalized_scale": {
+      "50": "round's minimum bar",
+      "70": "round's advance bar",
+      "85+": "clearly above"
+    },
+    "weight_profiles": {
+      "mern_fullstack": {
+        "ats": 0.1,
+        "screening": 0.1,
+        "hr": 0.15,
+        "technical": 0.35,
+        "machine_test": 0.3
+      },
+      "java_backend": {
+        "ats": 0.1,
+        "screening": 0.1,
+        "hr": 0.15,
+        "technical": 0.4,
+        "machine_test": 0.25
+      },
+      "devops_engineer": {
+        "ats": 0.1,
+        "screening": 0.1,
+        "hr": 0.15,
+        "technical": 0.3,
+        "machine_test": 0.35
+      },
+      "data_analyst": {
+        "ats": 0.1,
+        "screening": 0.1,
+        "hr": 0.2,
+        "technical": 0.3,
+        "machine_test": 0.3
+      },
+      "frontend_react": {
+        "ats": 0.1,
+        "screening": 0.1,
+        "hr": 0.15,
+        "technical": 0.3,
+        "machine_test": 0.35
+      },
+      "customer_success": {
+        "ats": 0.2,
+        "screening": 0.35,
+        "hr": 0.45,
+        "technical": 0.0,
+        "machine_test": 0.0
+      },
+      "default": {
+        "ats": 0.15,
+        "screening": 0.15,
+        "hr": 0.2,
+        "technical": 0.25,
+        "machine_test": 0.25
+      }
+    },
+    "profile_rationale": {
+      "mern_fullstack": "full-stack work is split between design talk and building: interview and work sample close",
+      "java_backend": "service design and concurrency show best in the interview (system design for seniors)",
+      "devops_engineer": "pipelines and config files are hands-on: the file / debugging tasks carry most",
+      "data_analyst": "stakeholder communication matters more: HR 0.20; analysis split interview / file task",
+      "frontend_react": "UI work is judged on built code: machine test leads",
+      "customer_success": "no technical rounds; conversation quality (screening + HR) carries 0.80",
+      "default": "unknown role: balanced profile, a recruiter should pick a role"
+    },
+    "band_shifts": {
+      "junior": [
+        [
+          "ats",
+          "machine_test",
+          0.05
+        ]
+      ],
+      "mid": [],
+      "senior": [
+        [
+          "machine_test",
+          "technical",
+          0.05
+        ]
+      ]
+    },
+    "must_pass": {
+      "default": [
+        "technical",
+        "machine_test"
+      ],
+      "customer_success": [
+        "hr"
+      ]
+    },
+    "fit_bands": [
+      [
+        80.0,
+        "Strong fit"
+      ],
+      [
+        70.0,
+        "Good fit"
+      ],
+      [
+        60.0,
+        "Moderate fit"
+      ],
+      [
+        50.0,
+        "Weak fit"
+      ],
+      [
+        0.0,
+        "Not a fit"
+      ]
+    ],
+    "advice": {
+      "Strong fit": "Proceed to offer discussion",
+      "Good fit": "Proceed to offer discussion",
+      "Moderate fit": "Panel review before any offer",
+      "Weak fit": "Do not proceed unless the panel disagrees",
+      "Not a fit": "Do not proceed unless the panel disagrees"
+    },
+    "gates": {
+      "G1": "integrity hold: an integrity finding from any round puts the recommendation on hold (score kept)",
+      "G2": "must-pass round below its minimum bar (NRS < 50): fit capped at 59.9",
+      "G3": "evidence conflict: demonstrated rounds straddle the bars (one >= 70, another < 50) or the claimed rounds exceed the demonstrated ones by >= 15 NRS -> a person reviews first",
+      "G4": "provisional: completed rounds carry < 70% of the weight -> no final band"
+    },
+    "uncertainty": {
+      "z90": 1.645,
+      "pending_round_sd": 10.0,
+      "machine_test_sd": {
+        "high": 3.0,
+        "medium": 5.0,
+        "low": 8.0
+      }
+    },
+    "hr_stand_in": {
+      "T01": "D02",
+      "T02": "D03",
+      "T03": "D01",
+      "T04": "D04",
+      "T05": "D08",
+      "C01": "D05",
+      "C02": "D06"
+    }
+  },
+  "unified_score_schema": {
+    "type": "object",
+    "required": [
+      "schema",
+      "score_id",
+      "model_version",
+      "candidate",
+      "hiring_fit",
+      "weights",
+      "rounds",
+      "gates",
+      "consistency",
+      "explanation",
+      "decision",
+      "audit"
+    ],
+    "properties": {
+      "schema": {
+        "type": "string",
+        "enum": [
+          "zecpath/unified-candidate-score/1.0"
+        ]
+      },
+      "candidate": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "requisition",
+          "role",
+          "experience_band"
+        ]
+      },
+      "hiring_fit": {
+        "type": "object",
+        "required": [
+          "score",
+          "interval90",
+          "band",
+          "coverage",
+          "provisional"
+        ],
+        "properties": {
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "coverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "rounds": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "round",
+            "status",
+            "weight_configured",
+            "weight_applied",
+            "points"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "completed",
+                "pending",
+                "not_applicable"
+              ]
+            }
+          }
+        }
+      },
+      "decision": {
+        "type": "object",
+        "required": [
+          "ai_recommendation",
+          "decided_by",
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending human review"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "candidates": [
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-4094F5F7F2",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "T01",
+        "requisition": "REQ-T01",
+        "title": "MERN Stack Developer",
+        "role": "mern_fullstack",
+        "experience_band": "junior",
+        "relevant_years": 2.08
+      },
+      "hiring_fit": {
+        "score": 81.0,
+        "unit": "%",
+        "raw_weighted": 81.0,
+        "interval90": [
+          76.2,
+          85.8
+        ],
+        "band": "Strong fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 5,
+        "rounds_applicable": 5,
+        "reference_percentile": 85.0
+      },
+      "weights": {
+        "profile": "mern_fullstack",
+        "configured": {
+          "ats": 0.05,
+          "screening": 0.1,
+          "hr": 0.15,
+          "technical": 0.35,
+          "machine_test": 0.35
+        },
+        "derivation": [
+          "profile 'mern_fullstack'",
+          "junior band: ats -0.05 -> machine_test +0.05"
+        ],
+        "rationale": "full-stack work is split between design talk and building: interview and work sample close",
+        "must_pass": [
+          "technical",
+          "machine_test"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.05,
+          "status": "completed",
+          "native": {
+            "score": 77.41,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "77.41/100 (software_engineer weights)",
+            "recommendation": "advance"
+          },
+          "normalized": 75.8,
+          "sd": 9.0,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 5/6: express, git, mongodb, node.js, react",
+            "sub-scores: skill_match 83.33, experience_relevance 100, semantic_similarity 35.86",
+            "missing (weight re-normalized by Day 13): education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-T01"
+          },
+          "weight_applied": 0.05,
+          "points": 3.79,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 97.0,
+            "scale": "Day 26 overall score 0-100",
+            "label": "97.0/100",
+            "recommendation": "advance"
+          },
+          "normalized": 96.4,
+          "sd": 6.0,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 95.5, experience 96.25, availability 97.0, salary 98.5"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-T01"
+          },
+          "weight_applied": 0.1,
+          "points": 9.64,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.15,
+          "status": "completed",
+          "native": {
+            "score": 71.3,
+            "scale": "Day 45 HR score 0-100",
+            "label": "71.3/100 (Good)",
+            "recommendation": "Advance"
+          },
+          "normalized": 71.3,
+          "sd": 4.13,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 61.3 x 0.45",
+            "Communication 67.0 x 0.2",
+            "Confidence 69.0 x 0.15",
+            "Consistency 92.1 x 0.2",
+            "90% range 65.3-77.3; weight profile technical_role; mode full"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_fd9539860051",
+            "session": "D02"
+          },
+          "weight_applied": 0.15,
+          "points": 10.69,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.35,
+          "status": "completed",
+          "native": {
+            "score": 0.24,
+            "scale": "Day 47 demonstrated level minus the band bar (levels)",
+            "label": "L2.24 vs bar L2 (Meets); absolute 45/100",
+            "recommendation": "Advance"
+          },
+          "normalized": 79.8,
+          "sd": 7.33,
+          "confidence": "medium",
+          "flags": [
+            "misconceptions: 1 (SC-MERN-3)"
+          ],
+          "integrity": [],
+          "evidence": [
+            "demonstrated L2.24 vs junior bar L2 (+0.24, Meets); 80% interval L1.75-L2.75",
+            "absolute technical score 45/100 (not used for the fit: depends on the band)",
+            "parameters: accuracy 1.82/4, depth 1.99/4, reasoning 1.85/4, applicability 1.56/4"
+          ],
+          "source": {
+            "day": 47,
+            "ref": "TER-T01-T01-tech"
+          },
+          "weight_applied": 0.35,
+          "points": 27.93,
+          "anchors": "Day 47 fit cuts: developing -1.0, meets -0.25, exceeds +0.5"
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.35,
+          "status": "completed",
+          "native": {
+            "score": 77.6,
+            "scale": "Day 50 session score 0-100",
+            "label": "77.6/100 (Proficient)",
+            "recommendation": "Proficient"
+          },
+          "normalized": 82.6,
+          "sd": 3.0,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "components: correctness 89.4, efficiency 89.4, code_quality 83.7, approach 63.9, timeliness 100.0",
+            "tasks: C1 79.0, D1 64.0, F1 98.2, S1 73.1",
+            "43 tests executed, 4 runs"
+          ],
+          "source": {
+            "day": 50,
+            "ref": "MT-B8E5F46AB5"
+          },
+          "weight_applied": 0.35,
+          "points": 28.91,
+          "anchors": "Day 50 bands: Developing 45, Proficient 65, Strong 80"
+        }
+      ],
+      "gates": [],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 25.1,
+          "rounds": [
+            "screening",
+            "hr"
+          ],
+          "status": "ok",
+          "note": "highest screening 96.4, lowest hr 71.3"
+        },
+        {
+          "check": "claimed_vs_demonstrated",
+          "value": 8.2,
+          "status": "ok",
+          "note": "mean of ATS + screening minus mean of HR + technical + machine test"
+        },
+        {
+          "check": "bar_straddle",
+          "value": 11.3,
+          "rounds": [
+            "machine_test",
+            "hr"
+          ],
+          "status": "ok",
+          "note": "demonstrated rounds: machine_test 82.6 vs hr 71.3"
+        },
+        {
+          "check": "interview_vs_work_sample",
+          "value": -2.8,
+          "status": "ok",
+          "note": "technical interview NRS minus machine test NRS"
+        }
+      ],
+      "explanation": [
+        "Machine test: 77.6/100 (Proficient) -> normalized 82.6 x applied weight 0.350 = 28.9 pts",
+        "Technical interview: L2.24 vs bar L2 (Meets); absolute 45/100 -> normalized 79.8 x applied weight 0.350 = 27.9 pts",
+        "HR interview: 71.3/100 (Good) -> normalized 71.3 x applied weight 0.150 = 10.7 pts",
+        "AI screening call: 97.0/100 -> normalized 96.4 x applied weight 0.100 = 9.6 pts",
+        "ATS resume match: 77.41/100 (software_engineer weights) -> normalized 75.8 x applied weight 0.050 = 3.8 pts",
+        "Weighted sum 81.0",
+        "Strongest round: AI screening call (96.4); weakest: HR interview (71.3)"
+      ],
+      "decision": {
+        "ai_recommendation": "Proceed to offer discussion",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 80.96,
+          "raw_weighted": 81.0,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "932575987eecf01f",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-T01"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-T01"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_fd9539860051",
+            "session": "D02"
+          },
+          "technical": {
+            "day": 47,
+            "ref": "TER-T01-T01-tech"
+          },
+          "machine_test": {
+            "day": 50,
+            "ref": "MT-B8E5F46AB5"
+          }
+        }
+      }
+    },
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-5F59B694A4",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "T02",
+        "requisition": "REQ-T02",
+        "title": "Senior Java Engineer (Spring Boot, Microservices)",
+        "role": "java_backend",
+        "experience_band": "senior",
+        "relevant_years": 7.67
+      },
+      "hiring_fit": {
+        "score": 55.0,
+        "unit": "%",
+        "raw_weighted": 55.0,
+        "interval90": [
+          46.4,
+          63.6
+        ],
+        "band": "Weak fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 5,
+        "rounds_applicable": 5,
+        "reference_percentile": 11.1
+      },
+      "weights": {
+        "profile": "java_backend",
+        "configured": {
+          "ats": 0.1,
+          "screening": 0.1,
+          "hr": 0.15,
+          "technical": 0.45,
+          "machine_test": 0.2
+        },
+        "derivation": [
+          "profile 'java_backend'",
+          "senior band: machine_test -0.05 -> technical +0.05"
+        ],
+        "rationale": "service design and concurrency show best in the interview (system design for seniors)",
+        "must_pass": [
+          "technical",
+          "machine_test"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 79.34,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "79.34/100 (software_engineer weights)",
+            "recommendation": "advance"
+          },
+          "normalized": 77.9,
+          "sd": 9.9,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 4/5: docker, kafka, postgresql, spring boot",
+            "sub-scores: skill_match 80.0, experience_relevance 100, semantic_similarity 52.03",
+            "missing (weight re-normalized by Day 13): education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-T02"
+          },
+          "weight_applied": 0.1,
+          "points": 7.79,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 81.1,
+            "scale": "Day 26 overall score 0-100",
+            "label": "81.1/100",
+            "recommendation": "manual_review"
+          },
+          "normalized": 77.3,
+          "sd": 13.2,
+          "confidence": "medium",
+          "flags": [
+            "screening review: Q020, Q021, Q051"
+          ],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 95.5, experience 84.25, availability 97.0, salary 43.0",
+            "inconsistency ['Q021', 'Q020']: Q021 claims 9.0 year(s) of skill-specific experience, which exceeds the 7.5 year(s) of total experience reported in Q020"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-T02"
+          },
+          "weight_applied": 0.1,
+          "points": 7.73,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.15,
+          "status": "completed",
+          "native": {
+            "score": 60.5,
+            "scale": "Day 45 HR score 0-100",
+            "label": "60.5/100 (Borderline)",
+            "recommendation": "Human review"
+          },
+          "normalized": 57.3,
+          "sd": 3.8,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 45.5 x 0.45",
+            "Communication 76.2 x 0.2",
+            "Confidence 82.7 x 0.15",
+            "Consistency 63.8 x 0.2",
+            "90% range 55.8-65.2; weight profile technical_role; mode full"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_1ffd004d1ece",
+            "session": "D03"
+          },
+          "weight_applied": 0.15,
+          "points": 8.59,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.45,
+          "status": "completed",
+          "native": {
+            "score": -1.41,
+            "scale": "Day 47 demonstrated level minus the band bar (levels)",
+            "label": "L2.59 vs bar L4 (Gap); absolute 52/100",
+            "recommendation": "Do not advance"
+          },
+          "normalized": 39.8,
+          "sd": 10.85,
+          "confidence": "medium",
+          "flags": [
+            "below_band",
+            "shallow_pattern: 8 of 14 answers shallow/buzzword/parroting/off-topic"
+          ],
+          "integrity": [],
+          "evidence": [
+            "demonstrated L2.59 vs senior bar L4 (-1.41, Gap); 80% interval L2.05-L3.15",
+            "absolute technical score 52/100 (not used for the fit: depends on the band)",
+            "parameters: accuracy 2.29/4, depth 1.11/4, reasoning 1.12/4, applicability 0.8/4"
+          ],
+          "source": {
+            "day": 47,
+            "ref": "TER-T02-T02-tech"
+          },
+          "weight_applied": 0.45,
+          "points": 17.91,
+          "anchors": "Day 47 fit cuts: developing -1.0, meets -0.25, exceeds +0.5"
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.2,
+          "status": "completed",
+          "native": {
+            "score": 59.9,
+            "scale": "Day 50 session score 0-100",
+            "label": "59.9/100 (Developing)",
+            "recommendation": "Developing"
+          },
+          "normalized": 64.9,
+          "sd": 3.0,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "components: correctness 50.1, efficiency 50.1, code_quality 99.2, approach 63.4, timeliness 100.0",
+            "tasks: C1 52.3, D1 64.0, F1 70.8, S1 58.6",
+            "43 tests executed, 4 runs"
+          ],
+          "source": {
+            "day": 50,
+            "ref": "MT-450350CAF4"
+          },
+          "weight_applied": 0.2,
+          "points": 12.98,
+          "anchors": "Day 50 bands: Developing 45, Proficient 65, Strong 80"
+        }
+      ],
+      "gates": [
+        {
+          "gate": "G2",
+          "effect": "cap not binding (fit already below it)",
+          "why": [
+            "technical NRS 39.8 below its minimum bar"
+          ]
+        },
+        {
+          "gate": "G3",
+          "effect": "a person reviews the conflicting rounds first",
+          "why": [
+            "claimed_vs_demonstrated 23.6: mean of ATS + screening minus mean of HR + technical + machine test"
+          ]
+        }
+      ],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 38.1,
+          "rounds": [
+            "ats",
+            "technical"
+          ],
+          "status": "wide",
+          "note": "highest ats 77.9, lowest technical 39.8"
+        },
+        {
+          "check": "claimed_vs_demonstrated",
+          "value": 23.6,
+          "status": "claims above evidence",
+          "note": "mean of ATS + screening minus mean of HR + technical + machine test"
+        },
+        {
+          "check": "bar_straddle",
+          "value": 25.1,
+          "rounds": [
+            "machine_test",
+            "technical"
+          ],
+          "status": "ok",
+          "note": "demonstrated rounds: machine_test 64.9 vs technical 39.8"
+        },
+        {
+          "check": "interview_vs_work_sample",
+          "value": -25.1,
+          "status": "differs",
+          "note": "technical interview NRS minus machine test NRS"
+        }
+      ],
+      "explanation": [
+        "Technical interview: L2.59 vs bar L4 (Gap); absolute 52/100 -> normalized 39.8 x applied weight 0.450 = 17.9 pts",
+        "Machine test: 59.9/100 (Developing) -> normalized 64.9 x applied weight 0.200 = 13.0 pts",
+        "HR interview: 60.5/100 (Borderline) -> normalized 57.3 x applied weight 0.150 = 8.6 pts",
+        "ATS resume match: 79.34/100 (software_engineer weights) -> normalized 77.9 x applied weight 0.100 = 7.8 pts",
+        "AI screening call: 81.1/100 -> normalized 77.3 x applied weight 0.100 = 7.7 pts",
+        "Weighted sum 55.0",
+        "5.0 pts below the next band (Moderate fit)",
+        "Strongest round: ATS resume match (77.9); weakest: Technical interview (39.8)",
+        "G2: cap not binding (fit already below it) - technical NRS 39.8 below its minimum bar",
+        "G3: a person reviews the conflicting rounds first - claimed_vs_demonstrated 23.6: mean of ATS + screening minus mean of HR + technical + machine test"
+      ],
+      "decision": {
+        "ai_recommendation": "Do not proceed unless the panel disagrees",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 55.01,
+          "raw_weighted": 55.0,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "49e46347d3d1dd84",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-T02"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-T02"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_1ffd004d1ece",
+            "session": "D03"
+          },
+          "technical": {
+            "day": 47,
+            "ref": "TER-T02-T02-tech"
+          },
+          "machine_test": {
+            "day": 50,
+            "ref": "MT-450350CAF4"
+          }
+        }
+      }
+    },
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-03C388C14B",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "T03",
+        "requisition": "REQ-T03",
+        "title": "Site Reliability Engineer",
+        "role": "devops_engineer",
+        "experience_band": "mid",
+        "relevant_years": 4.92
+      },
+      "hiring_fit": {
+        "score": 91.4,
+        "unit": "%",
+        "raw_weighted": 91.4,
+        "interval90": [
+          87.6,
+          95.2
+        ],
+        "band": "Strong fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 5,
+        "rounds_applicable": 5,
+        "reference_percentile": 97.4
+      },
+      "weights": {
+        "profile": "devops_engineer",
+        "configured": {
+          "ats": 0.1,
+          "screening": 0.1,
+          "hr": 0.15,
+          "technical": 0.3,
+          "machine_test": 0.35
+        },
+        "derivation": [
+          "profile 'devops_engineer'"
+        ],
+        "rationale": "pipelines and config files are hands-on: the file / debugging tasks carry most",
+        "must_pass": [
+          "technical",
+          "machine_test"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 77.71,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "77.71/100 (software_engineer weights)",
+            "recommendation": "advance"
+          },
+          "normalized": 76.1,
+          "sd": 9.9,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 5/6: aws, kubernetes, linux, prometheus, terraform",
+            "sub-scores: skill_match 83.33, experience_relevance 100, semantic_similarity 37.21",
+            "missing (weight re-normalized by Day 13): education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-T03"
+          },
+          "weight_applied": 0.1,
+          "points": 7.61,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 97.0,
+            "scale": "Day 26 overall score 0-100",
+            "label": "97.0/100",
+            "recommendation": "advance"
+          },
+          "normalized": 96.4,
+          "sd": 6.0,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 95.5, experience 96.25, availability 97.0, salary 98.5"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-T03"
+          },
+          "weight_applied": 0.1,
+          "points": 9.64,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.15,
+          "status": "completed",
+          "native": {
+            "score": 79.8,
+            "scale": "Day 45 HR score 0-100",
+            "label": "79.8/100 (Good)",
+            "recommendation": "Advance"
+          },
+          "normalized": 79.8,
+          "sd": 3.5,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 69.0 x 0.45",
+            "Communication 83.0 x 0.2",
+            "Confidence 88.7 x 0.15",
+            "Consistency 94.1 x 0.2",
+            "90% range 74.0-85.5; weight profile technical_role; mode full"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_f0ebbe7fda32",
+            "session": "D01"
+          },
+          "weight_applied": 0.15,
+          "points": 11.97,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.3,
+          "status": "completed",
+          "native": {
+            "score": 0.93,
+            "scale": "Day 47 demonstrated level minus the band bar (levels)",
+            "label": "L3.93 vs bar L3 (Exceeds); absolute 79/100",
+            "recommendation": "Advance"
+          },
+          "normalized": 91.5,
+          "sd": 5.93,
+          "confidence": "medium",
+          "flags": [
+            "above_band",
+            "note: integrity_low@turn9"
+          ],
+          "integrity": [],
+          "evidence": [
+            "demonstrated L3.93 vs mid bar L3 (+0.93, Exceeds); 80% interval L3.45-L4.45",
+            "absolute technical score 79/100 (not used for the fit: depends on the band)",
+            "parameters: accuracy 2.71/4, depth 2.3/4, reasoning 2.97/4, applicability 2.08/4"
+          ],
+          "source": {
+            "day": 47,
+            "ref": "TER-T03-T03-tech"
+          },
+          "weight_applied": 0.3,
+          "points": 27.45,
+          "anchors": "Day 47 fit cuts: developing -1.0, meets -0.25, exceeds +0.5"
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.35,
+          "status": "completed",
+          "native": {
+            "score": 99.0,
+            "scale": "Day 50 session score 0-100",
+            "label": "99.0/100 (Strong)",
+            "recommendation": "Strong"
+          },
+          "normalized": 99.2,
+          "sd": 2.1,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "components: correctness 100.0, efficiency 100.0, code_quality 98.8, approach 96.6, timeliness 100.0",
+            "tasks: C1 100.0, D1 98.3, F1 99.1, S1 98.8",
+            "43 tests executed, 9 runs"
+          ],
+          "source": {
+            "day": 50,
+            "ref": "MT-7D326F42BD"
+          },
+          "weight_applied": 0.35,
+          "points": 34.72,
+          "anchors": "Day 50 bands: Developing 45, Proficient 65, Strong 80"
+        }
+      ],
+      "gates": [],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 23.1,
+          "rounds": [
+            "machine_test",
+            "ats"
+          ],
+          "status": "ok",
+          "note": "highest machine_test 99.2, lowest ats 76.1"
+        },
+        {
+          "check": "claimed_vs_demonstrated",
+          "value": -3.9,
+          "status": "ok",
+          "note": "mean of ATS + screening minus mean of HR + technical + machine test"
+        },
+        {
+          "check": "bar_straddle",
+          "value": 19.4,
+          "rounds": [
+            "machine_test",
+            "hr"
+          ],
+          "status": "ok",
+          "note": "demonstrated rounds: machine_test 99.2 vs hr 79.8"
+        },
+        {
+          "check": "interview_vs_work_sample",
+          "value": -7.7,
+          "status": "ok",
+          "note": "technical interview NRS minus machine test NRS"
+        }
+      ],
+      "explanation": [
+        "Machine test: 99.0/100 (Strong) -> normalized 99.2 x applied weight 0.350 = 34.7 pts",
+        "Technical interview: L3.93 vs bar L3 (Exceeds); absolute 79/100 -> normalized 91.5 x applied weight 0.300 = 27.4 pts",
+        "HR interview: 79.8/100 (Good) -> normalized 79.8 x applied weight 0.150 = 12.0 pts",
+        "AI screening call: 97.0/100 -> normalized 96.4 x applied weight 0.100 = 9.6 pts",
+        "ATS resume match: 77.71/100 (software_engineer weights) -> normalized 76.1 x applied weight 0.100 = 7.6 pts",
+        "Weighted sum 91.4",
+        "Strongest round: Machine test (99.2); weakest: ATS resume match (76.1)"
+      ],
+      "decision": {
+        "ai_recommendation": "Proceed to offer discussion",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 91.39,
+          "raw_weighted": 91.4,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "4f4d3a10bac0df5b",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-T03"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-T03"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_f0ebbe7fda32",
+            "session": "D01"
+          },
+          "technical": {
+            "day": 47,
+            "ref": "TER-T03-T03-tech"
+          },
+          "machine_test": {
+            "day": 50,
+            "ref": "MT-7D326F42BD"
+          }
+        }
+      }
+    },
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-74FCE777C5",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "T04",
+        "requisition": "REQ-DA-01",
+        "title": "Data Analyst",
+        "role": "data_analyst",
+        "experience_band": "mid",
+        "relevant_years": 3.83
+      },
+      "hiring_fit": {
+        "score": 78.3,
+        "unit": "%",
+        "raw_weighted": 78.3,
+        "interval90": [
+          72.6,
+          84.0
+        ],
+        "band": "Good fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 5,
+        "rounds_applicable": 5,
+        "reference_percentile": 80.5
+      },
+      "weights": {
+        "profile": "data_analyst",
+        "configured": {
+          "ats": 0.1,
+          "screening": 0.1,
+          "hr": 0.2,
+          "technical": 0.3,
+          "machine_test": 0.3
+        },
+        "derivation": [
+          "profile 'data_analyst'"
+        ],
+        "rationale": "stakeholder communication matters more: HR 0.20; analysis split interview / file task",
+        "must_pass": [
+          "technical",
+          "machine_test"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 90.5,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "90.5/100 (data_scientist weights)",
+            "recommendation": "advance"
+          },
+          "normalized": 89.8,
+          "sd": 9.9,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 6/6: a/b testing, pandas, power bi, python, sql, statistics",
+            "sub-scores: skill_match 100.0, experience_relevance 100, semantic_similarity 62.02",
+            "missing (weight re-normalized by Day 13): education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-T04"
+          },
+          "weight_applied": 0.1,
+          "points": 8.98,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 93.76,
+            "scale": "Day 26 overall score 0-100",
+            "label": "93.76/100",
+            "recommendation": "advance"
+          },
+          "normalized": 92.5,
+          "sd": 6.0,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 95.5, experience 96.25, availability 76.75, salary 98.5"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-T04"
+          },
+          "weight_applied": 0.1,
+          "points": 9.25,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.2,
+          "status": "completed",
+          "native": {
+            "score": 75.3,
+            "scale": "Day 45 HR score 0-100",
+            "label": "75.3/100 (Good)",
+            "recommendation": "Human review"
+          },
+          "normalized": 75.3,
+          "sd": 3.98,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 60.4 x 0.45",
+            "Communication 79.6 x 0.2",
+            "Confidence 89.3 x 0.15",
+            "Consistency 93.9 x 0.2",
+            "90% range 68.9-81.6; weight profile technical_role; mode full"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_05e549cf30a4",
+            "session": "D04"
+          },
+          "weight_applied": 0.2,
+          "points": 15.06,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.3,
+          "status": "completed",
+          "native": {
+            "score": 0.31,
+            "scale": "Day 47 demonstrated level minus the band bar (levels)",
+            "label": "L3.31 vs bar L3 (Meets); absolute 66/100",
+            "recommendation": "Advance"
+          },
+          "normalized": 81.2,
+          "sd": 6.83,
+          "confidence": "medium",
+          "flags": [
+            "misconceptions: 1 (SC-DA-4)"
+          ],
+          "integrity": [],
+          "evidence": [
+            "demonstrated L3.31 vs mid bar L3 (+0.31, Meets); 80% interval L2.85-L3.8",
+            "absolute technical score 66/100 (not used for the fit: depends on the band)",
+            "parameters: accuracy 2.32/4, depth 2.22/4, reasoning 2.61/4, applicability 2.25/4"
+          ],
+          "source": {
+            "day": 47,
+            "ref": "TER-T04-T04-tech"
+          },
+          "weight_applied": 0.3,
+          "points": 24.36,
+          "anchors": "Day 47 fit cuts: developing -1.0, meets -0.25, exceeds +0.5"
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.3,
+          "status": "completed",
+          "native": {
+            "score": 64.0,
+            "scale": "Day 50 session score 0-100",
+            "label": "64.0/100 (Developing)",
+            "recommendation": "Developing"
+          },
+          "normalized": 69.0,
+          "sd": 8.0,
+          "confidence": "low",
+          "flags": [
+            "session caps SC1 (raw 73.0)"
+          ],
+          "integrity": [
+            "machine test: 5 integrity items handed to Day 49 (C1 H1, C1 S5, D1 H1, F1 S5, S1 S5)"
+          ],
+          "evidence": [
+            "components: correctness 72.7, efficiency 72.7, code_quality 99.2, approach 59.5, timeliness 100.0",
+            "tasks: C1 40.3, D1 43.9, F1 93.7, S1 92.7",
+            "43 tests executed, 2 runs"
+          ],
+          "source": {
+            "day": 50,
+            "ref": "MT-E1C030C18A"
+          },
+          "weight_applied": 0.3,
+          "points": 20.7,
+          "anchors": "Day 50 bands: Developing 45, Proficient 65, Strong 80"
+        }
+      ],
+      "gates": [
+        {
+          "gate": "G1",
+          "effect": "recommendation on hold",
+          "why": [
+            "machine test: 5 integrity items handed to Day 49 (C1 H1, C1 S5, D1 H1, F1 S5, S1 S5)"
+          ]
+        },
+        {
+          "gate": "G3",
+          "effect": "a person reviews the conflicting rounds first",
+          "why": [
+            "claimed_vs_demonstrated 16.0: mean of ATS + screening minus mean of HR + technical + machine test"
+          ]
+        }
+      ],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 23.5,
+          "rounds": [
+            "screening",
+            "machine_test"
+          ],
+          "status": "ok",
+          "note": "highest screening 92.5, lowest machine_test 69.0"
+        },
+        {
+          "check": "claimed_vs_demonstrated",
+          "value": 16.0,
+          "status": "claims above evidence",
+          "note": "mean of ATS + screening minus mean of HR + technical + machine test"
+        },
+        {
+          "check": "bar_straddle",
+          "value": 12.2,
+          "rounds": [
+            "technical",
+            "machine_test"
+          ],
+          "status": "ok",
+          "note": "demonstrated rounds: technical 81.2 vs machine_test 69.0"
+        },
+        {
+          "check": "interview_vs_work_sample",
+          "value": 12.2,
+          "status": "ok",
+          "note": "technical interview NRS minus machine test NRS"
+        }
+      ],
+      "explanation": [
+        "Technical interview: L3.31 vs bar L3 (Meets); absolute 66/100 -> normalized 81.2 x applied weight 0.300 = 24.4 pts",
+        "Machine test: 64.0/100 (Developing) -> normalized 69.0 x applied weight 0.300 = 20.7 pts",
+        "HR interview: 75.3/100 (Good) -> normalized 75.3 x applied weight 0.200 = 15.1 pts",
+        "AI screening call: 93.76/100 -> normalized 92.5 x applied weight 0.100 = 9.2 pts",
+        "ATS resume match: 90.5/100 (data_scientist weights) -> normalized 89.8 x applied weight 0.100 = 9.0 pts",
+        "Weighted sum 78.3",
+        "1.7 pts below the next band (Strong fit)",
+        "Strongest round: AI screening call (92.5); weakest: Machine test (69.0)",
+        "G1: recommendation on hold - machine test: 5 integrity items handed to Day 49 (C1 H1, C1 S5, D1 H1, F1 S5, S1 S5)",
+        "G3: a person reviews the conflicting rounds first - claimed_vs_demonstrated 16.0: mean of ATS + screening minus mean of HR + technical + machine test"
+      ],
+      "decision": {
+        "ai_recommendation": "Hold - integrity review before any decision",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 78.35,
+          "raw_weighted": 78.3,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "bf5fe45e055988cf",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-T04"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-T04"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_05e549cf30a4",
+            "session": "D04"
+          },
+          "technical": {
+            "day": 47,
+            "ref": "TER-T04-T04-tech"
+          },
+          "machine_test": {
+            "day": 50,
+            "ref": "MT-E1C030C18A"
+          }
+        }
+      }
+    },
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-DA887E4C79",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "T05",
+        "requisition": "REQ-T05",
+        "title": "UI Developer",
+        "role": "frontend_react",
+        "experience_band": "junior",
+        "relevant_years": 0.25
+      },
+      "hiring_fit": {
+        "score": 79.6,
+        "unit": "%",
+        "raw_weighted": 79.6,
+        "interval90": [
+          74.2,
+          85.0
+        ],
+        "band": "Good fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 5,
+        "rounds_applicable": 5,
+        "reference_percentile": 76.4
+      },
+      "weights": {
+        "profile": "frontend_react",
+        "configured": {
+          "ats": 0.05,
+          "screening": 0.1,
+          "hr": 0.15,
+          "technical": 0.3,
+          "machine_test": 0.4
+        },
+        "derivation": [
+          "profile 'frontend_react'",
+          "junior band: ats -0.05 -> machine_test +0.05"
+        ],
+        "rationale": "UI work is judged on built code: machine test leads",
+        "must_pass": [
+          "technical",
+          "machine_test"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.05,
+          "status": "completed",
+          "native": {
+            "score": 50.0,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "50.0/100 (software_engineer weights)",
+            "recommendation": "reject"
+          },
+          "normalized": 48.1,
+          "sd": 11.0,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 3/5: css, react, typescript",
+            "sub-scores: skill_match 60.0, semantic_similarity 27.5",
+            "missing (weight re-normalized by Day 13): experience_relevance, education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-T05"
+          },
+          "weight_applied": 0.05,
+          "points": 2.41,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.1,
+          "status": "completed",
+          "native": {
+            "score": 81.85,
+            "scale": "Day 26 overall score 0-100",
+            "label": "81.85/100",
+            "recommendation": "manual_review"
+          },
+          "normalized": 78.2,
+          "sd": 8.4,
+          "confidence": "medium",
+          "flags": [
+            "screening review: Q051"
+          ],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 95.5, experience 86.12, availability 97.0, salary 43.0"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-T05"
+          },
+          "weight_applied": 0.1,
+          "points": 7.82,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.15,
+          "status": "completed",
+          "native": {
+            "score": 70.0,
+            "scale": "Day 45 HR score 0-100",
+            "label": "70.0/100 (Good)",
+            "recommendation": "Advance"
+          },
+          "normalized": 70.0,
+          "sd": 3.16,
+          "confidence": "high",
+          "flags": [
+            "HR mode 'content_only': delivery not analysed (Day 45 re-weights to content only)"
+          ],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 55.0 x 0.3",
+            "Communication 77.2 x 0.35",
+            "Confidence 79.2 x 0.2",
+            "Consistency 83.3 x 0.15",
+            "90% range 65.5-74.4; weight profile customer_facing; mode content_only"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_8b087779adf6",
+            "session": "D08"
+          },
+          "weight_applied": 0.15,
+          "points": 10.5,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.3,
+          "status": "completed",
+          "native": {
+            "score": -0.2,
+            "scale": "Day 47 demonstrated level minus the band bar (levels)",
+            "label": "L1.8 vs bar L2 (Meets); absolute 36/100",
+            "recommendation": "Advance with reservations"
+          },
+          "normalized": 71.0,
+          "sd": 9.87,
+          "confidence": "medium",
+          "flags": [
+            "shallow_pattern: 5 of 12 answers shallow/buzzword/parroting/off-topic",
+            "misconceptions: 1 (SC-FE-2)"
+          ],
+          "integrity": [],
+          "evidence": [
+            "demonstrated L1.8 vs junior bar L2 (-0.20, Meets); 80% interval L1.25-L2.35",
+            "absolute technical score 36/100 (not used for the fit: depends on the band)",
+            "parameters: accuracy 1.92/4, depth 2.41/4, reasoning 2.45/4, applicability 1.57/4"
+          ],
+          "source": {
+            "day": 47,
+            "ref": "TER-T05-T05-tech"
+          },
+          "weight_applied": 0.3,
+          "points": 21.3,
+          "anchors": "Day 47 fit cuts: developing -1.0, meets -0.25, exceeds +0.5"
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.4,
+          "status": "completed",
+          "native": {
+            "score": 91.9,
+            "scale": "Day 50 session score 0-100",
+            "label": "91.9/100 (Strong)",
+            "recommendation": "Strong"
+          },
+          "normalized": 93.9,
+          "sd": 2.1,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "components: correctness 100.0, efficiency 92.6, code_quality 98.6, approach 86.8, timeliness 70.3",
+            "tasks: C1 94.9, D1 93.9, F1 94.8, S1 68.2",
+            "43 tests executed, 19 runs"
+          ],
+          "source": {
+            "day": 50,
+            "ref": "MT-FD383A4CDA"
+          },
+          "weight_applied": 0.4,
+          "points": 37.56,
+          "anchors": "Day 50 bands: Developing 45, Proficient 65, Strong 80"
+        }
+      ],
+      "gates": [],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 45.8,
+          "rounds": [
+            "machine_test",
+            "ats"
+          ],
+          "status": "wide",
+          "note": "highest machine_test 93.9, lowest ats 48.1"
+        },
+        {
+          "check": "claimed_vs_demonstrated",
+          "value": -15.1,
+          "status": "evidence above claims",
+          "note": "mean of ATS + screening minus mean of HR + technical + machine test"
+        },
+        {
+          "check": "bar_straddle",
+          "value": 23.9,
+          "rounds": [
+            "machine_test",
+            "hr"
+          ],
+          "status": "ok",
+          "note": "demonstrated rounds: machine_test 93.9 vs hr 70.0"
+        },
+        {
+          "check": "interview_vs_work_sample",
+          "value": -22.9,
+          "status": "differs",
+          "note": "technical interview NRS minus machine test NRS"
+        }
+      ],
+      "explanation": [
+        "Machine test: 91.9/100 (Strong) -> normalized 93.9 x applied weight 0.400 = 37.6 pts",
+        "Technical interview: L1.8 vs bar L2 (Meets); absolute 36/100 -> normalized 71.0 x applied weight 0.300 = 21.3 pts",
+        "HR interview: 70.0/100 (Good) -> normalized 70.0 x applied weight 0.150 = 10.5 pts",
+        "AI screening call: 81.85/100 -> normalized 78.2 x applied weight 0.100 = 7.8 pts",
+        "ATS resume match: 50.0/100 (software_engineer weights) -> normalized 48.1 x applied weight 0.050 = 2.4 pts",
+        "Weighted sum 79.6",
+        "0.4 pts below the next band (Strong fit)",
+        "Strongest round: Machine test (93.9); weakest: ATS resume match (48.1)"
+      ],
+      "decision": {
+        "ai_recommendation": "Proceed to offer discussion",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 79.59,
+          "raw_weighted": 79.6,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "26f243bf301eaa6c",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-T05"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-T05"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_8b087779adf6",
+            "session": "D08"
+          },
+          "technical": {
+            "day": 47,
+            "ref": "TER-T05-T05-tech"
+          },
+          "machine_test": {
+            "day": 50,
+            "ref": "MT-FD383A4CDA"
+          }
+        }
+      }
+    },
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-B4A9E3620D",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "C01",
+        "requisition": "REQ-CS-02",
+        "title": "Customer Success Associate",
+        "role": "customer_success",
+        "experience_band": "junior",
+        "relevant_years": 0.0
+      },
+      "hiring_fit": {
+        "score": 75.0,
+        "unit": "%",
+        "raw_weighted": 75.0,
+        "interval90": [
+          67.3,
+          82.7
+        ],
+        "band": "Good fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 3,
+        "rounds_applicable": 3,
+        "reference_percentile": null
+      },
+      "weights": {
+        "profile": "customer_success",
+        "configured": {
+          "ats": 0.2,
+          "screening": 0.35,
+          "hr": 0.45,
+          "technical": 0.0,
+          "machine_test": 0.0
+        },
+        "derivation": [
+          "profile 'customer_success'"
+        ],
+        "rationale": "no technical rounds; conversation quality (screening + HR) carries 0.80",
+        "must_pass": [
+          "hr"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.2,
+          "status": "completed",
+          "native": {
+            "score": 63.16,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "63.16/100 (sales_executive weights)",
+            "recommendation": "review"
+          },
+          "normalized": 61.2,
+          "sd": 11.0,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 5/6: communication, crm, customer support, english, ticketing",
+            "sub-scores: skill_match 83.33, semantic_similarity 46.36",
+            "missing (weight re-normalized by Day 13): experience_relevance, education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-C01"
+          },
+          "weight_applied": 0.2,
+          "points": 12.24,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.35,
+          "status": "completed",
+          "native": {
+            "score": 91.6,
+            "scale": "Day 26 overall score 0-100",
+            "label": "91.6/100",
+            "recommendation": "manual_review"
+          },
+          "normalized": 89.9,
+          "sd": 10.8,
+          "confidence": "medium",
+          "flags": [
+            "screening review: Q020, Q021"
+          ],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 95.5, experience 83.5, availability 97.0, salary 97.0",
+            "inconsistency ['Q021', 'Q020']: Q021 claims 1.0 year(s) of skill-specific experience, which exceeds the 0.0 year(s) of total experience reported in Q020"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-C01"
+          },
+          "weight_applied": 0.35,
+          "points": 31.46,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.45,
+          "status": "completed",
+          "native": {
+            "score": 69.6,
+            "scale": "Day 45 HR score 0-100",
+            "label": "69.6/100 (Good)",
+            "recommendation": "Human review"
+          },
+          "normalized": 69.5,
+          "sd": 3.62,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 54.6 x 0.3",
+            "Communication 81.4 x 0.35",
+            "Confidence 86.4 x 0.2",
+            "Consistency 88.5 x 0.15",
+            "90% range 64.6-74.7; weight profile customer_facing; mode full"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_a41ee203825d",
+            "session": "D05"
+          },
+          "weight_applied": 0.45,
+          "points": 31.28,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.0,
+          "status": "not_applicable",
+          "weight_applied": 0.0,
+          "points": 0.0
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.0,
+          "status": "not_applicable",
+          "weight_applied": 0.0,
+          "points": 0.0
+        }
+      ],
+      "gates": [],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 28.7,
+          "rounds": [
+            "screening",
+            "ats"
+          ],
+          "status": "ok",
+          "note": "highest screening 89.9, lowest ats 61.2"
+        }
+      ],
+      "explanation": [
+        "AI screening call: 91.6/100 -> normalized 89.9 x applied weight 0.350 = 31.5 pts",
+        "HR interview: 69.6/100 (Good) -> normalized 69.5 x applied weight 0.450 = 31.3 pts",
+        "ATS resume match: 63.16/100 (sales_executive weights) -> normalized 61.2 x applied weight 0.200 = 12.2 pts",
+        "Weighted sum 75.0",
+        "5.0 pts below the next band (Strong fit)",
+        "Strongest round: AI screening call (89.9); weakest: ATS resume match (61.2)"
+      ],
+      "decision": {
+        "ai_recommendation": "Proceed to offer discussion",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 74.98,
+          "raw_weighted": 75.0,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "87707f1797a628fb",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-C01"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-C01"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_a41ee203825d",
+            "session": "D05"
+          }
+        }
+      }
+    },
+    {
+      "schema": "zecpath/unified-candidate-score/1.0",
+      "score_id": "UCS-F6DCAC0CA3",
+      "model_version": "HFS-1.0",
+      "as_of": "2026-10-04",
+      "candidate": {
+        "candidate_id": "C02",
+        "requisition": "REQ-CS-02",
+        "title": "Customer Success Associate",
+        "role": "customer_success",
+        "experience_band": "junior",
+        "relevant_years": 0.0
+      },
+      "hiring_fit": {
+        "score": 40.3,
+        "unit": "%",
+        "raw_weighted": 40.3,
+        "interval90": [
+          33.0,
+          47.6
+        ],
+        "band": "Not a fit",
+        "coverage": 1.0,
+        "provisional": false,
+        "rounds_completed": 3,
+        "rounds_applicable": 3,
+        "reference_percentile": null
+      },
+      "weights": {
+        "profile": "customer_success",
+        "configured": {
+          "ats": 0.2,
+          "screening": 0.35,
+          "hr": 0.45,
+          "technical": 0.0,
+          "machine_test": 0.0
+        },
+        "derivation": [
+          "profile 'customer_success'"
+        ],
+        "rationale": "no technical rounds; conversation quality (screening + HR) carries 0.80",
+        "must_pass": [
+          "hr"
+        ]
+      },
+      "rounds": [
+        {
+          "round": "ats",
+          "name": "ATS resume match",
+          "weight_configured": 0.2,
+          "status": "completed",
+          "native": {
+            "score": 13.53,
+            "scale": "Day 13 ATS score 0-100",
+            "label": "13.53/100 (sales_executive weights)",
+            "recommendation": "reject"
+          },
+          "normalized": 13.0,
+          "sd": 11.0,
+          "confidence": "medium",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "skills matched 1/6: communication",
+            "sub-scores: skill_match 16.67, semantic_similarity 10.91",
+            "missing (weight re-normalized by Day 13): experience_relevance, education_alignment"
+          ],
+          "source": {
+            "day": 13,
+            "ref": "ATS-C02"
+          },
+          "weight_applied": 0.2,
+          "points": 2.6,
+          "anchors": "Day 32 ATS decision engine: review 52, advance 72"
+        },
+        {
+          "round": "screening",
+          "name": "AI screening call",
+          "weight_configured": 0.35,
+          "status": "completed",
+          "native": {
+            "score": 54.31,
+            "scale": "Day 26 overall score 0-100",
+            "label": "54.31/100",
+            "recommendation": "manual_review"
+          },
+          "normalized": 53.4,
+          "sd": 10.4,
+          "confidence": "medium",
+          "flags": [
+            "screening review: Q030, Q021, Q041, Q051"
+          ],
+          "integrity": [],
+          "evidence": [
+            "6 questions, importance-weighted; categories general 100.0, skills 43.0, experience 59.88, availability 43.0, salary 43.0"
+          ],
+          "source": {
+            "day": 26,
+            "ref": "SCR-C02"
+          },
+          "weight_applied": 0.35,
+          "points": 18.69,
+          "anchors": "Day 26 recommendation thresholds: hold 50, advance 75"
+        },
+        {
+          "round": "hr",
+          "name": "HR interview",
+          "weight_configured": 0.45,
+          "status": "completed",
+          "native": {
+            "score": 46.5,
+            "scale": "Day 45 HR score 0-100",
+            "label": "46.5/100 (Weak)",
+            "recommendation": "Hold - human decision"
+          },
+          "normalized": 42.3,
+          "sd": 2.89,
+          "confidence": "high",
+          "flags": [],
+          "integrity": [],
+          "evidence": [
+            "Answer relevance 31.5 x 0.3",
+            "Communication 68.8 x 0.35",
+            "Confidence 73.1 x 0.2",
+            "Consistency 80.8 x 0.15",
+            "90% range 41.2-51.7; weight profile customer_facing; mode full"
+          ],
+          "source": {
+            "day": 45,
+            "ref": "int_7ef010bd3b9f",
+            "session": "D06"
+          },
+          "weight_applied": 0.45,
+          "points": 19.04,
+          "anchors": "Day 45 scorecard: review at 55, advance at 70"
+        },
+        {
+          "round": "technical",
+          "name": "Technical interview",
+          "weight_configured": 0.0,
+          "status": "not_applicable",
+          "weight_applied": 0.0,
+          "points": 0.0
+        },
+        {
+          "round": "machine_test",
+          "name": "Machine test",
+          "weight_configured": 0.0,
+          "status": "not_applicable",
+          "weight_applied": 0.0,
+          "points": 0.0
+        }
+      ],
+      "gates": [
+        {
+          "gate": "G2",
+          "effect": "cap not binding (fit already below it)",
+          "why": [
+            "hr NRS 42.3 below its minimum bar"
+          ]
+        }
+      ],
+      "consistency": [
+        {
+          "check": "spread",
+          "value": 40.4,
+          "rounds": [
+            "screening",
+            "ats"
+          ],
+          "status": "wide",
+          "note": "highest screening 53.4, lowest ats 13.0"
+        }
+      ],
+      "explanation": [
+        "HR interview: 46.5/100 (Weak) -> normalized 42.3 x applied weight 0.450 = 19.0 pts",
+        "AI screening call: 54.31/100 -> normalized 53.4 x applied weight 0.350 = 18.7 pts",
+        "ATS resume match: 13.53/100 (sales_executive weights) -> normalized 13.0 x applied weight 0.200 = 2.6 pts",
+        "Weighted sum 40.3",
+        "9.7 pts below the next band (Weak fit)",
+        "Strongest round: AI screening call (53.4); weakest: ATS resume match (13.0)",
+        "G2: cap not binding (fit already below it) - hr NRS 42.3 below its minimum bar"
+      ],
+      "decision": {
+        "ai_recommendation": "Do not proceed unless the panel disagrees",
+        "decided_by": "hiring panel (recruiter + hiring manager)",
+        "status": "pending human review",
+        "reviewer": null,
+        "reviewer_decision": null,
+        "note": "advisory only: the Hiring Fit Score informs, a person decides"
+      },
+      "audit": {
+        "reconciliation": {
+          "sum_of_points": 40.32,
+          "raw_weighted": 40.3,
+          "cap_adjustment": 0.0
+        },
+        "weights_sha": "87707f1797a628fb",
+        "anchors_sha": "7cb9841efe421a98",
+        "engine_version": "1.0.0",
+        "round_refs": {
+          "ats": {
+            "day": 13,
+            "ref": "ATS-C02"
+          },
+          "screening": {
+            "day": 26,
+            "ref": "SCR-C02"
+          },
+          "hr": {
+            "day": 45,
+            "ref": "int_7ef010bd3b9f",
+            "session": "D06"
+          }
+        }
+      }
+    }
+  ],
+  "timelines": {
+    "T01": [
+      {
+        "after": "ats",
+        "score": 75.8,
+        "interval90": [
+          60.2,
+          91.4
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.05
+      },
+      {
+        "after": "screening",
+        "score": 89.5,
+        "interval90": [
+          75.5,
+          100.0
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.15
+      },
+      {
+        "after": "hr",
+        "score": 80.4,
+        "interval90": [
+          68.8,
+          92.0
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.3
+      },
+      {
+        "after": "technical",
+        "score": 80.1,
+        "interval90": [
+          72.8,
+          87.4
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.65
+      },
+      {
+        "after": "machine_test",
+        "score": 81.0,
+        "interval90": [
+          76.2,
+          85.8
+        ],
+        "band": "Strong fit",
+        "coverage": 1.0
+      }
+    ],
+    "T02": [
+      {
+        "after": "ats",
+        "score": 77.9,
+        "interval90": [
+          63.0,
+          92.8
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.1
+      },
+      {
+        "after": "screening",
+        "score": 77.6,
+        "interval90": [
+          64.2,
+          91.0
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.2
+      },
+      {
+        "after": "hr",
+        "score": 68.9,
+        "interval90": [
+          57.8,
+          80.0
+        ],
+        "band": "Provisional - Moderate fit",
+        "coverage": 0.35
+      },
+      {
+        "after": "technical",
+        "score": 52.5,
+        "interval90": [
+          43.4,
+          61.6
+        ],
+        "band": "Weak fit",
+        "coverage": 0.8
+      },
+      {
+        "after": "machine_test",
+        "score": 55.0,
+        "interval90": [
+          46.4,
+          63.6
+        ],
+        "band": "Weak fit",
+        "coverage": 1.0
+      }
+    ],
+    "T03": [
+      {
+        "after": "ats",
+        "score": 76.1,
+        "interval90": [
+          61.2,
+          91.0
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.1
+      },
+      {
+        "after": "screening",
+        "score": 86.2,
+        "interval90": [
+          72.9,
+          99.5
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.2
+      },
+      {
+        "after": "hr",
+        "score": 83.5,
+        "interval90": [
+          72.6,
+          94.4
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.35
+      },
+      {
+        "after": "technical",
+        "score": 87.2,
+        "interval90": [
+          80.4,
+          94.0
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.65
+      },
+      {
+        "after": "machine_test",
+        "score": 91.4,
+        "interval90": [
+          87.6,
+          95.2
+        ],
+        "band": "Strong fit",
+        "coverage": 1.0
+      }
+    ],
+    "T04": [
+      {
+        "after": "ats",
+        "score": 89.8,
+        "interval90": [
+          74.9,
+          100.0
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.1
+      },
+      {
+        "after": "screening",
+        "score": 91.2,
+        "interval90": [
+          77.9,
+          100.0
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.2
+      },
+      {
+        "after": "hr",
+        "score": 83.2,
+        "interval90": [
+          73.1,
+          93.3
+        ],
+        "band": "Provisional - Strong fit",
+        "coverage": 0.4
+      },
+      {
+        "after": "technical",
+        "score": 82.4,
+        "interval90": [
+          76.0,
+          88.8
+        ],
+        "band": "Strong fit",
+        "coverage": 0.7
+      },
+      {
+        "after": "machine_test",
+        "score": 78.3,
+        "interval90": [
+          72.6,
+          84.0
+        ],
+        "band": "Good fit",
+        "coverage": 1.0
+      }
+    ],
+    "T05": [
+      {
+        "after": "ats",
+        "score": 48.1,
+        "interval90": [
+          32.4,
+          63.8
+        ],
+        "band": "Provisional - Not a fit",
+        "coverage": 0.05
+      },
+      {
+        "after": "screening",
+        "score": 68.2,
+        "interval90": [
+          54.1,
+          82.3
+        ],
+        "band": "Provisional - Moderate fit",
+        "coverage": 0.15
+      },
+      {
+        "after": "hr",
+        "score": 69.1,
+        "interval90": [
+          57.4,
+          80.8
+        ],
+        "band": "Provisional - Moderate fit",
+        "coverage": 0.3
+      },
+      {
+        "after": "technical",
+        "score": 70.0,
+        "interval90": [
+          61.6,
+          78.4
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.6
+      },
+      {
+        "after": "machine_test",
+        "score": 79.6,
+        "interval90": [
+          74.2,
+          85.0
+        ],
+        "band": "Good fit",
+        "coverage": 1.0
+      }
+    ],
+    "C01": [
+      {
+        "after": "ats",
+        "score": 61.2,
+        "interval90": [
+          47.6,
+          74.8
+        ],
+        "band": "Provisional - Moderate fit",
+        "coverage": 0.2
+      },
+      {
+        "after": "screening",
+        "score": 79.5,
+        "interval90": [
+          69.2,
+          89.8
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.55
+      },
+      {
+        "after": "hr",
+        "score": 75.0,
+        "interval90": [
+          67.3,
+          82.7
+        ],
+        "band": "Good fit",
+        "coverage": 1.0
+      }
+    ],
+    "C02": [
+      {
+        "after": "ats",
+        "score": 13.0,
+        "interval90": [
+          0.0,
+          26.6
+        ],
+        "band": "Provisional - Not a fit",
+        "coverage": 0.2
+      },
+      {
+        "after": "screening",
+        "score": 38.7,
+        "interval90": [
+          28.5,
+          48.9
+        ],
+        "band": "Provisional - Not a fit",
+        "coverage": 0.55
+      },
+      {
+        "after": "hr",
+        "score": 40.3,
+        "interval90": [
+          33.0,
+          47.6
+        ],
+        "band": "Not a fit",
+        "coverage": 1.0
+      }
+    ]
+  },
+  "naive_average_view": {
+    "T01": 73.7,
+    "T02": 66.6,
+    "T03": 86.5,
+    "T04": 77.9,
+    "T05": 66.0,
+    "C01": 74.8,
+    "C02": 38.1
+  },
+  "calculator_examples": [
+    {
+      "role": "java_backend",
+      "band": "senior",
+      "inputs": {
+        "ats": 80,
+        "screening": 80,
+        "hr": 72
+      },
+      "hiring_fit": {
+        "score": 75.0,
+        "unit": "%",
+        "raw_weighted": 75.0,
+        "interval90": [
+          64.1,
+          85.9
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.35,
+        "provisional": true,
+        "rounds_completed": 3,
+        "rounds_applicable": 5
+      },
+      "points": {
+        "ats": 22.46,
+        "screening": 21.71,
+        "hr": 30.86,
+        "technical": 0.0,
+        "machine_test": 0.0
+      },
+      "needed_for_good_fit": {
+        "technical": -0.48,
+        "machine_test": 44.9
+      },
+      "needed_for_strong_fit": {
+        "technical": 0.57,
+        "machine_test": 99.85
+      }
+    },
+    {
+      "role": "frontend_react",
+      "band": "junior",
+      "inputs": {
+        "ats": 45,
+        "screening": 70,
+        "hr": 70,
+        "technical": 0.1
+      },
+      "hiring_fit": {
+        "score": 70.6,
+        "unit": "%",
+        "raw_weighted": 70.6,
+        "interval90": [
+          63.2,
+          78.0
+        ],
+        "band": "Provisional - Good fit",
+        "coverage": 0.6,
+        "provisional": true,
+        "rounds_completed": 4,
+        "rounds_applicable": 5
+      },
+      "points": {
+        "ats": 3.61,
+        "screening": 11.0,
+        "hr": 17.5,
+        "technical": 38.5,
+        "machine_test": 0.0
+      },
+      "needed_for_good_fit": {
+        "machine_test": 64.09
+      },
+      "needed_for_strong_fit": {
+        "machine_test": 92.12
+      }
+    }
+  ],
+  "validation": {
+    "population": {
+      "n": 1200,
+      "simulated": true,
+      "spearman_with_ability": {
+        "naive_average": 0.854,
+        "normalized_equal_weights": 0.934,
+        "hiring_fit": 0.934
+      },
+      "band_means_at_equal_ability": {
+        "naive_average": {
+          "junior": 59.2,
+          "mid": 64.9,
+          "senior": 69.8,
+          "senior_minus_junior": 10.6
+        },
+        "hiring_fit": {
+          "junior": 69.9,
+          "mid": 69.6,
+          "senior": 70.0,
+          "senior_minus_junior": 0.1
+        }
+      },
+      "provisional_interval_coverage": {
+        "after_round_3": 0.853,
+        "after_round_4": 0.97
+      },
+      "fit_deciles_by_role": {
+        "mern_fullstack": [
+          32.6,
+          56.7,
+          61.2,
+          64.5,
+          67.1,
+          70.6,
+          73.2,
+          75.9,
+          79.0,
+          85.4,
+          97.4
+        ],
+        "java_backend": [
+          24.6,
+          54.3,
+          59.9,
+          63.7,
+          67.4,
+          70.4,
+          73.2,
+          77.2,
+          80.8,
+          84.7,
+          95.1
+        ],
+        "devops_engineer": [
+          37.2,
+          54.7,
+          61.2,
+          65.9,
+          68.8,
+          71.1,
+          73.2,
+          75.8,
+          79.0,
+          84.3,
+          95.3
+        ],
+        "data_analyst": [
+          31.1,
+          54.6,
+          60.5,
+          63.7,
+          66.1,
+          69.5,
+          71.7,
+          75.9,
+          78.1,
+          82.5,
+          97.5
+        ],
+        "frontend_react": [
+          36.6,
+          53.4,
+          59.5,
+          63.8,
+          68.2,
+          71.0,
+          73.8,
+          77.6,
+          80.5,
+          84.2,
+          98.6
+        ]
+      }
+    },
+    "weight_sensitivity": {
+      "trials": 300,
+      "spread": 0.2,
+      "candidates": 7,
+      "mean_kendall_tau": 0.989,
+      "band_change_rate": 0.048,
+      "max_fit_move": 2.3
+    },
+    "schema_errors": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "T04": [],
+      "T05": [],
+      "C01": [],
+      "C02": []
+    }
+  },
+  "selftest": [
+    {
+      "test": "weights sum to 1: mern_fullstack/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: mern_fullstack/junior",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: mern_fullstack/junior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: mern_fullstack/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: mern_fullstack/mid",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: mern_fullstack/mid",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: mern_fullstack/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: mern_fullstack/senior",
+      "passed": true,
+      "detail": "0.4"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: mern_fullstack/senior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: java_backend/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: java_backend/junior",
+      "passed": true,
+      "detail": "0.4"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: java_backend/junior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: java_backend/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: java_backend/mid",
+      "passed": true,
+      "detail": "0.4"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: java_backend/mid",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: java_backend/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: java_backend/senior",
+      "passed": true,
+      "detail": "0.45"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: java_backend/senior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: devops_engineer/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: devops_engineer/junior",
+      "passed": true,
+      "detail": "0.4"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: devops_engineer/junior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: devops_engineer/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: devops_engineer/mid",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: devops_engineer/mid",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: devops_engineer/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: devops_engineer/senior",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: devops_engineer/senior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: data_analyst/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: data_analyst/junior",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: data_analyst/junior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: data_analyst/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: data_analyst/mid",
+      "passed": true,
+      "detail": "0.3"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: data_analyst/mid",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: data_analyst/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: data_analyst/senior",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: data_analyst/senior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: frontend_react/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: frontend_react/junior",
+      "passed": true,
+      "detail": "0.4"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: frontend_react/junior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: frontend_react/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: frontend_react/mid",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: frontend_react/mid",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: frontend_react/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: frontend_react/senior",
+      "passed": true,
+      "detail": "0.35"
+    },
+    {
+      "test": "demonstrated rounds >= 0.70: frontend_react/senior",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "weights sum to 1: customer_success/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: customer_success/junior",
+      "passed": true,
+      "detail": "0.45"
+    },
+    {
+      "test": "weights sum to 1: customer_success/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: customer_success/mid",
+      "passed": true,
+      "detail": "0.45"
+    },
+    {
+      "test": "weights sum to 1: customer_success/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: customer_success/senior",
+      "passed": true,
+      "detail": "0.45"
+    },
+    {
+      "test": "weights sum to 1: default/junior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: default/junior",
+      "passed": true,
+      "detail": "0.3"
+    },
+    {
+      "test": "weights sum to 1: default/mid",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: default/mid",
+      "passed": true,
+      "detail": "0.25"
+    },
+    {
+      "test": "weights sum to 1: default/senior",
+      "passed": true,
+      "detail": "1.0"
+    },
+    {
+      "test": "no round above 0.45: default/senior",
+      "passed": true,
+      "detail": "0.3"
+    },
+    {
+      "test": "anchors monotonic: ats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchor maps the round's bars to 50 and 70: ats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "denormalize inverts normalize: ats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchors monotonic: screening",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchor maps the round's bars to 50 and 70: screening",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "denormalize inverts normalize: screening",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchors monotonic: hr",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchor maps the round's bars to 50 and 70: hr",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "denormalize inverts normalize: hr",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchors monotonic: technical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchor maps the round's bars to 50 and 70: technical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "denormalize inverts normalize: technical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchors monotonic: machine_test",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "anchor maps the round's bars to 50 and 70: machine_test",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "denormalize inverts normalize: machine_test",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "every round at its advance bar -> fit 70",
+      "passed": true,
+      "detail": "70.0"
+    },
+    {
+      "test": "must-pass round below bar caps the fit (G2)",
+      "passed": true,
+      "detail": "59.9"
+    },
+    {
+      "test": "two paper rounds only -> provisional (G4)",
+      "passed": true,
+      "detail": "Provisional - Good fit"
+    },
+    {
+      "test": "customer success: technical rounds not applicable, coverage 1.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "integrity finding holds the recommendation (G1), score unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "what_if returns a native score per pending round",
+      "passed": true,
+      "detail": "{'technical': -0.48, 'machine_test': 44.9}"
+    },
+    {
+      "test": "deterministic score id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "points reconcile to the raw score",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "calculator object passes the schema",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "test": "junior band moves 0.05 from ATS to machine test",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

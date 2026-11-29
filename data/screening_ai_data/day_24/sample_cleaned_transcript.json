@@ -1,0 +1,119 @@
+[
+  {
+    "segment_id": "SEG-000",
+    "speaker": "ai",
+    "start_time": 0.0,
+    "end_time": 3.07,
+    "raw_text": "how many years of experience do you have",
+    "cleaned_text": "How many years of experience do you have?",
+    "confidence": 0.9,
+    "completion_status": "complete",
+    "provider": "n/a",
+    "silence_events": [],
+    "filler_words_removed": []
+  },
+  {
+    "segment_id": "SEG-001",
+    "speaker": "candidate",
+    "start_time": 4.5,
+    "end_time": 7.13,
+    "raw_text": "um so yeah I have like five years",
+    "cleaned_text": "I have 5 years.",
+    "confidence": 0.9,
+    "completion_status": "complete",
+    "provider": "demo-provider",
+    "silence_events": [],
+    "filler_words_removed": [
+      "so yeah",
+      "like",
+      "um"
+    ]
+  },
+  {
+    "segment_id": "SEG-002",
+    "speaker": "ai",
+    "start_time": 15.0,
+    "end_time": 17.08,
+    "raw_text": "are you willing to relocate",
+    "cleaned_text": "Are you willing to relocate?",
+    "confidence": 0.9,
+    "completion_status": "complete",
+    "provider": "n/a",
+    "silence_events": [],
+    "filler_words_removed": []
+  },
+  {
+    "segment_id": "SEG-003",
+    "speaker": "candidate",
+    "start_time": 18.5,
+    "end_time": 23.64,
+    "raw_text": "um well I would need to",
+    "cleaned_text": "Well I would need to …",
+    "confidence": 0.9,
+    "completion_status": "partial",
+    "provider": "demo-provider",
+    "silence_events": [
+      {
+        "after_word_index": 0,
+        "start_time": 18.7,
+        "end_time": 22.0,
+        "duration": 3.3
+      }
+    ],
+    "filler_words_removed": [
+      "um"
+    ]
+  },
+  {
+    "segment_id": "SEG-004",
+    "speaker": "ai",
+    "start_time": 26.0,
+    "end_time": 28.0,
+    "raw_text": "what is your notice period",
+    "cleaned_text": "What is your notice period?",
+    "confidence": 0.9,
+    "completion_status": "complete",
+    "provider": "n/a",
+    "silence_events": [],
+    "filler_words_removed": []
+  },
+  {
+    "segment_id": "SEG-005",
+    "speaker": "candidate",
+    "start_time": 30.0,
+    "end_time": 32.09,
+    "raw_text": "it is about thirty days but",
+    "cleaned_text": "It is about thirty days but …",
+    "confidence": 0.9,
+    "completion_status": "interrupted",
+    "provider": "demo-provider",
+    "silence_events": [],
+    "filler_words_removed": []
+  },
+  {
+    "segment_id": "SEG-006",
+    "speaker": "ai",
+    "start_time": 32.1,
+    "end_time": 34.42,
+    "raw_text": "sorry go ahead please continue",
+    "cleaned_text": "Sorry go ahead please continue.",
+    "confidence": 0.9,
+    "completion_status": "complete",
+    "provider": "n/a",
+    "silence_events": [],
+    "filler_words_removed": []
+  },
+  {
+    "segment_id": "SEG-007",
+    "speaker": "candidate",
+    "start_time": 0.0,
+    "end_time": 0.0,
+    "raw_text": "",
+    "cleaned_text": "",
+    "confidence": 0.0,
+    "completion_status": "silence_timeout",
+    "provider": "demo-provider",
+    "silence_events": [],
+    "filler_words_removed": []
+  }
+]

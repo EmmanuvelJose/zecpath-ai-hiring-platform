@@ -1,0 +1,86 @@
+{
+  "Introduction": {
+    "call_sequence_order": 1,
+    "question_ids": [
+      "Q001",
+      "Q002"
+    ],
+    "total_questions": 2,
+    "mandatory_questions": 2,
+    "optional_questions": 0,
+    "average_scoring_weight": 2.5
+  },
+  "Education": {
+    "call_sequence_order": 2,
+    "question_ids": [
+      "Q010",
+      "Q011",
+      "Q012"
+    ],
+    "total_questions": 3,
+    "mandatory_questions": 2,
+    "optional_questions": 1,
+    "average_scoring_weight": 2.33
+  },
+  "Experience": {
+    "call_sequence_order": 3,
+    "question_ids": [
+      "Q020",
+      "Q021",
+      "Q022",
+      "Q023"
+    ],
+    "total_questions": 4,
+    "mandatory_questions": 3,
+    "optional_questions": 1,
+    "average_scoring_weight": 3.75
+  },
+  "Skills": {
+    "call_sequence_order": 4,
+    "question_ids": [
+      "Q030",
+      "Q031",
+      "Q032"
+    ],
+    "total_questions": 3,
+    "mandatory_questions": 2,
+    "optional_questions": 1,
+    "average_scoring_weight": 3.33
+  },
+  "Location": {
+    "call_sequence_order": 5,
+    "question_ids": [
+      "Q040",
+      "Q041",
+      "Q042"
+    ],
+    "total_questions": 3,
+    "mandatory_questions": 2,
+    "optional_questions": 1,
+    "average_scoring_weight": 3.0
+  },
+  "Salary": {
+    "call_sequence_order": 6,
+    "question_ids": [
+      "Q050",
+      "Q051",
+      "Q052"
+    ],
+    "total_questions": 3,
+    "mandatory_questions": 2,
+    "optional_questions": 1,
+    "average_scoring_weight": 3.33
+  },
+  "Notice Period": {
+    "call_sequence_order": 7,
+    "question_ids": [
+      "Q060",
+      "Q061",
+      "Q062"
+    ],
+    "total_questions": 3,
+    "mandatory_questions": 2,
+    "optional_questions": 1,
+    "average_scoring_weight": 3.67
+  }
+}

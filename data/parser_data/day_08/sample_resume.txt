@@ -1,0 +1,11 @@
+SKILLS
+Python, Java, SQL, Machine Learning, NLP, Docker
+WORK EXPERIENCE
+Software Engineer at TechCorp, 2022-2024
+Managed a team of 4 developers, improved API latency by 30%
+EDUCATION
+Bachelor of Technology in Computer Science, ABC University, 2022
+CERTIFICATIONS
+AWS Certified Solutions Architect, Amazon, 2023
+PROJECTS
+Built a resume parsing tool using Python and spaCy

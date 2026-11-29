@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zecser.ai/schemas/per_question_score_breakdown.json",
+  "title": "PerQuestionScoreBreakdown",
+  "type": "object",
+  "required": [
+    "question_id",
+    "category",
+    "scoring_importance",
+    "parameters",
+    "raw_score",
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "question_id": {
+      "type": "string",
+      "pattern": "^Q\\d{3}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "skills",
+        "experience",
+        "availability",
+        "salary",
+        "general"
+      ]
+    },
+    "scoring_importance": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "parameters": {
+      "type": "object",
+      "required": [
+        "clarity",
+        "relevance",
+        "completeness",
+        "consistency"
+      ],
+      "properties": {
+        "clarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "completeness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "consistency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "raw_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "explanations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_review": {
+      "type": "boolean"
+    }
+  }
+}

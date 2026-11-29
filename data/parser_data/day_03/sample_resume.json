@@ -1,0 +1,23 @@
+{
+  "candidate_id": "CAND-0001",
+  "name": "Jordan Lee",
+  "email": "jordan.lee@example.com",
+  "phone": "+1-555-0192",
+  "skills": ["Python", "SQL", "Machine Learning", "REST APIs", "Git"],
+  "education": [
+    {
+      "degree": "B.Sc. Computer Science",
+      "institution": "State University",
+      "year": 2021
+    }
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "company": "TechCorp Inc.",
+      "duration_years": 2.5,
+      "description": "Built backend services and data pipelines using Python and PostgreSQL."
+    }
+  ],
+  "raw_text_path": "data/parser_data/day_03/sample_resume.txt"
+}

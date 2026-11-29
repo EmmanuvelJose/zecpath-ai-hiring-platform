@@ -1,0 +1,6954 @@
+{
+ "schema": "zecpath/optimization-report/1.0",
+ "version": "1.0.0",
+ "model_version": "FRA-1.1",
+ "replaces": "FRA-1.0",
+ "as_of": "2026-10-05",
+ "sources": {
+  "day52": {
+   "file": "scoring/final_recommendation_engine.py",
+   "sha256_16": "538295937e857cf3"
+  },
+  "day30": {
+   "file": "screening_ai/screening_optimization_suite.py",
+   "sha256_16": "3394d0e1e21ca97a"
+  },
+  "day52_inputs": {
+   "day51": {
+    "file": "scoring/cross_round_aggregation_engine.py",
+    "sha256_16": "676bc2f37459a05b"
+   },
+   "day48": {
+    "file": "data/interview_ai_data/day_48/behavioral_signal_model.json",
+    "sha256_16": "f4fef35b5e51d28e"
+   },
+   "day49": {
+    "file": "data/interview_ai_data/day_49/integrity_risk_model.json",
+    "sha256_16": "622334871f61e573"
+   },
+   "day51_inputs": {
+    "day13": {
+     "file": "ats_engine/ats_scoring_engine.py",
+     "sha256_16": "39209e817c33354f"
+    },
+    "day26": {
+     "file": "screening_ai/screening_scoring_engine.py",
+     "sha256_16": "77f67d35972de56f"
+    },
+    "day45": {
+     "file": "data/interview_ai_data/day_45/hr_interview_demo_handover.json",
+     "sha256_16": "48fcf6dcfb89b494"
+    },
+    "day46": {
+     "file": "interview_ai/technical_interview_blueprint.py",
+     "sha256_16": "6541dd12773b5ff2"
+    },
+    "day47": {
+     "file": "data/interview_ai_data/day_47/technical_evaluation_reports.json",
+     "sha256_16": "8b792a21ebe5dc40"
+    },
+    "day50": {
+     "file": "data/interview_ai_data/day_50/machine_test_scoring_model.json",
+     "sha256_16": "d43f4134059b4dbf"
+    }
+   }
+  }
+ },
+ "headline": {
+  "population": "held-out test population, n = 4000, seed 5402 (simulated)",
+  "rows": [
+   {
+    "metric": "incorrect automated decisions",
+    "fra10": 79,
+    "fra11": 62
+   },
+   {
+    "metric": "automated accuracy %",
+    "fra10": 96.76,
+    "fra11": 97.47
+   },
+   {
+    "metric": "hold rate (reviewer workload) %",
+    "fra10": 39.1,
+    "fra11": 38.78
+   },
+   {
+    "metric": "malpractice candidates selected %",
+    "fra10": 8.0,
+    "fra11": 4.8
+   },
+   {
+    "metric": "good honest candidates rejected %",
+    "fra10": 0.16,
+    "fra11": 0.11
+   },
+   {
+    "metric": "avoidable holds",
+    "fra10": 223,
+    "fra11": 246
+   },
+   {
+    "metric": "confidence calibration error (ECE) %",
+    "fra10": 6.92,
+    "fra11": 0.42
+   },
+   {
+    "metric": "90% interval coverage of the hidden fit %",
+    "fra10": 77.9,
+    "fra11": 91.1
+   },
+   {
+    "metric": "retest: Selected <-> Rejected flips (per 8000)",
+    "fra10": 21,
+    "fra11": 22
+   },
+   {
+    "metric": "intent accuracy, Day 51 real answers %",
+    "fra10": 90.48,
+    "fra11": 100.0
+   },
+   {
+    "metric": "intent accuracy, challenge holdout %",
+    "fra10": 60.32,
+    "fra11": 99.21
+   },
+   {
+    "metric": "intent accuracy, Day 30 mixed set %",
+    "fra10": 93.94,
+    "fra11": 98.56
+   },
+   {
+    "metric": "decision time per candidate (ms)",
+    "fra10": 0.157,
+    "fra11": 0.0479
+   }
+  ]
+ },
+ "refined_scoring_logic": {
+  "policy": {
+   "accept_line": 65.0,
+   "select_margin_sd": 1.0625,
+   "reject_margin_sd": 1.6875,
+   "r9_delta": 1.5,
+   "r5_delta": -2.0,
+   "low_confidence": 60.0,
+   "r3_confidence": 80.0,
+   "missing_integrity_factor": 0.92,
+   "p_hidden_malpractice": 0.0208
+  },
+  "rule_changes": [
+   {
+    "rule": "R6",
+    "fra10": "fixed bars: >= 70 Selected, 60-70 Hold, < 60 Rejected (+ R8 at 60% confidence)",
+    "fra11": "margin bars in calibrated sd around 65: >= 65 + 1.0625 sd Selected, < 65 - 1.6875 sd Rejected",
+    "why": "the bars now move with each candidate's real uncertainty: a precise profile is decided closer to 65, an uncertain one is held; the hold budget saved pays for R9"
+   },
+   {
+    "rule": "R9 (new)",
+    "fra10": "-",
+    "fra11": "work rounds >= 1.5 se above talk rounds, integrity CLEAR/LOW -> Hold",
+    "why": "most FRA-1.0 false selections were undetected malpractice (Day 49 CLEAR/LOW) whose technical and machine-test rounds sat well above their ATS, screening and HR rounds"
+   },
+   {
+    "rule": "R5",
+    "fra10": "Day 51 G3: raw claimed-minus-demonstrated gap >= 15 NRS or bar straddle",
+    "fra11": "equated delta <= -2.0 se with work rounds at or below average, or bar straddle",
+    "why": "at equal ability the talk rounds sit 5-26 NRS below the work rounds, so the raw gap is biased and almost never fired"
+   },
+   {
+    "rule": "uncertainty",
+    "fra10": "Day 51 calculator round sd (ATS 7, screening 6, HR 5, technical 6, machine 5)",
+    "fra11": "round noise estimated from inter-round covariances (about 7-9 NRS); stated sd used if larger",
+    "why": "the Day 51 90% intervals covered the hidden fit far less than 90% of the time"
+   },
+   {
+    "rule": "confidence",
+    "fra10": "100 x P(true score beyond the bar) x evidence quality",
+    "fra11": "100 x P(automated outcome correct) x (1 - hidden-malpractice rate) (x 0.92 if integrity not assessed)",
+    "why": "FRA-1.0 confidence under-stated its own accuracy (see calibration)"
+   },
+   {
+    "rule": "intent",
+    "fra10": "Day 30 v2 intent model",
+    "fra11": "v3: clauses, negation, question form, closed answers",
+    "why": "v2 read domain words (later, policy, explain, machine) as requests, short closed answers as vague, and its spelling repair corrupted 14 keywords"
+   }
+  ],
+  "new_rule": {
+   "id": "R9",
+   "kind": "cap",
+   "name": "Work rounds far above talk rounds",
+   "outcome": "SELECTED -> HOLD_REVIEW",
+   "when": "equated delta(work - talk) >= 1.5 se with integrity CLEAR/LOW/none",
+   "why": "the pattern undetected outside help leaves; a person checks the work-round evidence - never a rejection, never a penalty"
+  },
+  "round_calibration": {
+   "ats|junior": {
+    "mean": 48.54,
+    "loading": 10.066,
+    "noise": 8.884,
+    "n": 1369
+   },
+   "ats|mid": {
+    "mean": 56.49,
+    "loading": 10.372,
+    "noise": 9.084,
+    "n": 1288
+   },
+   "ats|senior": {
+    "mean": 62.18,
+    "loading": 9.705,
+    "noise": 9.259,
+    "n": 1343
+   },
+   "hr|junior": {
+    "mean": 66.53,
+    "loading": 9.378,
+    "noise": 6.957,
+    "n": 1369
+   },
+   "hr|mid": {
+    "mean": 67.02,
+    "loading": 9.22,
+    "noise": 6.927,
+    "n": 1288
+   },
+   "hr|senior": {
+    "mean": 66.98,
+    "loading": 9.289,
+    "noise": 6.892,
+    "n": 1343
+   },
+   "machine_test|junior": {
+    "mean": 74.51,
+    "loading": 11.93,
+    "noise": 7.911,
+    "n": 1369
+   },
+   "machine_test|mid": {
+    "mean": 74.75,
+    "loading": 12.322,
+    "noise": 7.927,
+    "n": 1288
+   },
+   "machine_test|senior": {
+    "mean": 74.96,
+    "loading": 12.523,
+    "noise": 7.878,
+    "n": 1343
+   },
+   "screening|junior": {
+    "mean": 69.28,
+    "loading": 8.372,
+    "noise": 7.754,
+    "n": 1369
+   },
+   "screening|mid": {
+    "mean": 69.21,
+    "loading": 7.883,
+    "noise": 7.435,
+    "n": 1288
+   },
+   "screening|senior": {
+    "mean": 69.0,
+    "loading": 7.462,
+    "noise": 7.623,
+    "n": 1343
+   },
+   "technical|junior": {
+    "mean": 75.05,
+    "loading": 11.742,
+    "noise": 7.744,
+    "n": 1369
+   },
+   "technical|mid": {
+    "mean": 76.1,
+    "loading": 11.592,
+    "noise": 7.77,
+    "n": 1288
+   },
+   "technical|senior": {
+    "mean": 75.84,
+    "loading": 11.576,
+    "noise": 7.505,
+    "n": 1343
+   }
+  },
+  "decision": [
+   "R1 integrity HIGH -> Hold",
+   "R2 evidence incomplete -> Hold",
+   "R3 must-pass < 50 -> Rejected (Hold if < 60% confident)",
+   "R6 d >= 65 + 1.0625 sd -> Selected; d < 65 - 1.6875 sd -> Rejected; else Hold",
+   "caps on Selected: R4 integrity MEDIUM, R5 conflict (equated), R9 work >> talk",
+   "R8 confidence < 60 -> Hold"
+  ]
+ },
+ "error_analysis": {
+  "before_fra10": {
+   "summary": {
+    "n": 4000,
+    "automated": 2436,
+    "hold_rate": 0.391,
+    "incorrect_decisions": 79,
+    "automated_accuracy": 0.9676,
+    "error_rate_per_1000": 19.8,
+    "malpractice_selected_pct": 8.0,
+    "good_honest_rejected_pct": 0.16,
+    "by_type": {
+     "FS_MALPRACTICE": 48,
+     "FS_NOISE": 9,
+     "FR_NOISE": 15,
+     "FR_MUSTPASS": 7,
+     "HOLD_AVOIDABLE": 223,
+     "HOLD_NEEDED": 1341,
+     "OK": 2357
+    }
+   },
+   "confusion": {
+    "good (fit >= 70)": {
+     "SELECTED": 1572,
+     "HOLD_REVIEW": 259,
+     "REJECTED": 3
+    },
+    "borderline (60-70)": {
+     "SELECTED": 125,
+     "HOLD_REVIEW": 710,
+     "REJECTED": 137
+    },
+    "weak (< 60)": {
+     "SELECTED": 1,
+     "HOLD_REVIEW": 90,
+     "REJECTED": 502
+    },
+    "malpractice": {
+     "SELECTED": 48,
+     "HOLD_REVIEW": 505,
+     "REJECTED": 48
+    }
+   },
+   "root_causes": {
+    "FS_MALPRACTICE": {
+     "n": 48,
+     "meaning": "Selected, but the candidate had undetected outside help (integrity tag CLEAR/LOW)",
+     "mean_observed_fit": 83.1,
+     "mean_hidden_fit": 76.1,
+     "mean_distance_to_nearest_bar": 13.1,
+     "integrity_tags": {
+      "LOW": 14,
+      "CLEAR": 34
+     },
+     "by_band": {
+      "mid": 19,
+      "junior": 9,
+      "senior": 20
+     },
+     "by_rule": {
+      "R6": 48
+     },
+     "mean_work_minus_talk_nrs": 22.2
+    },
+    "FS_NOISE": {
+     "n": 9,
+     "meaning": "Selected, but the hidden fit is below 65: round noise lifted the score over the bar",
+     "mean_observed_fit": 72.5,
+     "mean_hidden_fit": 62.4,
+     "mean_distance_to_nearest_bar": 2.5,
+     "integrity_tags": {
+      "CLEAR": 6,
+      "LOW": 3
+     },
+     "by_band": {
+      "mid": 1,
+      "senior": 4,
+      "junior": 4
+     },
+     "by_rule": {
+      "R6": 9
+     }
+    },
+    "FR_NOISE": {
+     "n": 15,
+     "meaning": "Rejected, but the hidden fit is 65+: round noise dropped the score under the bar (R6)",
+     "mean_observed_fit": 58.4,
+     "mean_hidden_fit": 66.9,
+     "mean_distance_to_nearest_bar": 2.7,
+     "integrity_tags": {
+      "CLEAR": 10,
+      "LOW": 3,
+      "MEDIUM": 2
+     },
+     "by_band": {
+      "junior": 6,
+      "senior": 4,
+      "mid": 5
+     },
+     "by_rule": {
+      "R6": 15
+     }
+    },
+    "FR_MUSTPASS": {
+     "n": 7,
+     "meaning": "Rejected by R3 (a must-pass round < 50) although the hidden fit is 65+",
+     "mean_observed_fit": 58.5,
+     "mean_hidden_fit": 67.4,
+     "mean_distance_to_nearest_bar": 1.5,
+     "integrity_tags": {
+      "CLEAR": 4,
+      "LOW": 3
+     },
+     "by_band": {
+      "mid": 3,
+      "senior": 2,
+      "junior": 2
+     },
+     "by_rule": {
+      "R3": 7
+     }
+    },
+    "HOLD_AVOIDABLE": {
+     "n": 223,
+     "meaning": "Held although the outcome was clear (hidden fit >= 72 honest, or < 58) - reviewer time",
+     "mean_observed_fit": 66.1,
+     "mean_hidden_fit": 66.6,
+     "mean_distance_to_nearest_bar": 2.0,
+     "integrity_tags": {
+      "CLEAR": 129,
+      "LOW": 56,
+      "HIGH": 29,
+      "MEDIUM": 9
+     },
+     "by_band": {
+      "mid": 80,
+      "senior": 80,
+      "junior": 63
+     },
+     "by_rule": {
+      "R8": 55,
+      "R6": 137,
+      "R1": 29,
+      "R5": 2
+     }
+    }
+   },
+   "examples": [
+    {
+     "type": "FS_MALPRACTICE",
+     "id": "P0180",
+     "role": "mern_fullstack",
+     "band": "mid",
+     "tag": "LOW",
+     "observed_fit": 82.5,
+     "hidden_fit": 74.6,
+     "decision": "SELECTED",
+     "rule": "R6",
+     "nrs": {
+      "ats": 41.7,
+      "screening": 73.6,
+      "hr": 70.2,
+      "technical": 92.3,
+      "machine_test": 93.7
+     }
+    },
+    {
+     "type": "FS_MALPRACTICE",
+     "id": "P0429",
+     "role": "java_backend",
+     "band": "junior",
+     "tag": "LOW",
+     "observed_fit": 71.4,
+     "hidden_fit": 66.3,
+     "decision": "SELECTED",
+     "rule": "R6",
+     "nrs": {
+      "ats": 35.2,
+      "screening": 55.9,
+      "hr": 56.9,
+      "technical": 84.6,
+      "machine_test": 72.3
+     }
+    },
+    {
+     "type": "FS_NOISE",
+     "id": "P0638",
+     "role": "devops_engineer",
+     "band": "mid",
+     "tag": "CLEAR",
+     "observed_fit": 73.5,
+     "hidden_fit": 60.5,
+     "decision": "SELECTED",
+     "rule": "R6",
+     "nrs": {
+      "ats": 59.8,
+      "screening": 56.5,
+      "hr": 67.1,
+      "technical": 78.6,
+      "machine_test": 80.6
+     }
+    },
+    {
+     "type": "FS_NOISE",
+     "id": "P1706",
+     "role": "frontend_react",
+     "band": "senior",
+     "tag": "LOW",
+     "observed_fit": 72.0,
+     "hidden_fit": 64.6,
+     "decision": "SELECTED",
+     "rule": "R6",
+     "nrs": {
+      "ats": 48.8,
+      "screening": 59.8,
+      "hr": 68.5,
+      "technical": 74.8,
+      "machine_test": 82.4
+     }
+    },
+    {
+     "type": "FR_NOISE",
+     "id": "P0282",
+     "role": "java_backend",
+     "band": "junior",
+     "tag": "CLEAR",
+     "observed_fit": 60.7,
+     "hidden_fit": 65.5,
+     "decision": "REJECTED",
+     "rule": "R6",
+     "nrs": {
+      "ats": 33.6,
+      "screening": 53.7,
+      "hr": 47.0,
+      "technical": 77.2,
+      "machine_test": 52.3
+     }
+    },
+    {
+     "type": "FR_NOISE",
+     "id": "P0295",
+     "role": "mern_fullstack",
+     "band": "junior",
+     "tag": "CLEAR",
+     "observed_fit": 55.8,
+     "hidden_fit": 66.2,
+     "decision": "REJECTED",
+     "rule": "R6",
+     "nrs": {
+      "ats": 38.2,
+      "screening": 56.8,
+      "hr": 60.3,
+      "technical": 55.1,
+      "machine_test": 56.9
+     }
+    },
+    {
+     "type": "HOLD_AVOIDABLE",
+     "id": "P0003",
+     "role": "data_analyst",
+     "band": "mid",
+     "tag": "CLEAR",
+     "observed_fit": 70.5,
+     "hidden_fit": 74.5,
+     "decision": "HOLD_REVIEW",
+     "rule": "R8",
+     "nrs": {
+      "ats": 60.5,
+      "screening": 73.8,
+      "hr": 64.3,
+      "technical": 79.4,
+      "machine_test": 68.1
+     }
+    },
+    {
+     "type": "HOLD_AVOIDABLE",
+     "id": "P0013",
+     "role": "java_backend",
+     "band": "mid",
+     "tag": "CLEAR",
+     "observed_fit": 70.5,
+     "hidden_fit": 77.5,
+     "decision": "HOLD_REVIEW",
+     "rule": "R8",
+     "nrs": {
+      "ats": 52.6,
+      "screening": 65.0,
+      "hr": 50.3,
+      "technical": 79.6,
+      "machine_test": 77.5
+     }
+    }
+   ]
+  },
+  "after_fra11": {
+   "summary": {
+    "n": 4000,
+    "automated": 2449,
+    "hold_rate": 0.3878,
+    "incorrect_decisions": 62,
+    "automated_accuracy": 0.9747,
+    "error_rate_per_1000": 15.5,
+    "malpractice_selected_pct": 4.8,
+    "good_honest_rejected_pct": 0.11,
+    "by_type": {
+     "FS_MALPRACTICE": 29,
+     "FS_NOISE": 18,
+     "FR_NOISE": 14,
+     "FR_MUSTPASS": 1,
+     "HOLD_AVOIDABLE": 246,
+     "HOLD_NEEDED": 1305,
+     "OK": 2387
+    }
+   },
+   "confusion": {
+    "good (fit >= 70)": {
+     "SELECTED": 1595,
+     "HOLD_REVIEW": 237,
+     "REJECTED": 2
+    },
+    "borderline (60-70)": {
+     "SELECTED": 188,
+     "HOLD_REVIEW": 675,
+     "REJECTED": 109
+    },
+    "weak (< 60)": {
+     "SELECTED": 1,
+     "HOLD_REVIEW": 112,
+     "REJECTED": 480
+    },
+    "malpractice": {
+     "SELECTED": 29,
+     "HOLD_REVIEW": 527,
+     "REJECTED": 45
+    }
+   },
+   "root_causes": {
+    "FS_MALPRACTICE": {
+     "n": 29,
+     "meaning": "Selected, but the candidate had undetected outside help (integrity tag CLEAR/LOW)",
+     "mean_observed_fit": 81.5,
+     "mean_hidden_fit": 74.5,
+     "mean_distance_to_nearest_bar": 11.6,
+     "integrity_tags": {
+      "LOW": 11,
+      "CLEAR": 18
+     },
+     "by_band": {
+      "senior": 14,
+      "junior": 6,
+      "mid": 9
+     },
+     "by_rule": {
+      "R6": 29
+     },
+     "mean_work_minus_talk_nrs": 18.0
+    },
+    "FS_NOISE": {
+     "n": 18,
+     "meaning": "Selected, but the hidden fit is below 65: round noise lifted the score over the bar",
+     "mean_observed_fit": 71.3,
+     "mean_hidden_fit": 62.7,
+     "mean_distance_to_nearest_bar": 1.5,
+     "integrity_tags": {
+      "LOW": 5,
+      "CLEAR": 13
+     },
+     "by_band": {
+      "senior": 9,
+      "mid": 4,
+      "junior": 5
+     },
+     "by_rule": {
+      "R6": 18
+     }
+    },
+    "FR_NOISE": {
+     "n": 14,
+     "meaning": "Rejected, but the hidden fit is 65+: round noise dropped the score under the bar (R6)",
+     "mean_observed_fit": 58.6,
+     "mean_hidden_fit": 67.0,
+     "mean_distance_to_nearest_bar": 2.9,
+     "integrity_tags": {
+      "LOW": 4,
+      "CLEAR": 8,
+      "MEDIUM": 2
+     },
+     "by_band": {
+      "junior": 5,
+      "senior": 4,
+      "mid": 5
+     },
+     "by_rule": {
+      "R6": 14
+     }
+    },
+    "FR_MUSTPASS": {
+     "n": 1,
+     "meaning": "Rejected by R3 (a must-pass round < 50) although the hidden fit is 65+",
+     "mean_observed_fit": 53.0,
+     "mean_hidden_fit": 67.9,
+     "mean_distance_to_nearest_bar": 7.0,
+     "integrity_tags": {
+      "CLEAR": 1
+     },
+     "by_band": {
+      "junior": 1
+     },
+     "by_rule": {
+      "R3": 1
+     }
+    },
+    "HOLD_AVOIDABLE": {
+     "n": 246,
+     "meaning": "Held although the outcome was clear (hidden fit >= 72 honest, or < 58) - reviewer time",
+     "mean_observed_fit": 67.9,
+     "mean_hidden_fit": 67.0,
+     "mean_distance_to_nearest_bar": 4.0,
+     "integrity_tags": {
+      "CLEAR": 145,
+      "LOW": 62,
+      "HIGH": 29,
+      "MEDIUM": 10
+     },
+     "by_band": {
+      "mid": 73,
+      "senior": 96,
+      "junior": 77
+     },
+     "by_rule": {
+      "R9": 52,
+      "R6": 152,
+      "R1": 29,
+      "R5": 12,
+      "R3": 1
+     }
+    }
+   }
+  },
+  "error_types": {
+   "FS_MALPRACTICE": "Selected, but the candidate had undetected outside help (integrity tag CLEAR/LOW)",
+   "FS_NOISE": "Selected, but the hidden fit is below 65: round noise lifted the score over the bar",
+   "FR_NOISE": "Rejected, but the hidden fit is 65+: round noise dropped the score under the bar (R6)",
+   "FR_MUSTPASS": "Rejected by R3 (a must-pass round < 50) although the hidden fit is 65+",
+   "HOLD_AVOIDABLE": "Held although the outcome was clear (hidden fit >= 72 honest, or < 58) - reviewer time"
+  },
+  "accept_line": 65.0
+ },
+ "threshold_optimization": {
+  "objective": "fewest incorrect automated decisions with hold rate <= FRA-1.0's on train (0.4018); ties -> accept line closest to 65",
+  "train": {
+   "seed": 5401,
+   "n": 4000,
+   "fra10": {
+    "n": 4000,
+    "automated": 2393,
+    "hold_rate": 0.4018,
+    "incorrect_decisions": 91,
+    "automated_accuracy": 0.962,
+    "error_rate_per_1000": 22.8,
+    "malpractice_selected_pct": 8.5,
+    "good_honest_rejected_pct": 0.16,
+    "by_type": {
+     "FS_MALPRACTICE": 53,
+     "FS_NOISE": 9,
+     "FR_NOISE": 17,
+     "FR_MUSTPASS": 12,
+     "HOLD_AVOIDABLE": 228,
+     "HOLD_NEEDED": 1379,
+     "OK": 2302
+    }
+   },
+   "fra11_chosen": {
+    "incorrect": 74,
+    "wrong_select": 53,
+    "wrong_reject": 21,
+    "hold_rate": 0.399,
+    "automated_accuracy": 0.9692
+   }
+  },
+  "search": {
+   "grid_points": 11767,
+   "seconds": 0.146,
+   "lines": [
+    65.0
+   ],
+   "r9": [
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    null
+   ],
+   "margins_sd": [
+    0.0,
+    0.0625,
+    0.125,
+    0.1875,
+    0.25,
+    0.3125,
+    0.375,
+    0.4375,
+    0.5,
+    0.5625,
+    0.625,
+    0.6875,
+    0.75,
+    0.8125,
+    0.875,
+    0.9375,
+    1.0,
+    1.0625,
+    1.125,
+    1.1875,
+    1.25,
+    1.3125,
+    1.375,
+    1.4375,
+    1.5,
+    1.5625,
+    1.625,
+    1.6875,
+    1.75,
+    1.8125,
+    1.875,
+    1.9375,
+    2.0,
+    2.0625,
+    2.125,
+    2.1875,
+    2.25,
+    2.3125,
+    2.375,
+    2.4375,
+    2.5
+   ],
+   "best": [
+    {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5
+    },
+    {
+     "incorrect": 74,
+     "wrong_select": 53,
+     "wrong_reject": 21,
+     "hold_rate": 0.399,
+     "automated_accuracy": 0.9692
+    }
+   ],
+   "equivalent_optima": [
+    {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5
+    }
+   ]
+  },
+  "policy_check": {
+   "chosen": {
+    "accept_line": 65.0,
+    "select_margin_sd": 1.0625,
+    "reject_margin_sd": 1.6875,
+    "r9_delta": 1.5
+   },
+   "on_optimum": true
+  },
+  "pareto_train": {
+   "fra10_moving_bars": [
+    {
+     "hold_rate": 0.2163,
+     "incorrect": 226,
+     "params": {
+      "select_at": 66.0,
+      "reject_below": 64.0
+     }
+    },
+    {
+     "hold_rate": 0.234,
+     "incorrect": 203,
+     "params": {
+      "select_at": 66.0,
+      "reject_below": 63.0
+     }
+    },
+    {
+     "hold_rate": 0.241,
+     "incorrect": 196,
+     "params": {
+      "select_at": 67.0,
+      "reject_below": 64.0
+     }
+    },
+    {
+     "hold_rate": 0.2558,
+     "incorrect": 183,
+     "params": {
+      "select_at": 66.0,
+      "reject_below": 62.0
+     }
+    },
+    {
+     "hold_rate": 0.2588,
+     "incorrect": 173,
+     "params": {
+      "select_at": 67.0,
+      "reject_below": 63.0
+     }
+    },
+    {
+     "hold_rate": 0.2758,
+     "incorrect": 169,
+     "params": {
+      "select_at": 66.0,
+      "reject_below": 61.0
+     }
+    },
+    {
+     "hold_rate": 0.2805,
+     "incorrect": 153,
+     "params": {
+      "select_at": 67.0,
+      "reject_below": 62.0
+     }
+    },
+    {
+     "hold_rate": 0.3005,
+     "incorrect": 139,
+     "params": {
+      "select_at": 67.0,
+      "reject_below": 61.0
+     }
+    },
+    {
+     "hold_rate": 0.3095,
+     "incorrect": 133,
+     "params": {
+      "select_at": 68.0,
+      "reject_below": 62.0
+     }
+    },
+    {
+     "hold_rate": 0.32,
+     "incorrect": 127,
+     "params": {
+      "select_at": 67.0,
+      "reject_below": 60.0
+     }
+    },
+    {
+     "hold_rate": 0.3295,
+     "incorrect": 119,
+     "params": {
+      "select_at": 68.0,
+      "reject_below": 61.0
+     }
+    },
+    {
+     "hold_rate": 0.349,
+     "incorrect": 107,
+     "params": {
+      "select_at": 68.0,
+      "reject_below": 60.0
+     }
+    },
+    {
+     "hold_rate": 0.3562,
+     "incorrect": 105,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 61.0
+     }
+    },
+    {
+     "hold_rate": 0.363,
+     "incorrect": 101,
+     "params": {
+      "select_at": 68.0,
+      "reject_below": 59.0
+     }
+    },
+    {
+     "hold_rate": 0.3758,
+     "incorrect": 93,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 60.0
+     }
+    },
+    {
+     "hold_rate": 0.3888,
+     "incorrect": 91,
+     "params": {
+      "select_at": 68.0,
+      "reject_below": 57.0
+     }
+    },
+    {
+     "hold_rate": 0.3898,
+     "incorrect": 87,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 59.0
+     }
+    },
+    {
+     "hold_rate": 0.406,
+     "incorrect": 79,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 58.0
+     }
+    },
+    {
+     "hold_rate": 0.4155,
+     "incorrect": 77,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 57.0
+     }
+    },
+    {
+     "hold_rate": 0.4287,
+     "incorrect": 75,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 56.0
+     }
+    },
+    {
+     "hold_rate": 0.4415,
+     "incorrect": 74,
+     "params": {
+      "select_at": 69.0,
+      "reject_below": 55.0
+     }
+    },
+    {
+     "hold_rate": 0.4547,
+     "incorrect": 73,
+     "params": {
+      "select_at": 70.0,
+      "reject_below": 56.0
+     }
+    },
+    {
+     "hold_rate": 0.4643,
+     "incorrect": 69,
+     "params": {
+      "select_at": 71.0,
+      "reject_below": 58.0
+     }
+    },
+    {
+     "hold_rate": 0.4738,
+     "incorrect": 67,
+     "params": {
+      "select_at": 71.0,
+      "reject_below": 57.0
+     }
+    },
+    {
+     "hold_rate": 0.487,
+     "incorrect": 65,
+     "params": {
+      "select_at": 71.0,
+      "reject_below": 56.0
+     }
+    },
+    {
+     "hold_rate": 0.4998,
+     "incorrect": 64,
+     "params": {
+      "select_at": 71.0,
+      "reject_below": 55.0
+     }
+    },
+    {
+     "hold_rate": 0.517,
+     "incorrect": 63,
+     "params": {
+      "select_at": 72.0,
+      "reject_below": 56.0
+     }
+    },
+    {
+     "hold_rate": 0.5297,
+     "incorrect": 62,
+     "params": {
+      "select_at": 72.0,
+      "reject_below": 55.0
+     }
+    },
+    {
+     "hold_rate": 0.5585,
+     "incorrect": 61,
+     "params": {
+      "select_at": 73.0,
+      "reject_below": 55.0
+     }
+    },
+    {
+     "hold_rate": 0.5693,
+     "incorrect": 60,
+     "params": {
+      "select_at": 74.0,
+      "reject_below": 56.0
+     }
+    },
+    {
+     "hold_rate": 0.582,
+     "incorrect": 59,
+     "params": {
+      "select_at": 74.0,
+      "reject_below": 55.0
+     }
+    }
+   ],
+   "fra11": [
+    {
+     "hold_rate": 0.184,
+     "incorrect": 296,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.0,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.187,
+     "incorrect": 292,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.0,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.1908,
+     "incorrect": 282,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.3125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.1938,
+     "incorrect": 278,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.3125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.1963,
+     "incorrect": 270,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.375,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.1993,
+     "incorrect": 266,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.375,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2008,
+     "incorrect": 264,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.4375,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2037,
+     "incorrect": 260,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.4375,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2057,
+     "incorrect": 257,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.375,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2062,
+     "incorrect": 254,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.5,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2092,
+     "incorrect": 250,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.5,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2107,
+     "incorrect": 246,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2137,
+     "incorrect": 242,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2157,
+     "incorrect": 241,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.5,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2172,
+     "incorrect": 238,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2195,
+     "incorrect": 237,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.4375,
+      "reject_margin_sd": 0.5,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2203,
+     "incorrect": 233,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2235,
+     "incorrect": 232,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5,
+      "reject_margin_sd": 0.5,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2238,
+     "incorrect": 229,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.225,
+     "incorrect": 227,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2275,
+     "incorrect": 225,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.4375,
+      "reject_margin_sd": 0.625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.228,
+     "incorrect": 223,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.23,
+     "incorrect": 220,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.0,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.233,
+     "incorrect": 216,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.3125,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.234,
+     "incorrect": 215,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2345,
+     "incorrect": 214,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2375,
+     "incorrect": 211,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 0.625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2382,
+     "incorrect": 210,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.4375,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2395,
+     "incorrect": 207,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2412,
+     "incorrect": 206,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2422,
+     "incorrect": 205,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2432,
+     "incorrect": 203,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.4375,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2445,
+     "incorrect": 202,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.75,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2455,
+     "incorrect": 200,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2472,
+     "incorrect": 198,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2482,
+     "incorrect": 196,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2495,
+     "incorrect": 195,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.375,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.251,
+     "incorrect": 194,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2522,
+     "incorrect": 193,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5,
+      "reject_margin_sd": 0.75,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2532,
+     "incorrect": 189,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2552,
+     "incorrect": 188,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.5625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2555,
+     "incorrect": 187,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2572,
+     "incorrect": 186,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.258,
+     "incorrect": 184,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 0.75,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2597,
+     "incorrect": 181,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.75,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2605,
+     "incorrect": 180,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.263,
+     "incorrect": 177,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2647,
+     "incorrect": 174,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2692,
+     "incorrect": 171,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.875,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2695,
+     "incorrect": 169,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.75,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2702,
+     "incorrect": 168,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2742,
+     "incorrect": 166,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.9375,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2745,
+     "incorrect": 162,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.279,
+     "incorrect": 159,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2815,
+     "incorrect": 158,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.75,
+      "reject_margin_sd": 0.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2838,
+     "incorrect": 155,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.284,
+     "incorrect": 154,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 0.9375,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2863,
+     "incorrect": 152,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.5625,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.288,
+     "incorrect": 149,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.2915,
+     "incorrect": 147,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 1.0,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2935,
+     "incorrect": 143,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.625,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.2978,
+     "incorrect": 137,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.302,
+     "incorrect": 136,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.6875,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3038,
+     "incorrect": 135,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 0.9375,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3048,
+     "incorrect": 133,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.75,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3083,
+     "incorrect": 129,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": null
+     }
+    },
+    {
+     "hold_rate": 0.3113,
+     "incorrect": 128,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.0,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3115,
+     "incorrect": 126,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.8125,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3157,
+     "incorrect": 125,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.8125,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3175,
+     "incorrect": 118,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3217,
+     "incorrect": 117,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3232,
+     "incorrect": 115,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3275,
+     "incorrect": 114,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3307,
+     "incorrect": 112,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3335,
+     "incorrect": 110,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.3377,
+     "incorrect": 109,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.3387,
+     "incorrect": 106,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.343,
+     "incorrect": 105,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3448,
+     "incorrect": 104,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3478,
+     "incorrect": 103,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.1875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3488,
+     "incorrect": 102,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.353,
+     "incorrect": 101,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.354,
+     "incorrect": 100,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.3543,
+     "incorrect": 98,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.3585,
+     "incorrect": 97,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.125,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.3595,
+     "incorrect": 96,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3623,
+     "incorrect": 94,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3653,
+     "incorrect": 93,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 1.625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.368,
+     "incorrect": 91,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3715,
+     "incorrect": 90,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.5,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3728,
+     "incorrect": 89,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.375,
+     "incorrect": 88,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 1.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3755,
+     "incorrect": 87,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.0625,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.3782,
+     "incorrect": 86,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.3807,
+     "incorrect": 84,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.625,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3835,
+     "incorrect": 82,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3867,
+     "incorrect": 81,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.9375,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3895,
+     "incorrect": 80,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3905,
+     "incorrect": 79,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.8125,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3935,
+     "incorrect": 78,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.394,
+     "incorrect": 77,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.875,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.3962,
+     "incorrect": 76,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.625,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.3987,
+     "incorrect": 75,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.9375,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.399,
+     "incorrect": 74,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.4022,
+     "incorrect": 72,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.406,
+     "incorrect": 71,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.8125,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.4083,
+     "incorrect": 70,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 2.0
+     }
+    },
+    {
+     "hold_rate": 0.4095,
+     "incorrect": 69,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.875,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.4123,
+     "incorrect": 68,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.414,
+     "incorrect": 67,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.4175,
+     "incorrect": 65,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.625,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4178,
+     "incorrect": 64,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.4203,
+     "incorrect": 63,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4235,
+     "incorrect": 62,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.5
+     }
+    },
+    {
+     "hold_rate": 0.4273,
+     "incorrect": 60,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.8125,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4308,
+     "incorrect": 58,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.875,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4328,
+     "incorrect": 57,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.4355,
+     "incorrect": 56,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 1.9375,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4382,
+     "incorrect": 55,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.25
+     }
+    },
+    {
+     "hold_rate": 0.439,
+     "incorrect": 53,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 0.875,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4445,
+     "incorrect": 52,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 1.6875,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4462,
+     "incorrect": 51,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.8125,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4497,
+     "incorrect": 49,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.875,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4545,
+     "incorrect": 47,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 1.9375,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.458,
+     "incorrect": 44,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.0625,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4632,
+     "incorrect": 42,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.125,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.469,
+     "incorrect": 40,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.1875,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4753,
+     "incorrect": 39,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.25,
+      "reject_margin_sd": 2.0,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4835,
+     "incorrect": 38,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.1875,
+      "reject_margin_sd": 2.3125,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4898,
+     "incorrect": 37,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.25,
+      "reject_margin_sd": 2.3125,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.4973,
+     "incorrect": 36,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.1875,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.5035,
+     "incorrect": 35,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.25,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.512,
+     "incorrect": 34,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.375,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.52,
+     "incorrect": 33,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.4375,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 1.0
+     }
+    },
+    {
+     "hold_rate": 0.5285,
+     "incorrect": 32,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.25,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.536,
+     "incorrect": 31,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.375,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.5435,
+     "incorrect": 30,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.4375,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.5675,
+     "incorrect": 29,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 1.6875,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.6048,
+     "incorrect": 28,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 2.125,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.6105,
+     "incorrect": 27,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 2.1875,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.6212,
+     "incorrect": 26,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 2.3125,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    },
+    {
+     "hold_rate": 0.6308,
+     "incorrect": 25,
+     "params": {
+      "accept_line": 65.0,
+      "select_margin_sd": 2.4375,
+      "reject_margin_sd": 2.5,
+      "r9_delta": 0.75
+     }
+    }
+   ]
+  },
+  "test": {
+   "seed": 5402,
+   "fra10": {
+    "n": 4000,
+    "automated": 2436,
+    "hold_rate": 0.391,
+    "incorrect_decisions": 79,
+    "automated_accuracy": 0.9676,
+    "error_rate_per_1000": 19.8,
+    "malpractice_selected_pct": 8.0,
+    "good_honest_rejected_pct": 0.16,
+    "by_type": {
+     "FS_MALPRACTICE": 48,
+     "FS_NOISE": 9,
+     "FR_NOISE": 15,
+     "FR_MUSTPASS": 7,
+     "HOLD_AVOIDABLE": 223,
+     "HOLD_NEEDED": 1341,
+     "OK": 2357
+    }
+   },
+   "fra11": {
+    "n": 4000,
+    "automated": 2449,
+    "hold_rate": 0.3878,
+    "incorrect_decisions": 62,
+    "automated_accuracy": 0.9747,
+    "error_rate_per_1000": 15.5,
+    "malpractice_selected_pct": 4.8,
+    "good_honest_rejected_pct": 0.11,
+    "by_type": {
+     "FS_MALPRACTICE": 29,
+     "FS_NOISE": 18,
+     "FR_NOISE": 14,
+     "FR_MUSTPASS": 1,
+     "HOLD_AVOIDABLE": 246,
+     "HOLD_NEEDED": 1305,
+     "OK": 2387
+    }
+   }
+  }
+ },
+ "consistency_across_rounds": {
+  "nrs_at_average_ability_by_band": {
+   "junior": {
+    "ats": 48.0,
+    "screening": 68.6,
+    "hr": 66.2,
+    "technical": 73.5,
+    "machine_test": 72.3
+   },
+   "mid": {
+    "ats": 56.0,
+    "screening": 68.5,
+    "hr": 66.3,
+    "technical": 73.8,
+    "machine_test": 72.3
+   },
+   "senior": {
+    "ats": 62.0,
+    "screening": 68.8,
+    "hr": 66.7,
+    "technical": 73.5,
+    "machine_test": 72.3
+   }
+  },
+  "raw_claimed_minus_demonstrated_gap_honest": {
+   "mean": -8.7,
+   "sd": 8.2
+  },
+  "equated_delta_honest": {
+   "mean": -0.204,
+   "sd": 1.006
+  },
+  "equated_delta_malpractice": {
+   "mean": 1.317,
+   "sd": 0.95
+  },
+  "inter_round_spearman_honest": {
+   "ats~screening": 0.476,
+   "ats~hr": 0.542,
+   "ats~technical": 0.564,
+   "ats~machine_test": 0.575,
+   "screening~hr": 0.564,
+   "screening~technical": 0.574,
+   "screening~machine_test": 0.593,
+   "hr~technical": 0.669,
+   "hr~machine_test": 0.665,
+   "technical~machine_test": 0.706
+  },
+  "factor_model_vs_truth": {
+   "factor_model": {
+    "ats|junior": {
+     "mean": 48.54,
+     "loading": 10.066,
+     "noise": 8.884,
+     "n": 1369
+    },
+    "ats|mid": {
+     "mean": 56.49,
+     "loading": 10.372,
+     "noise": 9.084,
+     "n": 1288
+    },
+    "ats|senior": {
+     "mean": 62.18,
+     "loading": 9.705,
+     "noise": 9.259,
+     "n": 1343
+    },
+    "hr|junior": {
+     "mean": 66.53,
+     "loading": 9.378,
+     "noise": 6.957,
+     "n": 1369
+    },
+    "hr|mid": {
+     "mean": 67.02,
+     "loading": 9.22,
+     "noise": 6.927,
+     "n": 1288
+    },
+    "hr|senior": {
+     "mean": 66.98,
+     "loading": 9.289,
+     "noise": 6.892,
+     "n": 1343
+    },
+    "machine_test|junior": {
+     "mean": 74.51,
+     "loading": 11.93,
+     "noise": 7.911,
+     "n": 1369
+    },
+    "machine_test|mid": {
+     "mean": 74.75,
+     "loading": 12.322,
+     "noise": 7.927,
+     "n": 1288
+    },
+    "machine_test|senior": {
+     "mean": 74.96,
+     "loading": 12.523,
+     "noise": 7.878,
+     "n": 1343
+    },
+    "screening|junior": {
+     "mean": 69.28,
+     "loading": 8.372,
+     "noise": 7.754,
+     "n": 1369
+    },
+    "screening|mid": {
+     "mean": 69.21,
+     "loading": 7.883,
+     "noise": 7.435,
+     "n": 1288
+    },
+    "screening|senior": {
+     "mean": 69.0,
+     "loading": 7.462,
+     "noise": 7.623,
+     "n": 1343
+    },
+    "technical|junior": {
+     "mean": 75.05,
+     "loading": 11.742,
+     "noise": 7.744,
+     "n": 1369
+    },
+    "technical|mid": {
+     "mean": 76.1,
+     "loading": 11.592,
+     "noise": 7.77,
+     "n": 1288
+    },
+    "technical|senior": {
+     "mean": 75.84,
+     "loading": 11.576,
+     "noise": 7.505,
+     "n": 1343
+    }
+   },
+   "regression_on_hidden_ability": {
+    "ats|junior": {
+     "nrs_at_average_ability": 48.0,
+     "slope": 10.27,
+     "noise": 8.89
+    },
+    "screening|junior": {
+     "nrs_at_average_ability": 68.6,
+     "slope": 7.95,
+     "noise": 7.67
+    },
+    "hr|junior": {
+     "nrs_at_average_ability": 66.2,
+     "slope": 9.37,
+     "noise": 6.79
+    },
+    "technical|junior": {
+     "nrs_at_average_ability": 73.5,
+     "slope": 11.1,
+     "noise": 7.69
+    },
+    "machine_test|junior": {
+     "nrs_at_average_ability": 72.3,
+     "slope": 12.53,
+     "noise": 7.74
+    },
+    "ats|mid": {
+     "nrs_at_average_ability": 56.0,
+     "slope": 10.17,
+     "noise": 8.74
+    },
+    "screening|mid": {
+     "nrs_at_average_ability": 68.5,
+     "slope": 7.17,
+     "noise": 7.66
+    },
+    "hr|mid": {
+     "nrs_at_average_ability": 66.3,
+     "slope": 9.25,
+     "noise": 6.62
+    },
+    "technical|mid": {
+     "nrs_at_average_ability": 73.8,
+     "slope": 12.01,
+     "noise": 7.59
+    },
+    "machine_test|mid": {
+     "nrs_at_average_ability": 72.3,
+     "slope": 12.42,
+     "noise": 7.84
+    },
+    "ats|senior": {
+     "nrs_at_average_ability": 62.0,
+     "slope": 9.71,
+     "noise": 9.15
+    },
+    "screening|senior": {
+     "nrs_at_average_ability": 68.8,
+     "slope": 7.72,
+     "noise": 7.88
+    },
+    "hr|senior": {
+     "nrs_at_average_ability": 66.7,
+     "slope": 8.93,
+     "noise": 7.04
+    },
+    "technical|senior": {
+     "nrs_at_average_ability": 73.5,
+     "slope": 11.31,
+     "noise": 7.63
+    },
+    "machine_test|senior": {
+     "nrs_at_average_ability": 72.3,
+     "slope": 12.43,
+     "noise": 7.59
+    }
+   }
+  },
+  "claims_inflation_check": {
+   "day51_g3": {
+    "detection_rate": 0.185,
+    "false_alarm_rate": 0.028
+   },
+   "fra11_r5": {
+    "detection_rate": 0.283,
+    "false_alarm_rate": 0.052
+   },
+   "n_inflated": 357,
+   "n_clean": 3042
+  },
+  "interval_coverage_90": {
+   "day51_calculator_sd": 0.779,
+   "fra11_calibrated_sd": 0.911
+  }
+ },
+ "intent_detection": {
+  "results": {
+   "day30_mixed": {
+    "v2": {
+     "n": 1600,
+     "accuracy": 0.9394,
+     "macro_f1": 0.9405,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.78,
+       "recall": 0.99,
+       "f1": 0.872,
+       "support": 200
+      },
+      "VAGUE": {
+       "precision": 0.894,
+       "recall": 0.93,
+       "f1": 0.912,
+       "support": 200
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 200
+      },
+      "REPEAT_REQUEST": {
+       "precision": 0.903,
+       "recall": 0.88,
+       "f1": 0.891,
+       "support": 200
+      },
+      "REFUSAL": {
+       "precision": 1.0,
+       "recall": 0.955,
+       "f1": 0.977,
+       "support": 200
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 0.84,
+       "f1": 0.913,
+       "support": 200
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 0.965,
+       "f1": 0.982,
+       "support": 200
+      },
+      "OFF_TOPIC": {
+       "precision": 1.0,
+       "recall": 0.955,
+       "f1": 0.977,
+       "support": 200
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 198,
+       "VAGUE": 2,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 14,
+       "VAGUE": 186,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 200,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 4,
+       "VAGUE": 20,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 176,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 9,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 191,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 13,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 19,
+       "REFUSAL": 0,
+       "RESCHEDULE": 168,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 7,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 193,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 9,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 191
+      }
+     }
+    },
+    "v3": {
+     "n": 1600,
+     "accuracy": 0.9856,
+     "macro_f1": 0.9858,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.912,
+       "recall": 0.99,
+       "f1": 0.95,
+       "support": 200
+      },
+      "VAGUE": {
+       "precision": 0.98,
+       "recall": 1.0,
+       "f1": 0.99,
+       "support": 200
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 200
+      },
+      "REPEAT_REQUEST": {
+       "precision": 1.0,
+       "recall": 0.975,
+       "f1": 0.987,
+       "support": 200
+      },
+      "REFUSAL": {
+       "precision": 1.0,
+       "recall": 0.955,
+       "f1": 0.977,
+       "support": 200
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 200
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 0.965,
+       "f1": 0.982,
+       "support": 200
+      },
+      "OFF_TOPIC": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 200
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 198,
+       "VAGUE": 2,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 0,
+       "VAGUE": 200,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 200,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 3,
+       "VAGUE": 2,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 195,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 9,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 191,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 200,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 7,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 193,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 200
+      }
+     }
+    }
+   },
+   "day30_paraphrase": {
+    "v2": {
+     "n": 800,
+     "accuracy": 0.9712,
+     "macro_f1": 0.9712,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.909,
+       "recall": 1.0,
+       "f1": 0.952,
+       "support": 100
+      },
+      "VAGUE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "REPEAT_REQUEST": {
+       "precision": 0.882,
+       "recall": 0.97,
+       "f1": 0.924,
+       "support": 100
+      },
+      "REFUSAL": {
+       "precision": 1.0,
+       "recall": 0.98,
+       "f1": 0.99,
+       "support": 100
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 0.87,
+       "f1": 0.93,
+       "support": 100
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "OFF_TOPIC": {
+       "precision": 1.0,
+       "recall": 0.95,
+       "f1": 0.974,
+       "support": 100
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 100,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 0,
+       "VAGUE": 100,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 100,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 3,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 97,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 2,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 98,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 13,
+       "REFUSAL": 0,
+       "RESCHEDULE": 87,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 100,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 5,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 95
+      }
+     }
+    },
+    "v3": {
+     "n": 800,
+     "accuracy": 0.9938,
+     "macro_f1": 0.9939,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.952,
+       "recall": 1.0,
+       "f1": 0.976,
+       "support": 100
+      },
+      "VAGUE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "REPEAT_REQUEST": {
+       "precision": 1.0,
+       "recall": 0.97,
+       "f1": 0.985,
+       "support": 100
+      },
+      "REFUSAL": {
+       "precision": 1.0,
+       "recall": 0.98,
+       "f1": 0.99,
+       "support": 100
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      },
+      "OFF_TOPIC": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 100
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 100,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 0,
+       "VAGUE": 100,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 100,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 3,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 97,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 2,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 98,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 100,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 100,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 100
+      }
+     }
+    }
+   },
+   "challenge_dev": {
+    "v2": {
+     "n": 126,
+     "accuracy": 0.6111,
+     "macro_f1": 0.6626,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.635,
+       "recall": 0.524,
+       "f1": 0.574,
+       "support": 63
+      },
+      "VAGUE": {
+       "precision": 0.5,
+       "recall": 0.4,
+       "f1": 0.444,
+       "support": 15
+      },
+      "CONFUSION": {
+       "precision": 0.667,
+       "recall": 0.667,
+       "f1": 0.667,
+       "support": 9
+      },
+      "REPEAT_REQUEST": {
+       "precision": 0.857,
+       "recall": 1.0,
+       "f1": 0.923,
+       "support": 6
+      },
+      "REFUSAL": {
+       "precision": 0.727,
+       "recall": 0.889,
+       "f1": 0.8,
+       "support": 9
+      },
+      "RESCHEDULE": {
+       "precision": 0.667,
+       "recall": 1.0,
+       "f1": 0.8,
+       "support": 6
+      },
+      "HUMAN_REQUEST": {
+       "precision": 0.5,
+       "recall": 0.667,
+       "f1": 0.571,
+       "support": 9
+      },
+      "OFF_TOPIC": {
+       "precision": 0.429,
+       "recall": 0.667,
+       "f1": 0.522,
+       "support": 9
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 33,
+       "VAGUE": 6,
+       "CONFUSION": 3,
+       "REPEAT_REQUEST": 1,
+       "REFUSAL": 3,
+       "RESCHEDULE": 3,
+       "HUMAN_REQUEST": 6,
+       "OFF_TOPIC": 8
+      },
+      "VAGUE": {
+       "ANSWER": 9,
+       "VAGUE": 6,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 3,
+       "VAGUE": 0,
+       "CONFUSION": 6,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 6,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 1,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 8,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 6,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 3,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 6,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 3,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 6
+      }
+     }
+    },
+    "v3": {
+     "n": 126,
+     "accuracy": 0.9841,
+     "macro_f1": 0.9832,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.969,
+       "recall": 1.0,
+       "f1": 0.984,
+       "support": 63
+      },
+      "VAGUE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 15
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 0.889,
+       "f1": 0.941,
+       "support": 9
+      },
+      "REPEAT_REQUEST": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 6
+      },
+      "REFUSAL": {
+       "precision": 1.0,
+       "recall": 0.889,
+       "f1": 0.941,
+       "support": 9
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 6
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 9
+      },
+      "OFF_TOPIC": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 9
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 63,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 0,
+       "VAGUE": 15,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 1,
+       "VAGUE": 0,
+       "CONFUSION": 8,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 6,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 1,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 8,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 6,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 9,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 9
+      }
+     }
+    }
+   },
+   "challenge_holdout": {
+    "v2": {
+     "n": 126,
+     "accuracy": 0.6032,
+     "macro_f1": 0.6601,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.621,
+       "recall": 0.651,
+       "f1": 0.636,
+       "support": 63
+      },
+      "VAGUE": {
+       "precision": 0.231,
+       "recall": 0.2,
+       "f1": 0.214,
+       "support": 15
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 0.333,
+       "f1": 0.5,
+       "support": 9
+      },
+      "REPEAT_REQUEST": {
+       "precision": 1.0,
+       "recall": 0.833,
+       "f1": 0.909,
+       "support": 6
+      },
+      "REFUSAL": {
+       "precision": 0.667,
+       "recall": 1.0,
+       "f1": 0.8,
+       "support": 6
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 9
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 6
+      },
+      "OFF_TOPIC": {
+       "precision": 0.2,
+       "recall": 0.25,
+       "f1": 0.222,
+       "support": 12
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 41,
+       "VAGUE": 7,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 3,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 12
+      },
+      "VAGUE": {
+       "ANSWER": 12,
+       "VAGUE": 3,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 3,
+       "VAGUE": 3,
+       "CONFUSION": 3,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 1,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 5,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 6,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 9,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 6,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 9,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 3
+      }
+     }
+    },
+    "v3": {
+     "n": 126,
+     "accuracy": 0.9921,
+     "macro_f1": 0.9836,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 63
+      },
+      "VAGUE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 15
+      },
+      "CONFUSION": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 9
+      },
+      "REPEAT_REQUEST": {
+       "precision": 1.0,
+       "recall": 0.833,
+       "f1": 0.909,
+       "support": 6
+      },
+      "REFUSAL": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 6
+      },
+      "RESCHEDULE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 9
+      },
+      "HUMAN_REQUEST": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 6
+      },
+      "OFF_TOPIC": {
+       "precision": 0.923,
+       "recall": 1.0,
+       "f1": 0.96,
+       "support": 12
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 63,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 0,
+       "VAGUE": 15,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 9,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 5,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 1
+      },
+      "REFUSAL": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 6,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 9,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 6,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 12
+      }
+     }
+    }
+   },
+   "day51_real_answers": {
+    "v2": {
+     "n": 42,
+     "accuracy": 0.9048,
+     "macro_f1": 0.856,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 0.971,
+       "recall": 0.917,
+       "f1": 0.943,
+       "support": 36
+      },
+      "VAGUE": {
+       "precision": 0.714,
+       "recall": 0.833,
+       "f1": 0.769,
+       "support": 6
+      },
+      "CONFUSION": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "REPEAT_REQUEST": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "REFUSAL": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "RESCHEDULE": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "HUMAN_REQUEST": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "OFF_TOPIC": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 33,
+       "VAGUE": 2,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 1,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 1,
+       "VAGUE": 5,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      }
+     }
+    },
+    "v3": {
+     "n": 42,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_intent": {
+      "ANSWER": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 36
+      },
+      "VAGUE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 6
+      },
+      "CONFUSION": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "REPEAT_REQUEST": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "REFUSAL": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "RESCHEDULE": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "HUMAN_REQUEST": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      },
+      "OFF_TOPIC": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 0
+      }
+     },
+     "confusion": {
+      "ANSWER": {
+       "ANSWER": 36,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "VAGUE": {
+       "ANSWER": 0,
+       "VAGUE": 6,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "CONFUSION": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REPEAT_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "REFUSAL": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "RESCHEDULE": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "HUMAN_REQUEST": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      },
+      "OFF_TOPIC": {
+       "ANSWER": 0,
+       "VAGUE": 0,
+       "CONFUSION": 0,
+       "REPEAT_REQUEST": 0,
+       "REFUSAL": 0,
+       "RESCHEDULE": 0,
+       "HUMAN_REQUEST": 0,
+       "OFF_TOPIC": 0
+      }
+     }
+    }
+   }
+  },
+  "errors_v2_or_v3": [
+   {
+    "text": "I wrote the data retention policy for our analytics team",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I explain the dashboards to the sales leadership every week",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "CONFUSION",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I can speak with clients in English, Hindi and Tamil",
+    "label": "ANSWER",
+    "category": "skills",
+    "v2": "HUMAN_REQUEST",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "My team culture was very collaborative, we did code reviews daily",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I'd rather not relocate, but I am fine with hybrid work",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "REFUSAL",
+    "v3": "ANSWER",
+    "v3_flags": [
+     "preference"
+    ],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I prefer not to travel more than twice a month",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "REFUSAL",
+    "v3": "ANSWER",
+    "v3_flags": [
+     "preference"
+    ],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I am not busy on weekends, so weekend shifts are fine",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "RESCHEDULE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I trained the support bot on our FAQ data last year",
+    "label": "ANSWER",
+    "category": "experience",
+    "v2": "HUMAN_REQUEST",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Weather data was my final year project using Spark",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "We built a match making engine for the marketplace",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I used to repeat the load tests every release",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "REPEAT_REQUEST",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "We moved our head office reporting to Power BI in 2021",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I managed traffic data pipelines for the city transport project",
+    "label": "ANSWER",
+    "category": "experience",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I left because the policy team was dissolved",
+    "label": "ANSWER",
+    "category": "general",
+    "v2": "OFF_TOPIC",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Yes, immediately.",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "None.",
+    "label": "ANSWER",
+    "category": "experience",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Yes, definitely.",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "No.",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Never.",
+    "label": "ANSWER",
+    "category": "skills",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "It was something like a big project",
+    "label": "VAGUE",
+    "category": "general",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Communication, I think.",
+    "label": "VAGUE",
+    "category": "skills",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Hard to put a number on it",
+    "label": "VAGUE",
+    "category": "experience",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I have done a bit of everything really",
+    "label": "VAGUE",
+    "category": "skills",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Depends on many things",
+    "label": "VAGUE",
+    "category": "salary",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I'm not really sure, it was a while ago",
+    "label": "VAGUE",
+    "category": "experience",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Pretty much whatever the company decides",
+    "label": "VAGUE",
+    "category": "salary",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Sorry, which project are you asking about?",
+    "label": "CONFUSION",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "CONFUSION",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Do you mean total experience or only in Python?",
+    "label": "CONFUSION",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "CONFUSION",
+    "v3_flags": [
+     "confirm"
+    ],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I am not sure what you are asking",
+    "label": "CONFUSION",
+    "category": null,
+    "v2": "VAGUE",
+    "v3": "CONFUSION",
+    "v3_flags": [
+     "confirm"
+    ],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I'd like to talk to someone from your team",
+    "label": "HUMAN_REQUEST",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "HUMAN_REQUEST",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "What is the salary range for this role?",
+    "label": "OFF_TOPIC",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "OFF_TOPIC",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Is this role remote or office based?",
+    "label": "OFF_TOPIC",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "OFF_TOPIC",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "How big is the data team there?",
+    "label": "OFF_TOPIC",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "OFF_TOPIC",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Do you sponsor certifications?",
+    "label": "OFF_TOPIC",
+    "category": null,
+    "v2": "ANSWER",
+    "v3": "OFF_TOPIC",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "I'd rather not relocate.",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "REFUSAL",
+    "v3": "ANSWER",
+    "v3_flags": [
+     "preference"
+    ],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Yes, immediately.",
+    "label": "ANSWER",
+    "category": "availability",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "Communication, I think.",
+    "label": "VAGUE",
+    "category": "skills",
+    "v2": "ANSWER",
+    "v3": "VAGUE",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   },
+   {
+    "text": "None.",
+    "label": "ANSWER",
+    "category": "experience",
+    "v2": "VAGUE",
+    "v3": "ANSWER",
+    "v3_flags": [],
+    "fixed": true,
+    "broken": false
+   }
+  ],
+  "screening_impact": [
+   {
+    "candidate": "T01",
+    "labelled": {
+     "score": 97.0,
+     "nrs": 96.4,
+     "intent_changes": 0,
+     "recommendation": "advance"
+    },
+    "v2": {
+     "score": 97.0,
+     "nrs": 96.4,
+     "intent_changes": 0,
+     "recommendation": "advance",
+     "fit_shift": 0.0
+    },
+    "v3": {
+     "score": 97.0,
+     "nrs": 96.4,
+     "intent_changes": 0,
+     "recommendation": "advance",
+     "fit_shift": 0.0
+    }
+   },
+   {
+    "candidate": "T02",
+    "labelled": {
+     "score": 81.1,
+     "nrs": 77.3,
+     "intent_changes": 0,
+     "recommendation": "manual_review"
+    },
+    "v2": {
+     "score": 81.1,
+     "nrs": 77.3,
+     "intent_changes": 0,
+     "recommendation": "manual_review",
+     "fit_shift": 0.0
+    },
+    "v3": {
+     "score": 81.1,
+     "nrs": 77.3,
+     "intent_changes": 0,
+     "recommendation": "manual_review",
+     "fit_shift": 0.0
+    }
+   },
+   {
+    "candidate": "T03",
+    "labelled": {
+     "score": 97.0,
+     "nrs": 96.4,
+     "intent_changes": 0,
+     "recommendation": "advance"
+    },
+    "v2": {
+     "score": 97.0,
+     "nrs": 96.4,
+     "intent_changes": 0,
+     "recommendation": "advance",
+     "fit_shift": 0.0
+    },
+    "v3": {
+     "score": 97.0,
+     "nrs": 96.4,
+     "intent_changes": 0,
+     "recommendation": "advance",
+     "fit_shift": 0.0
+    }
+   },
+   {
+    "candidate": "T04",
+    "labelled": {
+     "score": 93.76,
+     "nrs": 92.5,
+     "intent_changes": 0,
+     "recommendation": "advance"
+    },
+    "v2": {
+     "score": 92.04,
+     "nrs": 90.4,
+     "intent_changes": 1,
+     "recommendation": "manual_review",
+     "fit_shift": -0.21
+    },
+    "v3": {
+     "score": 93.76,
+     "nrs": 92.5,
+     "intent_changes": 0,
+     "recommendation": "advance",
+     "fit_shift": 0.0
+    }
+   },
+   {
+    "candidate": "T05",
+    "labelled": {
+     "score": 81.85,
+     "nrs": 78.2,
+     "intent_changes": 0,
+     "recommendation": "manual_review"
+    },
+    "v2": {
+     "score": 75.61,
+     "nrs": 70.7,
+     "intent_changes": 1,
+     "recommendation": "manual_review",
+     "fit_shift": -0.75
+    },
+    "v3": {
+     "score": 81.85,
+     "nrs": 78.2,
+     "intent_changes": 0,
+     "recommendation": "manual_review",
+     "fit_shift": 0.0
+    }
+   },
+   {
+    "candidate": "C01",
+    "labelled": {
+     "score": 91.6,
+     "nrs": 89.9,
+     "intent_changes": 0,
+     "recommendation": "manual_review"
+    },
+    "v2": {
+     "score": 91.6,
+     "nrs": 89.9,
+     "intent_changes": 0,
+     "recommendation": "manual_review",
+     "fit_shift": 0.0
+    },
+    "v3": {
+     "score": 91.6,
+     "nrs": 89.9,
+     "intent_changes": 0,
+     "recommendation": "manual_review",
+     "fit_shift": 0.0
+    }
+   },
+   {
+    "candidate": "C02",
+    "labelled": {
+     "score": 54.31,
+     "nrs": 53.4,
+     "intent_changes": 0,
+     "recommendation": "manual_review"
+    },
+    "v2": {
+     "score": 52.0,
+     "nrs": 51.6,
+     "intent_changes": 2,
+     "recommendation": "manual_review",
+     "fit_shift": -0.63
+    },
+    "v3": {
+     "score": 54.31,
+     "nrs": 53.4,
+     "intent_changes": 0,
+     "recommendation": "manual_review",
+     "fit_shift": 0.0
+    }
+   }
+  ],
+  "challenge_set": [
+   [
+    "I built machine learning models in Python for three years",
+    "ANSWER",
+    "skills"
+   ],
+   [
+    "I worked in HR analytics at Infosys for two years",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I wrote the data retention policy for our analytics team",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "Later I moved to a data engineering role at Wipro",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I explain the dashboards to the sales leadership every week",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "I did the same migration again at my next company",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I can speak with clients in English, Hindi and Tamil",
+    "ANSWER",
+    "skills"
+   ],
+   [
+    "My team culture was very collaborative, we did code reviews daily",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "I'd rather not relocate, but I am fine with hybrid work",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "I prefer not to travel more than twice a month",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "I am not busy on weekends, so weekend shifts are fine",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "Tomorrow is my last working day, so I can join next week",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "Since 2019 I have been working at Accenture",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I have done B.Tech in computer science",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "Honestly, I have five years of SQL experience",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I handled the benefits data for twelve thousand employees",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "Sorry, I missed that earlier, but my notice period is thirty days",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "Can I answer in short? I have four years in Java",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I trained the support bot on our FAQ data last year",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I automated a robot process for invoice matching using UiPath",
+    "ANSWER",
+    "skills"
+   ],
+   [
+    "I am a fresher, I completed my MBA this year",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "Weather data was my final year project using Spark",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "We built a match making engine for the marketplace",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "I can join after a month, no problem",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "No, I have never worked night shifts but I am open to it",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "I don't remember the exact date, but I joined TCS in 2018",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I think around eight lakhs is fair given my experience",
+    "ANSWER",
+    "salary"
+   ],
+   [
+    "I would say roughly forty percent faster after the rewrite",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "My manager would describe me as calm under pressure",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "Please note I have two years in React and one in Angular",
+    "ANSWER",
+    "skills"
+   ],
+   [
+    "I used to repeat the load tests every release",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "We moved our head office reporting to Power BI in 2021",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "I managed traffic data pipelines for the city transport project",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "I left because the policy team was dissolved",
+    "ANSWER",
+    "general"
+   ],
+   [
+    "I prefer not to say exact numbers, but my current CTC is around twelve lakhs",
+    "ANSWER",
+    "salary"
+   ],
+   [
+    "Yes, immediately.",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "None.",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "Yes, definitely.",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "No.",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "Zero, I am a fresher.",
+    "ANSWER",
+    "experience"
+   ],
+   [
+    "Sure, I can.",
+    "ANSWER",
+    "availability"
+   ],
+   [
+    "Never.",
+    "ANSWER",
+    "skills"
+   ],
+   [
+    "It was something like a big project",
+    "VAGUE",
+    "general"
+   ],
+   [
+    "Communication, I think.",
+    "VAGUE",
+    "skills"
+   ],
+   [
+    "Hard to put a number on it",
+    "VAGUE",
+    "experience"
+   ],
+   [
+    "I have done a bit of everything really",
+    "VAGUE",
+    "skills"
+   ],
+   [
+    "Somewhere in that range, I guess",
+    "VAGUE",
+    "salary"
+   ],
+   [
+    "Depends on many things",
+    "VAGUE",
+    "salary"
+   ],
+   [
+    "I'm not really sure, it was a while ago",
+    "VAGUE",
+    "experience"
+   ],
+   [
+    "Pretty much whatever the company decides",
+    "VAGUE",
+    "salary"
+   ],
+   [
+    "Kind of, here and there",
+    "VAGUE",
+    "skills"
+   ],
+   [
+    "Not really.",
+    "VAGUE",
+    "skills"
+   ],
+   [
+    "Could you explain what you mean by stakeholder management?",
+    "CONFUSION",
+    null
+   ],
+   [
+    "Sorry, which project are you asking about?",
+    "CONFUSION",
+    null
+   ],
+   [
+    "Do you mean total experience or only in Python?",
+    "CONFUSION",
+    null
+   ],
+   [
+    "I am not sure what you are asking",
+    "CONFUSION",
+    null
+   ],
+   [
+    "Explain the question please",
+    "CONFUSION",
+    null
+   ],
+   [
+    "What do you mean by notice period buyout?",
+    "CONFUSION",
+    null
+   ],
+   [
+    "Sorry, you broke up, can you say that again?",
+    "REPEAT_REQUEST",
+    null
+   ],
+   [
+    "Could you repeat the last part?",
+    "REPEAT_REQUEST",
+    null
+   ],
+   [
+    "Hello? I can't hear you clearly",
+    "REPEAT_REQUEST",
+    null
+   ],
+   [
+    "Again please, the network is bad",
+    "REPEAT_REQUEST",
+    null
+   ],
+   [
+    "I would prefer not to discuss my current salary",
+    "REFUSAL",
+    "salary"
+   ],
+   [
+    "That's confidential, I can't share it",
+    "REFUSAL",
+    "salary"
+   ],
+   [
+    "I'd rather not answer that one",
+    "REFUSAL",
+    null
+   ],
+   [
+    "Let's skip that, it is personal",
+    "REFUSAL",
+    null
+   ],
+   [
+    "I don't want to talk about why I left",
+    "REFUSAL",
+    null
+   ],
+   [
+    "Can you call me later, I am driving",
+    "RESCHEDULE",
+    null
+   ],
+   [
+    "I'm in the middle of a meeting, ring me tomorrow",
+    "RESCHEDULE",
+    null
+   ],
+   [
+    "This is not a good time, can we talk in the evening?",
+    "RESCHEDULE",
+    null
+   ],
+   [
+    "Call me back after six please",
+    "RESCHEDULE",
+    null
+   ],
+   [
+    "I'm busy at the moment, can we do this later?",
+    "RESCHEDULE",
+    null
+   ],
+   [
+    "Am I speaking to a machine?",
+    "HUMAN_REQUEST",
+    null
+   ],
+   [
+    "I want to speak with the HR person directly",
+    "HUMAN_REQUEST",
+    null
+   ],
+   [
+    "Is there a recruiter I can talk to?",
+    "HUMAN_REQUEST",
+    null
+   ],
+   [
+    "Can you connect me to a human?",
+    "HUMAN_REQUEST",
+    null
+   ],
+   [
+    "I'd like to talk to someone from your team",
+    "HUMAN_REQUEST",
+    null
+   ],
+   [
+    "What is the salary range for this role?",
+    "OFF_TOPIC",
+    null
+   ],
+   [
+    "Before that, can you tell me about the leave policy?",
+    "OFF_TOPIC",
+    null
+   ],
+   [
+    "Is this role remote or office based?",
+    "OFF_TOPIC",
+    null
+   ],
+   [
+    "How big is the data team there?",
+    "OFF_TOPIC",
+    null
+   ],
+   [
+    "Do you sponsor certifications?",
+    "OFF_TOPIC",
+    null
+   ],
+   [
+    "By the way, is the office near the metro?",
+    "OFF_TOPIC",
+    null
+   ],
+   [
+    "What does the company culture look like?",
+    "OFF_TOPIC",
+    null
+   ]
+  ],
+  "note": "challenge set written for Day 54; v3 rules were developed on the dev half; the holdout half and the Day 51 answers were scored once at the end"
+ },
+ "calibration": {
+  "fra10": {
+   "ece": 0.0692,
+   "curve": [
+    {
+     "from": 0.6,
+     "n": 158,
+     "mean_confidence": 0.652,
+     "accuracy": 0.93
+    },
+    {
+     "from": 0.7,
+     "n": 176,
+     "mean_confidence": 0.75,
+     "accuracy": 0.96
+    },
+    {
+     "from": 0.8,
+     "n": 357,
+     "mean_confidence": 0.857,
+     "accuracy": 0.964
+    },
+    {
+     "from": 0.9,
+     "n": 1745,
+     "mean_confidence": 0.944,
+     "accuracy": 0.972
+    }
+   ],
+   "n": 2436
+  },
+  "fra11": {
+   "ece": 0.0042,
+   "curve": [
+    {
+     "from": 0.8,
+     "n": 136,
+     "mean_confidence": 0.87,
+     "accuracy": 0.934
+    },
+    {
+     "from": 0.9,
+     "n": 2313,
+     "mean_confidence": 0.976,
+     "accuracy": 0.977
+    }
+   ],
+   "n": 2449
+  }
+ },
+ "stability_retest": {
+  "test": {
+   "fra10": {
+    "n": 4000,
+    "any_change_pct": 21.8,
+    "select_reject_flips": 11,
+    "select_reject_flip_pct": 0.275
+   },
+   "fra11": {
+    "n": 4000,
+    "any_change_pct": 23.12,
+    "select_reject_flips": 14,
+    "select_reject_flip_pct": 0.35
+   },
+   "seed": 5403
+  },
+  "train": {
+   "fra10": {
+    "n": 4000,
+    "any_change_pct": 20.9,
+    "select_reject_flips": 10,
+    "select_reject_flip_pct": 0.25
+   },
+   "fra11": {
+    "n": 4000,
+    "any_change_pct": 23.9,
+    "select_reject_flips": 8,
+    "select_reject_flip_pct": 0.2
+   },
+   "seed": 5405
+  },
+  "pooled": {
+   "fra10": {
+    "select_reject_flips": 21,
+    "n": 8000,
+    "any_change_pct": 21.35
+   },
+   "fra11": {
+    "select_reject_flips": 22,
+    "n": 8000,
+    "any_change_pct": 23.51
+   }
+  }
+ },
+ "fairness": {
+  "fra10": {
+   "selection_rate_good_honest_by_band": {
+    "junior": 0.861,
+    "mid": 0.85,
+    "senior": 0.86
+   },
+   "adverse_impact_ratio": 0.987,
+   "r9_hold_rate_good_honest_by_band": {
+    "junior": 0.0,
+    "mid": 0.0,
+    "senior": 0.0
+   }
+  },
+  "fra11": {
+   "selection_rate_good_honest_by_band": {
+    "junior": 0.851,
+    "mid": 0.889,
+    "senior": 0.869
+   },
+   "adverse_impact_ratio": 0.957,
+   "r9_hold_rate_good_honest_by_band": {
+    "junior": 0.035,
+    "mid": 0.034,
+    "senior": 0.037
+   }
+  }
+ },
+ "speed": {
+  "method": "best of 3 runs, garbage collector paused, same machine, same candidates",
+  "per_candidate_ms": {
+   "day52_full_object (Day 51 aggregate + Day 52 decide)": 0.157,
+   "day54_fast_kernel_FRA-1.0_replica": 0.0257,
+   "day54_fast_kernel_FRA-1.1": 0.0479
+  },
+  "speedup_fast_vs_day52": 3.3,
+  "population_4000_seconds": {
+   "day52_path": 0.63,
+   "day54_fast": 0.192
+  },
+  "threshold_search": {
+   "grid_points": 11767,
+   "day54_sorted_prefix_seconds": 0.146,
+   "day52_rerun_engine_estimated_seconds": 7398.0,
+   "speedup": 50671.0
+  },
+  "upstream_load_seconds (Day 52 Sources: loads and re-runs Days 51/13/26)": 0.101,
+  "optimizations": [
+   "fast kernel: Day 51 aggregation + Day 52 rules on plain numbers; no explanation, id, hash or JSON per candidate (the decision object is built only for candidates someone opens or exports)",
+   "weights / must-pass lists cached per (role, band); round anchors read once",
+   "threshold search: one sort per (line, R9) setting, then two binary searches per grid point",
+   "retest and fairness checks reuse the same feature rows (no second aggregation)",
+   "equivalence guarded: the self-test compares the kernel with the real Day 51 / Day 52 engines"
+  ]
+ },
+ "demo_candidates": [
+  {
+   "candidate": "T01",
+   "fra10": {
+    "category": "SELECTED",
+    "rule": "R6",
+    "confidence": 98.0,
+    "decision_score": 81.0
+   },
+   "fra11": {
+    "category": "SELECTED",
+    "rule": "R6",
+    "confidence": 97.9,
+    "decision_score": 81.0,
+    "lines": {
+     "select_at": 69.4,
+     "reject_below": 58.1
+    },
+    "delta": -2.044
+   },
+   "changed": false
+  },
+  {
+   "candidate": "T02",
+   "fra10": {
+    "category": "REJECTED",
+    "rule": "R3",
+    "confidence": 90.7,
+    "decision_score": 52.0
+   },
+   "fra11": {
+    "category": "REJECTED",
+    "rule": "R3",
+    "confidence": 99.1,
+    "decision_score": 52.0,
+    "lines": {
+     "select_at": 70.8,
+     "reject_below": 55.7
+    },
+    "delta": -3.192
+   },
+   "changed": false
+  },
+  {
+   "candidate": "T03",
+   "fra10": {
+    "category": "SELECTED",
+    "rule": "R6",
+    "confidence": 98.0,
+    "decision_score": 91.4
+   },
+   "fra11": {
+    "category": "SELECTED",
+    "rule": "R6",
+    "confidence": 97.9,
+    "decision_score": 91.4,
+    "lines": {
+     "select_at": 69.2,
+     "reject_below": 58.3
+    },
+    "delta": -0.631
+   },
+   "changed": false
+  },
+  {
+   "candidate": "T04",
+   "fra10": {
+    "category": "HOLD_REVIEW",
+    "rule": "R1",
+    "confidence": 88.7,
+    "decision_score": 63.3
+   },
+   "fra11": {
+    "category": "HOLD_REVIEW",
+    "rule": "R1",
+    "confidence": 95.0,
+    "decision_score": 63.3,
+    "lines": {
+     "select_at": 69.1,
+     "reject_below": 58.5
+    },
+    "delta": -3.265
+   },
+   "changed": false
+  },
+  {
+   "candidate": "T05",
+   "fra10": {
+    "category": "HOLD_REVIEW",
+    "rule": "R4",
+    "confidence": 92.9,
+    "decision_score": 73.6
+   },
+   "fra11": {
+    "category": "HOLD_REVIEW",
+    "rule": "R4",
+    "confidence": 95.0,
+    "decision_score": 73.6,
+    "lines": {
+     "select_at": 69.9,
+     "reject_below": 57.3
+    },
+    "delta": 0.296
+   },
+   "changed": false
+  },
+  {
+   "candidate": "C01",
+   "fra10": {
+    "category": "SELECTED",
+    "rule": "R6",
+    "confidence": 76.7,
+    "decision_score": 75.0
+   },
+   "fra11": {
+    "category": "SELECTED",
+    "rule": "R6",
+    "confidence": 87.2,
+    "decision_score": 75.0,
+    "lines": {
+     "select_at": 70.7,
+     "reject_below": 55.9
+    },
+    "delta": null
+   },
+   "changed": false
+  },
+  {
+   "candidate": "C02",
+   "fra10": {
+    "category": "REJECTED",
+    "rule": "R3",
+    "confidence": 89.5,
+    "decision_score": 40.3
+   },
+   "fra11": {
+    "category": "REJECTED",
+    "rule": "R6",
+    "confidence": 92.0,
+    "decision_score": 40.3,
+    "lines": {
+     "select_at": 70.6,
+     "reject_below": 56.1
+    },
+    "delta": null
+   },
+   "changed": false
+  }
+ ],
+ "decisions_fra11": [
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-4E6CF7835F",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "T01",
+    "requisition": "REQ-T01",
+    "title": "MERN Stack Developer",
+    "role": "mern_fullstack",
+    "experience_band": "junior"
+   },
+   "decision": {
+    "category": "SELECTED",
+    "label": "Selected",
+    "decisive_rule": "R6",
+    "automation": {
+     "level": "auto-advance",
+     "requires_human_confirmation": true,
+     "detail": "moves to the offer stage now; the offer itself needs recruiter approval"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 81.0,
+    "hiring_fit_interval90": [
+     76.2,
+     85.8
+    ],
+    "hiring_fit_band": "Strong fit",
+    "risk_penalty": 0.0,
+    "decision_score": 81.0,
+    "decision_sd": 4.11,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "81.0 - 0.0 = 81.0"
+   },
+   "confidence": {
+    "score": 97.9,
+    "band": "high",
+    "components": {
+     "p_correct": 0.979,
+     "decision_sd": 4.11,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "none",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "assessed",
+      "level": "CLEAR",
+      "risk": 15.0,
+      "penalty": 0.0,
+      "confidence": "high",
+      "source": "INT-T01-aa06e99d",
+      "evidence": [
+       "No integrity concerns found."
+      ],
+      "flags": [
+       "T6"
+      ],
+      "benign_explanations": [
+       "T6: stepping away, a connection or camera problem"
+      ],
+      "reviewer_checklist": [],
+      "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+     },
+     {
+      "factor": "behaviour",
+      "status": "assessed",
+      "level": "Consistently engaged",
+      "index": 97.4,
+      "pattern": "steady",
+      "penalty": 0.0,
+      "penalty_if_scored": 0.0,
+      "mode": "context",
+      "confidence": "high",
+      "source": "BEH-T01-e5e534cf",
+      "evidence": [
+       "Consistently engaged (index 97.4, high confidence): focus 95.7, engagement 100.0; 4 distraction(s) (1.07/10 min); attention steady.",
+       "index 97.4 -> 0"
+      ],
+      "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "consistent",
+      "penalty": 0.0,
+      "source": "UCS-4094F5F7F2",
+      "evidence": [
+       "equated delta work - talk = -2.044 se (R5 at <= -2.0, R9 at >= 1.5); Q = 10.71 on 4 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R6",
+     "name": "Decision score bands",
+     "kind": "score",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Selected (high confidence 97.9): hiring fit 81.0 - risk 0.0 = decision score 81.0; decided by R6 Decision score bands (+11.6 vs the select bar)",
+    "reason_codes": [
+     {
+      "code": "S-SCORE",
+      "text": "decision score at or above the select bar, no open risk"
+     }
+    ],
+    "strengths": [
+     "Machine test: NRS 82.6 (77.6/100 (Proficient)), +4.4 pts vs the select bar",
+     "Technical interview: NRS 79.8 (L2.24 vs bar L2 (Meets); absolute 45/100), +3.4 pts vs the select bar"
+    ],
+    "concerns": [],
+    "counterfactuals": [
+     "Stays Selected unless the decision score falls 11.6 pts, or an integrity MEDIUM/HIGH or evidence conflict appears (R4/R1/R5)"
+    ],
+    "gates_from_day51": [],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Recruiter approves the offer stage",
+    "Hiring manager prepares the offer and references"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-4094F5F7F2",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "INT-T01-aa06e99d",
+     "behaviour": "BEH-T01-e5e534cf",
+     "evidence_conflict": "UCS-4094F5F7F2"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 69.4,
+     "reject_below": 58.1
+    },
+    "decision_sd_calibrated": 4.11,
+    "consistency": {
+     "delta": -2.044,
+     "q": 10.71,
+     "df": 4,
+     "z": {
+      "ats": 2.71,
+      "screening": 3.24,
+      "hr": 0.51,
+      "technical": 0.4,
+      "machine_test": 0.68
+     },
+     "z_work": 0.54,
+     "z_talk": 1.92
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  },
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-9A6239B21C",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "T02",
+    "requisition": "REQ-T02",
+    "title": "Senior Java Engineer (Spring Boot, Microservices)",
+    "role": "java_backend",
+    "experience_band": "senior"
+   },
+   "decision": {
+    "category": "REJECTED",
+    "label": "Rejected",
+    "decisive_rule": "R3",
+    "automation": {
+     "level": "confirm before notice",
+     "requires_human_confirmation": true,
+     "detail": "queued for recruiter confirmation; nothing is sent to the candidate until then"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 55.0,
+    "hiring_fit_interval90": [
+     46.4,
+     63.6
+    ],
+    "hiring_fit_band": "Weak fit",
+    "risk_penalty": 3.0,
+    "decision_score": 52.0,
+    "decision_sd": 5.49,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "55.0 - 3.0 = 52.0"
+   },
+   "confidence": {
+    "score": 99.1,
+    "band": "high",
+    "components": {
+     "p_correct": 0.991,
+     "decision_sd": 5.49,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "low",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "assessed",
+      "level": "LOW",
+      "risk": 40.5,
+      "penalty": 0.0,
+      "confidence": "high",
+      "source": "INT-T02-660d3d44",
+      "evidence": [
+       "LOW integrity risk (40.5): Per-question regularity; logged.",
+       "P5 Per-question regularity: tab or focus lost in 6/12 questions"
+      ],
+      "flags": [
+       "P5",
+       "T3"
+      ],
+      "benign_explanations": [
+       "T3: notification pop-ups or a second display",
+       "P5: an unstable browser or a notification-heavy device"
+      ],
+      "reviewer_checklist": [],
+      "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+     },
+     {
+      "factor": "behaviour",
+      "status": "assessed",
+      "level": "Consistently engaged",
+      "index": 99.9,
+      "pattern": "steady",
+      "penalty": 0.0,
+      "penalty_if_scored": 0.0,
+      "mode": "context",
+      "confidence": "high",
+      "source": "BEH-T02-97084988",
+      "evidence": [
+       "Consistently engaged (index 99.9, high confidence): focus 99.8, engagement 100.0; 0 distraction(s) (0.0/10 min); attention steady.",
+       "index 99.9 -> 0"
+      ],
+      "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "conflict",
+      "penalty": 3.0,
+      "source": "UCS-5F59B694A4",
+      "evidence": [
+       "equated delta work - talk = -3.192 se (R5 at <= -2.0, R9 at >= 1.5); Q = 22.53 on 4 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R3",
+     "name": "Must-pass round below its minimum bar",
+     "kind": "override",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Rejected (high confidence 99.1): hiring fit 55.0 - risk 3.0 = decision score 52.0; decided by R3 Must-pass round below its minimum bar",
+    "reason_codes": [
+     {
+      "code": "R-MUSTPASS",
+      "text": "a must-pass round is below its minimum bar"
+     }
+    ],
+    "strengths": [
+     "ATS resume match: NRS 77.9 (79.34/100 (software_engineer weights)), +0.8 pts vs the select bar",
+     "AI screening call: NRS 77.3 (81.1/100), +0.7 pts vs the select bar"
+    ],
+    "concerns": [
+     "Technical interview: NRS 39.8 (L2.59 vs bar L4 (Gap); absolute 52/100), -13.6 pts vs the select bar",
+     "HR interview: NRS 57.3 (60.5/100 (Borderline)), -1.9 pts vs the select bar",
+     "evidence_conflict: conflict (-3.0 pts)"
+    ],
+    "counterfactuals": [
+     "Technical interview would need NRS 50 (native -1.0) to clear R3; it scored 39.8",
+     "18.8 more decision points reach Selected, e.g. Technical interview NRS 39.8 -> 81.6 (native 0.33)"
+    ],
+    "gates_from_day51": [
+     "G2: cap not binding (fit already below it)",
+     "G3: a person reviews the conflicting rounds first"
+    ],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Recruiter confirms the outcome (adverse-action check)",
+    "Send the neutral message; offer stage-level feedback on request"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for your time and effort. After careful review we will not be moving forward with this application. You may request feedback on the stages you completed."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-5F59B694A4",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "INT-T02-660d3d44",
+     "behaviour": "BEH-T02-97084988",
+     "evidence_conflict": "UCS-5F59B694A4"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 70.8,
+     "reject_below": 55.7
+    },
+    "decision_sd_calibrated": 5.49,
+    "consistency": {
+     "delta": -3.192,
+     "q": 22.53,
+     "df": 4,
+     "z": {
+      "ats": 1.62,
+      "screening": 1.11,
+      "hr": -1.04,
+      "technical": -3.11,
+      "machine_test": -0.8
+     },
+     "z_work": -1.92,
+     "z_talk": 0.25
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  },
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-A8CB3FF71C",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "T03",
+    "requisition": "REQ-T03",
+    "title": "Site Reliability Engineer",
+    "role": "devops_engineer",
+    "experience_band": "mid"
+   },
+   "decision": {
+    "category": "SELECTED",
+    "label": "Selected",
+    "decisive_rule": "R6",
+    "automation": {
+     "level": "auto-advance",
+     "requires_human_confirmation": true,
+     "detail": "moves to the offer stage now; the offer itself needs recruiter approval"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 91.4,
+    "hiring_fit_interval90": [
+     87.6,
+     95.2
+    ],
+    "hiring_fit_band": "Strong fit",
+    "risk_penalty": 0.0,
+    "decision_score": 91.4,
+    "decision_sd": 3.97,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "91.4 - 0.0 = 91.4"
+   },
+   "confidence": {
+    "score": 97.9,
+    "band": "high",
+    "components": {
+     "p_correct": 0.979,
+     "decision_sd": 3.97,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "none",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "assessed",
+      "level": "CLEAR",
+      "risk": 23.5,
+      "penalty": 0.0,
+      "confidence": "high",
+      "source": "INT-T03-d24929f2",
+      "evidence": [
+       "No integrity concerns found."
+      ],
+      "flags": [
+       "T5",
+       "T6"
+      ],
+      "benign_explanations": [
+       "T5: a thinking style that looks away often",
+       "T6: stepping away, a connection or camera problem"
+      ],
+      "reviewer_checklist": [],
+      "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+     },
+     {
+      "factor": "behaviour",
+      "status": "assessed",
+      "level": "Consistently engaged",
+      "index": 98.1,
+      "pattern": "steady",
+      "penalty": 0.0,
+      "penalty_if_scored": 0.0,
+      "mode": "context",
+      "confidence": "high",
+      "source": "BEH-T03-ed6bb816",
+      "evidence": [
+       "Consistently engaged (index 98.1, high confidence): focus 96.8, engagement 100.0; 3 distraction(s) (0.57/10 min); attention steady.",
+       "index 98.1 -> 0"
+      ],
+      "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "consistent",
+      "penalty": 0.0,
+      "source": "UCS-03C388C14B",
+      "evidence": [
+       "equated delta work - talk = -0.631 se (R5 at <= -2.0, R9 at >= 1.5); Q = 3.9 on 4 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R6",
+     "name": "Decision score bands",
+     "kind": "score",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Selected (high confidence 97.9): hiring fit 91.4 - risk 0.0 = decision score 91.4; decided by R6 Decision score bands (+22.2 vs the select bar)",
+    "reason_codes": [
+     {
+      "code": "S-SCORE",
+      "text": "decision score at or above the select bar, no open risk"
+     }
+    ],
+    "strengths": [
+     "Machine test: NRS 99.2 (99.0/100 (Strong)), +10.2 pts vs the select bar",
+     "Technical interview: NRS 91.5 (L3.93 vs bar L3 (Exceeds); absolute 79/100), +6.5 pts vs the select bar"
+    ],
+    "concerns": [],
+    "counterfactuals": [
+     "Stays Selected unless the decision score falls 22.2 pts, or an integrity MEDIUM/HIGH or evidence conflict appears (R4/R1/R5)"
+    ],
+    "gates_from_day51": [],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Recruiter approves the offer stage",
+    "Hiring manager prepares the offer and references"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-03C388C14B",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "INT-T03-d24929f2",
+     "behaviour": "BEH-T03-ed6bb816",
+     "evidence_conflict": "UCS-03C388C14B"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 69.2,
+     "reject_below": 58.3
+    },
+    "decision_sd_calibrated": 3.97,
+    "consistency": {
+     "delta": -0.631,
+     "q": 3.9,
+     "df": 4,
+     "z": {
+      "ats": 1.89,
+      "screening": 3.45,
+      "hr": 1.39,
+      "technical": 1.33,
+      "machine_test": 1.98
+     },
+     "z_work": 1.67,
+     "z_talk": 2.1
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  },
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-568BAD498D",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "T04",
+    "requisition": "REQ-DA-01",
+    "title": "Data Analyst",
+    "role": "data_analyst",
+    "experience_band": "mid"
+   },
+   "decision": {
+    "category": "HOLD_REVIEW",
+    "label": "Hold / Review",
+    "decisive_rule": "R1",
+    "automation": {
+     "level": "review queue",
+     "requires_human_confirmation": true,
+     "owner": "integrity reviewer + hiring manager",
+     "sla_hours": 24,
+     "detail": "integrity reviewer + hiring manager decides within 24 h"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 78.3,
+    "hiring_fit_interval90": [
+     72.6,
+     84.0
+    ],
+    "hiring_fit_band": "Good fit",
+    "risk_penalty": 15.0,
+    "decision_score": 63.3,
+    "decision_sd": 3.83,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "78.3 - 15.0 = 63.3"
+   },
+   "confidence": {
+    "score": 95.0,
+    "band": "high",
+    "components": {
+     "p_correct": 0.95,
+     "decision_sd": 3.83,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "high",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "assessed",
+      "level": "HIGH",
+      "risk": 95.7,
+      "penalty": 12.0,
+      "confidence": "high",
+      "source": "INT-T04-1c041fbe",
+      "evidence": [
+       "HIGH integrity risk (95.7): Lookup-then-answer, Voice before the answer, Cross-signal co-occurrence; for human review.",
+       "machine test: 5 integrity items handed to Day 49 (C1 H1, C1 S5, D1 H1, F1 S5, S1 S5)",
+       "P1 Lookup-then-answer: left the interview window just before answering in 3/15 questions (returned a median 0.2 s before the answer began)",
+       "P2 Voice before the answer: another voice in the 12 s before the answer in 4 questions; rate 18.15x the candidate's other silent time",
+       "P6 Cross-signal co-occurrence: two signal families in the same question in 4 questions (turn11:SC-DA-4, turn1:INTRO-1, turn2:EXP-M1, turn9:SC-DA-4)"
+      ],
+      "flags": [
+       "P1",
+       "P2",
+       "P6",
+       "T2",
+       "T4",
+       "T7"
+      ],
+      "benign_explanations": [
+       "T2: a crashed tab or a system prompt",
+       "T4: a shared home, TV or radio",
+       "T7: pasting the candidate's own earlier text",
+       "P1: re-reading the question elsewhere (the question is on the interview page, so ask)"
+      ],
+      "reviewer_checklist": [
+       "Open the per-question timeline and look at the flagged questions only",
+       "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+       "Read the benign explanations; contact the candidate for their account before deciding",
+       "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+       "Never use behaviour scores (Day 48) as integrity evidence"
+      ],
+      "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+     },
+     {
+      "factor": "behaviour",
+      "status": "assessed",
+      "level": "Consistently engaged",
+      "index": 96.2,
+      "pattern": "steady",
+      "penalty": 0.0,
+      "penalty_if_scored": 0.0,
+      "mode": "context",
+      "confidence": "high",
+      "source": "BEH-T04-48cf8202",
+      "evidence": [
+       "Consistently engaged (index 96.2, high confidence): focus 93.7, engagement 100.0; 8 distraction(s) (1.6/10 min); attention steady.",
+       "index 96.2 -> 0"
+      ],
+      "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "conflict",
+      "penalty": 3.0,
+      "source": "UCS-74FCE777C5",
+      "evidence": [
+       "equated delta work - talk = -3.265 se (R5 at <= -2.0, R9 at >= 1.5); Q = 16.58 on 4 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R1",
+     "name": "Integrity HIGH",
+     "kind": "override",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Hold / Review (high confidence 95.0): hiring fit 78.3 - risk 15.0 = decision score 63.3; decided by R1 Integrity HIGH",
+    "reason_codes": [
+     {
+      "code": "H-INT-HIGH",
+      "text": "integrity risk HIGH: reviewer decides on the evidence"
+     }
+    ],
+    "strengths": [
+     "Technical interview: NRS 81.2 (L3.31 vs bar L3 (Meets); absolute 66/100), +3.4 pts vs the select bar",
+     "AI screening call: NRS 92.5 (93.76/100), +2.2 pts vs the select bar"
+    ],
+    "concerns": [
+     "Machine test: NRS 69.0 (64.0/100 (Developing)), -0.3 pts vs the select bar",
+     "integrity: HIGH (-12.0 pts)",
+     "evidence_conflict: conflict (-3.0 pts)"
+    ],
+    "counterfactuals": [
+     "If the integrity review clears the session: decision score 75.3 -> Hold / Review",
+     "If the review confirms malpractice: the panel records Rejected with the evidence (a human decision, never automatic)"
+    ],
+    "gates_from_day51": [
+     "G1: recommendation on hold",
+     "G3: a person reviews the conflicting rounds first"
+    ],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Integrity reviewer opens the Day 49 evidence and checklist",
+    "Candidate may give an explanation (Day 49 candidate rights)",
+    "SLA 24 h"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for completing the process. Your application is with our hiring team for a final review, and we will update you within 1 business day."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-74FCE777C5",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "INT-T04-1c041fbe",
+     "behaviour": "BEH-T04-48cf8202",
+     "evidence_conflict": "UCS-74FCE777C5"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 69.1,
+     "reject_below": 58.5
+    },
+    "decision_sd_calibrated": 3.83,
+    "consistency": {
+     "delta": -3.265,
+     "q": 16.58,
+     "df": 4,
+     "z": {
+      "ats": 3.21,
+      "screening": 2.95,
+      "hr": 0.9,
+      "technical": 0.44,
+      "machine_test": -0.47
+     },
+     "z_work": -0.03,
+     "z_talk": 2.17
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  },
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-A9CE32A63D",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "T05",
+    "requisition": "REQ-T05",
+    "title": "UI Developer",
+    "role": "frontend_react",
+    "experience_band": "junior"
+   },
+   "decision": {
+    "category": "HOLD_REVIEW",
+    "label": "Hold / Review",
+    "decisive_rule": "R4",
+    "automation": {
+     "level": "review queue",
+     "requires_human_confirmation": true,
+     "owner": "integrity reviewer",
+     "sla_hours": 48,
+     "detail": "integrity reviewer decides within 48 h"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 79.6,
+    "hiring_fit_interval90": [
+     74.2,
+     85.0
+    ],
+    "hiring_fit_band": "Good fit",
+    "risk_penalty": 6.0,
+    "decision_score": 73.6,
+    "decision_sd": 4.57,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "79.6 - 6.0 = 73.6"
+   },
+   "confidence": {
+    "score": 95.0,
+    "band": "high",
+    "components": {
+     "p_correct": 0.95,
+     "decision_sd": 4.57,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "elevated",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "assessed",
+      "level": "MEDIUM",
+      "risk": 55.0,
+      "penalty": 6.0,
+      "confidence": "high",
+      "source": "INT-T05-24a799cf",
+      "evidence": [
+       "MEDIUM integrity risk (55.0): Voice before the answer; for human review.",
+       "P2 Voice before the answer: another voice in the 12 s before the answer in 3 questions; rate 18.71x the candidate's other silent time"
+      ],
+      "flags": [
+       "P2"
+      ],
+      "benign_explanations": [
+       "P2: a family member speaking at the same moment twice (check what was said with the candidate)"
+      ],
+      "reviewer_checklist": [
+       "Open the per-question timeline and look at the flagged questions only",
+       "Compare answer quality in flagged and unflagged questions (Day 47 grades)",
+       "Read the benign explanations; contact the candidate for their account before deciding",
+       "Decide: no concern / re-interview (supervised) / concern confirmed - and record the reason",
+       "Never use behaviour scores (Day 48) as integrity evidence"
+      ],
+      "note": "never an automatic rejection: HIGH -> R1 hold, MEDIUM -> R4 cap"
+     },
+     {
+      "factor": "behaviour",
+      "status": "assessed",
+      "level": "Generally engaged",
+      "index": 78.4,
+      "pattern": "fading",
+      "penalty": 0.0,
+      "penalty_if_scored": 2.0,
+      "mode": "context",
+      "confidence": "high",
+      "source": "BEH-T05-a3d4cccc",
+      "evidence": [
+       "Generally engaged (index 78.4, high confidence): focus 69.8, engagement 91.3; 18 distraction(s) (5.74/10 min); attention fading.",
+       "index 78.4 -> 1; pattern fading +1",
+       "Attention dropped in the last part of the session; consider session length or a break. (not lack of motivation)",
+       "Repeated look-aways or leaving the frame; the environment may have been distracting. (not a judgement; check the environment with the candidate)"
+      ],
+      "note": "context only: shown to the reviewer, adds support actions, never moves the score (R7); nervous gestures / composure are never used"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "consistent",
+      "penalty": 0.0,
+      "source": "UCS-DA887E4C79",
+      "evidence": [
+       "equated delta work - talk = 0.296 se (R5 at <= -2.0, R9 at >= 1.5); Q = 5.29 on 4 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R6",
+     "name": "Decision score bands",
+     "kind": "score",
+     "decisive": false
+    },
+    {
+     "rule": "R4",
+     "name": "Integrity MEDIUM",
+     "kind": "cap",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Hold / Review (high confidence 95.0): hiring fit 79.6 - risk 6.0 = decision score 73.6; decided by R4 Integrity MEDIUM",
+    "reason_codes": [
+     {
+      "code": "H-INT-MED",
+      "text": "integrity risk MEDIUM: a reviewer must check before an offer"
+     }
+    ],
+    "strengths": [
+     "Machine test: NRS 93.9 (91.9/100 (Strong)), +9.6 pts vs the select bar",
+     "AI screening call: NRS 78.2 (81.85/100), +0.8 pts vs the select bar"
+    ],
+    "concerns": [
+     "ATS resume match: NRS 48.1 (50.0/100 (software_engineer weights)), -1.1 pts vs the select bar",
+     "integrity: MEDIUM (-6.0 pts)"
+    ],
+    "counterfactuals": [
+     "If the integrity review clears the session: decision score 79.6 -> Selected",
+     "If the review confirms malpractice: the panel records Rejected with the evidence (a human decision, never automatic)"
+    ],
+    "gates_from_day51": [],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Integrity reviewer checks the flagged moments before an offer",
+    "SLA 48 h",
+    "Context for the reviewer (not scored): attention fading - check the setup with the candidate or offer a short re-sit if more evidence is needed"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for completing the process. Your application is with our hiring team for a final review, and we will update you within 2 business days."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-DA887E4C79",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "INT-T05-24a799cf",
+     "behaviour": "BEH-T05-a3d4cccc",
+     "evidence_conflict": "UCS-DA887E4C79"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 69.9,
+     "reject_below": 57.3
+    },
+    "decision_sd_calibrated": 4.57,
+    "consistency": {
+     "delta": 0.296,
+     "q": 5.29,
+     "df": 4,
+     "z": {
+      "ats": -0.04,
+      "screening": 1.07,
+      "hr": 0.37,
+      "technical": -0.34,
+      "machine_test": 1.63
+     },
+     "z_work": 0.63,
+     "z_talk": 0.44
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  },
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-EDC24C2A97",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "C01",
+    "requisition": "REQ-CS-02",
+    "title": "Customer Success Associate",
+    "role": "customer_success",
+    "experience_band": "junior"
+   },
+   "decision": {
+    "category": "SELECTED",
+    "label": "Selected",
+    "decisive_rule": "R6",
+    "automation": {
+     "level": "auto-advance",
+     "requires_human_confirmation": true,
+     "detail": "moves to the offer stage now; the offer itself needs recruiter approval"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 75.0,
+    "hiring_fit_interval90": [
+     67.3,
+     82.7
+    ],
+    "hiring_fit_band": "Good fit",
+    "risk_penalty": 0.0,
+    "decision_score": 75.0,
+    "decision_sd": 5.38,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "75.0 - 0.0 = 75.0"
+   },
+   "confidence": {
+    "score": 87.2,
+    "band": "high",
+    "components": {
+     "p_correct": 0.872,
+     "decision_sd": 5.38,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "none",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "not assessed",
+      "level": null,
+      "penalty": 0.0,
+      "source": "no proctored round for this role",
+      "evidence": [],
+      "note": "confidence reduced; nothing inferred"
+     },
+     {
+      "factor": "behaviour",
+      "status": "not assessed",
+      "level": null,
+      "penalty": 0.0,
+      "source": "no video interview for this role",
+      "evidence": [],
+      "note": "confidence reduced; nothing inferred"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "consistent",
+      "penalty": 0.0,
+      "source": "UCS-B4A9E3620D",
+      "evidence": [
+       "equated delta work - talk = None se (R5 at <= -2.0, R9 at >= 1.5); Q = 3.28 on 2 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R6",
+     "name": "Decision score bands",
+     "kind": "score",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Selected (high confidence 87.2): hiring fit 75.0 - risk 0.0 = decision score 75.0; decided by R6 Decision score bands (+4.3 vs the select bar)",
+    "reason_codes": [
+     {
+      "code": "S-SCORE",
+      "text": "decision score at or above the select bar, no open risk"
+     }
+    ],
+    "strengths": [
+     "AI screening call: NRS 89.9 (91.6/100), +7.0 pts vs the select bar"
+    ],
+    "concerns": [
+     "ATS resume match: NRS 61.2 (63.16/100 (sales_executive weights)), -1.8 pts vs the select bar",
+     "HR interview: NRS 69.5 (69.6/100 (Good)), -0.2 pts vs the select bar"
+    ],
+    "counterfactuals": [
+     "Stays Selected unless the decision score falls 4.3 pts, or an integrity MEDIUM/HIGH or evidence conflict appears (R4/R1/R5)"
+    ],
+    "gates_from_day51": [],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Recruiter approves the offer stage",
+    "Hiring manager prepares the offer and references"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for completing every stage. We are pleased to move your application to the offer stage; a recruiter will contact you shortly."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-B4A9E3620D",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "no proctored round for this role",
+     "behaviour": "no video interview for this role",
+     "evidence_conflict": "UCS-B4A9E3620D"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 70.7,
+     "reject_below": 55.9
+    },
+    "decision_sd_calibrated": 5.38,
+    "consistency": {
+     "delta": null,
+     "q": 3.28,
+     "df": 2,
+     "z": {
+      "ats": 1.26,
+      "screening": 2.46,
+      "hr": 0.32
+     },
+     "z_work": null,
+     "z_talk": 1.19
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  },
+  {
+   "schema": "zecpath/candidate-decision/1.0",
+   "decision_id": "DEC-747437784D",
+   "model_version": "FRA-1.1",
+   "as_of": "2026-10-05",
+   "candidate": {
+    "candidate_id": "C02",
+    "requisition": "REQ-CS-02",
+    "title": "Customer Success Associate",
+    "role": "customer_success",
+    "experience_band": "junior"
+   },
+   "decision": {
+    "category": "REJECTED",
+    "label": "Rejected",
+    "decisive_rule": "R6",
+    "automation": {
+     "level": "confirm before notice",
+     "requires_human_confirmation": true,
+     "detail": "queued for recruiter confirmation; nothing is sent to the candidate until then"
+    },
+    "status": "awaiting human confirmation",
+    "decided_by": "Decision AI FRA-1.1 (recommendation)",
+    "final_owner": "hiring panel (recruiter + hiring manager)"
+   },
+   "scores": {
+    "hiring_fit": 40.3,
+    "hiring_fit_interval90": [
+     33.0,
+     47.6
+    ],
+    "hiring_fit_band": "Not a fit",
+    "risk_penalty": 0.0,
+    "decision_score": 40.3,
+    "decision_sd": 5.28,
+    "thresholds": {
+     "select_at": 70.0,
+     "reject_below": 60.0
+    },
+    "arithmetic": "40.3 - 0.0 = 40.3"
+   },
+   "confidence": {
+    "score": 92.0,
+    "band": "high",
+    "components": {
+     "p_correct": 0.92,
+     "decision_sd": 5.28,
+     "formula": "100 x P(automated outcome correct | calibrated sd) x integrity-data factor",
+     "p_hidden_malpractice": 0.0208
+    }
+   },
+   "risk": {
+    "overall": "none",
+    "penalty_cap": 15.0,
+    "factors": [
+     {
+      "factor": "integrity",
+      "status": "not assessed",
+      "level": null,
+      "penalty": 0.0,
+      "source": "no proctored round for this role",
+      "evidence": [],
+      "note": "confidence reduced; nothing inferred"
+     },
+     {
+      "factor": "behaviour",
+      "status": "not assessed",
+      "level": null,
+      "penalty": 0.0,
+      "source": "no video interview for this role",
+      "evidence": [],
+      "note": "confidence reduced; nothing inferred"
+     },
+     {
+      "factor": "evidence_conflict",
+      "status": "assessed",
+      "level": "consistent",
+      "penalty": 0.0,
+      "source": "UCS-F6DCAC0CA3",
+      "evidence": [
+       "equated delta work - talk = None se (R5 at <= -2.0, R9 at >= 1.5); Q = 1.66 on 2 df"
+      ],
+      "note": "FRA-1.1: rounds compared on one equated scale"
+     }
+    ]
+   },
+   "rules_fired": [
+    {
+     "rule": "R3",
+     "name": "Must-pass round below its minimum bar",
+     "kind": "override",
+     "decisive": false
+    },
+    {
+     "rule": "R6",
+     "name": "Decision score bands",
+     "kind": "score",
+     "decisive": true
+    }
+   ],
+   "guards": [],
+   "explanation": {
+    "summary": "Rejected (high confidence 92.0): hiring fit 40.3 - risk 0.0 = decision score 40.3; decided by R6 Decision score bands (-15.8 vs the reject bar)",
+    "reason_codes": [
+     {
+      "code": "R-SCORE",
+      "text": "decision score below the reject bar"
+     }
+    ],
+    "strengths": [],
+    "concerns": [
+     "HR interview: NRS 42.3 (46.5/100 (Weak)), -12.5 pts vs the select bar",
+     "ATS resume match: NRS 13.0 (13.53/100 (sales_executive weights)), -11.4 pts vs the select bar"
+    ],
+    "counterfactuals": [
+     "HR interview would need NRS 50 (native 55.0) to clear R3; it scored 42.3",
+     "30.3 more decision points reach Selected: not reachable through HR interview alone"
+    ],
+    "gates_from_day51": [
+     "G2: cap not binding (fit already below it)"
+    ],
+    "not_used": [
+     "nervous gestures and composure (Day 48: context only, never scored)",
+     "age, gender, photo, name, address and other protected attributes (never collected by the rounds)",
+     "integrity flags that Day 49 marked benign-explained without a pattern (logged only)",
+     "the Day 51 reference percentile (shown to the panel, not used to decide)"
+    ]
+   },
+   "next_actions": [
+    "Recruiter confirms the outcome (adverse-action check)",
+    "Send the neutral message; offer stage-level feedback on request"
+   ],
+   "candidate_message": {
+    "send_after": "human confirmation",
+    "text": "Thank you for your time and effort. After careful review we will not be moving forward with this application. You may request feedback on the stages you completed."
+   },
+   "review": null,
+   "audit": {
+    "unified_score_id": "UCS-F6DCAC0CA3",
+    "unified_model": "HFS-1.0",
+    "risk_sources": {
+     "integrity": "no proctored round for this role",
+     "behaviour": "no video interview for this role",
+     "evidence_conflict": "UCS-F6DCAC0CA3"
+    },
+    "policy_sha": "a5d5ae593aa13bb0",
+    "engine_version": "day54 1.0.0"
+   },
+   "refinement": {
+    "decision_lines": {
+     "select_at": 70.6,
+     "reject_below": 56.1
+    },
+    "decision_sd_calibrated": 5.28,
+    "consistency": {
+     "delta": null,
+     "q": 1.66,
+     "df": 2,
+     "z": {
+      "ats": -3.53,
+      "screening": -1.9,
+      "hr": -2.58
+     },
+     "z_work": null,
+     "z_talk": -2.68
+    },
+    "rules_changed_from": "FRA-1.0",
+    "policy": {
+     "accept_line": 65.0,
+     "select_margin_sd": 1.0625,
+     "reject_margin_sd": 1.6875,
+     "r9_delta": 1.5,
+     "r5_delta": -2.0,
+     "low_confidence": 60.0,
+     "r3_confidence": 80.0,
+     "missing_integrity_factor": 0.92
+    }
+   }
+  }
+ ],
+ "selftest": [
+  {
+   "test": "fast kernel = Day 51 aggregate (hiring fit) on 300 candidates",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "test": "FRA-1.0 replica = Day 52 engine (category, rule, confidence) on 300 candidates",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "test": "factor model: every round has positive loading and noise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "strong clean candidate -> Selected",
+   "passed": true,
+   "detail": "{'d': 80.8, 'sd': 4.005571716372083, 'penalty': 0.0, 'delta': -0.398, 'q_stat': 0.91, 'conflict': False, 'lines': {'select_at': 69.3, 'reject_below': 58.2}, 'fired': ['R6'], 'codes': ['S-SCORE'], 'consistency': {'delta': -0.398, 'q': 0.91, 'df': 4, 'z': {'ats': 1.61, 'screening': 0.86, 'hr': 0.76, 'technical': 0.6, 'machine_test': 0.95}, 'z_work': 0.78, 'z_talk': 1.05}, 'category': 'SELECTED', 'rule': 'R6', 'confidence': 100.0}"
+  },
+  {
+   "test": "integrity HIGH -> Hold R1, never Rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "integrity MEDIUM caps Selected (R4)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "must-pass round far below bar -> Rejected R3",
+   "passed": true,
+   "detail": "R3"
+  },
+  {
+   "test": "work rounds far above talk rounds, no integrity flag -> R9 Hold (not Rejected)",
+   "passed": true,
+   "detail": "('R9', 4.379)"
+  },
+  {
+   "test": "R9 never fires when integrity already MEDIUM/HIGH (R4/R1 decide)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "claims far above evidence -> conflict (R5 cap / penalty)",
+   "passed": true,
+   "detail": "-4.193"
+  },
+  {
+   "test": "monotonic: higher ability on every round never gives a worse outcome",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "all rounds at NRS 92 -> Selected (claims check needs weak work rounds)",
+   "passed": true,
+   "detail": "R6"
+  },
+  {
+   "test": "pending-round sd matches Day 51",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "decision lines ordered and centred on 65",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "intent v3 fixes the v2 traps and keeps the requests",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "intent v3 marks a hedged answer as ANSWER + hedged",
+   "passed": true,
+   "detail": "{'intent': 'ANSWER', 'confidence': 0.5, 'secondary': [], 'flags': ['hedged']}"
+  },
+  {
+   "test": "intent taxonomy identical to Day 30",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "FRA-1.1 object passes the Day 52 decision schema",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "deterministic decision id",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "Day 52 thresholds restored after building an object",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "every FRA-1.1 outcome still needs a human confirmation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "sorted-prefix optimizer = brute-force engine on 3 policies",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "build_seconds": 8.5
+}
