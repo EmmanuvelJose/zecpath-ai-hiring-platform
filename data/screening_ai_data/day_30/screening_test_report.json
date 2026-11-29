@@ -1,0 +1,1137 @@
+{
+  "meta": {
+    "seed": 30,
+    "candidates": 1200,
+    "tuning_split": 600,
+    "held_out_split": 600,
+    "questions_per_call": 6,
+    "human_pass_level": 0.55,
+    "human_pass_rate": 0.5342,
+    "inter_human_kappa": 0.7788,
+    "note": "All data simulated; re-measure on real recorded calls before production use."
+  },
+  "intent_eval": {
+    "common": {
+      "v1": {
+        "accuracy": 0.5763,
+        "macro_f1": 0.5944,
+        "per_intent": {
+          "ANSWER": {
+            "precision": 0.233,
+            "recall": 0.95,
+            "f1": 0.374,
+            "support": 100
+          },
+          "VAGUE": {
+            "precision": 0.701,
+            "recall": 0.61,
+            "f1": 0.652,
+            "support": 100
+          },
+          "CONFUSION": {
+            "precision": 1.0,
+            "recall": 0.58,
+            "f1": 0.734,
+            "support": 100
+          },
+          "REPEAT_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.74,
+            "f1": 0.851,
+            "support": 100
+          },
+          "REFUSAL": {
+            "precision": 1.0,
+            "recall": 0.59,
+            "f1": 0.742,
+            "support": 100
+          },
+          "RESCHEDULE": {
+            "precision": 1.0,
+            "recall": 0.79,
+            "f1": 0.883,
+            "support": 100
+          },
+          "HUMAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.35,
+            "f1": 0.519,
+            "support": 100
+          },
+          "OFF_TOPIC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 100
+          }
+        },
+        "confusion": [
+          [
+            95,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            39,
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            42,
+            0,
+            58,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            26,
+            0,
+            0,
+            74,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            41,
+            0,
+            0,
+            0,
+            59,
+            0,
+            0,
+            0
+          ],
+          [
+            21,
+            0,
+            0,
+            0,
+            0,
+            79,
+            0,
+            0
+          ],
+          [
+            65,
+            0,
+            0,
+            0,
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            79,
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 800
+      },
+      "v2": {
+        "accuracy": 0.9012,
+        "macro_f1": 0.906,
+        "per_intent": {
+          "ANSWER": {
+            "precision": 0.613,
+            "recall": 1.0,
+            "f1": 0.76,
+            "support": 100
+          },
+          "VAGUE": {
+            "precision": 0.846,
+            "recall": 0.88,
+            "f1": 0.863,
+            "support": 100
+          },
+          "CONFUSION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          },
+          "REPEAT_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.889,
+            "support": 100
+          },
+          "REFUSAL": {
+            "precision": 1.0,
+            "recall": 0.92,
+            "f1": 0.958,
+            "support": 100
+          },
+          "RESCHEDULE": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.824,
+            "support": 100
+          },
+          "HUMAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.98,
+            "support": 100
+          },
+          "OFF_TOPIC": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.974,
+            "support": 100
+          }
+        },
+        "confusion": [
+          [
+            100,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            88,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            16,
+            0,
+            80,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            92,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            70,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            96,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            95
+          ]
+        ],
+        "n": 800
+      }
+    },
+    "paraphrase": {
+      "v1": {
+        "accuracy": 0.2812,
+        "macro_f1": 0.258,
+        "per_intent": {
+          "ANSWER": {
+            "precision": 0.152,
+            "recall": 0.99,
+            "f1": 0.264,
+            "support": 100
+          },
+          "VAGUE": {
+            "precision": 0.52,
+            "recall": 0.26,
+            "f1": 0.347,
+            "support": 100
+          },
+          "CONFUSION": {
+            "precision": 1.0,
+            "recall": 0.12,
+            "f1": 0.214,
+            "support": 100
+          },
+          "REPEAT_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.11,
+            "f1": 0.198,
+            "support": 100
+          },
+          "REFUSAL": {
+            "precision": 1.0,
+            "recall": 0.17,
+            "f1": 0.291,
+            "support": 100
+          },
+          "RESCHEDULE": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 100
+          },
+          "HUMAN_REQUEST": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 100
+          },
+          "OFF_TOPIC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 100
+          }
+        },
+        "confusion": [
+          [
+            99,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            74,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            88,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            89,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            83,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0
+          ],
+          [
+            40,
+            0,
+            0,
+            0,
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            100,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            77,
+            23,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 800
+      },
+      "v2": {
+        "accuracy": 0.9587,
+        "macro_f1": 0.9584,
+        "per_intent": {
+          "ANSWER": {
+            "precision": 0.935,
+            "recall": 1.0,
+            "f1": 0.966,
+            "support": 100
+          },
+          "VAGUE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          },
+          "CONFUSION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          },
+          "REPEAT_REQUEST": {
+            "precision": 0.794,
+            "recall": 1.0,
+            "f1": 0.885,
+            "support": 100
+          },
+          "REFUSAL": {
+            "precision": 1.0,
+            "recall": 0.97,
+            "f1": 0.985,
+            "support": 100
+          },
+          "RESCHEDULE": {
+            "precision": 1.0,
+            "recall": 0.74,
+            "f1": 0.851,
+            "support": 100
+          },
+          "HUMAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 100
+          },
+          "OFF_TOPIC": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.98,
+            "support": 100
+          }
+        },
+        "confusion": [
+          [
+            100,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            100,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            100,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            97,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            26,
+            0,
+            74,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            96
+          ]
+        ],
+        "n": 800
+      }
+    },
+    "mixed": {
+      "v1": {
+        "accuracy": 0.4219,
+        "macro_f1": 0.4454,
+        "per_intent": {
+          "ANSWER": {
+            "precision": 0.18,
+            "recall": 0.97,
+            "f1": 0.304,
+            "support": 200
+          },
+          "VAGUE": {
+            "precision": 0.656,
+            "recall": 0.42,
+            "f1": 0.512,
+            "support": 200
+          },
+          "CONFUSION": {
+            "precision": 1.0,
+            "recall": 0.34,
+            "f1": 0.507,
+            "support": 200
+          },
+          "REPEAT_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.465,
+            "f1": 0.635,
+            "support": 200
+          },
+          "REFUSAL": {
+            "precision": 1.0,
+            "recall": 0.325,
+            "f1": 0.491,
+            "support": 200
+          },
+          "RESCHEDULE": {
+            "precision": 1.0,
+            "recall": 0.67,
+            "f1": 0.802,
+            "support": 200
+          },
+          "HUMAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.185,
+            "f1": 0.312,
+            "support": 200
+          },
+          "OFF_TOPIC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 200
+          }
+        },
+        "confusion": [
+          [
+            194,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            116,
+            84,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            132,
+            0,
+            68,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            107,
+            0,
+            0,
+            93,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            135,
+            0,
+            0,
+            0,
+            65,
+            0,
+            0,
+            0
+          ],
+          [
+            66,
+            0,
+            0,
+            0,
+            0,
+            134,
+            0,
+            0
+          ],
+          [
+            163,
+            0,
+            0,
+            0,
+            0,
+            0,
+            37,
+            0
+          ],
+          [
+            162,
+            38,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 1600
+      },
+      "v2": {
+        "accuracy": 0.9381,
+        "macro_f1": 0.9393,
+        "per_intent": {
+          "ANSWER": {
+            "precision": 0.76,
+            "recall": 0.995,
+            "f1": 0.861,
+            "support": 200
+          },
+          "VAGUE": {
+            "precision": 0.89,
+            "recall": 0.935,
+            "f1": 0.912,
+            "support": 200
+          },
+          "CONFUSION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 200
+          },
+          "REPEAT_REQUEST": {
+            "precision": 0.931,
+            "recall": 0.875,
+            "f1": 0.902,
+            "support": 200
+          },
+          "REFUSAL": {
+            "precision": 1.0,
+            "recall": 0.965,
+            "f1": 0.982,
+            "support": 200
+          },
+          "RESCHEDULE": {
+            "precision": 1.0,
+            "recall": 0.81,
+            "f1": 0.895,
+            "support": 200
+          },
+          "HUMAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.98,
+            "support": 200
+          },
+          "OFF_TOPIC": {
+            "precision": 1.0,
+            "recall": 0.965,
+            "f1": 0.982,
+            "support": 200
+          }
+        },
+        "confusion": [
+          [
+            199,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            187,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            200,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            22,
+            0,
+            175,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            0,
+            193,
+            0,
+            0,
+            0
+          ],
+          [
+            25,
+            0,
+            0,
+            13,
+            0,
+            162,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            193
+          ]
+        ],
+        "n": 1600
+      }
+    }
+  },
+  "scoring": {
+    "tuned_band_on_tuning_split": {
+      "t_lo": 45,
+      "t_hi": 58,
+      "n": 600,
+      "review_rate": 0.2883,
+      "false_rejection_rate": 0.0247,
+      "false_acceptance_rate": 0.0616,
+      "auto_accuracy": 0.9415,
+      "precision": 0.9366,
+      "recall_auto": 0.9691,
+      "kappa_vs_human": 0.8762,
+      "counts": {
+        "tp": 251,
+        "fp": 17,
+        "tn": 151,
+        "fn": 8,
+        "review": 173
+      }
+    },
+    "v1_tuned_band_on_tuning_split": {
+      "t_lo": 40,
+      "t_hi": 53,
+      "n": 600,
+      "review_rate": 0.295,
+      "false_rejection_rate": 0.0185,
+      "false_acceptance_rate": 0.0942,
+      "auto_accuracy": 0.9243,
+      "precision": 0.9078,
+      "recall_auto": 0.9771,
+      "kappa_vs_human": 0.8356,
+      "counts": {
+        "tp": 256,
+        "fp": 26,
+        "tn": 135,
+        "fn": 6,
+        "review": 177
+      }
+    },
+    "configs_on_held_out": {
+      "A_baseline_v1_T60": {
+        "t_lo": 60,
+        "t_hi": 60,
+        "n": 600,
+        "review_rate": 0.0,
+        "false_rejection_rate": 0.5016,
+        "false_acceptance_rate": 0.0035,
+        "auto_accuracy": 0.7333,
+        "precision": 0.9937,
+        "recall_auto": 0.4984,
+        "kappa_vs_human": 0.4805,
+        "counts": {
+          "tp": 158,
+          "fp": 1,
+          "tn": 282,
+          "fn": 159,
+          "review": 0
+        }
+      },
+      "B_v2_model_T60": {
+        "t_lo": 60,
+        "t_hi": 60,
+        "n": 600,
+        "review_rate": 0.0,
+        "false_rejection_rate": 0.3407,
+        "false_acceptance_rate": 0.0141,
+        "auto_accuracy": 0.8133,
+        "precision": 0.9812,
+        "recall_auto": 0.6593,
+        "kappa_vs_human": 0.6327,
+        "counts": {
+          "tp": 209,
+          "fp": 4,
+          "tn": 279,
+          "fn": 108,
+          "review": 0
+        }
+      },
+      "C_v2_tuned_band": {
+        "t_lo": 45,
+        "t_hi": 58,
+        "n": 600,
+        "review_rate": 0.2917,
+        "false_rejection_rate": 0.0315,
+        "false_acceptance_rate": 0.0283,
+        "auto_accuracy": 0.9576,
+        "precision": 0.9669,
+        "recall_auto": 0.959,
+        "kappa_vs_human": 0.9135,
+        "counts": {
+          "tp": 234,
+          "fp": 8,
+          "tn": 173,
+          "fn": 10,
+          "review": 175
+        }
+      },
+      "D_v1_tuned_band": {
+        "t_lo": 40,
+        "t_hi": 53,
+        "n": 600,
+        "review_rate": 0.2967,
+        "false_rejection_rate": 0.0252,
+        "false_acceptance_rate": 0.0919,
+        "auto_accuracy": 0.9194,
+        "precision": 0.9008,
+        "recall_auto": 0.9672,
+        "kappa_vs_human": 0.8325,
+        "counts": {
+          "tp": 236,
+          "fp": 26,
+          "tn": 152,
+          "fn": 8,
+          "review": 178
+        }
+      }
+    },
+    "score_means_held_out": {
+      "human_pass_v1": 61.18,
+      "human_fail_v1": 39.08,
+      "human_pass_v2": 65.13,
+      "human_fail_v2": 41.15
+    },
+    "mean_score_gap_v2_logic_vs_v2_model_old_logic": 0.81
+  },
+  "false_rejection_causes": {
+    "baseline": {
+      "Threshold above human bar": 48,
+      "Non-answer turn mishandled": 70,
+      "Intent misfire on a valid answer": 41
+    },
+    "optimized": {
+      "Borderline score": 10
+    }
+  },
+  "misfire": {
+    "answer_turns": 3101,
+    "v1_rate": 0.0422,
+    "v2_rate": 0.0029,
+    "all_turns": 3600,
+    "v1_turn_error_rate": 0.1197,
+    "v2_turn_error_rate": 0.0097,
+    "v2_friction_rate_incl_soft_clarify": 0.0103
+  },
+  "conversation": {
+    "baseline": {
+      "calls": 2000,
+      "completion_rate": 0.6185,
+      "drop_off_rate": 0.3815,
+      "avg_turns": 11.62,
+      "avg_duration_min": 2.84,
+      "avg_frustration": 4.75,
+      "drop_by_question": {
+        "1": 40,
+        "2": 59,
+        "3": 108,
+        "4": 148,
+        "5": 181,
+        "6": 227
+      }
+    },
+    "optimized": {
+      "calls": 2000,
+      "completion_rate": 0.9345,
+      "drop_off_rate": 0.0655,
+      "avg_turns": 7.56,
+      "avg_duration_min": 2.1,
+      "avg_frustration": 0.6,
+      "drop_by_question": {
+        "1": 20,
+        "2": 28,
+        "3": 28,
+        "4": 28,
+        "5": 27
+      }
+    }
+  },
+  "assumptions": {
+    "baseline_logic": {
+      "name": "baseline (Day 29 flow)",
+      "questions": 6,
+      "silence_prompt_after_sec": 6,
+      "bot_question_sec": 9.0,
+      "follow_up_rule": "ask when the answer is shorter than 15 words",
+      "follow_up_prob": 0.24,
+      "asr_recovery": "repeat question verbatim",
+      "asr_cost": [
+        1.2,
+        2
+      ],
+      "confusion_recovery": "repeat question verbatim",
+      "confusion_cost": [
+        1.0,
+        2
+      ],
+      "interruption_cost": 1.0,
+      "follow_up_cost": 0.6,
+      "fatigue_per_question": 0.15,
+      "acknowledge_relief": 0.0,
+      "misfire_cost": [
+        1.8,
+        2
+      ]
+    },
+    "optimized_logic": {
+      "name": "optimized",
+      "questions": 5,
+      "silence_prompt_after_sec": 9,
+      "bot_question_sec": 6.5,
+      "follow_up_rule": "ask only when a required detail (years / notice / salary) is missing",
+      "follow_up_prob": 0.15,
+      "asr_recovery": "echo-confirm 'Did you say 30 days?'",
+      "asr_cost": [
+        0.5,
+        1
+      ],
+      "confusion_recovery": "rephrase in simpler words",
+      "confusion_cost": [
+        0.2,
+        1
+      ],
+      "interruption_cost": 0.4,
+      "follow_up_cost": 0.3,
+      "fatigue_per_question": 0.05,
+      "acknowledge_relief": 0.05,
+      "misfire_cost": [
+        0.6,
+        1
+      ]
+    },
+    "turn_mix": {
+      "ANSWER": 0.86,
+      "VAGUE": 0.05,
+      "CONFUSION": 0.03,
+      "REPEAT_REQUEST": 0.03,
+      "REFUSAL": 0.03
+    },
+    "hard_answer_share": 0.35,
+    "patience": "N(6.5, 2.2) frustration units; a caller hangs up when frustration >= patience, or randomly with 1.2% per question"
+  },
+  "optimized_config": {
+    "version": "2.0",
+    "intent_model": {
+      "name": "classify_v2",
+      "confidence_floor": 0.5,
+      "low_confidence_action": "re-ask once (no score penalty)",
+      "positive_idioms": [
+        "no problem(?: at all)?",
+        "not a problem(?: at all)?",
+        "no worries",
+        "not (?:really )?an issue",
+        "do not mind",
+        "do not have a problem",
+        "sorry about that",
+        "sorry,? i was on mute",
+        "sorry,? i was"
+      ],
+      "fuzzy_cutoff": 0.85,
+      "answer_evidence": {
+        "unit_number": 2.5,
+        "first_person_experience": 1.5,
+        "length>=10_words": 1.0,
+        "answer_wins_over_hedge_when_evidence>=": 2.5
+      }
+    },
+    "scoring": {
+      "reject_below": 45,
+      "shortlist_at_or_above": 58,
+      "review_band": [
+        45,
+        58
+      ],
+      "max_false_rejection_target": 0.03,
+      "rule": "never auto-reject on a single question; refusals on optional questions are not penalised"
+    },
+    "conversation": {
+      "questions": 5,
+      "silence_prompt_after_sec": 9,
+      "max_clarifications": 1,
+      "follow_up": "ask only when a required detail (years / notice / salary) is missing",
+      "asr_recovery": "echo-confirm 'Did you say 30 days?'",
+      "confusion_recovery": "rephrase in simpler words",
+      "acknowledge_each_answer": true,
+      "merge_logistics_questions": [
+        "notice_period",
+        "salary_expectation"
+      ],
+      "off_topic": "acknowledge + redirect once",
+      "escalate": [
+        "HUMAN_REQUEST",
+        "RESCHEDULE"
+      ]
+    }
+  }
+}

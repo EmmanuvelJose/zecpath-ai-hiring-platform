@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zecser.ai/schemas/ai_screening_data_structure.json",
+  "title": "AIScreeningInteraction",
+  "type": "object",
+  "required": [
+    "interaction_id",
+    "transcript_id",
+    "candidate_id",
+    "job_id",
+    "session_summary",
+    "answers",
+    "ai_screening_score",
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "interaction_id": {
+      "type": "string"
+    },
+    "transcript_id": {
+      "type": "string",
+      "pattern": "^TRX-SESS-.+$"
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^CAND-\\d{6}$"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^JOB-\\d{6}$"
+    },
+    "session_summary": {
+      "type": "object",
+      "properties": {
+        "total_questions_asked": {
+          "type": "integer"
+        },
+        "mandatory_answered": {
+          "type": "integer"
+        },
+        "optional_answered": {
+          "type": "integer"
+        },
+        "completion_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "overall_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ScreeningAnswer"
+      }
+    },
+    "ai_screening_score": {
+      "type": "object",
+      "properties": {
+        "category_scores": {
+          "type": "object"
+        },
+        "overall_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": [
+            "advance",
+            "hold",
+            "reject",
+            "manual_review"
+          ]
+        }
+      }
+    },
+    "review_required": {
+      "type": "boolean"
+    }
+  },
+  "definitions": {
+    "ScreeningAnswer": {
+      "type": "object",
+      "required": [
+        "answer_id",
+        "question_id",
+        "segment_id",
+        "extracted_value",
+        "expected_answer_type",
+        "validation_status",
+        "confidence_level"
+      ],
+      "properties": {
+        "answer_id": {
+          "type": "string"
+        },
+        "question_id": {
+          "type": "string",
+          "pattern": "^Q\\d{3}$"
+        },
+        "object_id": {
+          "type": "string",
+          "description": "Day 22 AICONV-* object id"
+        },
+        "category": {
+          "type": "string"
+        },
+        "segment_id": {
+          "type": "string",
+          "description": "FK -> TranscriptSegment.segment_id"
+        },
+        "extracted_value": {},
+        "expected_answer_type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "number",
+            "boolean",
+            "date",
+            "enum"
+          ]
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "valid",
+            "invalid",
+            "needs_review"
+          ]
+        },
+        "confidence_level": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence_band": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "scoring_importance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

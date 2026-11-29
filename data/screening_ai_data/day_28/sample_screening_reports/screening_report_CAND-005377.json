@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "report_id": "SR-CAND-005377-JOB-000137-20260920",
+    "generated_on": "2026-09-20",
+    "schema_version": "1.0",
+    "session_id": "SESS-JOB-000137-CAND-005377-77d0aa"
+  },
+  "candidate": {
+    "id": "CAND-005377",
+    "name": "Rohan Verma",
+    "email": "rohan.verma@example.com"
+  },
+  "job": {
+    "id": "JOB-000137",
+    "title": "Senior Data Analyst",
+    "location": "Bengaluru",
+    "work_mode": "hybrid"
+  },
+  "decision": {
+    "overall_score": 52.3,
+    "recommendation": "reject",
+    "label": "Not recommended",
+    "rationale": "Overall score 52.3/100. 0 strength(s), 10 risk(s) (4 high), 1 missing item(s)."
+  },
+  "scorecard": {
+    "general": 70.0,
+    "skills": 45.0,
+    "experience": 40.0,
+    "availability": 55.0,
+    "salary": 60.0
+  },
+  "highlights": {
+    "salary": {
+      "disclosed": true,
+      "status": "above_budget",
+      "summary": "INR 24,00,000 per year - 60.0% above budget max",
+      "budget": {
+        "min": 1000000,
+        "max": 1500000,
+        "currency": "INR"
+      },
+      "annual_amount": 2400000.0,
+      "currency": "INR",
+      "negotiable": false,
+      "variance_pct": 60.0
+    },
+    "availability": {
+      "notice_period_days": 90,
+      "willing_to_relocate": false,
+      "work_arrangement": "remote",
+      "earliest_start": "2026-12-19",
+      "status": "exceeds_limit",
+      "summary": "90-day notice, earliest start 2026-12-19 (limit 60 days); not willing to relocate; prefers remote"
+    },
+    "experience": {
+      "years": null,
+      "role": null,
+      "company": null,
+      "required_years": 3,
+      "status": "unknown",
+      "summary": "Experience not provided"
+    },
+    "skills": {
+      "items": [
+        {
+          "skill": "Python",
+          "type": "required",
+          "status": "confirmed",
+          "source_question": "Q030"
+        },
+        {
+          "skill": "SQL",
+          "type": "required",
+          "status": "not_mentioned",
+          "source_question": null
+        },
+        {
+          "skill": "AWS",
+          "type": "required",
+          "status": "not_mentioned",
+          "source_question": null
+        },
+        {
+          "skill": "Tableau",
+          "type": "preferred",
+          "status": "not_mentioned",
+          "source_question": null
+        }
+      ],
+      "required_confirmed": 1,
+      "required_total": 3,
+      "match_pct": 33
+    }
+  },
+  "key_answers": [
+    {
+      "question_id": "Q001",
+      "category": "general",
+      "question": "Tell us about yourself.",
+      "answer": "I recently finished my degree and I am looking for a good opportunity.",
+      "status": "answered",
+      "score": 70,
+      "needs_review": false
+    },
+    {
+      "question_id": "Q020",
+      "category": "experience",
+      "question": "How many years of experience do you have?",
+      "answer": "Maybe around one year, not totally sure.",
+      "status": "vague",
+      "score": 40,
+      "needs_review": false
+    },
+    {
+      "question_id": "Q021",
+      "category": "experience",
+      "question": "For how long have you used your key skills?",
+      "answer": "(no answer captured)",
+      "status": "no_response",
+      "score": 0,
+      "needs_review": false
+    },
+    {
+      "question_id": "Q030",
+      "category": "skills",
+      "question": "Which skills and tools do you use?",
+      "answer": "I know Python and Excel.",
+      "status": "answered",
+      "score": 45,
+      "needs_review": false
+    },
+    {
+      "question_id": "Q041",
+      "category": "availability",
+      "question": "What is your notice period, and can you relocate?",
+      "answer": "My notice period is ninety days and I would prefer a remote role.",
+      "status": "answered",
+      "score": 55,
+      "needs_review": false
+    },
+    {
+      "question_id": "Q051",
+      "category": "salary",
+      "question": "What is your salary expectation?",
+      "answer": "I expect twenty four lakhs per year.",
+      "status": "answered",
+      "score": 60,
+      "needs_review": false
+    }
+  ],
+  "strengths": [],
+  "risks": [
+    {
+      "severity": "high",
+      "text": "Required skill not mentioned: SQL",
+      "follow_up": "Do you have hands-on experience with SQL? Describe a project."
+    },
+    {
+      "severity": "high",
+      "text": "Required skill not mentioned: AWS",
+      "follow_up": "Do you have hands-on experience with AWS? Describe a project."
+    },
+    {
+      "severity": "high",
+      "text": "Salary expectation above budget by 60.0%",
+      "follow_up": "Is the compensation range flexible, and what else matters (role, growth, benefits)?"
+    },
+    {
+      "severity": "high",
+      "text": "Not willing to relocate but the role requires relocation",
+      "follow_up": "Would you consider relocating with support, or a hybrid arrangement?"
+    },
+    {
+      "severity": "medium",
+      "text": "Notice period 90 days exceeds limit of 60 days",
+      "follow_up": "Is an early release or buy-out of the notice period possible?"
+    },
+    {
+      "severity": "medium",
+      "text": "Prefers remote; role is hybrid",
+      "follow_up": "Are you comfortable with a hybrid schedule?"
+    },
+    {
+      "severity": "medium",
+      "text": "Q020 (experience): vague answer - \"Maybe around one year, not totally sure.\"",
+      "follow_up": "Please clarify: How many years of experience do you have?"
+    },
+    {
+      "severity": "medium",
+      "text": "Q021 (experience): no response",
+      "follow_up": "Please re-ask: For how long have you used your key skills?"
+    },
+    {
+      "severity": "medium",
+      "text": "Low communication confidence (47.9/100)",
+      "follow_up": null
+    },
+    {
+      "severity": "medium",
+      "text": "1 contradictory statement(s) in spoken answers",
+      "follow_up": null
+    }
+  ],
+  "missing_data": [
+    {
+      "field": "Total years of experience",
+      "reason": "vague"
+    }
+  ],
+  "follow_up_questions": [
+    "Do you have hands-on experience with SQL? Describe a project.",
+    "Do you have hands-on experience with AWS? Describe a project.",
+    "Is the compensation range flexible, and what else matters (role, growth, benefits)?",
+    "Would you consider relocating with support, or a hybrid arrangement?",
+    "Is an early release or buy-out of the notice period possible?",
+    "Are you comfortable with a hybrid schedule?",
+    "Please clarify: How many years of experience do you have?",
+    "Please re-ask: For how long have you used your key skills?"
+  ],
+  "behavior": {
+    "overall_confidence": 47.9,
+    "confidence_level": "Low",
+    "sentiment_label": "neutral",
+    "communication_strength": 52.4,
+    "contradiction_count": 1
+  }
+}

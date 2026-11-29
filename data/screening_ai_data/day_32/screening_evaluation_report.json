@@ -1,0 +1,134 @@
+{
+  "job": {
+    "job_id": "JOB-DA-2032",
+    "title": "Senior Data Analyst",
+    "required_skills": [
+      "sql",
+      "python",
+      "power bi",
+      "excel",
+      "statistics"
+    ],
+    "preferred_skills": [
+      "tableau",
+      "aws",
+      "machine learning",
+      "airflow"
+    ],
+    "min_experience_years": 4.0,
+    "required_education": "bachelor",
+    "domain_keywords": [
+      "data analysis",
+      "dashboard",
+      "stakeholder",
+      "reporting",
+      "etl",
+      "kpi",
+      "forecasting",
+      "sql",
+      "python"
+    ]
+  },
+  "classification": {
+    "n_labeled": 10,
+    "confusion_matrix": {
+      "true_positive": 4,
+      "false_positive": 1,
+      "true_negative": 5,
+      "false_negative": 0
+    },
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1_score": 0.8889,
+    "accuracy_binary_advance_vs_rest": 0.9,
+    "exact_3way_match_rate": 0.7,
+    "per_candidate": [
+      {
+        "candidate_id": "C001",
+        "expected": "ADVANCE",
+        "predicted": "ADVANCE"
+      },
+      {
+        "candidate_id": "C002",
+        "expected": "ADVANCE",
+        "predicted": "ADVANCE"
+      },
+      {
+        "candidate_id": "C003",
+        "expected": "REVIEW",
+        "predicted": "REVIEW"
+      },
+      {
+        "candidate_id": "C004",
+        "expected": "REJECT",
+        "predicted": "REJECT"
+      },
+      {
+        "candidate_id": "C005",
+        "expected": "ADVANCE",
+        "predicted": "ADVANCE"
+      },
+      {
+        "candidate_id": "C006",
+        "expected": "REJECT",
+        "predicted": "REVIEW"
+      },
+      {
+        "candidate_id": "C007",
+        "expected": "ADVANCE",
+        "predicted": "ADVANCE"
+      },
+      {
+        "candidate_id": "C008",
+        "expected": "REJECT",
+        "predicted": "REJECT"
+      },
+      {
+        "candidate_id": "C009",
+        "expected": "REVIEW",
+        "predicted": "ADVANCE"
+      },
+      {
+        "candidate_id": "C010",
+        "expected": "REJECT",
+        "predicted": "REVIEW"
+      }
+    ]
+  },
+  "fairness": {
+    "bias_delta_flag_threshold": 5.0,
+    "candidates_flagged_for_bias_review": [],
+    "mean_bias_delta": 0.0,
+    "parity_by_attribute": {
+      "age_bracket": {
+        "attribute": "age_bracket",
+        "selection_rate_by_group": {
+          "30-40": 1.0,
+          "25-30": 0.5,
+          "20-25": 0.0,
+          "40-50": 0.5
+        },
+        "adverse_impact_ratio": 0.0,
+        "passes_four_fifths_rule": false
+      },
+      "gender": {
+        "attribute": "gender",
+        "selection_rate_by_group": {
+          "female": 0.8,
+          "male": 0.2
+        },
+        "adverse_impact_ratio": 0.25,
+        "passes_four_fifths_rule": false
+      }
+    }
+  },
+  "latency": {
+    "n_candidates": 10,
+    "mean_latency_ms": 0.3725,
+    "median_latency_ms": 0.273,
+    "p95_latency_ms": 1.379,
+    "max_latency_ms": 1.379
+  },
+  "generated_with_seed": 32,
+  "system_version": "1.0.0-final"
+}

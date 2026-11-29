@@ -1,0 +1,74 @@
+========================================================================
+AI SCREENING REPORT  |  SR-CAND-005377-JOB-000137-20260920
+========================================================================
+Candidate : Rohan Verma (CAND-005377)
+Role      : Senior Data Analyst (JOB-000137)
+Decision  : NOT RECOMMENDED   Score 52.3/100
+            Overall score 52.3/100. 0 strength(s), 10 risk(s) (4 high), 1 missing item(s).
+
+KEY HIGHLIGHTS
+------------------------------------------------------------------------
+Salary       : INR 24,00,000 per year - 60.0% above budget max
+Availability : 90-day notice, earliest start 2026-12-19 (limit 60 days); not willing to relocate; prefers remote
+Experience   : Experience not provided
+Skills       : 1/3 required confirmed
+   - Python       CONFIRMED  (required)
+   - SQL          NOT MENTIONED  (required)
+   - AWS          NOT MENTIONED  (required)
+   - Tableau      NOT MENTIONED  (preferred)
+
+CATEGORY SCORES
+------------------------------------------------------------------------
+   general        70.0  ##############
+   skills         45.0  #########
+   experience     40.0  ########
+   availability   55.0  ###########
+   salary         60.0  ############
+
+KEY ANSWERS
+------------------------------------------------------------------------
+[Q001] Tell us about yourself.  (score 70)
+      "I recently finished my degree and I am looking for a good opportunity."  [answered]
+[Q020] How many years of experience do you have?  (score 40)
+      "Maybe around one year, not totally sure."  [vague]
+[Q021] For how long have you used your key skills?  (score 0)
+      "(no answer captured)"  [no_response]
+[Q030] Which skills and tools do you use?  (score 45)
+      "I know Python and Excel."  [answered]
+[Q041] What is your notice period, and can you relocate?  (score 55)
+      "My notice period is ninety days and I would prefer a remote role."  [answered]
+[Q051] What is your salary expectation?  (score 60)
+      "I expect twenty four lakhs per year."  [answered]
+
+STRENGTHS
+------------------------------------------------------------------------
+
+RISKS
+------------------------------------------------------------------------
+  ! [HIGH] Required skill not mentioned: SQL
+  ! [HIGH] Required skill not mentioned: AWS
+  ! [HIGH] Salary expectation above budget by 60.0%
+  ! [HIGH] Not willing to relocate but the role requires relocation
+  ! [MEDIUM] Notice period 90 days exceeds limit of 60 days
+  ! [MEDIUM] Prefers remote; role is hybrid
+  ! [MEDIUM] Q020 (experience): vague answer - "Maybe around one year, not totally sure."
+  ! [MEDIUM] Q021 (experience): no response
+  ! [MEDIUM] Low communication confidence (47.9/100)
+  ! [MEDIUM] 1 contradictory statement(s) in spoken answers
+
+MISSING DATA
+------------------------------------------------------------------------
+  ? Total years of experience - vague
+
+SUGGESTED FOLLOW-UP QUESTIONS
+------------------------------------------------------------------------
+  1. Do you have hands-on experience with SQL? Describe a project.
+  2. Do you have hands-on experience with AWS? Describe a project.
+  3. Is the compensation range flexible, and what else matters (role, growth, benefits)?
+  4. Would you consider relocating with support, or a hybrid arrangement?
+  5. Is an early release or buy-out of the notice period possible?
+  6. Are you comfortable with a hybrid schedule?
+  7. Please clarify: How many years of experience do you have?
+  8. Please re-ask: For how long have you used your key skills?
+
+Automated screening aid - decisions must be made by a human recruiter.

@@ -1,0 +1,878 @@
+{
+  "module": "Day 31 - Edge Case & Failure Handling",
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": [],
+    "decision_tests": 29,
+    "framework_tests": 7,
+    "session_tests": 5
+  },
+  "config": {
+    "audio": {
+      "asr_conf_poor": 0.5,
+      "asr_conf_marginal": 0.7,
+      "snr_poor_db": 10.0,
+      "snr_marginal_db": 15.0,
+      "clipping_max": 0.05,
+      "min_speech_ratio": 0.1
+    },
+    "answer": {
+      "min_words": 3,
+      "min_duration_s": 1.5,
+      "silence_timeout_s": 8.0,
+      "off_topic_min_hits": 1
+    },
+    "language": {
+      "mix_threshold": 0.2,
+      "supported": [
+        "en",
+        "hi",
+        "ta",
+        "te",
+        "ml",
+        "kn",
+        "bn"
+      ]
+    },
+    "flow": {
+      "max_retries_per_question": 2,
+      "max_technical_failures_per_session": 5,
+      "max_skipped_questions": 3
+    },
+    "retry": {
+      "max_attempts": 3,
+      "base_delay_s": 0.5,
+      "factor": 2.0,
+      "max_delay_s": 8.0,
+      "jitter": 0.2
+    },
+    "breaker": {
+      "failure_threshold": 3,
+      "recovery_timeout_s": 30.0
+    }
+  },
+  "edge_case_catalog": [
+    {
+      "id": "EC-01",
+      "case": "poor_audio",
+      "trigger": "asr_confidence < 0.50 or clipping > 5%",
+      "detection": "AudioQualityDetector",
+      "response": "retry -> switch_to_text -> escalate_human",
+      "candidate_penalty": "none (technical, not_assessed_technical)"
+    },
+    {
+      "id": "EC-02",
+      "case": "background_noise",
+      "trigger": "SNR < 10 dB (blocking) / < 15 dB (marginal)",
+      "detection": "AudioQualityDetector",
+      "response": "marginal: accept + denoise flag; blocking: retry with quiet-place hint",
+      "candidate_penalty": "none; -0.10 confidence weight on marginal only"
+    },
+    {
+      "id": "EC-03",
+      "case": "language_mixing",
+      "trigger": "secondary language share >= 20% of tokens",
+      "detection": "LanguageMixDetector",
+      "response": "accept with code_switching flag; clarify language only if ASR confidence drops",
+      "candidate_penalty": "none"
+    },
+    {
+      "id": "EC-04",
+      "case": "unsupported_language",
+      "trigger": "unsupported script share >= 30%",
+      "detection": "LanguageMixDetector",
+      "response": "offer supported languages -> escalate_human",
+      "candidate_penalty": "none"
+    },
+    {
+      "id": "EC-05",
+      "case": "missing_answer",
+      "trigger": "empty transcript / speech_ratio < 10% / silence >= 8 s",
+      "detection": "AnswerCompletenessDetector",
+      "response": "retry x2 -> skip as not_assessed",
+      "candidate_penalty": "not scored (not_assessed_candidate)"
+    },
+    {
+      "id": "EC-06",
+      "case": "incomplete_answer",
+      "trigger": "< 3 content words, < 1.5 s, or trailing conjunction",
+      "detection": "AnswerCompletenessDetector",
+      "response": "clarify x2 -> accept partial (-0.15 confidence)",
+      "candidate_penalty": "confidence only"
+    },
+    {
+      "id": "EC-07",
+      "case": "declined_answer",
+      "trigger": "'I don't know', 'skip', 'pass'",
+      "detection": "AnswerCompletenessDetector",
+      "response": "offer simpler version once -> skip as not_assessed",
+      "candidate_penalty": "not scored"
+    },
+    {
+      "id": "EC-08",
+      "case": "off_topic",
+      "trigger": ">= 8 words and no shared term with the question or its expected keywords",
+      "detection": "AnswerCompletenessDetector",
+      "response": "restate question -> skip",
+      "candidate_penalty": "not scored"
+    },
+    {
+      "id": "EC-09",
+      "case": "asr_service_failure",
+      "trigger": "timeout / 5xx / breaker open",
+      "detection": "resilient_call",
+      "response": "retry w/ backoff -> secondary ASR -> text mode",
+      "candidate_penalty": "none"
+    },
+    {
+      "id": "EC-10",
+      "case": "technical_budget_exhausted",
+      "trigger": "another audio problem after >= 5 technical failures in a session",
+      "detection": "DecisionEngine",
+      "response": "escalate_human + save state",
+      "candidate_penalty": "none"
+    }
+  ],
+  "decision_tests": [
+    {
+      "id": "S01",
+      "edge_case": "baseline",
+      "attempt": 0,
+      "expected": "proceed",
+      "actual": "proceed",
+      "detected_case": "none",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "clean answer",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "edge_case": "poor_audio",
+      "attempt": 0,
+      "expected": "retry",
+      "actual": "retry",
+      "detected_case": "poor_audio",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "poor_audio severity 0.69",
+      "message": "Sorry, I couldn't hear that clearly. Could you please repeat your answer?",
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "edge_case": "poor_audio",
+      "attempt": 1,
+      "expected": "switch_to_text",
+      "actual": "switch_to_text",
+      "detected_case": "poor_audio",
+      "flags": [
+        "channel_fallback"
+      ],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "retries exhausted -> offer text channel",
+      "message": "Audio quality is making this hard. Would you like to type your answers instead? Your progress is saved.",
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "edge_case": "poor_audio",
+      "attempt": 2,
+      "expected": "escalate_human",
+      "actual": "escalate_human",
+      "detected_case": "poor_audio",
+      "flags": [
+        "human_review",
+        "technical_failure"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "not_assessed_technical",
+      "reason": "audio unusable in both channels",
+      "message": "I'm sorry about the technical difficulties. A recruiter will contact you to reschedule or continue manually.",
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "edge_case": "poor_audio",
+      "attempt": 0,
+      "expected": "proceed_flagged",
+      "actual": "proceed_flagged",
+      "detected_case": "poor_audio",
+      "flags": [
+        "low_asr_confidence"
+      ],
+      "confidence_penalty": 0.1,
+      "status": "answered_low_confidence",
+      "reason": "marginal quality - accepted with lower confidence",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "edge_case": "poor_audio",
+      "attempt": 0,
+      "expected": "retry",
+      "actual": "retry",
+      "detected_case": "poor_audio",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "poor_audio severity 0.60",
+      "message": "Sorry, I couldn't hear that clearly. Could you please repeat your answer?",
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "edge_case": "background_noise",
+      "attempt": 0,
+      "expected": "retry",
+      "actual": "retry",
+      "detected_case": "background_noise",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "background_noise severity 0.90",
+      "message": "There seems to be a lot of background noise. Could you move somewhere quieter and repeat that?",
+      "passed": true
+    },
+    {
+      "id": "S08",
+      "edge_case": "background_noise",
+      "attempt": 0,
+      "expected": "proceed_flagged",
+      "actual": "proceed_flagged",
+      "detected_case": "background_noise",
+      "flags": [
+        "denoise_applied"
+      ],
+      "confidence_penalty": 0.1,
+      "status": "answered_low_confidence",
+      "reason": "marginal quality - accepted with lower confidence",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S09",
+      "edge_case": "background_noise",
+      "attempt": 1,
+      "expected": "switch_to_text",
+      "actual": "switch_to_text",
+      "detected_case": "background_noise",
+      "flags": [
+        "channel_fallback"
+      ],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "retries exhausted -> offer text channel",
+      "message": "Audio quality is making this hard. Would you like to type your answers instead? Your progress is saved.",
+      "passed": true
+    },
+    {
+      "id": "S10",
+      "edge_case": "language_mixing",
+      "attempt": 0,
+      "expected": "proceed_flagged",
+      "actual": "proceed_flagged",
+      "detected_case": "language_mixing",
+      "flags": [
+        "code_switching"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "code-switching accepted",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S11",
+      "edge_case": "language_mixing",
+      "attempt": 0,
+      "expected": "proceed_flagged",
+      "actual": "proceed_flagged",
+      "detected_case": "language_mixing",
+      "flags": [
+        "code_switching"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "code-switching accepted",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S12",
+      "edge_case": "language_mixing",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "language_mixing",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "code-switching lowered ASR confidence",
+      "message": "You're welcome to mix languages. Which language would you like me to use for the rest of the interview?",
+      "passed": true
+    },
+    {
+      "id": "S13",
+      "edge_case": "unsupported_language",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "unsupported_language",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "language outside supported set",
+      "message": "I can currently conduct this interview in English, Hindi, Tamil, Telugu, Malayalam, Kannada or Bengali. Which would you prefer?",
+      "passed": true
+    },
+    {
+      "id": "S14",
+      "edge_case": "missing_answer",
+      "attempt": 0,
+      "expected": "retry",
+      "actual": "retry",
+      "detected_case": "missing_answer",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "no speech detected",
+      "message": "I didn't catch a response. Are you still there? Please take your time and answer when ready.",
+      "passed": true
+    },
+    {
+      "id": "S15",
+      "edge_case": "missing_answer",
+      "attempt": 2,
+      "expected": "skip_not_assessed",
+      "actual": "skip_not_assessed",
+      "detected_case": "missing_answer",
+      "flags": [
+        "not_assessed"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "not_assessed_candidate",
+      "reason": "no answer after retries",
+      "message": "Let's move on to the next question. This one will not count against you.",
+      "passed": true
+    },
+    {
+      "id": "S16",
+      "edge_case": "incomplete_answer",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "incomplete_answer",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "incomplete_answer: {'content_words': 1, 'duration_s': 2.0}",
+      "message": "Could you expand on that a little? A specific example would help.",
+      "passed": true
+    },
+    {
+      "id": "S17",
+      "edge_case": "incomplete_answer",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "incomplete_answer",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "incomplete_answer: {'reason': 'trailing_conjunction'}",
+      "message": "Could you expand on that a little? A specific example would help.",
+      "passed": true
+    },
+    {
+      "id": "S18",
+      "edge_case": "incomplete_answer",
+      "attempt": 2,
+      "expected": "proceed_flagged",
+      "actual": "proceed_flagged",
+      "detected_case": "incomplete_answer",
+      "flags": [
+        "partial_answer"
+      ],
+      "confidence_penalty": 0.15,
+      "status": "answered_low_confidence",
+      "reason": "accept partial answer after retries",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S19",
+      "edge_case": "declined_answer",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "declined_answer",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "declined_answer: {'text': \"I don't know, skip this one\"}",
+      "message": "That's okay. Would a simpler version help: Explain how you would optimise a slow SQL query in production.? Or tell me the closest thing you have done.",
+      "passed": true
+    },
+    {
+      "id": "S20",
+      "edge_case": "declined_answer",
+      "attempt": 2,
+      "expected": "skip_not_assessed",
+      "actual": "skip_not_assessed",
+      "detected_case": "declined_answer",
+      "flags": [
+        "not_assessed"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "not_assessed_candidate",
+      "reason": "content still insufficient after retries",
+      "message": "No problem - we can leave that one. Let's move on; it will not count against you.",
+      "passed": true
+    },
+    {
+      "id": "S21",
+      "edge_case": "off_topic",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "off_topic",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "off_topic: {'shared_terms': 0}",
+      "message": "Thanks - I want to make sure I understood. My question was: Explain how you would optimise a slow SQL query in production.. Could you address that?",
+      "passed": true
+    },
+    {
+      "id": "S22",
+      "edge_case": "language_mixing",
+      "attempt": 0,
+      "expected": "proceed_flagged",
+      "actual": "proceed_flagged",
+      "detected_case": "language_mixing",
+      "flags": [
+        "code_switching"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "code-switching accepted",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S23",
+      "edge_case": "declined_answer",
+      "attempt": 0,
+      "expected": "proceed",
+      "actual": "proceed",
+      "detected_case": "none",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "clean answer",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S24",
+      "edge_case": "declined_answer",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "declined_answer",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "declined_answer: {'text': 'I don’t know'}",
+      "message": "That's okay. Would a simpler version help: Explain how you would optimise a slow SQL query in production.? Or tell me the closest thing you have done.",
+      "passed": true
+    },
+    {
+      "id": "S25",
+      "edge_case": "text_mode",
+      "attempt": 0,
+      "expected": "proceed",
+      "actual": "proceed",
+      "detected_case": "none",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "clean answer",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S26",
+      "edge_case": "declined_answer",
+      "attempt": 1,
+      "expected": "skip_not_assessed",
+      "actual": "skip_not_assessed",
+      "detected_case": "declined_answer",
+      "flags": [
+        "not_assessed"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "not_assessed_candidate",
+      "reason": "content still insufficient after retries",
+      "message": "No problem - we can leave that one. Let's move on; it will not count against you.",
+      "passed": true
+    },
+    {
+      "id": "S27",
+      "edge_case": "technical_budget",
+      "attempt": 0,
+      "expected": "escalate_human",
+      "actual": "escalate_human",
+      "detected_case": "poor_audio",
+      "flags": [
+        "human_review",
+        "technical_failure"
+      ],
+      "confidence_penalty": 0.0,
+      "status": "not_assessed_technical",
+      "reason": "technical failure budget exhausted",
+      "message": "I'm sorry about the technical difficulties. A recruiter will contact you to reschedule or continue manually.",
+      "passed": true
+    },
+    {
+      "id": "S28",
+      "edge_case": "technical_budget",
+      "attempt": 0,
+      "expected": "proceed",
+      "actual": "proceed",
+      "detected_case": "none",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": "answered",
+      "reason": "clean answer",
+      "message": "",
+      "passed": true
+    },
+    {
+      "id": "S29",
+      "edge_case": "unsupported_language",
+      "attempt": 0,
+      "expected": "clarify",
+      "actual": "clarify",
+      "detected_case": "unsupported_language",
+      "flags": [],
+      "confidence_penalty": 0.0,
+      "status": null,
+      "reason": "language outside supported set",
+      "message": "I can currently conduct this interview in English, Hindi, Tamil, Telugu, Malayalam, Kannada or Bengali. Which would you prefer?",
+      "passed": true
+    }
+  ],
+  "framework_tests": [
+    {
+      "id": "F01",
+      "name": "transient x2 then success (retry+backoff)",
+      "delays": [
+        0.465,
+        0.86
+      ],
+      "trace": [
+        {
+          "provider": "asr_primary",
+          "attempts": 3,
+          "delays": [
+            0.465,
+            0.86
+          ],
+          "outcome": "success",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "name": "permanent error -> secondary ASR (no retries)",
+      "delays": [],
+      "trace": [
+        {
+          "provider": "asr_primary",
+          "attempts": 1,
+          "delays": [],
+          "outcome": "failed",
+          "error": "E2002"
+        },
+        {
+          "provider": "asr_secondary",
+          "attempts": 1,
+          "delays": [],
+          "outcome": "success",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "name": "all providers fail -> AllFallbacksFailedError",
+      "delays": [
+        0.53,
+        0.829,
+        0.507,
+        0.946
+      ],
+      "trace": [
+        {
+          "provider": "asr_primary",
+          "attempts": 3,
+          "delays": [
+            0.53,
+            0.829
+          ],
+          "outcome": "failed",
+          "error": "E2001"
+        },
+        {
+          "provider": "asr_secondary",
+          "attempts": 3,
+          "delays": [
+            0.507,
+            0.946
+          ],
+          "outcome": "failed",
+          "error": "E5001"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "name": "circuit breaker CLOSED->OPEN->HALF_OPEN->CLOSED",
+      "states": [
+        "OPEN",
+        "HALF_OPEN",
+        "CLOSED"
+      ],
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "name": "backoff schedule capped at max_delay",
+      "delays": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        8.0
+      ],
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "name": "fuzz: 600 random turns never raise, always well-formed",
+      "checked": 600,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "F07",
+      "name": "fuzz: 150 random sessions terminate cleanly",
+      "violations": [],
+      "passed": true
+    }
+  ],
+  "session_tests": [
+    {
+      "id": "E01",
+      "name": "noise on first try, recovers on retry",
+      "summary": {
+        "final_state": "completed",
+        "needs_human_review": false,
+        "text_mode": false,
+        "technical_failures": 1,
+        "skipped": 0,
+        "records": [
+          {
+            "qid": "Q1",
+            "status": "answered",
+            "transcript": "I would run EXPLAIN on the SQL query, check missing indexes and rewrite joins to reduce scans",
+            "attempts": 2,
+            "flags": [],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q2",
+            "status": "answered",
+            "transcript": "I wrote a Python automation project that parsed reports and sent daily summaries",
+            "attempts": 1,
+            "flags": [],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q3",
+            "status": "answered",
+            "transcript": "During an incident I check monitoring dashboards first and rollback the release quickly",
+            "attempts": 1,
+            "flags": [],
+            "confidence_penalty": 0.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "E02",
+      "name": "unusable audio -> text-mode fallback -> completes",
+      "summary": {
+        "final_state": "completed",
+        "needs_human_review": false,
+        "text_mode": true,
+        "technical_failures": 2,
+        "skipped": 0,
+        "records": [
+          {
+            "qid": "Q1",
+            "status": "answered",
+            "transcript": "I would run EXPLAIN on the SQL query, check missing indexes and rewrite joins to reduce scans",
+            "attempts": 1,
+            "flags": [],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q2",
+            "status": "answered",
+            "transcript": "I wrote a Python automation project that parsed reports and sent daily summaries",
+            "attempts": 1,
+            "flags": [],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q3",
+            "status": "answered",
+            "transcript": "During an incident I check monitoring dashboards first and rollback the release quickly",
+            "attempts": 1,
+            "flags": [],
+            "confidence_penalty": 0.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "E03",
+      "name": "silent candidate -> skips -> escalate at skip budget",
+      "summary": {
+        "final_state": "escalated",
+        "needs_human_review": true,
+        "text_mode": false,
+        "technical_failures": 0,
+        "skipped": 3,
+        "records": [
+          {
+            "qid": "Q1",
+            "status": "not_assessed_candidate",
+            "transcript": "",
+            "attempts": 3,
+            "flags": [
+              "not_assessed"
+            ],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q2",
+            "status": "not_assessed_candidate",
+            "transcript": "",
+            "attempts": 3,
+            "flags": [
+              "not_assessed"
+            ],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q3",
+            "status": "not_assessed_candidate",
+            "transcript": "",
+            "attempts": 3,
+            "flags": [
+              "not_assessed"
+            ],
+            "confidence_penalty": 0.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "E04",
+      "name": "code-switching accepted, zero penalty",
+      "summary": {
+        "final_state": "completed",
+        "needs_human_review": false,
+        "text_mode": false,
+        "technical_failures": 0,
+        "skipped": 0,
+        "records": [
+          {
+            "qid": "Q1",
+            "status": "answered",
+            "transcript": "Main SQL query ko optimise karta hoon, index add karke aur EXPLAIN plan dekh kar",
+            "attempts": 1,
+            "flags": [
+              "code_switching"
+            ],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q2",
+            "status": "answered",
+            "transcript": "Maine Python automation project banaya jo reports ko parse karta hai aur daily summary bhejta hai",
+            "attempts": 1,
+            "flags": [
+              "code_switching"
+            ],
+            "confidence_penalty": 0.0
+          },
+          {
+            "qid": "Q3",
+            "status": "answered",
+            "transcript": "Incident mein main monitoring dekhta hoon aur zarurat ho toh rollback kar deta hoon",
+            "attempts": 1,
+            "flags": [
+              "code_switching"
+            ],
+            "confidence_penalty": 0.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "E05",
+      "name": "technical failure budget exhausted -> escalate, never penalise",
+      "summary": {
+        "final_state": "escalated",
+        "needs_human_review": true,
+        "text_mode": false,
+        "technical_failures": 5,
+        "skipped": 0,
+        "records": [
+          {
+            "qid": "Q1",
+            "status": "not_assessed_technical",
+            "transcript": "...",
+            "attempts": 1,
+            "flags": [
+              "human_review",
+              "technical_failure"
+            ],
+            "confidence_penalty": 0.0
+          }
+        ]
+      },
+      "passed": true
+    }
+  ]
+}

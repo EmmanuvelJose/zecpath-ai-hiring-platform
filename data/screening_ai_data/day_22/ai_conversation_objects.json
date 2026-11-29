@@ -1,0 +1,475 @@
+[
+  {
+    "object_id": "AICONV-Q001",
+    "linked_question_id": "Q001",
+    "category": "Introduction",
+    "slot_name": "introduction_q001",
+    "intent": "capture_introduction_info",
+    "prompt": {
+      "default": "Could you please tell me your full name for our records?",
+      "translations": {
+        "en": "Could you please tell me your full name?",
+        "hi": "कृपया अपना पूरा नाम बताएं?"
+      }
+    },
+    "expected_answer_type": "text",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 2,
+    "validation_rule": "non_empty_string",
+    "retry_prompt": "Sorry, I didn't quite catch that. Could you please tell me your full name for our records?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q002"
+  },
+  {
+    "object_id": "AICONV-Q002",
+    "linked_question_id": "Q002",
+    "category": "Introduction",
+    "slot_name": "introduction_q002",
+    "intent": "capture_introduction_info",
+    "prompt": {
+      "default": "Thank you {candidate_name}. Are you currently looking for a new opportunity in the role of {role}?",
+      "translations": {
+        "en": "Are you currently looking for a new opportunity?",
+        "hi": "क्या आप वर्तमान में नए अवसर की तलाश में हैं?"
+      }
+    },
+    "expected_answer_type": "boolean",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 3,
+    "validation_rule": "yes_no_intent_match",
+    "retry_prompt": "Sorry, I didn't quite catch that. Thank you {candidate_name}. Are you currently looking for a new opportunity in the role of {role}?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q010"
+  },
+  {
+    "object_id": "AICONV-Q010",
+    "linked_question_id": "Q010",
+    "category": "Education",
+    "slot_name": "education_q010",
+    "intent": "capture_education_info",
+    "prompt": {
+      "default": "What is your highest level of education completed?",
+      "translations": {
+        "en": "What is your highest level of education completed?",
+        "hi": "आपकी उच्चतम शिक्षा क्या है?"
+      }
+    },
+    "expected_answer_type": "enum",
+    "enum_options": [
+      "High School",
+      "Diploma",
+      "Bachelor's",
+      "Master's",
+      "PhD"
+    ],
+    "mandatory": true,
+    "scoring_importance": 3,
+    "validation_rule": "must_match_one_of_options",
+    "retry_prompt": "Sorry, I didn't quite catch that. What is your highest level of education completed?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q011"
+  },
+  {
+    "object_id": "AICONV-Q011",
+    "linked_question_id": "Q011",
+    "category": "Education",
+    "slot_name": "education_q011",
+    "intent": "capture_education_info",
+    "prompt": {
+      "default": "Which field or specialization did you study, relevant to {role}?",
+      "translations": {
+        "en": "Which field did you specialize in?",
+        "hi": "आपने किस क्षेत्र में विशेषज्ञता हासिल की?"
+      }
+    },
+    "expected_answer_type": "text",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 3,
+    "validation_rule": "non_empty_string",
+    "retry_prompt": "Sorry, I didn't quite catch that. Which field or specialization did you study, relevant to {role}?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q012"
+  },
+  {
+    "object_id": "AICONV-Q012",
+    "linked_question_id": "Q012",
+    "category": "Education",
+    "slot_name": "education_q012",
+    "intent": "capture_education_info",
+    "prompt": {
+      "default": "In which year did you graduate?",
+      "translations": {
+        "en": "In which year did you graduate?",
+        "hi": "आपने किस वर्ष स्नातक किया?"
+      }
+    },
+    "expected_answer_type": "number",
+    "enum_options": null,
+    "mandatory": false,
+    "scoring_importance": 1,
+    "validation_rule": "numeric_value",
+    "retry_prompt": "Sorry, I didn't quite catch that. In which year did you graduate?",
+    "skip_allowed": true,
+    "next_object_id": "AICONV-Q020"
+  },
+  {
+    "object_id": "AICONV-Q020",
+    "linked_question_id": "Q020",
+    "category": "Experience",
+    "slot_name": "experience_q020",
+    "intent": "capture_experience_info",
+    "prompt": {
+      "default": "How many years of total work experience do you have?",
+      "translations": {
+        "en": "How many years of total work experience do you have?",
+        "hi": "आपके पास कुल कितने वर्षों का कार्य अनुभव है?"
+      }
+    },
+    "expected_answer_type": "number",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 5,
+    "validation_rule": "numeric_value",
+    "retry_prompt": "Sorry, I didn't quite catch that. How many years of total work experience do you have?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q021"
+  },
+  {
+    "object_id": "AICONV-Q021",
+    "linked_question_id": "Q021",
+    "category": "Experience",
+    "slot_name": "experience_q021",
+    "intent": "capture_experience_info",
+    "prompt": {
+      "default": "How many years of experience do you have specifically in {skill}?",
+      "translations": {
+        "en": "How many years of experience do you have in {skill}?",
+        "hi": "{skill} में आपका कितना अनुभव है?"
+      }
+    },
+    "expected_answer_type": "number",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 5,
+    "validation_rule": "numeric_value",
+    "retry_prompt": "Sorry, I didn't quite catch that. How many years of experience do you have specifically in {skill}?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q022"
+  },
+  {
+    "object_id": "AICONV-Q022",
+    "linked_question_id": "Q022",
+    "category": "Experience",
+    "slot_name": "experience_q022",
+    "intent": "capture_experience_info",
+    "prompt": {
+      "default": "What is your current or most recent company and job title?",
+      "translations": {
+        "en": "What is your current or most recent company and job title?",
+        "hi": "आपकी वर्तमान/पिछली कंपनी और पद क्या है?"
+      }
+    },
+    "expected_answer_type": "text",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 3,
+    "validation_rule": "non_empty_string",
+    "retry_prompt": "Sorry, I didn't quite catch that. What is your current or most recent company and job title?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q023"
+  },
+  {
+    "object_id": "AICONV-Q023",
+    "linked_question_id": "Q023",
+    "category": "Experience",
+    "slot_name": "experience_q023",
+    "intent": "capture_experience_info",
+    "prompt": {
+      "default": "What is your current notice period status - are you actively employed?",
+      "translations": {
+        "en": "Are you currently employed?",
+        "hi": "क्या आप वर्तमान में कार्यरत हैं?"
+      }
+    },
+    "expected_answer_type": "boolean",
+    "enum_options": null,
+    "mandatory": false,
+    "scoring_importance": 2,
+    "validation_rule": "yes_no_intent_match",
+    "retry_prompt": "Sorry, I didn't quite catch that. What is your current notice period status - are you actively employed?",
+    "skip_allowed": true,
+    "next_object_id": "AICONV-Q030"
+  },
+  {
+    "object_id": "AICONV-Q030",
+    "linked_question_id": "Q030",
+    "category": "Skills",
+    "slot_name": "skills_q030",
+    "intent": "capture_skills_info",
+    "prompt": {
+      "default": "On a scale of 1 to 5, how would you rate your proficiency in {skill}?",
+      "translations": {
+        "en": "Rate your proficiency in {skill} (1-5).",
+        "hi": "{skill} में अपनी दक्षता 1-5 में बताएं।"
+      }
+    },
+    "expected_answer_type": "number",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 4,
+    "validation_rule": "numeric_value",
+    "retry_prompt": "Sorry, I didn't quite catch that. On a scale of 1 to 5, how would you rate your proficiency in {skill}?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q031"
+  },
+  {
+    "object_id": "AICONV-Q031",
+    "linked_question_id": "Q031",
+    "category": "Skills",
+    "slot_name": "skills_q031",
+    "intent": "capture_skills_info",
+    "prompt": {
+      "default": "Do you have hands-on experience with {tool_or_technology}?",
+      "translations": {
+        "en": "Do you have hands-on experience with {tool_or_technology}?",
+        "hi": "क्या आपको {tool_or_technology} का व्यावहारिक अनुभव है?"
+      }
+    },
+    "expected_answer_type": "boolean",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 4,
+    "validation_rule": "yes_no_intent_match",
+    "retry_prompt": "Sorry, I didn't quite catch that. Do you have hands-on experience with {tool_or_technology}?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q032"
+  },
+  {
+    "object_id": "AICONV-Q032",
+    "linked_question_id": "Q032",
+    "category": "Skills",
+    "slot_name": "skills_q032",
+    "intent": "capture_skills_info",
+    "prompt": {
+      "default": "Do you hold any certifications relevant to {role}?",
+      "translations": {
+        "en": "Do you hold any relevant certifications?",
+        "hi": "क्या आपके पास कोई प्रासंगिक प्रमाणपत्र है?"
+      }
+    },
+    "expected_answer_type": "text",
+    "enum_options": null,
+    "mandatory": false,
+    "scoring_importance": 2,
+    "validation_rule": "non_empty_string",
+    "retry_prompt": "Sorry, I didn't quite catch that. Do you hold any certifications relevant to {role}?",
+    "skip_allowed": true,
+    "next_object_id": "AICONV-Q040"
+  },
+  {
+    "object_id": "AICONV-Q040",
+    "linked_question_id": "Q040",
+    "category": "Location",
+    "slot_name": "location_q040",
+    "intent": "capture_location_info",
+    "prompt": {
+      "default": "Which city are you currently based in?",
+      "translations": {
+        "en": "Which city are you currently based in?",
+        "hi": "आप वर्तमान में किस शहर में हैं?"
+      }
+    },
+    "expected_answer_type": "text",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 3,
+    "validation_rule": "non_empty_string",
+    "retry_prompt": "Sorry, I didn't quite catch that. Which city are you currently based in?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q041"
+  },
+  {
+    "object_id": "AICONV-Q041",
+    "linked_question_id": "Q041",
+    "category": "Location",
+    "slot_name": "location_q041",
+    "intent": "capture_location_info",
+    "prompt": {
+      "default": "Are you willing to relocate to {job_location} for this role?",
+      "translations": {
+        "en": "Are you willing to relocate to {job_location}?",
+        "hi": "क्या आप {job_location} स्थानांतरित होने के इच्छुक हैं?"
+      }
+    },
+    "expected_answer_type": "boolean",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 4,
+    "validation_rule": "yes_no_intent_match",
+    "retry_prompt": "Sorry, I didn't quite catch that. Are you willing to relocate to {job_location} for this role?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q042"
+  },
+  {
+    "object_id": "AICONV-Q042",
+    "linked_question_id": "Q042",
+    "category": "Location",
+    "slot_name": "location_q042",
+    "intent": "capture_location_info",
+    "prompt": {
+      "default": "Are you open to a hybrid or on-site work arrangement in {job_location}?",
+      "translations": {
+        "en": "What work arrangement do you prefer?",
+        "hi": "आप किस कार्य व्यवस्था को प्राथमिकता देंगे?"
+      }
+    },
+    "expected_answer_type": "enum",
+    "enum_options": [
+      "Remote only",
+      "Hybrid",
+      "On-site",
+      "Flexible"
+    ],
+    "mandatory": false,
+    "scoring_importance": 2,
+    "validation_rule": "must_match_one_of_options",
+    "retry_prompt": "Sorry, I didn't quite catch that. Are you open to a hybrid or on-site work arrangement in {job_location}?",
+    "skip_allowed": true,
+    "next_object_id": "AICONV-Q050"
+  },
+  {
+    "object_id": "AICONV-Q050",
+    "linked_question_id": "Q050",
+    "category": "Salary",
+    "slot_name": "salary_q050",
+    "intent": "capture_salary_info",
+    "prompt": {
+      "default": "What is your current fixed annual compensation (CTC)?",
+      "translations": {
+        "en": "What is your current annual compensation?",
+        "hi": "आपका वर्तमान वार्षिक वेतन क्या है?"
+      }
+    },
+    "expected_answer_type": "number",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 4,
+    "validation_rule": "numeric_value",
+    "retry_prompt": "Sorry, I didn't quite catch that. What is your current fixed annual compensation (CTC)?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q051"
+  },
+  {
+    "object_id": "AICONV-Q051",
+    "linked_question_id": "Q051",
+    "category": "Salary",
+    "slot_name": "salary_q051",
+    "intent": "capture_salary_info",
+    "prompt": {
+      "default": "What is your expected annual compensation for the {role} position?",
+      "translations": {
+        "en": "What is your expected annual compensation?",
+        "hi": "आपका अपेक्षित वार्षिक वेतन क्या है?"
+      }
+    },
+    "expected_answer_type": "number",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 5,
+    "validation_rule": "numeric_value",
+    "retry_prompt": "Sorry, I didn't quite catch that. What is your expected annual compensation for the {role} position?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q052"
+  },
+  {
+    "object_id": "AICONV-Q052",
+    "linked_question_id": "Q052",
+    "category": "Salary",
+    "slot_name": "salary_q052",
+    "intent": "capture_salary_info",
+    "prompt": {
+      "default": "Is your expected compensation negotiable?",
+      "translations": {
+        "en": "Is your expected compensation negotiable?",
+        "hi": "क्या आपका अपेक्षित वेतन परक्राम्य है?"
+      }
+    },
+    "expected_answer_type": "boolean",
+    "enum_options": null,
+    "mandatory": false,
+    "scoring_importance": 1,
+    "validation_rule": "yes_no_intent_match",
+    "retry_prompt": "Sorry, I didn't quite catch that. Is your expected compensation negotiable?",
+    "skip_allowed": true,
+    "next_object_id": "AICONV-Q060"
+  },
+  {
+    "object_id": "AICONV-Q060",
+    "linked_question_id": "Q060",
+    "category": "Notice Period",
+    "slot_name": "notice_period_q060",
+    "intent": "capture_notice_period_info",
+    "prompt": {
+      "default": "What is your official notice period at your current organization?",
+      "translations": {
+        "en": "What is your official notice period?",
+        "hi": "आपकी वर्तमान संस्था में नोटिस अवधि क्या है?"
+      }
+    },
+    "expected_answer_type": "text",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 5,
+    "validation_rule": "non_empty_string",
+    "retry_prompt": "Sorry, I didn't quite catch that. What is your official notice period at your current organization?",
+    "skip_allowed": false,
+    "next_object_id": "AICONV-Q061"
+  },
+  {
+    "object_id": "AICONV-Q061",
+    "linked_question_id": "Q061",
+    "category": "Notice Period",
+    "slot_name": "notice_period_q061",
+    "intent": "capture_notice_period_info",
+    "prompt": {
+      "default": "Is there any possibility of negotiating or buying out your notice period?",
+      "translations": {
+        "en": "Can your notice period be negotiated or bought out?",
+        "hi": "क्या नोटिस अवधि को कम या खरीदा जा सकता है?"
+      }
+    },
+    "expected_answer_type": "boolean",
+    "enum_options": null,
+    "mandatory": false,
+    "scoring_importance": 2,
+    "validation_rule": "yes_no_intent_match",
+    "retry_prompt": "Sorry, I didn't quite catch that. Is there any possibility of negotiating or buying out your notice period?",
+    "skip_allowed": true,
+    "next_object_id": "AICONV-Q062"
+  },
+  {
+    "object_id": "AICONV-Q062",
+    "linked_question_id": "Q062",
+    "category": "Notice Period",
+    "slot_name": "notice_period_q062",
+    "intent": "capture_notice_period_info",
+    "prompt": {
+      "default": "By what date would you be able to join if selected for {role}?",
+      "translations": {
+        "en": "By what date would you be able to join?",
+        "hi": "यदि चयनित हुए तो आप किस तारीख से जुड़ सकते हैं?"
+      }
+    },
+    "expected_answer_type": "date",
+    "enum_options": null,
+    "mandatory": true,
+    "scoring_importance": 4,
+    "validation_rule": "valid_date_format",
+    "retry_prompt": "Sorry, I didn't quite catch that. By what date would you be able to join if selected for {role}?",
+    "skip_allowed": false,
+    "next_object_id": null
+  }
+]

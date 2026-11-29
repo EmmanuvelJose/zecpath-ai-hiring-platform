@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScreeningReport",
+  "type": "object",
+  "required": [
+    "meta",
+    "candidate",
+    "job",
+    "decision",
+    "highlights",
+    "key_answers",
+    "strengths",
+    "risks",
+    "missing_data",
+    "follow_up_questions"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "report_id",
+        "generated_on",
+        "schema_version"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "job": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "overall_score",
+        "recommendation",
+        "label",
+        "rationale"
+      ]
+    },
+    "scorecard": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "highlights": {
+      "type": "object",
+      "required": [
+        "salary",
+        "availability",
+        "experience",
+        "skills"
+      ]
+    },
+    "key_answers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "text"
+        ]
+      }
+    },
+    "missing_data": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "follow_up_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "behavior": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

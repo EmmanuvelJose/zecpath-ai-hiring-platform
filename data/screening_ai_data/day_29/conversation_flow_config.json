@@ -1,0 +1,756 @@
+{
+  "version": "1.0",
+  "job": {
+    "title": "Senior Data Analyst",
+    "company": "Zecser"
+  },
+  "policies": {
+    "silence_prompt_after_sec": 6,
+    "max_silence_prompts": 2,
+    "max_clarifications": 2,
+    "max_follow_ups": 2,
+    "max_repeated_answers": 1,
+    "max_question_repeats": 2,
+    "max_off_topic_redirects": 1,
+    "max_asr_errors_per_question": 2,
+    "max_asr_errors_per_call": 4,
+    "asr_min_confidence": 0.5,
+    "max_skipped_required": 2,
+    "max_turns": 60,
+    "repeat_similarity": 0.85
+  },
+  "retry": {
+    "max_attempts": 3,
+    "schedule_hours": {
+      "busy": [
+        2,
+        24,
+        72
+      ],
+      "technical": [
+        0.25,
+        2,
+        24
+      ],
+      "disconnected": [
+        0.1,
+        2,
+        24
+      ],
+      "incomplete": [
+        24,
+        72,
+        120
+      ]
+    },
+    "calling_window": {
+      "start": 9,
+      "end": 19
+    }
+  },
+  "messages": {
+    "greeting": "Hello {name}, this is the AI screening assistant from {company}, calling about the {job} role. This call is recorded to help our recruiters and takes about five minutes.",
+    "silence_1": "Take your time - I'm still here.",
+    "silence_2": "I'm not sure I can hear you. Whenever you're ready, the question was: {question}",
+    "clarify": "Sorry, let me put that another way. {rephrase}",
+    "redirect": "Thanks for sharing. To keep us on track, {rephrase}",
+    "asr_1": "Sorry, I didn't catch that. Could you please say it again?",
+    "asr_2": "The line seems unclear. Could you repeat that a little slower, please?",
+    "repeat_question": "Of course. {question}",
+    "repeated_ack": "Thank you, I have noted that already. Could you add something new - {new_angle}?",
+    "skip": "No problem, let's move on to the next question.",
+    "skip_refusal": "Understood, you don't have to share that. Let's continue.",
+    "next_ack": [
+      "Thank you.",
+      "Got it.",
+      "Noted, thanks."
+    ],
+    "retry_offer": "It looks like now isn't ideal. I'll arrange another call for {when}. Thank you for your time.",
+    "retry_technical": "I'm sorry, we are having technical trouble. I'll call you back {when}. Thank you for your patience.",
+    "retry_incomplete": "Thanks for your time. I couldn't cover everything, so I'll call again {when} to finish.",
+    "transfer": "Of course, I'll connect you with a recruiter now. Please hold.",
+    "wrap_up": "That's all my questions. Thank you {name}, our recruiter will review your answers and be in touch soon.",
+    "goodbye": "Goodbye and have a great day.",
+    "decline_goodbye": "Understood, I won't call again. Thank you for your time and have a good day.",
+    "hold": "One moment please."
+  },
+  "questions": [
+    {
+      "id": "Q000",
+      "kind": "consent",
+      "required": true,
+      "critical": true,
+      "text": "Is now a good time to talk for about five minutes?",
+      "rephrase": "I have a few short questions about the role. Is this a convenient moment - yes or no?",
+      "fallback": null,
+      "new_angle": "",
+      "expects": [
+        "yes_no"
+      ],
+      "store_as": {},
+      "topic_keywords": [],
+      "follow_up_triggers": [
+        {
+          "id": "consent_unclear",
+          "type": "missing_expected",
+          "field": "yes_no",
+          "ask": "Sorry, just to check - is now a good time, yes or no?"
+        }
+      ]
+    },
+    {
+      "id": "Q001",
+      "kind": "general",
+      "required": false,
+      "text": "Please tell me a little about yourself and your current work.",
+      "rephrase": "In a sentence or two, who are you professionally and what do you do?",
+      "fallback": "Let's start simpler: what is your current job title, or what did you study?",
+      "new_angle": "for example a recent project or your role",
+      "expects": [],
+      "store_as": {},
+      "topic_keywords": [
+        "work",
+        "worked",
+        "working",
+        "analyst",
+        "data",
+        "student",
+        "graduate",
+        "experience",
+        "job",
+        "career",
+        "role",
+        "company",
+        "team",
+        "developer",
+        "engineer",
+        "project",
+        "degree",
+        "studied",
+        "business",
+        "analytics",
+        "fresher"
+      ],
+      "follow_up_triggers": [
+        {
+          "id": "too_short",
+          "type": "too_short",
+          "min_words": 6,
+          "ask": "Could you tell me a bit more, for example what your day-to-day work involves?"
+        }
+      ]
+    },
+    {
+      "id": "Q030",
+      "kind": "skills",
+      "required": true,
+      "text": "Which tools and technologies do you use in your work?",
+      "rephrase": "Which software or programming languages do you use regularly?",
+      "fallback": "Just name any tool you are comfortable with, for example Python, SQL or Excel.",
+      "new_angle": "such as another tool you use",
+      "expects": [
+        "skills"
+      ],
+      "store_as": {},
+      "topic_keywords": [
+        "python",
+        "sql",
+        "excel",
+        "tools",
+        "tool",
+        "software",
+        "language",
+        "use",
+        "using"
+      ],
+      "follow_up_triggers": [
+        {
+          "id": "no_skills",
+          "type": "missing_expected",
+          "field": "skills",
+          "ask": "Could you name the specific tools, for example Python, SQL or Excel?"
+        }
+      ]
+    },
+    {
+      "id": "Q020",
+      "kind": "experience",
+      "required": true,
+      "text": "How many years of experience do you have in total?",
+      "rephrase": "Roughly how long have you worked in data or analytics, in years?",
+      "fallback": "Just a number is fine - about how many years have you worked?",
+      "new_angle": "such as the companies or roles you had",
+      "expects": [
+        "years"
+      ],
+      "store_as": {
+        "years": "years_total"
+      },
+      "topic_keywords": [
+        "year",
+        "years",
+        "experience",
+        "worked",
+        "fresher",
+        "months"
+      ],
+      "follow_up_triggers": [
+        {
+          "id": "no_years",
+          "type": "missing_expected",
+          "field": "years",
+          "ask": "Could you give me the number of years, even roughly?"
+        },
+        {
+          "id": "hedged_years",
+          "type": "hedging",
+          "ask": "Could you confirm your best estimate in years?"
+        }
+      ]
+    },
+    {
+      "id": "Q021",
+      "kind": "experience",
+      "required": true,
+      "text": "For how long have you used your main skills, in years?",
+      "rephrase": "How many years have you worked hands-on with the tools you mentioned?",
+      "fallback": "About how many years of hands-on use do you have with your main tool?",
+      "new_angle": "such as a specific project",
+      "expects": [
+        "years"
+      ],
+      "store_as": {
+        "years": "skill_years"
+      },
+      "topic_keywords": [
+        "year",
+        "years",
+        "used",
+        "using",
+        "python",
+        "sql",
+        "tools"
+      ],
+      "follow_up_triggers": [
+        {
+          "id": "no_skill_years",
+          "type": "missing_expected",
+          "field": "years",
+          "ask": "Could you give me the number of years, even roughly?"
+        },
+        {
+          "id": "skill_years_exceed_total",
+          "type": "contradiction",
+          "compare": "years_total",
+          "ask": "Earlier you mentioned {years_total:g} years in total. Could you clarify how long you have used these tools?"
+        }
+      ]
+    },
+    {
+      "id": "Q041",
+      "kind": "availability",
+      "required": true,
+      "text": "What is your notice period, and are you willing to relocate?",
+      "rephrase": "How soon could you join, and could you move to Bengaluru if needed?",
+      "fallback": "How many days of notice do you need to serve?",
+      "new_angle": "such as an earlier joining option",
+      "expects": [
+        "notice",
+        "relocate"
+      ],
+      "store_as": {},
+      "topic_keywords": [
+        "notice",
+        "days",
+        "weeks",
+        "months",
+        "join",
+        "relocate",
+        "immediately",
+        "move"
+      ],
+      "follow_up_triggers": [
+        {
+          "id": "no_notice",
+          "type": "missing_expected",
+          "field": "notice",
+          "ask": "How many days is your notice period?"
+        },
+        {
+          "id": "no_relocation",
+          "type": "missing_expected",
+          "field": "relocate",
+          "ask": "And would you be open to relocating?"
+        }
+      ]
+    },
+    {
+      "id": "Q051",
+      "kind": "salary",
+      "required": true,
+      "text": "What annual salary are you expecting?",
+      "rephrase": "What yearly salary would you be comfortable with?",
+      "fallback": "Could you share a rough range for your yearly salary expectation?",
+      "new_angle": "such as a range",
+      "expects": [
+        "salary"
+      ],
+      "store_as": {},
+      "topic_keywords": [
+        "lakh",
+        "lakhs",
+        "lpa",
+        "salary",
+        "expect",
+        "expecting",
+        "crore",
+        "thousand",
+        "range"
+      ],
+      "follow_up_triggers": [
+        {
+          "id": "no_salary",
+          "type": "missing_expected",
+          "field": "salary",
+          "ask": "Could you give a number, for example in lakhs per year?"
+        }
+      ]
+    }
+  ],
+  "states": {
+    "INIT": {
+      "kind": "internal"
+    },
+    "GREETING": {
+      "kind": "speak"
+    },
+    "ASK_QUESTION": {
+      "kind": "speak"
+    },
+    "WAIT_ANSWER": {
+      "kind": "wait"
+    },
+    "FOLLOW_UP": {
+      "kind": "speak"
+    },
+    "CLARIFY": {
+      "kind": "speak"
+    },
+    "SILENCE_PROMPT": {
+      "kind": "speak"
+    },
+    "ASR_RECOVERY": {
+      "kind": "speak"
+    },
+    "REPEAT_QUESTION": {
+      "kind": "speak"
+    },
+    "REPEAT_ACK": {
+      "kind": "speak"
+    },
+    "FALLBACK_QUESTION": {
+      "kind": "speak"
+    },
+    "SKIP_QUESTION": {
+      "kind": "speak"
+    },
+    "NEXT_QUESTION": {
+      "kind": "internal"
+    },
+    "RETRY_OFFER": {
+      "kind": "speak"
+    },
+    "TRANSFER_HUMAN": {
+      "kind": "speak"
+    },
+    "DISCONNECT_HANDLER": {
+      "kind": "internal"
+    },
+    "WRAP_UP": {
+      "kind": "speak"
+    },
+    "END_COMPLETED": {
+      "kind": "terminal",
+      "say": "goodbye"
+    },
+    "END_DECLINED": {
+      "kind": "terminal",
+      "say": "decline_goodbye"
+    },
+    "END_RESCHEDULED": {
+      "kind": "terminal",
+      "say": "goodbye"
+    },
+    "END_TRANSFERRED": {
+      "kind": "terminal"
+    },
+    "END_DISCONNECTED": {
+      "kind": "terminal"
+    }
+  },
+  "transitions": [
+    {
+      "from": "INIT",
+      "event": "AUTO",
+      "to": "GREETING"
+    },
+    {
+      "from": "GREETING",
+      "event": "AUTO",
+      "to": "ASK_QUESTION"
+    },
+    {
+      "from": "ASK_QUESTION",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "FOLLOW_UP",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "CLARIFY",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "SILENCE_PROMPT",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "ASR_RECOVERY",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "REPEAT_QUESTION",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "REPEAT_ACK",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "FALLBACK_QUESTION",
+      "event": "AUTO",
+      "to": "WAIT_ANSWER"
+    },
+    {
+      "from": "SKIP_QUESTION",
+      "event": "AUTO",
+      "guard": "too_many_skips",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "incomplete"
+      }
+    },
+    {
+      "from": "SKIP_QUESTION",
+      "event": "AUTO",
+      "to": "NEXT_QUESTION"
+    },
+    {
+      "from": "NEXT_QUESTION",
+      "event": "AUTO",
+      "guard": "has_next",
+      "to": "ASK_QUESTION"
+    },
+    {
+      "from": "NEXT_QUESTION",
+      "event": "AUTO",
+      "to": "WRAP_UP"
+    },
+    {
+      "from": "RETRY_OFFER",
+      "event": "AUTO",
+      "to": "END_RESCHEDULED"
+    },
+    {
+      "from": "TRANSFER_HUMAN",
+      "event": "AUTO",
+      "to": "END_TRANSFERRED"
+    },
+    {
+      "from": "DISCONNECT_HANDLER",
+      "event": "AUTO",
+      "to": "END_DISCONNECTED"
+    },
+    {
+      "from": "WRAP_UP",
+      "event": "AUTO",
+      "to": "END_COMPLETED"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ANSWER_COMPLETE",
+      "to": "NEXT_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ANSWER_VAGUE",
+      "guard": "followup_left",
+      "to": "FOLLOW_UP"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ANSWER_VAGUE",
+      "guard": "is_critical",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "busy"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ANSWER_VAGUE",
+      "to": "NEXT_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ANSWER_REPEATED",
+      "guard": "repeat_left",
+      "to": "REPEAT_ACK"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ANSWER_REPEATED",
+      "to": "NEXT_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "SILENCE",
+      "guard": "silence_left",
+      "to": "SILENCE_PROMPT"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "SILENCE",
+      "guard": "fallback_available",
+      "to": "FALLBACK_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "SILENCE",
+      "guard": "is_critical",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "busy"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "SILENCE",
+      "to": "SKIP_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "CONFUSION",
+      "guard": "clarify_left",
+      "to": "CLARIFY",
+      "set": {
+        "clarify_kind": "clarify"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "CONFUSION",
+      "guard": "fallback_available",
+      "to": "FALLBACK_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "CONFUSION",
+      "guard": "is_critical",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "busy"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "CONFUSION",
+      "to": "SKIP_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "REPEAT_REQUEST",
+      "guard": "question_repeat_left",
+      "to": "REPEAT_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "REPEAT_REQUEST",
+      "guard": "clarify_left",
+      "to": "CLARIFY",
+      "set": {
+        "clarify_kind": "clarify"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "REPEAT_REQUEST",
+      "guard": "fallback_available",
+      "to": "FALLBACK_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "REPEAT_REQUEST",
+      "to": "SKIP_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "REFUSAL",
+      "to": "SKIP_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "OFF_TOPIC",
+      "guard": "redirect_left",
+      "to": "CLARIFY",
+      "set": {
+        "clarify_kind": "redirect"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "OFF_TOPIC",
+      "guard": "fallback_available",
+      "to": "FALLBACK_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "OFF_TOPIC",
+      "to": "SKIP_QUESTION"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ASR_ERROR",
+      "guard": "asr_left",
+      "to": "ASR_RECOVERY"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "ASR_ERROR",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "technical"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "HUMAN_REQUEST",
+      "to": "TRANSFER_HUMAN"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "RESCHEDULE_REQUEST",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "busy"
+      }
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "DECLINE",
+      "to": "END_DECLINED"
+    },
+    {
+      "from": "WAIT_ANSWER",
+      "event": "TURN_LIMIT",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "incomplete"
+      }
+    },
+    {
+      "from": "*",
+      "event": "DISCONNECT",
+      "to": "DISCONNECT_HANDLER",
+      "set": {
+        "retry_reason": "disconnected"
+      }
+    },
+    {
+      "from": "*",
+      "event": "SYSTEM_FATAL",
+      "to": "RETRY_OFFER",
+      "set": {
+        "retry_reason": "technical"
+      }
+    }
+  ],
+  "error_policy": {
+    "STT_TIMEOUT": {
+      "retries": 2,
+      "backoff_sec": [
+        1,
+        2
+      ],
+      "then": "ask_repeat",
+      "severity": "warning",
+      "speak_on_retry": true,
+      "note": "speech-to-text did not answer in time"
+    },
+    "ASR_LOW_CONFIDENCE": {
+      "retries": 0,
+      "backoff_sec": [],
+      "then": "ask_repeat",
+      "severity": "info",
+      "note": "transcript below confidence threshold"
+    },
+    "LLM_TIMEOUT": {
+      "retries": 2,
+      "backoff_sec": [
+        0.5,
+        1.0
+      ],
+      "then": "degrade_to_rules",
+      "severity": "warning",
+      "note": "AI model slow or unavailable: use rule-based flow"
+    },
+    "TTS_FAILURE": {
+      "retries": 1,
+      "backoff_sec": [
+        0.5
+      ],
+      "then": "use_backup_voice",
+      "severity": "error",
+      "speak_on_retry": true,
+      "note": "voice synthesis failed"
+    },
+    "NETWORK_DROP": {
+      "retries": 1,
+      "backoff_sec": [
+        20
+      ],
+      "then": "checkpoint_and_callback",
+      "severity": "error",
+      "note": "call audio lost"
+    },
+    "STORAGE_FAILURE": {
+      "retries": 3,
+      "backoff_sec": [
+        1,
+        2,
+        4
+      ],
+      "then": "buffer_and_continue",
+      "severity": "warning",
+      "note": "could not save answers: never interrupt the call"
+    },
+    "UNKNOWN": {
+      "retries": 1,
+      "backoff_sec": [
+        1
+      ],
+      "then": "apologise_and_callback",
+      "severity": "critical",
+      "speak_on_retry": true,
+      "note": "unexpected failure"
+    }
+  }
+}

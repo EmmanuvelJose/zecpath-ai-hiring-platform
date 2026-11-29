@@ -1,0 +1,864 @@
+{
+  "cooperative": {
+    "call_id": "CALL-COOPERATIVE",
+    "candidate": "Aarav",
+    "final_state": "END_COMPLETED",
+    "turns": 9,
+    "question_status": {
+      "complete": 6
+    },
+    "answers": {
+      "Q001": {
+        "status": "complete",
+        "text": "I'm a data analyst with a few years of experience in fintech.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q030": {
+        "status": "complete",
+        "text": "I use Python, SQL and AWS every day.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q020": {
+        "status": "complete",
+        "text": "It's two years.",
+        "follow_ups": 1,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q021": {
+        "status": "complete",
+        "text": "Sorry, I meant two years with Python and SQL.",
+        "follow_ups": 1,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q041": {
+        "status": "complete",
+        "text": "My notice period is thirty days and I can relocate.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q051": {
+        "status": "complete",
+        "text": "Around twelve lakhs per year.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      }
+    },
+    "facts": {
+      "skills": [
+        "aws",
+        "python",
+        "sql"
+      ],
+      "years_total": 2.0,
+      "skill_years": 2.0,
+      "notice_days": 30.0,
+      "relocate": true,
+      "salary": 1200000.0
+    },
+    "retry_plan": null,
+    "event_counts": {
+      "AUTO": 19,
+      "ANSWER_COMPLETE": 7,
+      "ANSWER_VAGUE": 2
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "FOLLOW_UP",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "FOLLOW_UP",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "WRAP_UP",
+      "END_COMPLETED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-COOPERATIVE",
+      "candidate": "Aarav",
+      "q_index": 7,
+      "answers": {
+        "Q001": {
+          "status": "complete",
+          "text": "I'm a data analyst with a few years of experience in fintech.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q030": {
+          "status": "complete",
+          "text": "I use Python, SQL and AWS every day.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q020": {
+          "status": "complete",
+          "text": "It's two years.",
+          "follow_ups": 1,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q021": {
+          "status": "complete",
+          "text": "Sorry, I meant two years with Python and SQL.",
+          "follow_ups": 1,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q041": {
+          "status": "complete",
+          "text": "My notice period is thirty days and I can relocate.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q051": {
+          "status": "complete",
+          "text": "Around twelve lakhs per year.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        }
+      },
+      "facts": {
+        "skills": [
+          "aws",
+          "python",
+          "sql"
+        ],
+        "years_total": 2.0,
+        "skill_years": 2.0,
+        "notice_days": 30.0,
+        "relocate": true,
+        "salary": 1200000.0
+      },
+      "status": "completed"
+    }
+  },
+  "silent_confused": {
+    "call_id": "CALL-SILENT_CONFUSED",
+    "candidate": "Aarav",
+    "final_state": "END_COMPLETED",
+    "turns": 20,
+    "question_status": {
+      "complete": 5,
+      "partial": 1
+    },
+    "answers": {
+      "Q001": {
+        "status": "complete",
+        "text": "I am a fresher, I recently completed my degree.",
+        "follow_ups": 0,
+        "clarifications": 1,
+        "silences": 2,
+        "used_fallback": true
+      },
+      "Q030": {
+        "status": "complete",
+        "text": "I know Python.",
+        "follow_ups": 0,
+        "clarifications": 2,
+        "silences": 0,
+        "used_fallback": true
+      },
+      "Q020": {
+        "status": "partial",
+        "text": "Um, about one year I think.",
+        "follow_ups": 1,
+        "clarifications": 2,
+        "silences": 2,
+        "used_fallback": true
+      },
+      "Q021": {
+        "status": "complete",
+        "text": "About one year.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q041": {
+        "status": "complete",
+        "text": "Sixty days and I cannot relocate.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q051": {
+        "status": "complete",
+        "text": "Fifteen lakhs per year.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      }
+    },
+    "facts": {
+      "skills": [
+        "python"
+      ],
+      "years_total": 1.0,
+      "skill_years": 1.0,
+      "notice_days": 60.0,
+      "relocate": false,
+      "salary": 1500000.0
+    },
+    "retry_plan": null,
+    "event_counts": {
+      "AUTO": 31,
+      "ANSWER_COMPLETE": 6,
+      "SILENCE": 6,
+      "CONFUSION": 7,
+      "ANSWER_VAGUE": 1
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "SILENCE_PROMPT",
+      "WAIT_ANSWER",
+      "SILENCE_PROMPT",
+      "WAIT_ANSWER",
+      "FALLBACK_QUESTION",
+      "WAIT_ANSWER",
+      "CLARIFY",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "CLARIFY",
+      "WAIT_ANSWER",
+      "CLARIFY",
+      "WAIT_ANSWER",
+      "FALLBACK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "SILENCE_PROMPT",
+      "WAIT_ANSWER",
+      "SILENCE_PROMPT",
+      "WAIT_ANSWER",
+      "FALLBACK_QUESTION",
+      "WAIT_ANSWER",
+      "FOLLOW_UP",
+      "WAIT_ANSWER",
+      "CLARIFY",
+      "WAIT_ANSWER",
+      "CLARIFY",
+      "WAIT_ANSWER",
+      "SKIP_QUESTION",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "WRAP_UP",
+      "END_COMPLETED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-SILENT_CONFUSED",
+      "candidate": "Aarav",
+      "q_index": 7,
+      "answers": {
+        "Q001": {
+          "status": "complete",
+          "text": "I am a fresher, I recently completed my degree.",
+          "follow_ups": 0,
+          "clarifications": 1,
+          "silences": 2,
+          "used_fallback": true
+        },
+        "Q030": {
+          "status": "complete",
+          "text": "I know Python.",
+          "follow_ups": 0,
+          "clarifications": 2,
+          "silences": 0,
+          "used_fallback": true
+        },
+        "Q020": {
+          "status": "partial",
+          "text": "Um, about one year I think.",
+          "follow_ups": 1,
+          "clarifications": 2,
+          "silences": 2,
+          "used_fallback": true
+        },
+        "Q021": {
+          "status": "complete",
+          "text": "About one year.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q041": {
+          "status": "complete",
+          "text": "Sixty days and I cannot relocate.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q051": {
+          "status": "complete",
+          "text": "Fifteen lakhs per year.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        }
+      },
+      "facts": {
+        "skills": [
+          "python"
+        ],
+        "years_total": 1.0,
+        "skill_years": 1.0,
+        "notice_days": 60.0,
+        "relocate": false,
+        "salary": 1500000.0
+      },
+      "status": "completed"
+    }
+  },
+  "repeater": {
+    "call_id": "CALL-REPEATER",
+    "candidate": "Aarav",
+    "final_state": "END_COMPLETED",
+    "turns": 11,
+    "question_status": {
+      "complete": 4,
+      "partial": 1,
+      "skipped": 1
+    },
+    "answers": {
+      "Q001": {
+        "status": "complete",
+        "text": "I am a data analyst working on reports and dashboards.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q030": {
+        "status": "complete",
+        "text": "I know Python and SQL.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q020": {
+        "status": "partial",
+        "text": "I know Python and SQL.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q021": {
+        "status": "complete",
+        "text": "Three years of experience.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q041": {
+        "status": "complete",
+        "text": "Immediately, and yes I can relocate.",
+        "follow_ups": 1,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q051": {
+        "status": "skipped",
+        "text": null,
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      }
+    },
+    "facts": {
+      "skills": [
+        "python",
+        "sql"
+      ],
+      "skill_years": 3.0,
+      "notice_days": 0.0,
+      "relocate": true
+    },
+    "retry_plan": null,
+    "event_counts": {
+      "AUTO": 22,
+      "ANSWER_COMPLETE": 5,
+      "ANSWER_REPEATED": 2,
+      "ASR_ERROR": 2,
+      "ANSWER_VAGUE": 1,
+      "REFUSAL": 1
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "REPEAT_ACK",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "ASR_RECOVERY",
+      "WAIT_ANSWER",
+      "ASR_RECOVERY",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "FOLLOW_UP",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "SKIP_QUESTION",
+      "NEXT_QUESTION",
+      "WRAP_UP",
+      "END_COMPLETED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-REPEATER",
+      "candidate": "Aarav",
+      "q_index": 7,
+      "answers": {
+        "Q001": {
+          "status": "complete",
+          "text": "I am a data analyst working on reports and dashboards.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q030": {
+          "status": "complete",
+          "text": "I know Python and SQL.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q020": {
+          "status": "partial",
+          "text": "I know Python and SQL.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q021": {
+          "status": "complete",
+          "text": "Three years of experience.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q041": {
+          "status": "complete",
+          "text": "Immediately, and yes I can relocate.",
+          "follow_ups": 1,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q051": {
+          "status": "skipped",
+          "text": null,
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        }
+      },
+      "facts": {
+        "skills": [
+          "python",
+          "sql"
+        ],
+        "skill_years": 3.0,
+        "notice_days": 0.0,
+        "relocate": true
+      },
+      "status": "completed"
+    }
+  },
+  "callback_request": {
+    "call_id": "CALL-CALLBACK_REQUEST",
+    "candidate": "Aarav",
+    "final_state": "END_RESCHEDULED",
+    "turns": 1,
+    "question_status": {
+      "not_asked": 6
+    },
+    "answers": {},
+    "facts": {},
+    "retry_plan": {
+      "status": "scheduled",
+      "reason": "busy",
+      "attempt": 1,
+      "when": "2026-09-22T15:00",
+      "when_text": "Tuesday 22 Sep at 15:00",
+      "action": "call again and resume from the saved checkpoint"
+    },
+    "event_counts": {
+      "AUTO": 4,
+      "RESCHEDULE_REQUEST": 1
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "RETRY_OFFER",
+      "END_RESCHEDULED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-CALLBACK_REQUEST",
+      "candidate": "Aarav",
+      "q_index": 0,
+      "answers": {},
+      "facts": {},
+      "status": "rescheduled"
+    }
+  },
+  "line_drops": {
+    "call_id": "CALL-LINE_DROPS",
+    "candidate": "Aarav",
+    "final_state": "END_DISCONNECTED",
+    "turns": 4,
+    "question_status": {
+      "complete": 2,
+      "not_asked": 4
+    },
+    "answers": {
+      "Q001": {
+        "status": "complete",
+        "text": "I work as a business analyst on marketing data projects.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q030": {
+        "status": "complete",
+        "text": "I use Excel and SQL.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      }
+    },
+    "facts": {
+      "skills": [
+        "excel",
+        "sql"
+      ]
+    },
+    "retry_plan": {
+      "status": "scheduled",
+      "reason": "disconnected",
+      "attempt": 1,
+      "when": "2026-09-21T11:06",
+      "when_text": "Monday 21 Sep at 11:06",
+      "action": "call again and resume from the saved checkpoint"
+    },
+    "event_counts": {
+      "AUTO": 10,
+      "ANSWER_COMPLETE": 3,
+      "DISCONNECT": 1
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "DISCONNECT_HANDLER",
+      "END_DISCONNECTED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-LINE_DROPS",
+      "candidate": "Aarav",
+      "q_index": 3,
+      "answers": {
+        "Q001": {
+          "status": "complete",
+          "text": "I work as a business analyst on marketing data projects.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q030": {
+          "status": "complete",
+          "text": "I use Excel and SQL.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        }
+      },
+      "facts": {
+        "skills": [
+          "excel",
+          "sql"
+        ]
+      },
+      "status": "disconnected"
+    }
+  },
+  "wants_human": {
+    "call_id": "CALL-WANTS_HUMAN",
+    "candidate": "Aarav",
+    "final_state": "END_TRANSFERRED",
+    "turns": 2,
+    "question_status": {
+      "not_asked": 6
+    },
+    "answers": {},
+    "facts": {},
+    "retry_plan": null,
+    "event_counts": {
+      "AUTO": 6,
+      "ANSWER_COMPLETE": 1,
+      "HUMAN_REQUEST": 1
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "TRANSFER_HUMAN",
+      "END_TRANSFERRED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-WANTS_HUMAN",
+      "candidate": "Aarav",
+      "q_index": 1,
+      "answers": {},
+      "facts": {},
+      "status": "transferred"
+    }
+  },
+  "not_interested": {
+    "call_id": "CALL-NOT_INTERESTED",
+    "candidate": "Aarav",
+    "final_state": "END_DECLINED",
+    "turns": 1,
+    "question_status": {
+      "not_asked": 6
+    },
+    "answers": {},
+    "facts": {},
+    "retry_plan": null,
+    "event_counts": {
+      "AUTO": 3,
+      "DECLINE": 1
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "END_DECLINED"
+    ],
+    "degraded_to_rules": false,
+    "checkpoint": {
+      "call_id": "CALL-NOT_INTERESTED",
+      "candidate": "Aarav",
+      "q_index": 0,
+      "answers": {},
+      "facts": {},
+      "status": "declined"
+    }
+  },
+  "system_trouble": {
+    "call_id": "CALL-SYSTEM_TROUBLE",
+    "candidate": "Aarav",
+    "final_state": "END_RESCHEDULED",
+    "turns": 6,
+    "question_status": {
+      "complete": 2,
+      "not_asked": 4
+    },
+    "answers": {
+      "Q001": {
+        "status": "complete",
+        "text": "I work as a data analyst building weekly reports.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      },
+      "Q030": {
+        "status": "complete",
+        "text": "Python and SQL mostly.",
+        "follow_ups": 0,
+        "clarifications": 0,
+        "silences": 0,
+        "used_fallback": false
+      }
+    },
+    "facts": {
+      "skills": [
+        "python",
+        "sql"
+      ]
+    },
+    "retry_plan": {
+      "status": "scheduled",
+      "reason": "technical",
+      "attempt": 1,
+      "when": "2026-09-21T11:15",
+      "when_text": "Monday 21 Sep at 11:15",
+      "action": "call again and resume from the saved checkpoint"
+    },
+    "event_counts": {
+      "AUTO": 12,
+      "SYSTEM:LLM_TIMEOUT": 1,
+      "ANSWER_COMPLETE": 3,
+      "SYSTEM:STORAGE_FAILURE": 1,
+      "ASR_ERROR": 3
+    },
+    "path": [
+      "INIT",
+      "GREETING",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "NEXT_QUESTION",
+      "ASK_QUESTION",
+      "WAIT_ANSWER",
+      "ASR_RECOVERY",
+      "WAIT_ANSWER",
+      "ASR_RECOVERY",
+      "WAIT_ANSWER",
+      "RETRY_OFFER",
+      "END_RESCHEDULED"
+    ],
+    "degraded_to_rules": true,
+    "checkpoint": {
+      "call_id": "CALL-SYSTEM_TROUBLE",
+      "candidate": "Aarav",
+      "q_index": 3,
+      "answers": {
+        "Q001": {
+          "status": "complete",
+          "text": "I work as a data analyst building weekly reports.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        },
+        "Q030": {
+          "status": "complete",
+          "text": "Python and SQL mostly.",
+          "follow_ups": 0,
+          "clarifications": 0,
+          "silences": 0,
+          "used_fallback": false
+        }
+      },
+      "facts": {
+        "skills": [
+          "python",
+          "sql"
+        ]
+      },
+      "status": "rescheduled"
+    }
+  }
+}

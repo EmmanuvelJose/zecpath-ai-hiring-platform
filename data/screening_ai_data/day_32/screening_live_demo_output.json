@@ -1,0 +1,433 @@
+{
+  "job_id": "JOB-DA-2032",
+  "job_title": "Senior Data Analyst",
+  "candidate_count": 10,
+  "results": [
+    {
+      "candidate_id": "C001",
+      "name": "Asha Menon",
+      "parsed_profile": {
+        "candidate_id": "C001",
+        "skills_found": [
+          "aws",
+          "power bi",
+          "python",
+          "sql",
+          "statistics",
+          "tableau"
+        ],
+        "experience_years": 6.0,
+        "education_level": 3,
+        "education_label": "bachelor",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.7143,
+        "experience_score": 1.0,
+        "education_score": 1.0,
+        "semantic_score": 0.7,
+        "composite_score": 81.14
+      },
+      "fairness_audit": {
+        "blind_composite_score": 81.14,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "ADVANCE",
+      "rationale": [
+        "Composite score 81.1 >= advance threshold 72.0"
+      ],
+      "latency_ms": 1.379
+    },
+    {
+      "candidate_id": "C002",
+      "name": "Rahul Verma",
+      "parsed_profile": {
+        "candidate_id": "C002",
+        "skills_found": [
+          "airflow",
+          "excel",
+          "power bi",
+          "sql",
+          "statistics"
+        ],
+        "experience_years": 5.0,
+        "education_level": 4,
+        "education_label": "master",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.6429,
+        "experience_score": 1.0,
+        "education_score": 1.0,
+        "semantic_score": 0.6,
+        "composite_score": 75.93
+      },
+      "fairness_audit": {
+        "blind_composite_score": 75.93,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "ADVANCE",
+      "rationale": [
+        "Composite score 75.9 >= advance threshold 72.0"
+      ],
+      "latency_ms": 0.306
+    },
+    {
+      "candidate_id": "C003",
+      "name": "Priya Nair",
+      "parsed_profile": {
+        "candidate_id": "C003",
+        "skills_found": [
+          "excel",
+          "python",
+          "sql"
+        ],
+        "experience_years": 3.0,
+        "education_level": 3,
+        "education_label": "bachelor",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.4286,
+        "experience_score": 0.75,
+        "education_score": 1.0,
+        "semantic_score": 0.3,
+        "composite_score": 55.29
+      },
+      "fairness_audit": {
+        "blind_composite_score": 55.29,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "REVIEW",
+      "rationale": [
+        "Composite score 55.3 is between review (52.0) and advance (72.0) thresholds"
+      ],
+      "latency_ms": 0.232
+    },
+    {
+      "candidate_id": "C004",
+      "name": "Karthik Iyer",
+      "parsed_profile": {
+        "candidate_id": "C004",
+        "skills_found": [
+          "python",
+          "sql"
+        ],
+        "experience_years": 0.0,
+        "education_level": 3,
+        "education_label": "bachelor",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.2857,
+        "experience_score": 0.0,
+        "education_score": 1.0,
+        "semantic_score": 0.4,
+        "composite_score": 35.86
+      },
+      "fairness_audit": {
+        "blind_composite_score": 35.86,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "REJECT",
+      "rationale": [
+        "Composite score 35.9 < review threshold 52.0"
+      ],
+      "latency_ms": 0.212
+    },
+    {
+      "candidate_id": "C005",
+      "name": "Meera Pillai",
+      "parsed_profile": {
+        "candidate_id": "C005",
+        "skills_found": [
+          "aws",
+          "machine learning",
+          "power bi",
+          "python",
+          "sql",
+          "tableau"
+        ],
+        "experience_years": 8.0,
+        "education_level": 4,
+        "education_label": "master",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.6429,
+        "experience_score": 1.0,
+        "education_score": 1.0,
+        "semantic_score": 0.7,
+        "composite_score": 77.93
+      },
+      "fairness_audit": {
+        "blind_composite_score": 77.93,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "ADVANCE",
+      "rationale": [
+        "Composite score 77.9 >= advance threshold 72.0"
+      ],
+      "latency_ms": 0.271
+    },
+    {
+      "candidate_id": "C006",
+      "name": "Vikram Shah",
+      "parsed_profile": {
+        "candidate_id": "C006",
+        "skills_found": [
+          "excel",
+          "power bi",
+          "python",
+          "sql",
+          "statistics"
+        ],
+        "experience_years": 2.0,
+        "education_level": 2,
+        "education_label": "diploma",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.7143,
+        "experience_score": 0.5,
+        "education_score": 0.6667,
+        "semantic_score": 0.1,
+        "composite_score": 54.14
+      },
+      "fairness_audit": {
+        "blind_composite_score": 54.14,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "REVIEW",
+      "rationale": [
+        "Composite score 54.1 is between review (52.0) and advance (72.0) thresholds"
+      ],
+      "latency_ms": 0.229
+    },
+    {
+      "candidate_id": "C007",
+      "name": "Fatima Sheikh",
+      "parsed_profile": {
+        "candidate_id": "C007",
+        "skills_found": [
+          "excel",
+          "power bi",
+          "python",
+          "sql",
+          "statistics"
+        ],
+        "experience_years": 5.0,
+        "education_level": 3,
+        "education_label": "bachelor",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.7143,
+        "experience_score": 1.0,
+        "education_score": 1.0,
+        "semantic_score": 0.5,
+        "composite_score": 77.14
+      },
+      "fairness_audit": {
+        "blind_composite_score": 77.14,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "ADVANCE",
+      "rationale": [
+        "Composite score 77.1 >= advance threshold 72.0"
+      ],
+      "latency_ms": 0.29
+    },
+    {
+      "candidate_id": "C008",
+      "name": "Arjun Reddy",
+      "parsed_profile": {
+        "candidate_id": "C008",
+        "skills_found": [
+          "excel",
+          "power bi",
+          "python",
+          "sql",
+          "statistics"
+        ],
+        "experience_years": 1.0,
+        "education_level": 0,
+        "education_label": "unknown",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.7143,
+        "experience_score": 0.25,
+        "education_score": 0.0,
+        "semantic_score": 0.7,
+        "composite_score": 51.14
+      },
+      "fairness_audit": {
+        "blind_composite_score": 51.14,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "REJECT",
+      "rationale": [
+        "Composite score 51.1 < review threshold 52.0"
+      ],
+      "latency_ms": 0.239
+    },
+    {
+      "candidate_id": "C009",
+      "name": "Divya Krishnan",
+      "parsed_profile": {
+        "candidate_id": "C009",
+        "skills_found": [
+          "excel",
+          "power bi",
+          "python",
+          "sql",
+          "statistics"
+        ],
+        "experience_years": 4.0,
+        "education_level": 3,
+        "education_label": "bachelor",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.7143,
+        "experience_score": 1.0,
+        "education_score": 1.0,
+        "semantic_score": 0.6,
+        "composite_score": 79.14
+      },
+      "fairness_audit": {
+        "blind_composite_score": 79.14,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "ADVANCE",
+      "rationale": [
+        "Composite score 79.1 >= advance threshold 72.0"
+      ],
+      "latency_ms": 0.275
+    },
+    {
+      "candidate_id": "C010",
+      "name": "Sanjay Gupta",
+      "parsed_profile": {
+        "candidate_id": "C010",
+        "skills_found": [
+          "python",
+          "sql"
+        ],
+        "experience_years": 12.0,
+        "education_level": 3,
+        "education_label": "bachelor",
+        "certifications": []
+      },
+      "score_breakdown": {
+        "skills_score": 0.2857,
+        "experience_score": 1.0,
+        "education_score": 1.0,
+        "semantic_score": 0.4,
+        "composite_score": 55.86
+      },
+      "fairness_audit": {
+        "blind_composite_score": 55.86,
+        "bias_delta": 0.0,
+        "flagged_for_review": false
+      },
+      "decision": "REVIEW",
+      "rationale": [
+        "Composite score 55.9 is between review (52.0) and advance (72.0) thresholds"
+      ],
+      "latency_ms": 0.292
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "percentile": 100.0,
+      "candidate_id": "C001",
+      "name": "Asha Menon",
+      "composite_score": 81.14,
+      "decision": "ADVANCE"
+    },
+    {
+      "rank": 2,
+      "percentile": 88.9,
+      "candidate_id": "C009",
+      "name": "Divya Krishnan",
+      "composite_score": 79.14,
+      "decision": "ADVANCE"
+    },
+    {
+      "rank": 3,
+      "percentile": 77.8,
+      "candidate_id": "C005",
+      "name": "Meera Pillai",
+      "composite_score": 77.93,
+      "decision": "ADVANCE"
+    },
+    {
+      "rank": 4,
+      "percentile": 66.7,
+      "candidate_id": "C007",
+      "name": "Fatima Sheikh",
+      "composite_score": 77.14,
+      "decision": "ADVANCE"
+    },
+    {
+      "rank": 5,
+      "percentile": 55.6,
+      "candidate_id": "C002",
+      "name": "Rahul Verma",
+      "composite_score": 75.93,
+      "decision": "ADVANCE"
+    },
+    {
+      "rank": 6,
+      "percentile": 44.4,
+      "candidate_id": "C010",
+      "name": "Sanjay Gupta",
+      "composite_score": 55.86,
+      "decision": "REVIEW"
+    },
+    {
+      "rank": 7,
+      "percentile": 33.3,
+      "candidate_id": "C003",
+      "name": "Priya Nair",
+      "composite_score": 55.29,
+      "decision": "REVIEW"
+    },
+    {
+      "rank": 8,
+      "percentile": 22.2,
+      "candidate_id": "C006",
+      "name": "Vikram Shah",
+      "composite_score": 54.14,
+      "decision": "REVIEW"
+    },
+    {
+      "rank": 9,
+      "percentile": 11.1,
+      "candidate_id": "C008",
+      "name": "Arjun Reddy",
+      "composite_score": 51.14,
+      "decision": "REJECT"
+    },
+    {
+      "rank": 10,
+      "percentile": 0.0,
+      "candidate_id": "C004",
+      "name": "Karthik Iyer",
+      "composite_score": 35.86,
+      "decision": "REJECT"
+    }
+  ]
+}
