@@ -1,0 +1,15 @@
+# Zecpath AI hiring platform - third-party packages (Python 3.14). Versions are the ones the project was tested with.
+# Most modules use only the standard library; the comment names the days that need each package.
+scikit-learn==1.9.0        # Days 8, 12, 20 (Day 8 is on the release path: resume section classifier)
+rapidfuzz==3.14.6          # Day 9 skill extraction (release path)
+numpy==2.5.2               # Days 12, 17, 20
+pandas==3.0.5              # Day 20 (ATS_AI_System.py)
+matplotlib==3.11.1         # figures written by Days 12, 17, 19, 20, 23-25, 27, 34-38
+python-docx==1.2.0         # Day 28 Word screening reports, Day 30 Word test report
+fastapi==0.141.1           # Day 16 ATS API
+pydantic==2.13.5           # Day 16 ATS API
+python-multipart==0.0.33   # Day 16 resume upload (multipart form data)
+uvicorn==0.54.0            # Day 16 API server
+cryptography==50.0.1       # Day 55 AES-GCM vault (optional: a standard-library AEAD is used without it)
+httpx==0.28.1              # tests: FastAPI TestClient
+pytest==9.2.0              # tests
