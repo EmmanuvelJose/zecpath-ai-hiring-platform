@@ -1,0 +1,1270 @@
+2026-11-02 15:10:27 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-02 15:10:27 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-02 15:10:27 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-02 15:10:27 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-02 15:10:27 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-02 15:10:27 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-02 15:10:27 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-02 15:10:27 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-02 15:10:27 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-02 15:10:27 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-02 15:10:27 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-02 15:10:27 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-02 15:10:27 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-02 15:10:27 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-02 15:10:27 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-02 15:10:27 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-02 15:10:27 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 15:10:27 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-02 15:10:27 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-02 15:10:27 | INFO     | __main__ | === Pipeline complete ===
+2026-11-02 15:10:36 | INFO     | tests.logger | logger probe 7c1f
+2026-11-02 15:10:36 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-02 15:10:36 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-02 15:10:36 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-02 15:10:36 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-02 15:10:36 | INFO     | ai_activity | tests.event info note=hello
+2026-11-02 15:10:36 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-02 15:10:36 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-02 15:10:36 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-02 15:10:36 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-02 15:10:36 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-02 15:10:36 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-02 15:10:36 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-02 15:10:36 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 15:10:36 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-02 21:27:00 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-02 21:27:00 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-02 21:27:00 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-02 21:27:00 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-02 21:27:00 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.019 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-02 21:27:00 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-02 21:27:00 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-02 21:27:00 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-02 21:27:00 | INFO     | ai_activity | ats_engine.match ok seconds=0.001 coverage=0.75 eligible=True
+2026-11-02 21:27:00 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-02 21:27:00 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-02 21:27:00 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-02 21:27:00 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-02 21:27:00 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-02 21:27:00 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-02 21:27:00 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-02 21:27:00 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 21:27:00 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-02 21:27:00 | INFO     | ai_activity | scoring.final_score ok seconds=0.001 final_score=84.38
+2026-11-02 21:27:00 | INFO     | __main__ | === Pipeline complete ===
+2026-11-02 21:51:27 | INFO     | ai_activity | interview_ai.hr_interview_simulation started day=40 args=
+2026-11-02 21:51:35 | INFO     | ai_activity | interview_ai.hr_interview_simulation ok day=40 args= exit_code=0 seconds=7.82 last_line=JSON report written to D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_40\hr_interview_test_report.json
+2026-11-02 21:51:39 | INFO     | ai_activity | scoring.unified_scoring_engine started day=41 args=
+2026-11-02 21:51:42 | INFO     | ai_activity | scoring.unified_scoring_engine ok day=41 args= exit_code=0 seconds=3.73 last_line=JSON report written to D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_41\unified_score_reports.json
+2026-11-02 21:51:46 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii started day=42 args=
+2026-11-02 21:52:41 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok day=42 args= exit_code=0 seconds=54.52 last_line=JSON report written to D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_42\optimization_report.json (54.0 s)
+2026-11-02 21:52:45 | INFO     | ai_activity | interview_ai.ethics_compliance_review started day=43 args=
+2026-11-02 21:54:18 | INFO     | ai_activity | interview_ai.ethics_compliance_review ok day=43 args= exit_code=0 seconds=93.27 last_line=JSON report written to D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_43\ethics_compliance_report.json (92.4 s)
+2026-11-02 21:54:21 | INFO     | ai_activity | interview_ai.hr_interview_api started day=44 args=
+2026-11-02 21:54:37 | INFO     | ai_activity | interview_ai.hr_interview_api ok day=44 args= exit_code=0 seconds=15.27 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_44\hr_interview_api_spec.json
+2026-11-02 21:54:40 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=
+2026-11-02 21:54:55 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args= exit_code=0 seconds=15.18 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_45\hr_interview_demo_handover.json
+2026-11-02 21:54:59 | INFO     | ai_activity | interview_ai.technical_interview_blueprint started day=46 args=
+2026-11-02 21:55:01 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok day=46 args= exit_code=0 seconds=1.65 last_line=sources: day9 used, day10 used, day45 used
+2026-11-02 21:55:04 | INFO     | ai_activity | interview_ai.technical_scoring_engine started day=47 args=
+2026-11-02 21:55:17 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok day=47 args= exit_code=0 seconds=12.86 last_line=T05 frontend_react   junior score  36  L1.8 Meets      -> Advance with reservations
+2026-11-02 21:55:20 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework started day=48 args=
+2026-11-02 21:55:47 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok day=48 args= exit_code=0 seconds=26.29 last_line=T05 Advance with reservations | behaviour 78.4 Generally engaged (high); notes 9, technical unchanged True
+2026-11-02 21:55:50 | INFO     | ai_activity | interview_ai.integrity_detection_engine started day=49 args=
+2026-11-02 21:56:13 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok day=49 args= exit_code=0 seconds=22.61 last_line=T05 M3 MEDIUM  55.0 | technical Advance with reservations -> Advance with reservations
+2026-11-02 21:56:16 | INFO     | ai_activity | interview_ai.machine_test_engine started day=50 args=
+2026-11-02 21:57:37 | ERROR    | ai_activity | interview_ai.machine_test_engine failed day=50 args= exit_code=1 seconds=80.12 last_line=T05 frontend_react   MT  91.9 Strong       | interview {'technical_score': 36, 'recommendation': 'Advance with reservations', 'confidence': 'medium'} | interview had reservations, machine test
+2026-11-02 21:57:40 | INFO     | ai_activity | scoring.cross_round_aggregation_engine started day=51 args=
+2026-11-02 21:57:41 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok day=51 args= exit_code=0 seconds=0.52 last_line=self-test 82/82; wrote unified_candidate_scores.json
+2026-11-02 21:57:44 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=
+2026-11-02 21:57:46 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args= exit_code=0 seconds=1.53 last_line=self-test 24/24; wrote candidate_decisions.json
+2026-11-02 21:57:50 | INFO     | ai_activity | scoring.hiring_report_generator started day=53 args=
+2026-11-02 21:57:51 | INFO     | ai_activity | scoring.hiring_report_generator ok day=53 args= exit_code=0 seconds=1.19 last_line=exports checked 168 (failed 0), redaction leaks 0, self-test 28/28
+2026-11-02 21:57:55 | INFO     | ai_activity | scoring.optimization_refinement_engine started day=54 args=
+2026-11-02 21:58:03 | INFO     | ai_activity | scoring.optimization_refinement_engine ok day=54 args= exit_code=0 seconds=7.5 last_line=policy on optimum: True; self-test 22/22; build 7.3 s; wrote optimization_report.json
+2026-11-02 21:58:03 | INFO     | ai_activity | data.copy ok day=54 source=optimization_report.json target=optimization_refinement_report.json
+2026-11-02 21:58:06 | INFO     | ai_activity | ai_platform.ai_governance_security started day=55 args=
+2026-11-02 21:58:12 | INFO     | ai_activity | ai_platform.ai_governance_security ok day=55 args= exit_code=0 seconds=5.9 last_line=self-test 58/58; build 5.7 s; wrote ai_governance_framework.json
+2026-11-02 21:58:16 | INFO     | ai_activity | ai_platform.full_system_simulation started day=56 args=
+2026-11-02 21:59:50 | INFO     | ai_activity | ai_platform.full_system_simulation ok day=56 args= exit_code=0 seconds=94.06 last_line=wrote end_to_end_test_report.json: final agreement 7/11 (95% CI [0.354, 0.848]), after fixes 9/11; inconsistencies {'high': 6, 'medium': 5, 'low': 2}; metamorphic 8/16; E2E checks 11/12; self-tests 12
+2026-11-02 21:59:53 | INFO     | ai_activity | ai_platform.stable_ai_system started day=57 args=
+2026-11-02 22:01:10 | INFO     | ai_activity | ai_platform.stable_ai_system ok day=57 args= exit_code=0 seconds=76.77 last_line=wrote debugging_stabilization_report.json: bugs 38 (fixed 38, hardened 0, open 0); edge cases 6/49 -> 49/49; final agreement 7/11 -> 9/11; inconsistencies 12 -> 9; API 20/20; gates 8/8; self-tests 18/
+2026-11-02 22:01:13 | INFO     | ai_activity | ai_platform.advanced_feature_proposal started day=58 args=
+2026-11-02 22:01:17 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok day=58 args= exit_code=0 seconds=3.83 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_58\ai_roadmap_innovation_proposal.json
+2026-11-02 22:01:21 | INFO     | ai_activity | ai_platform.ai_integration_gateway started day=59 args=
+2026-11-02 22:02:15 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok day=59 args= exit_code=0 seconds=54.53 last_line=faults_injected: {'resume_parsing': 6, 'ats_scoring': 4, 'interview': 5}
+2026-11-02 22:02:19 | INFO     | ai_activity | ai_platform.performance_scaling_engine started day=60 args=
+2026-11-02 22:07:31 | INFO     | ai_activity | ai_platform.performance_scaling_engine ok day=60 args= exit_code=0 seconds=311.46 last_line=autoscaled_vs_peak_replica_hours: 330 vs 611
+2026-11-02 22:07:36 | INFO     | ai_activity | ai_platform.ai_observability_system started day=61 args=
+2026-11-02 22:49:54 | INFO     | ai_activity | ai_platform.ai_observability_system ok day=61 args= exit_code=0 seconds=2538.46 last_line=checks_passed: 23/23
+2026-11-02 22:49:57 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder started day=62 args=
+2026-11-02 22:50:24 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok day=62 args= exit_code=0 seconds=26.95 last_line=-> D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_62\zecpath_technical_handbook.json (26.7 s)
+2026-11-02 22:50:28 | INFO     | ai_activity | ai_platform.demo_simulation_environment started day=63 args=
+2026-11-02 22:51:18 | INFO     | ai_activity | ai_platform.demo_simulation_environment ok day=63 args= exit_code=0 seconds=49.49 last_line=final agreement 9/18 (kappa 0.232), checks 27/40, scenarios 11/11, API parity 18/18, self-tests 12/12, findings 28
+2026-11-02 22:51:21 | INFO     | ai_activity | ai_platform.internal_review_engine started day=64 args=
+2026-11-02 22:52:09 | INFO     | ai_activity | ai_platform.internal_review_engine ok day=64 args= exit_code=0 seconds=47.86 last_line=final 9/18 (kappa 0.232), checks 153/223, probes 14/16 reproduced, items {'P0': 3, 'P1': 10, 'P2': 3, 'P3': 4}, scheduled 11/20 (19.0 of 22.0 h), self-tests 10/10
+2026-11-02 22:52:13 | INFO     | ai_activity | ai_platform.production_ai_system started day=65 args=
+2026-11-02 22:53:32 | INFO     | ai_activity | ai_platform.production_ai_system ok day=65 args= exit_code=0 seconds=78.97 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_65\feature_enhancement_report.json (240 KB) in 78.5 s
+2026-11-02 22:53:36 | INFO     | ai_activity | ai_platform.demo_presentation_kit started day=66 args=
+2026-11-02 22:54:27 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok day=66 args= exit_code=0 seconds=51.16 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_66\zecpath_demo_presentation.json (129 KB) in 50.7 s
+2026-11-02 22:54:31 | INFO     | ai_activity | ai_platform.mock_demo_day started day=67 args=
+2026-11-02 22:55:15 | INFO     | ai_activity | ai_platform.mock_demo_day ok day=67 args= exit_code=0 seconds=43.35 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_67\demo_feedback_readiness.json (261 KB) in 42.9 s
+2026-11-02 22:55:18 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=
+2026-11-02 23:02:25 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args= exit_code=1 seconds=426.98 last_line=zecpath-ai 1.2.0: NO-GO (13/14 gates), bugs fixed 15/16, Day 63 15/18 -> 13/18, Day 56 9/11 -> 10/11, modules 70/70, consistency 18/18 -> bug_fix_validation_report.json (426.5 s)
+2026-11-02 23:02:29 | INFO     | ai_activity | ai_platform.final_submission_package started day=69 args=
+2026-11-02 23:02:55 | INFO     | ai_activity | ai_platform.final_submission_package ok day=69 args= exit_code=0 seconds=26.44 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_69\ai_internship_portfolio.json in 26.1 s - checks 12/12
+2026-11-02 23:02:59 | INFO     | ai_activity | ai_platform.final_demo_handover started day=70 args=
+2026-11-02 23:03:50 | INFO     | ai_activity | ai_platform.final_demo_handover ok day=70 args= exit_code=0 seconds=50.92 last_line=wrote final_demo_handover.json: READY (12/12 final checks) in 50.5 s
+2026-11-02 23:15:35 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-02 23:15:35 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-02 23:16:06 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-02 23:16:06 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.18 last_line=GO: the files on disk are the release
+2026-11-02 23:16:08 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-02 23:16:09 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=0.86 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-02 23:16:13 | INFO     | tests.logger | logger probe 7c1f
+2026-11-02 23:16:13 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-02 23:16:13 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-02 23:16:13 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-02 23:16:13 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-02 23:16:13 | INFO     | ai_activity | tests.event info note=hello
+2026-11-02 23:16:13 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-02 23:16:13 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-02 23:16:13 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-02 23:16:13 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-02 23:16:13 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-02 23:16:13 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-02 23:16:13 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-02 23:16:13 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-02 23:16:13 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-02 23:16:13 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-02 23:16:13 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-02 23:16:13 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-02 23:16:13 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-02 23:16:13 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-02 23:16:13 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-02 23:16:13 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-02 23:16:13 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 23:16:13 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-02 23:16:13 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-02 23:16:13 | INFO     | main | === Pipeline complete ===
+2026-11-02 23:16:27 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-02 23:16:27 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.14 last_line=24/24 passed
+2026-11-02 23:16:28 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-02 23:16:28 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-02 23:16:28 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-02 23:16:28 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-02 23:16:28 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-02 23:16:28 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 23:16:28 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-02 23:17:03 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-02 23:17:03 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-02 23:17:43 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-02 23:17:43 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.18 last_line=GO: the files on disk are the release
+2026-11-02 23:17:45 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-02 23:17:46 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=0.99 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-02 23:17:51 | INFO     | tests.logger | logger probe 7c1f
+2026-11-02 23:17:51 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-02 23:17:51 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-02 23:17:51 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-02 23:17:51 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-02 23:17:51 | INFO     | ai_activity | tests.event info note=hello
+2026-11-02 23:17:51 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-02 23:17:51 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-02 23:17:51 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-02 23:17:51 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-02 23:17:51 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-02 23:17:51 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-02 23:17:51 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-02 23:17:51 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-02 23:17:51 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-02 23:17:51 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-02 23:17:51 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-02 23:17:51 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-02 23:17:51 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-02 23:17:51 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-02 23:17:51 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-02 23:17:51 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-02 23:17:51 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 23:17:51 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-02 23:17:51 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-02 23:17:51 | INFO     | main | === Pipeline complete ===
+2026-11-02 23:18:06 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-02 23:18:06 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.14 last_line=24/24 passed
+2026-11-02 23:18:07 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-02 23:18:07 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-02 23:18:07 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-02 23:18:07 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-02 23:18:07 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-02 23:18:07 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 23:18:07 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-02 23:18:33 | INFO     | ai_activity | ats_engine.ats_analyzer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | ats_engine.matcher ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | interview_ai.interview_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | interview_ai.question_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | main.main ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | parsers.jd_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | parsers.resume_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | scoring.candidate_scorer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | scoring.scorer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | screening_ai.candidate_screening ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | screening_ai.screener ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | utils.config ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | utils.logger ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | parsers.job_description_parser ok action_kind=import day=6 exit_code=0 seconds=0.1
+2026-11-02 23:18:33 | INFO     | ai_activity | parsers.eval_dataset ok action_kind=compile day=8 exit_code=0 seconds=0.0
+2026-11-02 23:18:35 | INFO     | ai_activity | parsers.resume_classifier ok action_kind=import day=8 exit_code=0 seconds=1.7
+2026-11-02 23:18:35 | INFO     | ai_activity | parsers.skill_dictionary ok action_kind=compile day=9 exit_code=0 seconds=0.0
+2026-11-02 23:18:35 | INFO     | ai_activity | parsers.skill_extraction_engine ok action_kind=import day=9 exit_code=0 seconds=0.1
+2026-11-02 23:18:35 | INFO     | ai_activity | parsers.experience_engine ok action_kind=import day=10 exit_code=0 seconds=0.1
+2026-11-02 23:18:35 | INFO     | ai_activity | parsers.education_certification_parser ok action_kind=import day=11 exit_code=0 seconds=0.1
+2026-11-02 23:18:35 | INFO     | ai_activity | ats_engine.semantic_matching_engine ok action_kind=import day=12 exit_code=0 seconds=1.8
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.semantic_matching_figures ok action_kind=import day=12 exit_code=0 seconds=2.2
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.ats_scoring_engine ok action_kind=import day=13 exit_code=0 seconds=0.1
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.candidate_ranking_system ok action_kind=import day=14 exit_code=0 seconds=0.1
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.resume_fairness ok action_kind=import day=15 exit_code=0 seconds=0.1
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.ats_api ok action_kind=import day=16 exit_code=0 seconds=0.5
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.ats_testing ok action_kind=import day=17 exit_code=0 seconds=0.7
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.ats_engine_optimized ok action_kind=import day=18 exit_code=0 seconds=0.1
+2026-11-02 23:18:37 | INFO     | ai_activity | ats_engine.ats_documentation ok action_kind=import day=19 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | ats_engine.ATS_AI_System ok action_kind=import day=20 exit_code=0 seconds=2.1
+2026-11-02 23:18:39 | INFO     | ai_activity | ats_engine.ats_production_system ok action_kind=import day=20 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.eligibility_engine ok action_kind=import day=21 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.hr_screening_dataset ok action_kind=import day=22 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.transcript_data_architecture ok action_kind=import day=23 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.clean_transcript_processor ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.stt_accuracy_test_report ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.transcript_normalization_module ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.answer_understanding_engine ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.intent_classifier ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.structured_answer_format ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.final_screening_score_object ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.per_question_score_breakdown ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.screening_scoring_engine ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.confidence_sentiment_analyzer ok action_kind=import day=27 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.screening_report_builder ok action_kind=import day=28 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.conversation_flow_engine ok action_kind=import day=29 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.screening_optimization_suite ok action_kind=import day=30 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.edge_case_failure_handling ok action_kind=import day=31 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | screening_ai.ai_screening_system ok action_kind=import day=32 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | interview_ai.hr_interview_engine ok action_kind=import day=33 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | interview_ai.dynamic_followup_engine ok action_kind=import day=34 exit_code=0 seconds=0.1
+2026-11-02 23:18:39 | INFO     | ai_activity | interview_ai.communication_scoring_model ok action_kind=self-test day=35 exit_code=0 seconds=0.2
+2026-11-02 23:18:39 | INFO     | ai_activity | interview_ai.confidence_stress_analyzer ok action_kind=self-test day=36 exit_code=0 seconds=0.3
+2026-11-02 23:18:39 | INFO     | ai_activity | interview_ai.hr_interview_scoring_engine ok action_kind=self-test day=37 exit_code=0 seconds=0.2
+2026-11-02 23:18:40 | INFO     | ai_activity | interview_ai.aptitude_logic_engine ok action_kind=self-test day=38 exit_code=0 seconds=0.3
+2026-11-02 23:18:40 | INFO     | ai_activity | interview_ai.interview_summary_generator ok action_kind=self-test day=39 exit_code=0 seconds=0.1
+2026-11-02 23:18:41 | INFO     | __main__ | Candidate pipeline completed: Anu Thomas
+2026-11-02 23:18:41 | INFO     | ai_activity | interview_ai.hr_interview_simulation ok action_kind=self-test day=40 exit_code=0 seconds=1.8
+2026-11-02 23:18:41 | INFO     | ai_activity | scoring.unified_scoring_engine ok action_kind=self-test day=41 exit_code=0 seconds=0.5
+2026-11-02 23:18:44 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--candidate T05
+2026-11-02 23:18:44 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok action_kind=self-test day=42 exit_code=0 seconds=3.9
+2026-11-02 23:18:44 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--candidate T05 exit_code=0 seconds=0.29
+2026-11-02 23:18:47 | INFO     | ai_activity | interview_ai.ethics_compliance_review ok action_kind=self-test day=43 exit_code=0 seconds=5.3
+2026-11-02 23:18:47 | INFO     | ai_activity | interview_ai.hr_interview_api ok action_kind=self-test day=44 exit_code=0 seconds=1.1
+2026-11-02 23:18:47 | INFO     | ai_activity | interview_ai.hr_interview_module ok action_kind=self-test day=45 exit_code=0 seconds=1.3
+2026-11-02 23:18:47 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok action_kind=self-test day=46 exit_code=0 seconds=0.2
+2026-11-02 23:18:47 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok action_kind=self-test day=47 exit_code=0 seconds=0.4
+2026-11-02 23:18:48 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok action_kind=self-test day=48 exit_code=0 seconds=1.1
+2026-11-02 23:18:48 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok action_kind=self-test day=49 exit_code=0 seconds=1.2
+2026-11-02 23:19:09 | INFO     | ai_activity | interview_ai.machine_test_engine ok action_kind=self-test day=50 exit_code=0 seconds=21.2
+2026-11-02 23:19:09 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok action_kind=self-test day=51 exit_code=0 seconds=0.2
+2026-11-02 23:19:09 | INFO     | ai_activity | scoring.final_recommendation_engine ok action_kind=self-test day=52 exit_code=0 seconds=0.2
+2026-11-02 23:19:09 | INFO     | ai_activity | scoring.hiring_report_generator ok action_kind=self-test day=53 exit_code=0 seconds=0.6
+2026-11-02 23:19:09 | INFO     | ai_activity | scoring.optimization_refinement_engine ok action_kind=self-test day=54 exit_code=0 seconds=0.7
+2026-11-02 23:19:09 | INFO     | ai_activity | ai_platform.ai_governance_security ok action_kind=self-test day=55 exit_code=0 seconds=10.5
+2026-11-02 23:19:24 | INFO     | ai_activity | ai_platform.full_system_simulation ok action_kind=self-test day=56 exit_code=0 seconds=23.9
+2026-11-02 23:19:24 | INFO     | ai_activity | ai_platform.stable_ai_system ok action_kind=self-test day=57 exit_code=0 seconds=4.6
+2026-11-02 23:19:24 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok action_kind=self-test day=58 exit_code=0 seconds=0.3
+2026-11-02 23:19:57 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok action_kind=self-test day=59 exit_code=0 seconds=42.5
+2026-11-02 23:19:57 | INFO     | ai_activity | ai_platform.performance_scaling_engine ok action_kind=self-test day=60 exit_code=0 seconds=25.4
+2026-11-02 23:21:02 | INFO     | ai_activity | ai_platform.ai_observability_system ok action_kind=self-test day=61 exit_code=0 seconds=72.4
+2026-11-02 23:21:02 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok action_kind=self-test day=62 exit_code=0 seconds=17.7
+2026-11-02 23:21:02 | INFO     | ai_activity | ai_platform.demo_simulation_environment ok action_kind=self-test day=63 exit_code=0 seconds=15.8
+2026-11-02 23:21:29 | INFO     | ai_activity | ai_platform.internal_review_engine ok action_kind=self-test day=64 exit_code=0 seconds=59.3
+2026-11-02 23:21:42 | INFO     | ai_activity | ai_platform.production_ai_system ok action_kind=self-test day=65 exit_code=0 seconds=40.2
+2026-11-02 23:21:42 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok action_kind=self-test day=66 exit_code=0 seconds=9.0
+2026-11-02 23:21:42 | INFO     | ai_activity | ai_platform.mock_demo_day ok action_kind=self-test day=67 exit_code=0 seconds=0.9
+2026-11-02 23:21:42 | INFO     | ai_activity | ai_platform.release_ready_system ok action_kind=self-test day=68 exit_code=0 seconds=0.3
+2026-11-02 23:21:42 | INFO     | ai_activity | ai_platform.final_submission_package ok action_kind=self-test day=69 exit_code=0 seconds=1.3
+2026-11-02 23:21:42 | INFO     | ai_activity | ai_platform.final_demo_handover ok action_kind=self-test day=70 exit_code=0 seconds=0.2
+2026-11-02 23:39:46 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-02 23:39:46 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-02 23:39:46 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-02 23:39:46 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-02 23:39:46 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-02 23:39:47 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-02 23:39:47 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-02 23:39:47 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-02 23:39:47 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-02 23:39:47 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-02 23:39:47 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-02 23:39:47 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-02 23:39:47 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-02 23:39:47 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-02 23:39:47 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-02 23:39:47 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-02 23:39:47 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 23:39:47 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-02 23:39:47 | INFO     | ai_activity | scoring.final_score ok seconds=0.001 final_score=84.38
+2026-11-02 23:39:47 | INFO     | __main__ | === Pipeline complete ===
+2026-11-02 23:57:21 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-02 23:57:21 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-02 23:57:21 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-02 23:57:21 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-02 23:57:21 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.002 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-02 23:57:21 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-02 23:57:21 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-02 23:57:21 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-02 23:57:21 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-02 23:57:21 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-02 23:57:21 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-02 23:57:21 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-02 23:57:21 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-02 23:57:21 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-02 23:57:21 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-02 23:57:21 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-02 23:57:21 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-02 23:57:21 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-02 23:57:21 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-02 23:57:21 | INFO     | __main__ | === Pipeline complete ===
+2026-11-03 01:50:00 | INFO     | ai_activity | parsers.job_description_parser ok action_kind=self-test day=6 exit_code=0 seconds=0.2
+2026-11-03 01:52:25 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok action_kind=self-test day=62 exit_code=0 seconds=31.8
+2026-11-03 01:52:25 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok action_kind=self-test day=66 exit_code=0 seconds=28.7
+2026-11-03 01:52:25 | INFO     | ai_activity | ai_platform.mock_demo_day ok action_kind=self-test day=67 exit_code=0 seconds=2.1
+2026-11-03 01:52:25 | INFO     | ai_activity | ai_platform.release_ready_system ok action_kind=self-test day=68 exit_code=0 seconds=0.7
+2026-11-03 01:52:28 | INFO     | ai_activity | ai_platform.final_submission_package ok action_kind=self-test day=69 exit_code=0 seconds=3.3
+2026-11-03 01:52:28 | INFO     | ai_activity | ai_platform.final_demo_handover ok action_kind=self-test day=70 exit_code=0 seconds=0.3
+2026-11-07 14:27:16 | INFO     | ai_activity | ats_engine.ats_analyzer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:16 | INFO     | ai_activity | ats_engine.matcher ok action_kind=import day=3 exit_code=0 seconds=0.2
+2026-11-07 14:27:16 | INFO     | ai_activity | interview_ai.interview_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:16 | INFO     | ai_activity | interview_ai.question_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:16 | INFO     | ai_activity | main.main ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:16 | INFO     | ai_activity | parsers.jd_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:17 | INFO     | ai_activity | parsers.resume_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:17 | INFO     | ai_activity | scoring.candidate_scorer ok action_kind=import day=3 exit_code=0 seconds=0.2
+2026-11-07 14:27:17 | INFO     | ai_activity | scoring.scorer ok action_kind=import day=3 exit_code=0 seconds=0.2
+2026-11-07 14:27:17 | INFO     | ai_activity | screening_ai.candidate_screening ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:17 | INFO     | ai_activity | screening_ai.screener ok action_kind=import day=3 exit_code=0 seconds=0.2
+2026-11-07 14:27:17 | INFO     | ai_activity | utils.config ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:17 | INFO     | ai_activity | utils.logger ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-07 14:27:17 | INFO     | ai_activity | parsers.job_description_parser ok action_kind=self-test day=6 exit_code=0 seconds=0.2
+2026-11-07 14:27:17 | INFO     | ai_activity | parsers.eval_dataset ok action_kind=import day=8 exit_code=0 seconds=0.1
+2026-11-07 14:27:19 | INFO     | ai_activity | parsers.resume_classifier ok action_kind=self-test day=8 exit_code=0 seconds=1.9
+2026-11-07 14:27:19 | INFO     | ai_activity | parsers.skill_dictionary ok action_kind=import day=9 exit_code=0 seconds=0.1
+2026-11-07 14:27:19 | INFO     | ai_activity | parsers.skill_extraction_engine ok action_kind=self-test day=9 exit_code=0 seconds=0.3
+2026-11-07 14:27:19 | INFO     | ai_activity | parsers.experience_engine ok action_kind=self-test day=10 exit_code=0 seconds=0.1
+2026-11-07 14:27:19 | INFO     | ai_activity | parsers.education_certification_parser ok action_kind=import day=11 exit_code=0 seconds=0.1
+2026-11-07 14:27:21 | INFO     | ai_activity | ats_engine.semantic_matching_engine ok action_kind=import day=12 exit_code=0 seconds=3.2
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.semantic_matching_figures ok action_kind=import day=12 exit_code=0 seconds=9.4
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.ats_scoring_engine ok action_kind=import day=13 exit_code=0 seconds=0.1
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.candidate_ranking_system ok action_kind=import day=14 exit_code=0 seconds=0.1
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.resume_fairness ok action_kind=import day=15 exit_code=0 seconds=0.2
+2026-11-07 14:27:28 | ERROR    | ai_activity | ats_engine.ats_api failed action_kind=import day=16 exit_code=1 seconds=0.2
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.ats_testing ok action_kind=import day=17 exit_code=0 seconds=2.1
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.ats_engine_optimized ok action_kind=import day=18 exit_code=0 seconds=0.2
+2026-11-07 14:27:28 | INFO     | ai_activity | ats_engine.ats_documentation ok action_kind=import day=19 exit_code=0 seconds=0.2
+2026-11-07 14:27:28 | ERROR    | ai_activity | ats_engine.ATS_AI_System failed action_kind=import day=20 exit_code=1 seconds=0.5
+2026-11-07 14:27:29 | INFO     | ai_activity | ats_engine.ats_production_system ok action_kind=import day=20 exit_code=0 seconds=0.3
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.eligibility_engine ok action_kind=import day=21 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.hr_screening_dataset ok action_kind=import day=22 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.transcript_data_architecture ok action_kind=import day=23 exit_code=0 seconds=0.3
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.clean_transcript_processor ok action_kind=import day=24 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.stt_accuracy_test_report ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.transcript_normalization_module ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.answer_understanding_engine ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.intent_classifier ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.structured_answer_format ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.final_screening_score_object ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.per_question_score_breakdown ok action_kind=import day=26 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.screening_scoring_engine ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.confidence_sentiment_analyzer ok action_kind=import day=27 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.screening_report_builder ok action_kind=import day=28 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.conversation_flow_engine ok action_kind=import day=29 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.screening_optimization_suite ok action_kind=import day=30 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.edge_case_failure_handling ok action_kind=import day=31 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | screening_ai.ai_screening_system ok action_kind=import day=32 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.hr_interview_engine ok action_kind=import day=33 exit_code=0 seconds=0.2
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.dynamic_followup_engine ok action_kind=import day=34 exit_code=0 seconds=0.3
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.communication_scoring_model ok action_kind=self-test day=35 exit_code=0 seconds=0.3
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.confidence_stress_analyzer ok action_kind=self-test day=36 exit_code=0 seconds=0.3
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.hr_interview_scoring_engine ok action_kind=self-test day=37 exit_code=0 seconds=0.4
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.aptitude_logic_engine ok action_kind=self-test day=38 exit_code=0 seconds=0.5
+2026-11-07 14:27:29 | INFO     | ai_activity | interview_ai.interview_summary_generator ok action_kind=self-test day=39 exit_code=0 seconds=0.2
+2026-11-07 14:27:31 | INFO     | ai_activity | interview_ai.hr_interview_simulation ok action_kind=self-test day=40 exit_code=0 seconds=2.4
+2026-11-07 14:27:32 | INFO     | ai_activity | scoring.unified_scoring_engine ok action_kind=self-test day=41 exit_code=0 seconds=0.8
+2026-11-07 14:27:39 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok action_kind=self-test day=42 exit_code=0 seconds=8.6
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.ethics_compliance_review ok action_kind=self-test day=43 exit_code=0 seconds=15.5
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.hr_interview_api ok action_kind=self-test day=44 exit_code=0 seconds=2.5
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.hr_interview_module ok action_kind=self-test day=45 exit_code=0 seconds=2.4
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok action_kind=self-test day=46 exit_code=0 seconds=0.3
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok action_kind=self-test day=47 exit_code=0 seconds=0.4
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok action_kind=self-test day=48 exit_code=0 seconds=1.4
+2026-11-07 14:27:47 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok action_kind=self-test day=49 exit_code=0 seconds=1.5
+2026-11-07 14:28:12 | INFO     | ai_activity | interview_ai.machine_test_engine ok action_kind=self-test day=50 exit_code=0 seconds=25.4
+2026-11-07 14:28:12 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok action_kind=self-test day=51 exit_code=0 seconds=0.2
+2026-11-07 14:28:12 | INFO     | ai_activity | scoring.final_recommendation_engine ok action_kind=self-test day=52 exit_code=0 seconds=0.2
+2026-11-07 14:28:12 | INFO     | ai_activity | scoring.hiring_report_generator ok action_kind=self-test day=53 exit_code=0 seconds=0.7
+2026-11-07 14:28:13 | INFO     | ai_activity | scoring.optimization_refinement_engine ok action_kind=self-test day=54 exit_code=0 seconds=0.8
+2026-11-07 14:28:16 | INFO     | ai_activity | ai_platform.ai_governance_security ok action_kind=self-test day=55 exit_code=0 seconds=27.2
+2026-11-07 14:28:52 | INFO     | ai_activity | ai_platform.full_system_simulation ok action_kind=self-test day=56 exit_code=0 seconds=40.0
+2026-11-07 14:28:52 | INFO     | ai_activity | ai_platform.stable_ai_system ok action_kind=self-test day=57 exit_code=0 seconds=10.0
+2026-11-07 14:28:52 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok action_kind=self-test day=58 exit_code=0 seconds=0.5
+2026-11-07 14:29:50 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok action_kind=self-test day=59 exit_code=0 seconds=83.2
+2026-11-07 14:29:50 | INFO     | ai_activity | ai_platform.performance_scaling_engine ok action_kind=self-test day=60 exit_code=0 seconds=43.8
+2026-11-07 14:30:10 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-07 14:30:11 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args=--verify-release exit_code=1 seconds=0.38 last_line=NO-GO: rebuild before shipping
+2026-11-07 14:30:20 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-07 14:30:22 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=1.48 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-07 14:32:13 | INFO     | ai_activity | ai_platform.ai_observability_system ok action_kind=self-test day=61 exit_code=0 seconds=156.7
+2026-11-07 14:32:13 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok action_kind=self-test day=62 exit_code=0 seconds=54.5
+2026-11-07 14:32:13 | INFO     | ai_activity | ai_platform.demo_simulation_environment ok action_kind=self-test day=63 exit_code=0 seconds=18.5
+2026-11-07 14:32:53 | INFO     | ai_activity | ai_platform.internal_review_engine ok action_kind=self-test day=64 exit_code=0 seconds=110.4
+2026-11-07 14:33:21 | INFO     | ai_activity | ai_platform.production_ai_system ok action_kind=self-test day=65 exit_code=0 seconds=67.6
+2026-11-07 14:33:21 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok action_kind=self-test day=66 exit_code=0 seconds=23.0
+2026-11-07 14:33:21 | INFO     | ai_activity | ai_platform.mock_demo_day ok action_kind=self-test day=67 exit_code=0 seconds=1.8
+2026-11-07 14:33:21 | INFO     | ai_activity | ai_platform.release_ready_system ok action_kind=self-test day=68 exit_code=0 seconds=0.4
+2026-11-07 14:33:21 | INFO     | ai_activity | ai_platform.final_submission_package ok action_kind=self-test day=69 exit_code=0 seconds=2.6
+2026-11-07 14:33:21 | INFO     | ai_activity | ai_platform.final_demo_handover ok action_kind=self-test day=70 exit_code=0 seconds=0.3
+2026-11-10 15:33:43 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-10 15:33:43 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-10 15:34:34 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-10 15:34:34 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args=--verify-release exit_code=1 seconds=0.21 last_line=NO-GO: rebuild before shipping
+2026-11-10 15:34:39 | INFO     | tests.logger | logger probe 7c1f
+2026-11-10 15:34:39 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-10 15:34:39 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-10 15:34:39 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-10 15:34:39 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-10 15:34:39 | INFO     | ai_activity | tests.event info note=hello
+2026-11-10 15:34:39 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-10 15:34:39 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-10 15:34:39 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-10 15:34:39 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-10 15:34:39 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-10 15:34:39 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-10 15:34:39 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-10 15:34:39 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-10 15:34:39 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-10 15:34:39 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-10 15:34:39 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-10 15:34:39 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-10 15:34:39 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-10 15:34:39 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-10 15:34:39 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-10 15:34:39 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-10 15:34:39 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-10 15:34:39 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-10 15:34:39 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-10 15:34:39 | INFO     | main | === Pipeline complete ===
+2026-11-10 15:35:00 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-10 15:35:00 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.24 last_line=24/24 passed
+2026-11-10 15:35:03 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-10 15:35:03 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-10 15:35:03 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-10 15:35:03 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-10 15:35:03 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-10 15:35:03 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-10 15:35:03 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-10 15:48:38 | INFO     | ai_activity | interview_ai.technical_interview_blueprint started day=46 args=
+2026-11-10 15:48:43 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok day=46 args= exit_code=0 seconds=4.84 last_line=sources: day9 used, day10 used, day45 used
+2026-11-10 15:48:57 | INFO     | ai_activity | interview_ai.technical_scoring_engine started day=47 args=
+2026-11-10 15:52:38 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok day=47 args= exit_code=0 seconds=220.76 last_line=T05 frontend_react   junior score  36  L1.8 Meets      -> Advance with reservations
+2026-11-10 15:53:36 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework started day=48 args=
+2026-11-10 15:56:55 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok day=48 args= exit_code=0 seconds=199.36 last_line=T05 Advance with reservations | behaviour 78.4 Generally engaged (high); notes 9, technical unchanged True
+2026-11-10 15:57:09 | INFO     | ai_activity | interview_ai.integrity_detection_engine started day=49 args=
+2026-11-10 15:59:01 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok day=49 args= exit_code=0 seconds=112.27 last_line=T05 M3 MEDIUM  55.0 | technical Advance with reservations -> Advance with reservations
+2026-11-10 15:59:20 | INFO     | ai_activity | interview_ai.machine_test_engine started day=50 args=
+2026-11-10 16:03:09 | INFO     | ai_activity | interview_ai.machine_test_engine ok day=50 args= exit_code=0 seconds=229.29 last_line=T05 frontend_react   MT  91.4 Strong       | interview {'technical_score': 36, 'recommendation': 'Advance with reservations', 'confidence': 'medium'} | interview had reservations, machine test
+2026-11-10 16:03:53 | INFO     | ai_activity | scoring.cross_round_aggregation_engine started day=51 args=
+2026-11-10 16:04:00 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok day=51 args= exit_code=0 seconds=6.65 last_line=self-test 82/82; wrote unified_candidate_scores.json
+2026-11-10 16:04:42 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=
+2026-11-10 16:04:45 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args= exit_code=0 seconds=2.84 last_line=self-test 24/24; wrote candidate_decisions.json
+2026-11-10 16:05:23 | INFO     | ai_activity | scoring.hiring_report_generator started day=53 args=
+2026-11-10 16:05:28 | INFO     | ai_activity | scoring.hiring_report_generator ok day=53 args= exit_code=0 seconds=4.8 last_line=exports checked 168 (failed 0), redaction leaks 0, self-test 28/28
+2026-11-10 16:06:02 | INFO     | ai_activity | scoring.optimization_refinement_engine started day=54 args=
+2026-11-10 16:06:58 | INFO     | ai_activity | scoring.optimization_refinement_engine ok day=54 args= exit_code=0 seconds=56.62 last_line=policy on optimum: True; self-test 22/22; build 56.0 s; wrote optimization_report.json
+2026-11-10 16:06:58 | INFO     | ai_activity | data.copy ok day=54 source=optimization_report.json target=optimization_refinement_report.json
+2026-11-10 16:07:27 | INFO     | ai_activity | ai_platform.ai_governance_security started day=55 args=
+2026-11-10 16:08:44 | INFO     | ai_activity | ai_platform.ai_governance_security ok day=55 args= exit_code=0 seconds=76.69 last_line=self-test 58/58; build 75.0 s; wrote ai_governance_framework.json
+2026-11-10 16:09:28 | INFO     | ai_activity | ai_platform.full_system_simulation started day=56 args=
+2026-11-10 16:20:43 | INFO     | ai_activity | ai_platform.full_system_simulation ok day=56 args= exit_code=0 seconds=675.09 last_line=wrote end_to_end_test_report.json: final agreement 7/11 (95% CI [0.354, 0.848]), after fixes 9/11; inconsistencies {'high': 6, 'medium': 5, 'low': 2}; metamorphic 9/16; E2E checks 11/12; self-tests 12
+2026-11-10 16:21:11 | INFO     | ai_activity | ai_platform.stable_ai_system started day=57 args=
+2026-11-10 16:28:03 | ERROR    | ai_activity | ai_platform.stable_ai_system failed day=57 args= exit_code=1 seconds=411.71 last_line=wrote debugging_stabilization_report.json: bugs 38 (fixed 35, hardened 3, open 0); edge cases 10/49 -> 48/49; final agreement 7/11 -> 9/11; inconsistencies 12 -> 9; API 20/20; gates 7/8; self-tests 18
+2026-11-10 16:28:58 | INFO     | ai_activity | ai_platform.advanced_feature_proposal started day=58 args=
+2026-11-10 16:29:36 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok day=58 args= exit_code=0 seconds=37.82 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\day_58\ai_roadmap_innovation_proposal.json
+2026-11-10 16:30:05 | INFO     | ai_activity | ai_platform.ai_integration_gateway started day=59 args=
+2026-11-10 16:32:59 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok day=59 args= exit_code=0 seconds=173.94 last_line=faults_injected: {'resume_parsing': 6, 'ats_scoring': 4, 'interview': 5}
+2026-11-10 16:33:34 | INFO     | ai_activity | ai_platform.performance_scaling_engine started day=60 args=
+2026-11-10 16:52:25 | ERROR    | ai_activity | ai_platform.performance_scaling_engine failed day=60 args= exit_code=1 seconds=1130.49 last_line=autoscaled_vs_peak_replica_hours: 554 vs 1362
+2026-11-10 16:52:45 | INFO     | ai_activity | ai_platform.ai_observability_system started day=61 args=
+2026-11-10 20:27:55 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-10 20:27:55 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-10 20:27:55 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-10 20:27:55 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-10 20:27:55 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.002 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-10 20:27:55 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-10 20:27:55 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-10 20:27:55 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-10 20:27:55 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-10 20:27:55 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-10 20:27:55 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-10 20:27:55 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-10 20:27:55 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-10 20:27:55 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-10 20:27:56 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.001 questions=5
+2026-11-10 20:27:56 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-10 20:27:56 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-10 20:27:56 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-10 20:27:56 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-10 20:27:56 | INFO     | __main__ | === Pipeline complete ===
+2026-11-13 13:28:18 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-13 13:28:18 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-13 13:28:18 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-13 13:28:18 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-13 13:28:18 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-13 13:28:18 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-13 13:28:18 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-13 13:28:18 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-13 13:28:18 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-13 13:28:18 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-13 13:28:18 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-13 13:28:18 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-13 13:28:18 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-13 13:28:18 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-13 13:28:18 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-13 13:28:18 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-13 13:28:18 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-13 13:28:18 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-13 13:28:18 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-13 13:28:18 | INFO     | __main__ | === Pipeline complete ===
+2026-11-13 13:28:20 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-13 13:28:21 | ERROR    | ai_activity | interview_ai.hr_interview_module failed day=45 args=--verify-release exit_code=2 seconds=0.81
+2026-11-13 13:28:23 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-13 13:28:23 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args=--verify-release exit_code=1 seconds=0.18
+2026-11-13 13:29:36 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-13 13:29:36 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-13 13:33:58 | INFO     | __main__ | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-13 13:33:58 | INFO     | __main__ | Parsing resume text (353 chars)
+2026-11-13 13:33:59 | INFO     | __main__ | Candidate pipeline completed: Anu Thomas
+2026-11-13 13:36:09 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-13 13:36:09 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args=--verify-release exit_code=1 seconds=0.2 last_line=NO-GO: rebuild before shipping
+2026-11-13 13:36:15 | INFO     | tests.logger | logger probe 7c1f
+2026-11-13 13:36:15 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-13 13:36:15 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-13 13:36:16 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-13 13:36:16 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-13 13:36:16 | INFO     | ai_activity | tests.event info note=hello
+2026-11-13 13:36:16 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-13 13:36:16 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-13 13:36:16 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-13 13:36:16 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-13 13:36:16 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-13 13:36:16 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-13 13:36:16 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-13 13:36:16 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-13 13:36:16 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-13 13:36:16 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-13 13:36:16 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-13 13:36:16 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-13 13:36:16 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-13 13:36:16 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-13 13:36:16 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-13 13:36:16 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-13 13:36:16 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-13 13:36:16 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-13 13:36:16 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-13 13:36:16 | INFO     | main | === Pipeline complete ===
+2026-11-13 13:36:31 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-13 13:36:32 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.17 last_line=24/24 passed
+2026-11-13 13:36:33 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-13 13:36:33 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-13 13:36:33 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-13 13:36:33 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-13 13:36:33 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-13 13:36:33 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-13 13:36:33 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-13 14:09:51 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-13 14:09:51 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-13 14:10:39 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-13 14:10:39 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args=--verify-release exit_code=1 seconds=0.25 last_line=NO-GO: rebuild before shipping
+2026-11-13 14:10:45 | INFO     | tests.logger | logger probe 7c1f
+2026-11-13 14:10:45 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-13 14:10:45 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-13 14:10:45 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-13 14:10:45 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-13 14:10:45 | INFO     | ai_activity | tests.event info note=hello
+2026-11-13 14:10:45 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-13 14:10:45 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-13 14:10:45 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-13 14:10:45 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-13 14:10:45 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-13 14:10:45 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-13 14:10:45 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-13 14:10:45 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-13 14:10:45 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-13 14:10:45 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-13 14:10:45 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-13 14:10:45 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-13 14:10:45 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-13 14:10:45 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-13 14:10:45 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-13 14:10:45 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-13 14:10:45 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-13 14:10:45 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-13 14:10:45 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-13 14:10:45 | INFO     | main | === Pipeline complete ===
+2026-11-13 14:11:10 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-13 14:11:10 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.25 last_line=24/24 passed
+2026-11-13 14:11:12 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-13 14:11:12 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-13 14:11:12 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-13 14:11:12 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-13 14:11:12 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-13 14:11:12 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-13 14:11:12 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-13 14:18:32 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-13 14:18:32 | ERROR    | ai_activity | ai_platform.release_ready_system failed day=68 args=--verify-release exit_code=1 seconds=0.21 last_line=NO-GO: rebuild before shipping
+2026-11-13 14:19:00 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-13 14:19:00 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-13 14:19:00 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-13 14:19:00 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-13 14:19:00 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-13 14:19:00 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-13 14:19:00 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-13 14:19:00 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-13 14:19:00 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-13 14:19:00 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-13 14:19:00 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-13 14:19:00 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-13 14:19:00 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-13 14:19:00 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-13 14:19:00 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-13 14:19:00 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-13 14:19:00 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-13 14:19:00 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-13 14:19:00 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-13 14:19:00 | INFO     | __main__ | === Pipeline complete ===
+2026-11-14 14:06:25 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 14:06:25 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-14 14:06:25 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 14:06:25 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 14:06:25 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-14 14:06:25 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-14 14:06:25 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-14 14:06:25 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-14 14:06:25 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-14 14:06:25 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-14 14:06:25 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-14 14:06:25 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-14 14:06:25 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-14 14:06:25 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-14 14:06:25 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-14 14:06:25 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-14 14:06:25 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-14 14:06:25 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-14 14:06:25 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-14 14:06:25 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-14 14:06:25 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 14:06:25 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-14 14:06:25 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-14 14:06:25 | INFO     | main | === Pipeline complete ===
+2026-11-14 14:06:41 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-14 14:06:41 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.15 last_line=24/24 passed
+2026-11-14 14:06:49 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-14 14:06:49 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-14 14:06:49 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-14 14:06:49 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-14 14:06:49 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-14 14:06:49 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-14 14:06:49 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-14 14:06:49 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-14 14:06:49 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-14 14:06:49 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-14 14:06:49 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-14 14:06:49 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-14 14:06:49 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-14 14:06:49 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-14 14:06:49 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-14 14:06:49 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-14 14:06:49 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 14:06:49 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-14 14:06:49 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-14 14:06:49 | INFO     | __main__ | === Pipeline complete ===
+2026-11-14 14:07:29 | INFO     | ai_activity | interview_ai.hr_interview_simulation started day=40 args=
+2026-11-14 14:07:36 | INFO     | ai_activity | interview_ai.hr_interview_simulation ok day=40 args= exit_code=0 seconds=7.65 last_line=JSON report written to D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\interview_ai_data\day_40\hr_interview_test_report.json
+2026-11-14 14:07:41 | INFO     | ai_activity | scoring.unified_scoring_engine started day=41 args=
+2026-11-14 14:07:44 | INFO     | ai_activity | scoring.unified_scoring_engine ok day=41 args= exit_code=0 seconds=3.68 last_line=JSON report written to D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\scoring_data\day_41\unified_score_reports.json
+2026-11-14 14:07:49 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii started day=42 args=
+2026-11-14 14:08:46 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok day=42 args= exit_code=0 seconds=56.99 last_line=JSON report written to D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\interview_ai_data\day_42\optimization_report.json (56.4 s)
+2026-11-14 14:08:51 | INFO     | ai_activity | interview_ai.ethics_compliance_review started day=43 args=
+2026-11-14 14:10:31 | INFO     | ai_activity | interview_ai.ethics_compliance_review ok day=43 args= exit_code=0 seconds=100.55 last_line=JSON report written to D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\interview_ai_data\day_43\ethics_compliance_report.json (99.7 s)
+2026-11-14 14:10:35 | INFO     | ai_activity | interview_ai.hr_interview_api started day=44 args=
+2026-11-14 14:10:50 | INFO     | ai_activity | interview_ai.hr_interview_api ok day=44 args= exit_code=0 seconds=15.19 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\interview_ai_data\day_44\hr_interview_api_spec.json
+2026-11-14 14:10:55 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=
+2026-11-14 14:11:13 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args= exit_code=0 seconds=17.93 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\interview_ai_data\day_45\hr_interview_demo_handover.json
+2026-11-14 14:11:17 | INFO     | ai_activity | interview_ai.technical_interview_blueprint started day=46 args=
+2026-11-14 14:11:18 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok day=46 args= exit_code=0 seconds=1.68 last_line=sources: day9 used, day10 used, day45 used
+2026-11-14 14:11:23 | INFO     | ai_activity | interview_ai.technical_scoring_engine started day=47 args=
+2026-11-14 14:11:39 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok day=47 args= exit_code=0 seconds=16.01 last_line=T05 frontend_react   junior score  36  L1.8 Meets      -> Advance with reservations
+2026-11-14 14:11:43 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework started day=48 args=
+2026-11-14 14:12:14 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok day=48 args= exit_code=0 seconds=30.75 last_line=T05 Advance with reservations | behaviour 78.4 Generally engaged (high); notes 9, technical unchanged True
+2026-11-14 14:12:18 | INFO     | ai_activity | interview_ai.integrity_detection_engine started day=49 args=
+2026-11-14 14:12:43 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok day=49 args= exit_code=0 seconds=25.34 last_line=T05 M3 MEDIUM  55.0 | technical Advance with reservations -> Advance with reservations
+2026-11-14 14:12:48 | INFO     | ai_activity | interview_ai.machine_test_engine started day=50 args=
+2026-11-14 14:14:00 | INFO     | ai_activity | interview_ai.machine_test_engine ok day=50 args= exit_code=0 seconds=72.68 last_line=T05 frontend_react   MT  91.9 Strong       | interview {'technical_score': 36, 'recommendation': 'Advance with reservations', 'confidence': 'medium'} | interview had reservations, machine test
+2026-11-14 14:14:04 | INFO     | ai_activity | scoring.cross_round_aggregation_engine started day=51 args=
+2026-11-14 14:14:05 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok day=51 args= exit_code=0 seconds=0.55 last_line=self-test 82/82; wrote unified_candidate_scores.json
+2026-11-14 14:14:09 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=
+2026-11-14 14:14:11 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args= exit_code=0 seconds=1.45 last_line=self-test 24/24; wrote candidate_decisions.json
+2026-11-14 14:14:15 | INFO     | ai_activity | scoring.hiring_report_generator started day=53 args=
+2026-11-14 14:14:16 | INFO     | ai_activity | scoring.hiring_report_generator ok day=53 args= exit_code=0 seconds=1.23 last_line=exports checked 168 (failed 0), redaction leaks 0, self-test 28/28
+2026-11-14 14:14:20 | INFO     | ai_activity | scoring.optimization_refinement_engine started day=54 args=
+2026-11-14 14:14:29 | INFO     | ai_activity | scoring.optimization_refinement_engine ok day=54 args= exit_code=0 seconds=8.65 last_line=policy on optimum: True; self-test 22/22; build 8.5 s; wrote optimization_report.json
+2026-11-14 14:14:29 | INFO     | ai_activity | data.copy ok day=54 source=optimization_report.json target=optimization_refinement_report.json
+2026-11-14 14:14:33 | INFO     | ai_activity | ai_platform.ai_governance_security started day=55 args=
+2026-11-14 14:14:39 | INFO     | ai_activity | ai_platform.ai_governance_security ok day=55 args= exit_code=0 seconds=6.16 last_line=self-test 58/58; build 5.9 s; wrote ai_governance_framework.json
+2026-11-14 14:14:44 | INFO     | ai_activity | ai_platform.full_system_simulation started day=56 args=
+2026-11-14 14:16:25 | INFO     | ai_activity | ai_platform.full_system_simulation ok day=56 args= exit_code=0 seconds=101.54 last_line=wrote end_to_end_test_report.json: final agreement 7/11 (95% CI [0.354, 0.848]), after fixes 9/11; inconsistencies {'high': 6, 'medium': 5, 'low': 2}; metamorphic 9/16; E2E checks 11/12; self-tests 12
+2026-11-14 14:16:29 | INFO     | ai_activity | ai_platform.stable_ai_system started day=57 args=
+2026-11-14 14:17:52 | INFO     | ai_activity | ai_platform.stable_ai_system ok day=57 args= exit_code=0 seconds=82.05 last_line=wrote debugging_stabilization_report.json: bugs 38 (fixed 35, hardened 3, open 0); edge cases 10/49 -> 49/49; final agreement 7/11 -> 9/11; inconsistencies 12 -> 9; API 20/20; gates 8/8; self-tests 18
+2026-11-14 14:17:57 | INFO     | ai_activity | ai_platform.advanced_feature_proposal started day=58 args=
+2026-11-14 14:18:01 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok day=58 args= exit_code=0 seconds=3.94 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_58\ai_roadmap_innovation_proposal.json
+2026-11-14 14:18:06 | INFO     | ai_activity | ai_platform.ai_integration_gateway started day=59 args=
+2026-11-14 14:19:04 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok day=59 args= exit_code=0 seconds=58.36 last_line=faults_injected: {'resume_parsing': 6, 'ats_scoring': 4, 'interview': 5}
+2026-11-14 14:19:08 | INFO     | ai_activity | ai_platform.performance_scaling_engine started day=60 args=
+2026-11-14 14:25:07 | INFO     | ai_activity | ai_platform.performance_scaling_engine ok day=60 args= exit_code=0 seconds=358.36 last_line=autoscaled_vs_peak_replica_hours: 335 vs 611
+2026-11-14 14:25:11 | INFO     | ai_activity | ai_platform.ai_observability_system started day=61 args=
+2026-11-14 14:26:04 | INFO     | ai_activity | ai_platform.ai_observability_system ok day=61 args= exit_code=0 seconds=53.89 last_line=checks_passed: 23/23
+2026-11-14 14:26:09 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder started day=62 args=
+2026-11-14 14:26:35 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok day=62 args= exit_code=0 seconds=26.34 last_line=-> D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_62\zecpath_technical_handbook.json (26.1 s)
+2026-11-14 14:26:39 | INFO     | ai_activity | ai_platform.demo_simulation_environment started day=63 args=
+2026-11-14 14:27:30 | INFO     | ai_activity | ai_platform.demo_simulation_environment ok day=63 args= exit_code=0 seconds=50.7 last_line=final agreement 9/18 (kappa 0.232), checks 27/40, scenarios 11/11, API parity 18/18, self-tests 12/12, findings 28
+2026-11-14 14:27:34 | INFO     | ai_activity | ai_platform.internal_review_engine started day=64 args=
+2026-11-14 14:28:23 | INFO     | ai_activity | ai_platform.internal_review_engine ok day=64 args= exit_code=0 seconds=48.5 last_line=final 9/18 (kappa 0.232), checks 153/223, probes 14/16 reproduced, items {'P0': 3, 'P1': 10, 'P2': 3, 'P3': 4}, scheduled 11/20 (19.0 of 22.0 h), self-tests 10/10
+2026-11-14 14:28:27 | INFO     | ai_activity | ai_platform.production_ai_system started day=65 args=
+2026-11-14 14:29:46 | INFO     | ai_activity | ai_platform.production_ai_system ok day=65 args= exit_code=0 seconds=79.01 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_65\feature_enhancement_report.json (240 KB) in 78.5 s
+2026-11-14 14:29:50 | INFO     | ai_activity | ai_platform.demo_presentation_kit started day=66 args=
+2026-11-14 14:30:37 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok day=66 args= exit_code=0 seconds=46.9 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_66\zecpath_demo_presentation.json (130 KB) in 46.5 s
+2026-11-14 14:30:41 | INFO     | ai_activity | ai_platform.mock_demo_day started day=67 args=
+2026-11-14 14:31:22 | INFO     | ai_activity | ai_platform.mock_demo_day ok day=67 args= exit_code=0 seconds=40.37 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_67\demo_feedback_readiness.json (261 KB) in 39.9 s
+2026-11-14 14:31:26 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=
+2026-11-14 14:38:50 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args= exit_code=0 seconds=443.58 last_line=zecpath-ai 1.2.0: GO (14/14 gates), bugs fixed 16/16, Day 63 15/18 -> 13/18, Day 56 9/11 -> 10/11, modules 70/70, consistency 18/18 -> bug_fix_validation_report.json (443.1 s)
+2026-11-14 14:38:54 | INFO     | ai_activity | ai_platform.final_submission_package started day=69 args=
+2026-11-14 14:39:22 | INFO     | ai_activity | ai_platform.final_submission_package ok day=69 args= exit_code=0 seconds=27.68 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_69\ai_internship_portfolio.json in 27.4 s - checks 12/12
+2026-11-14 14:39:26 | INFO     | ai_activity | ai_platform.final_demo_handover started day=70 args=
+2026-11-14 14:40:21 | INFO     | ai_activity | ai_platform.final_demo_handover ok day=70 args= exit_code=0 seconds=55.18 last_line=open: FS-06 Handover checklist (automated items): 10/11
+2026-11-14 15:30:36 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-14 15:30:36 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-14 15:31:11 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-14 15:31:12 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.19 last_line=GO: the files on disk are the release
+2026-11-14 15:31:14 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-14 15:31:15 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=1.21 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-14 15:31:20 | INFO     | tests.logger | logger probe 7c1f
+2026-11-14 15:31:20 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-14 15:31:20 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-14 15:31:20 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-14 15:31:20 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-14 15:31:20 | INFO     | ai_activity | tests.event info note=hello
+2026-11-14 15:31:20 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-14 15:31:20 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-14 15:31:20 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-14 15:31:20 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-14 15:31:20 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-14 15:31:20 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-14 15:31:20 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-14 15:31:20 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-14 15:31:20 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-14 15:31:20 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-14 15:31:20 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-14 15:31:20 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-14 15:31:20 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-14 15:31:20 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-14 15:31:20 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-14 15:31:20 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-14 15:31:20 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 15:31:20 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-14 15:31:20 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-14 15:31:20 | INFO     | main | === Pipeline complete ===
+2026-11-14 15:31:35 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-14 15:31:35 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.15 last_line=24/24 passed
+2026-11-14 15:31:37 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-14 15:31:37 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-14 15:31:37 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-14 15:31:37 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 15:31:37 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-14 15:31:37 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 15:31:37 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 15:39:48 | INFO     | ai_activity | ats_engine.ats_analyzer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | ats_engine.matcher ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | interview_ai.interview_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | interview_ai.question_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | main.main ok action_kind=import day=3 exit_code=0 seconds=0.2
+2026-11-14 15:39:48 | INFO     | ai_activity | parsers.jd_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | parsers.resume_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | scoring.candidate_scorer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:48 | INFO     | ai_activity | scoring.scorer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:49 | INFO     | ai_activity | screening_ai.candidate_screening ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:49 | INFO     | ai_activity | screening_ai.screener ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:49 | INFO     | ai_activity | utils.config ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:49 | INFO     | ai_activity | utils.logger ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-14 15:39:49 | INFO     | ai_activity | parsers.job_description_parser ok action_kind=self-test day=6 exit_code=0 seconds=0.1
+2026-11-14 15:39:49 | INFO     | ai_activity | parsers.eval_dataset ok action_kind=import day=8 exit_code=0 seconds=0.1
+2026-11-14 15:39:51 | INFO     | ai_activity | parsers.resume_classifier ok action_kind=self-test day=8 exit_code=0 seconds=1.8
+2026-11-14 15:39:51 | INFO     | ai_activity | parsers.skill_dictionary ok action_kind=import day=9 exit_code=0 seconds=0.0
+2026-11-14 15:39:51 | INFO     | ai_activity | parsers.skill_extraction_engine ok action_kind=self-test day=9 exit_code=0 seconds=0.1
+2026-11-14 15:39:51 | INFO     | ai_activity | parsers.experience_engine ok action_kind=self-test day=10 exit_code=0 seconds=0.1
+2026-11-14 15:39:51 | INFO     | ai_activity | parsers.education_certification_parser ok action_kind=import day=11 exit_code=0 seconds=0.1
+2026-11-14 15:39:51 | INFO     | ai_activity | ats_engine.semantic_matching_engine ok action_kind=import day=12 exit_code=0 seconds=1.9
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.semantic_matching_figures ok action_kind=import day=12 exit_code=0 seconds=2.4
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.ats_scoring_engine ok action_kind=import day=13 exit_code=0 seconds=0.1
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.candidate_ranking_system ok action_kind=import day=14 exit_code=0 seconds=0.1
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.resume_fairness ok action_kind=import day=15 exit_code=0 seconds=0.1
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.ats_api ok action_kind=import day=16 exit_code=0 seconds=0.6
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.ats_testing ok action_kind=import day=17 exit_code=0 seconds=0.7
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.ats_engine_optimized ok action_kind=import day=18 exit_code=0 seconds=0.1
+2026-11-14 15:39:53 | INFO     | ai_activity | ats_engine.ats_documentation ok action_kind=import day=19 exit_code=0 seconds=0.1
+2026-11-14 15:39:55 | INFO     | ai_activity | ats_engine.ATS_AI_System ok action_kind=import day=20 exit_code=0 seconds=2.6
+2026-11-14 15:39:55 | INFO     | ai_activity | ats_engine.ats_production_system ok action_kind=import day=20 exit_code=0 seconds=0.2
+2026-11-14 15:39:55 | INFO     | ai_activity | screening_ai.eligibility_engine ok action_kind=import day=21 exit_code=0 seconds=0.1
+2026-11-14 15:39:55 | INFO     | ai_activity | screening_ai.hr_screening_dataset ok action_kind=import day=22 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.transcript_data_architecture ok action_kind=import day=23 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.clean_transcript_processor ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.stt_accuracy_test_report ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.transcript_normalization_module ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.answer_understanding_engine ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.intent_classifier ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.structured_answer_format ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.final_screening_score_object ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.per_question_score_breakdown ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.screening_scoring_engine ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.confidence_sentiment_analyzer ok action_kind=import day=27 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.screening_report_builder ok action_kind=import day=28 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.conversation_flow_engine ok action_kind=import day=29 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.screening_optimization_suite ok action_kind=import day=30 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.edge_case_failure_handling ok action_kind=import day=31 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | screening_ai.ai_screening_system ok action_kind=import day=32 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.hr_interview_engine ok action_kind=import day=33 exit_code=0 seconds=0.1
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.dynamic_followup_engine ok action_kind=import day=34 exit_code=0 seconds=0.2
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.communication_scoring_model ok action_kind=self-test day=35 exit_code=0 seconds=0.3
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.confidence_stress_analyzer ok action_kind=self-test day=36 exit_code=0 seconds=0.3
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.hr_interview_scoring_engine ok action_kind=self-test day=37 exit_code=0 seconds=0.3
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.aptitude_logic_engine ok action_kind=self-test day=38 exit_code=0 seconds=0.4
+2026-11-14 15:39:56 | INFO     | ai_activity | interview_ai.interview_summary_generator ok action_kind=self-test day=39 exit_code=0 seconds=0.2
+2026-11-14 15:39:59 | INFO     | ai_activity | interview_ai.hr_interview_simulation ok action_kind=self-test day=40 exit_code=0 seconds=2.3
+2026-11-14 15:39:59 | INFO     | ai_activity | scoring.unified_scoring_engine ok action_kind=self-test day=41 exit_code=0 seconds=0.7
+2026-11-14 15:40:01 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok action_kind=self-test day=42 exit_code=0 seconds=4.4
+2026-11-14 15:40:04 | INFO     | ai_activity | interview_ai.ethics_compliance_review ok action_kind=self-test day=43 exit_code=0 seconds=5.9
+2026-11-14 15:40:04 | INFO     | ai_activity | interview_ai.hr_interview_api ok action_kind=self-test day=44 exit_code=0 seconds=1.5
+2026-11-14 15:40:04 | INFO     | ai_activity | interview_ai.hr_interview_module ok action_kind=self-test day=45 exit_code=0 seconds=1.5
+2026-11-14 15:40:05 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok action_kind=self-test day=46 exit_code=0 seconds=0.2
+2026-11-14 15:40:05 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok action_kind=self-test day=47 exit_code=0 seconds=0.3
+2026-11-14 15:40:06 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok action_kind=self-test day=48 exit_code=0 seconds=0.9
+2026-11-14 15:40:06 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok action_kind=self-test day=49 exit_code=0 seconds=1.0
+2026-11-14 15:40:25 | INFO     | ai_activity | interview_ai.machine_test_engine ok action_kind=self-test day=50 exit_code=0 seconds=19.5
+2026-11-14 15:40:25 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok action_kind=self-test day=51 exit_code=0 seconds=0.1
+2026-11-14 15:40:25 | INFO     | ai_activity | scoring.final_recommendation_engine ok action_kind=self-test day=52 exit_code=0 seconds=0.2
+2026-11-14 15:40:25 | INFO     | ai_activity | scoring.hiring_report_generator ok action_kind=self-test day=53 exit_code=0 seconds=0.6
+2026-11-14 15:40:25 | INFO     | ai_activity | scoring.optimization_refinement_engine ok action_kind=self-test day=54 exit_code=0 seconds=0.7
+2026-11-14 15:40:25 | INFO     | ai_activity | ai_platform.ai_governance_security ok action_kind=self-test day=55 exit_code=0 seconds=8.1
+2026-11-14 15:40:42 | INFO     | ai_activity | ai_platform.full_system_simulation ok action_kind=self-test day=56 exit_code=0 seconds=26.5
+2026-11-14 15:40:42 | INFO     | ai_activity | ai_platform.stable_ai_system ok action_kind=self-test day=57 exit_code=0 seconds=4.6
+2026-11-14 15:40:42 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok action_kind=self-test day=58 exit_code=0 seconds=0.3
+2026-11-14 15:41:15 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok action_kind=self-test day=59 exit_code=0 seconds=44.5
+2026-11-14 15:41:15 | INFO     | ai_activity | ai_platform.performance_scaling_engine ok action_kind=self-test day=60 exit_code=0 seconds=27.5
+2026-11-14 15:42:24 | INFO     | ai_activity | ai_platform.ai_observability_system ok action_kind=self-test day=61 exit_code=0 seconds=74.2
+2026-11-14 15:42:24 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok action_kind=self-test day=62 exit_code=0 seconds=19.8
+2026-11-14 15:42:24 | INFO     | ai_activity | ai_platform.demo_simulation_environment ok action_kind=self-test day=63 exit_code=0 seconds=13.9
+2026-11-14 15:42:49 | INFO     | ai_activity | ai_platform.internal_review_engine ok action_kind=self-test day=64 exit_code=0 seconds=61.2
+2026-11-14 15:43:06 | INFO     | ai_activity | ai_platform.production_ai_system ok action_kind=self-test day=65 exit_code=0 seconds=42.4
+2026-11-14 15:43:06 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok action_kind=self-test day=66 exit_code=0 seconds=12.3
+2026-11-14 15:43:06 | INFO     | ai_activity | ai_platform.mock_demo_day ok action_kind=self-test day=67 exit_code=0 seconds=1.0
+2026-11-14 15:43:06 | INFO     | ai_activity | ai_platform.release_ready_system ok action_kind=self-test day=68 exit_code=0 seconds=0.2
+2026-11-14 15:43:06 | INFO     | ai_activity | ai_platform.final_submission_package ok action_kind=self-test day=69 exit_code=0 seconds=1.6
+2026-11-14 15:43:06 | INFO     | ai_activity | ai_platform.final_demo_handover ok action_kind=self-test day=70 exit_code=0 seconds=0.2
+2026-11-14 15:43:34 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii started day=42 args=
+2026-11-14 15:44:30 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok day=42 args= exit_code=0 seconds=56.28 last_line=JSON report written to D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\interview_ai_data\day_42\optimization_report.json (55.8 s)
+2026-11-14 15:44:34 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder started day=62 args=
+2026-11-14 15:45:02 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok day=62 args= exit_code=0 seconds=27.16 last_line=-> D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_62\zecpath_technical_handbook.json (26.9 s)
+2026-11-14 15:45:06 | INFO     | ai_activity | ai_platform.demo_presentation_kit started day=66 args=
+2026-11-14 15:45:54 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok day=66 args= exit_code=0 seconds=47.95 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_66\zecpath_demo_presentation.json (130 KB) in 47.6 s
+2026-11-14 15:45:58 | INFO     | ai_activity | ai_platform.mock_demo_day started day=67 args=
+2026-11-14 15:46:40 | INFO     | ai_activity | ai_platform.mock_demo_day ok day=67 args= exit_code=0 seconds=41.29 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_67\demo_feedback_readiness.json (261 KB) in 40.8 s
+2026-11-14 15:46:44 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=
+2026-11-14 15:57:43 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args= exit_code=0 seconds=659.11 last_line=zecpath-ai 1.2.0: GO (14/14 gates), bugs fixed 16/16, Day 63 15/18 -> 13/18, Day 56 9/11 -> 10/11, modules 70/70, consistency 18/18 -> bug_fix_validation_report.json (658.6 s)
+2026-11-14 15:57:48 | INFO     | ai_activity | ai_platform.final_submission_package started day=69 args=
+2026-11-14 15:58:23 | INFO     | ai_activity | ai_platform.final_submission_package ok day=69 args= exit_code=0 seconds=34.85 last_line=wrote D:\Zecser Business LLP\ZecPath-AI-Hiring-Platform\data\ai_platform_data\day_69\ai_internship_portfolio.json in 34.5 s - checks 12/12
+2026-11-14 15:58:27 | INFO     | ai_activity | ai_platform.final_demo_handover started day=70 args=
+2026-11-14 15:59:23 | INFO     | ai_activity | ai_platform.final_demo_handover ok day=70 args= exit_code=0 seconds=55.92 last_line=wrote final_demo_handover.json: READY (12/12 final checks) in 55.4 s
+2026-11-14 15:59:45 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-14 15:59:45 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-14 16:00:37 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-14 16:00:37 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.5 last_line=GO: the files on disk are the release
+2026-11-14 16:00:40 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-14 16:00:41 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=1.14 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-14 16:00:44 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--gates
+2026-11-14 16:00:44 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--gates exit_code=0 seconds=0.18 last_line=decision: GO (14/14)
+2026-11-14 16:00:49 | INFO     | tests.logger | logger probe 7c1f
+2026-11-14 16:00:49 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-14 16:00:49 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-14 16:00:49 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-14 16:00:49 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-14 16:00:49 | INFO     | ai_activity | tests.event info note=hello
+2026-11-14 16:00:49 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-14 16:00:49 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-14 16:00:49 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-14 16:00:49 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-14 16:00:49 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-14 16:00:49 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-14 16:00:49 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-14 16:00:49 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-14 16:00:49 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-14 16:00:49 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-14 16:00:49 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-14 16:00:49 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-14 16:00:49 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-14 16:00:49 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-14 16:00:49 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-14 16:00:49 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-14 16:00:49 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 16:00:49 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-14 16:00:49 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-14 16:00:49 | INFO     | main | === Pipeline complete ===
+2026-11-14 16:01:06 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-14 16:01:06 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.15 last_line=24/24 passed
+2026-11-14 16:01:08 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-14 16:01:08 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-14 16:01:08 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-14 16:01:08 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 16:01:08 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-14 16:01:08 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 16:01:08 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 16:01:35 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-14 16:01:35 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-14 16:07:38 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-14 16:07:38 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.19 last_line=GO: the files on disk are the release
+2026-11-14 16:07:41 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-14 16:07:42 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=0.98 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-14 16:07:44 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--gates
+2026-11-14 16:07:44 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--gates exit_code=0 seconds=0.16 last_line=decision: GO (14/14)
+2026-11-14 16:07:49 | INFO     | tests.logger | logger probe 7c1f
+2026-11-14 16:07:49 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-14 16:07:49 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-14 16:07:49 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-14 16:07:49 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-14 16:07:49 | INFO     | ai_activity | tests.event info note=hello
+2026-11-14 16:07:49 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-14 16:07:49 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-14 16:07:49 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-14 16:07:49 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-14 16:07:49 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-14 16:07:49 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-14 16:07:49 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-14 16:07:49 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-14 16:07:49 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-14 16:07:49 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-14 16:07:49 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-14 16:07:49 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-14 16:07:49 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-14 16:07:49 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-14 16:07:49 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-14 16:07:49 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-14 16:07:49 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 16:07:49 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-14 16:07:49 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-14 16:07:49 | INFO     | main | === Pipeline complete ===
+2026-11-14 16:08:04 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-14 16:08:05 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.15 last_line=24/24 passed
+2026-11-14 16:08:06 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-14 16:08:06 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-14 16:08:06 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-14 16:08:06 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-14 16:08:06 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-14 16:08:06 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-14 16:08:06 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-16 15:37:14 | INFO     | __main__ | === Starting AI recruitment pipeline ===
+2026-11-16 15:37:14 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-16 15:37:14 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-16 15:37:14 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-16 15:37:14 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-16 15:37:14 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-16 15:37:14 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-16 15:37:14 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-16 15:37:15 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-16 15:37:15 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-16 15:37:15 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-16 15:37:15 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-16 15:37:15 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-16 15:37:15 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-16 15:37:15 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.001 questions=5
+2026-11-16 15:37:15 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-16 15:37:15 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-16 15:37:15 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-16 15:37:15 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-16 15:37:15 | INFO     | __main__ | === Pipeline complete ===
+2026-11-16 15:37:31 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-16 15:37:31 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-16 15:39:18 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-16 15:39:18 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.45 last_line=GO: the files on disk are the release
+2026-11-16 15:39:27 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-16 15:39:29 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=1.69 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-16 15:39:39 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--gates
+2026-11-16 15:39:39 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--gates exit_code=0 seconds=0.3 last_line=decision: GO (14/14)
+2026-11-16 15:40:00 | INFO     | tests.logger | logger probe 7c1f
+2026-11-16 15:40:00 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-16 15:40:00 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-16 15:40:00 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-16 15:40:00 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-16 15:40:00 | INFO     | ai_activity | tests.event info note=hello
+2026-11-16 15:40:00 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-16 15:40:00 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-16 15:40:00 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-16 15:40:00 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-16 15:40:00 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.007 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-16 15:40:00 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-16 15:40:00 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-16 15:40:00 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-16 15:40:00 | INFO     | ai_activity | ats_engine.match ok seconds=0.001 coverage=0.75 eligible=True
+2026-11-16 15:40:00 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-16 15:40:00 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-16 15:40:01 | INFO     | ai_activity | screening_ai.screen ok seconds=0.001 decision=ADVANCE
+2026-11-16 15:40:01 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-16 15:40:01 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-16 15:40:01 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-16 15:40:01 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-16 15:40:01 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-16 15:40:01 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-16 15:40:01 | INFO     | ai_activity | scoring.final_score ok seconds=0.001 final_score=84.38
+2026-11-16 15:40:01 | INFO     | main | === Pipeline complete ===
+2026-11-16 15:40:57 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-16 15:40:57 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.35 last_line=24/24 passed
+2026-11-16 15:41:04 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-16 15:41:04 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-16 15:41:04 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-16 15:41:04 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-16 15:41:04 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-16 15:41:04 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-16 15:41:04 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.transcript_data_architecture ok action_kind=import day=23 exit_code=0 seconds=0.1
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.answer_understanding_engine ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.intent_classifier ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.structured_answer_format ok action_kind=import day=25 exit_code=0 seconds=0.1
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.final_screening_score_object ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.per_question_score_breakdown ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-17 13:36:00 | INFO     | ai_activity | screening_ai.screening_scoring_engine ok action_kind=import day=26 exit_code=0 seconds=0.1
+2026-11-17 13:40:49 | INFO     | tests.logger | logger probe 7c1f
+2026-11-17 13:40:49 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-17 13:40:49 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-17 13:40:49 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-17 13:40:49 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-17 13:40:49 | INFO     | ai_activity | tests.event info note=hello
+2026-11-17 13:40:49 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-17 13:40:49 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-17 13:40:49 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-17 13:40:49 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-17 13:40:49 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-17 13:40:49 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-17 13:40:49 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-17 13:40:49 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-17 13:40:49 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-17 13:40:49 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-17 13:40:49 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-17 13:40:49 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-17 13:40:49 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-17 13:40:49 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-17 13:40:49 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-17 13:40:49 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-17 13:40:49 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-17 13:40:49 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-17 13:40:49 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-17 13:40:49 | INFO     | main | === Pipeline complete ===
+2026-11-17 13:40:52 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-17 13:40:52 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.19 last_line=24/24 passed
+2026-11-17 13:42:35 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder started day=62 args=
+2026-11-17 13:43:24 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok day=62 args= exit_code=0 seconds=49.03 last_line=-> D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\ai_platform_data\day_62\zecpath_technical_handbook.json (48.6 s)
+2026-11-17 13:43:25 | INFO     | ai_activity | ai_platform.demo_presentation_kit started day=66 args=
+2026-11-17 13:44:23 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok day=66 args= exit_code=0 seconds=58.34 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\ai_platform_data\day_66\zecpath_demo_presentation.json (130 KB) in 57.8 s
+2026-11-17 13:44:23 | INFO     | ai_activity | ai_platform.mock_demo_day started day=67 args=
+2026-11-17 13:45:15 | INFO     | ai_activity | ai_platform.mock_demo_day ok day=67 args= exit_code=0 seconds=51.34 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\ai_platform_data\day_67\demo_feedback_readiness.json (261 KB) in 50.7 s
+2026-11-17 13:45:15 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=
+2026-11-17 13:53:55 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args= exit_code=0 seconds=520.51 last_line=zecpath-ai 1.2.0: GO (14/14 gates), bugs fixed 16/16, Day 63 15/18 -> 13/18, Day 56 9/11 -> 10/11, modules 70/70, consistency 18/18 -> bug_fix_validation_report.json (520.0 s)
+2026-11-17 13:53:55 | INFO     | ai_activity | ai_platform.final_submission_package started day=69 args=
+2026-11-17 13:54:35 | INFO     | ai_activity | ai_platform.final_submission_package ok day=69 args= exit_code=0 seconds=39.69 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\ai_platform_data\day_69\ai_internship_portfolio.json in 39.3 s - checks 12/12
+2026-11-17 13:54:35 | INFO     | ai_activity | ai_platform.final_demo_handover started day=70 args=
+2026-11-17 13:55:33 | INFO     | ai_activity | ai_platform.final_demo_handover ok day=70 args= exit_code=0 seconds=58.03 last_line=wrote final_demo_handover.json: READY (12/12 final checks) in 57.5 s
+2026-11-17 13:56:33 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-17 13:56:33 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-17 13:57:14 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-17 13:57:14 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.24 last_line=GO: the files on disk are the release
+2026-11-17 13:57:14 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-17 13:57:15 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=1.14 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-17 13:57:15 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--gates
+2026-11-17 13:57:15 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--gates exit_code=0 seconds=0.22 last_line=decision: GO (14/14)
+2026-11-17 13:57:23 | INFO     | tests.logger | logger probe 7c1f
+2026-11-17 13:57:23 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-17 13:57:23 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-17 13:57:23 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-17 13:57:23 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-17 13:57:23 | INFO     | ai_activity | tests.event info note=hello
+2026-11-17 13:57:23 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-17 13:57:23 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-17 13:57:23 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-17 13:57:23 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-17 13:57:23 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-17 13:57:23 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-17 13:57:23 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-17 13:57:23 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-17 13:57:23 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-17 13:57:23 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-17 13:57:23 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-17 13:57:23 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-17 13:57:23 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-17 13:57:23 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-17 13:57:23 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-17 13:57:23 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-17 13:57:23 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-17 13:57:23 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-17 13:57:23 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-17 13:57:23 | INFO     | main | === Pipeline complete ===
+2026-11-17 13:57:23 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-17 13:57:23 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.29 last_line=24/24 passed
+2026-11-17 13:57:26 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-17 13:57:26 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-17 13:57:26 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-17 13:57:26 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-17 13:57:26 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-17 13:57:26 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-17 13:57:26 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-17 13:57:38 | INFO     | ai_activity | ats_engine.ats_analyzer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | ats_engine.matcher ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | interview_ai.interview_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | interview_ai.question_generator ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | main.main ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | parsers.jd_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | parsers.resume_parser ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | scoring.candidate_scorer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | scoring.scorer ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | screening_ai.candidate_screening ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | screening_ai.screener ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | utils.config ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:38 | INFO     | ai_activity | utils.logger ok action_kind=import day=3 exit_code=0 seconds=0.1
+2026-11-17 13:57:39 | INFO     | ai_activity | parsers.job_description_parser ok action_kind=self-test day=6 exit_code=0 seconds=0.1
+2026-11-17 13:57:39 | INFO     | ai_activity | parsers.eval_dataset ok action_kind=import day=8 exit_code=0 seconds=0.1
+2026-11-17 13:57:40 | INFO     | ai_activity | parsers.resume_classifier ok action_kind=self-test day=8 exit_code=0 seconds=1.9
+2026-11-17 13:57:40 | INFO     | ai_activity | parsers.skill_dictionary ok action_kind=import day=9 exit_code=0 seconds=0.1
+2026-11-17 13:57:40 | INFO     | ai_activity | parsers.skill_extraction_engine ok action_kind=self-test day=9 exit_code=0 seconds=0.1
+2026-11-17 13:57:40 | INFO     | ai_activity | parsers.experience_engine ok action_kind=self-test day=10 exit_code=0 seconds=0.1
+2026-11-17 13:57:40 | INFO     | ai_activity | parsers.education_certification_parser ok action_kind=import day=11 exit_code=0 seconds=0.1
+2026-11-17 13:57:41 | INFO     | ai_activity | ats_engine.semantic_matching_engine ok action_kind=import day=12 exit_code=0 seconds=2.0
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.semantic_matching_figures ok action_kind=import day=12 exit_code=0 seconds=3.3
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.ats_scoring_engine ok action_kind=import day=13 exit_code=0 seconds=0.1
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.candidate_ranking_system ok action_kind=import day=14 exit_code=0 seconds=0.1
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.resume_fairness ok action_kind=import day=15 exit_code=0 seconds=0.1
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.ats_api ok action_kind=import day=16 exit_code=0 seconds=0.7
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.ats_testing ok action_kind=import day=17 exit_code=0 seconds=1.0
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.ats_engine_optimized ok action_kind=import day=18 exit_code=0 seconds=0.3
+2026-11-17 13:57:44 | INFO     | ai_activity | ats_engine.ats_documentation ok action_kind=import day=19 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | ats_engine.ATS_AI_System ok action_kind=import day=20 exit_code=0 seconds=5.4
+2026-11-17 13:57:49 | INFO     | ai_activity | ats_engine.ats_production_system ok action_kind=import day=20 exit_code=0 seconds=0.7
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.eligibility_engine ok action_kind=import day=21 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.hr_screening_dataset ok action_kind=import day=22 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.transcript_data_architecture ok action_kind=import day=23 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.clean_transcript_processor ok action_kind=import day=24 exit_code=0 seconds=0.3
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.stt_accuracy_test_report ok action_kind=import day=24 exit_code=0 seconds=0.3
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.transcript_normalization_module ok action_kind=import day=24 exit_code=0 seconds=0.1
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.answer_understanding_engine ok action_kind=import day=25 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.intent_classifier ok action_kind=import day=25 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.structured_answer_format ok action_kind=import day=25 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.final_screening_score_object ok action_kind=import day=26 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.per_question_score_breakdown ok action_kind=import day=26 exit_code=0 seconds=0.3
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.screening_scoring_engine ok action_kind=import day=26 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.confidence_sentiment_analyzer ok action_kind=import day=27 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.screening_report_builder ok action_kind=import day=28 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.conversation_flow_engine ok action_kind=import day=29 exit_code=0 seconds=0.4
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.screening_optimization_suite ok action_kind=import day=30 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.edge_case_failure_handling ok action_kind=import day=31 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | screening_ai.ai_screening_system ok action_kind=import day=32 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | interview_ai.hr_interview_engine ok action_kind=import day=33 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | interview_ai.dynamic_followup_engine ok action_kind=import day=34 exit_code=0 seconds=0.2
+2026-11-17 13:57:49 | INFO     | ai_activity | interview_ai.communication_scoring_model ok action_kind=self-test day=35 exit_code=0 seconds=0.4
+2026-11-17 13:57:49 | INFO     | ai_activity | interview_ai.confidence_stress_analyzer ok action_kind=self-test day=36 exit_code=0 seconds=0.4
+2026-11-17 13:57:50 | INFO     | ai_activity | interview_ai.hr_interview_scoring_engine ok action_kind=self-test day=37 exit_code=0 seconds=0.5
+2026-11-17 13:57:50 | INFO     | ai_activity | interview_ai.aptitude_logic_engine ok action_kind=self-test day=38 exit_code=0 seconds=0.6
+2026-11-17 13:57:50 | INFO     | ai_activity | interview_ai.interview_summary_generator ok action_kind=self-test day=39 exit_code=0 seconds=0.3
+2026-11-17 13:57:53 | INFO     | ai_activity | interview_ai.hr_interview_simulation ok action_kind=self-test day=40 exit_code=0 seconds=3.4
+2026-11-17 13:57:53 | INFO     | ai_activity | scoring.unified_scoring_engine ok action_kind=self-test day=41 exit_code=0 seconds=1.1
+2026-11-17 13:57:58 | INFO     | ai_activity | interview_ai.stable_hr_interview_aii ok action_kind=self-test day=42 exit_code=0 seconds=6.9
+2026-11-17 13:58:03 | INFO     | ai_activity | interview_ai.ethics_compliance_review ok action_kind=self-test day=43 exit_code=0 seconds=9.9
+2026-11-17 13:58:03 | INFO     | ai_activity | interview_ai.hr_interview_api ok action_kind=self-test day=44 exit_code=0 seconds=2.5
+2026-11-17 13:58:03 | INFO     | ai_activity | interview_ai.hr_interview_module ok action_kind=self-test day=45 exit_code=0 seconds=2.4
+2026-11-17 13:58:03 | INFO     | ai_activity | interview_ai.technical_interview_blueprint ok action_kind=self-test day=46 exit_code=0 seconds=0.3
+2026-11-17 13:58:04 | INFO     | ai_activity | interview_ai.technical_scoring_engine ok action_kind=self-test day=47 exit_code=0 seconds=0.5
+2026-11-17 13:58:04 | INFO     | ai_activity | interview_ai.behavioral_analysis_framework ok action_kind=self-test day=48 exit_code=0 seconds=1.1
+2026-11-17 13:58:05 | INFO     | ai_activity | interview_ai.integrity_detection_engine ok action_kind=self-test day=49 exit_code=0 seconds=1.1
+2026-11-17 13:58:25 | INFO     | ai_activity | interview_ai.machine_test_engine ok action_kind=self-test day=50 exit_code=0 seconds=20.8
+2026-11-17 13:58:25 | INFO     | ai_activity | scoring.cross_round_aggregation_engine ok action_kind=self-test day=51 exit_code=0 seconds=0.2
+2026-11-17 13:58:25 | INFO     | ai_activity | scoring.final_recommendation_engine ok action_kind=self-test day=52 exit_code=0 seconds=0.2
+2026-11-17 13:58:25 | INFO     | ai_activity | scoring.hiring_report_generator ok action_kind=self-test day=53 exit_code=0 seconds=0.5
+2026-11-17 13:58:25 | INFO     | ai_activity | scoring.optimization_refinement_engine ok action_kind=self-test day=54 exit_code=0 seconds=0.7
+2026-11-17 13:58:25 | INFO     | ai_activity | ai_platform.ai_governance_security ok action_kind=self-test day=55 exit_code=0 seconds=9.8
+2026-11-17 13:58:40 | INFO     | ai_activity | ai_platform.full_system_simulation ok action_kind=self-test day=56 exit_code=0 seconds=24.0
+2026-11-17 13:58:40 | INFO     | ai_activity | ai_platform.stable_ai_system ok action_kind=self-test day=57 exit_code=0 seconds=5.4
+2026-11-17 13:58:40 | INFO     | ai_activity | ai_platform.advanced_feature_proposal ok action_kind=self-test day=58 exit_code=0 seconds=0.4
+2026-11-17 13:59:19 | INFO     | ai_activity | ai_platform.ai_integration_gateway ok action_kind=self-test day=59 exit_code=0 seconds=48.7
+2026-11-17 13:59:19 | INFO     | ai_activity | ai_platform.performance_scaling_engine ok action_kind=self-test day=60 exit_code=0 seconds=28.9
+2026-11-17 14:00:32 | INFO     | ai_activity | ai_platform.ai_observability_system ok action_kind=self-test day=61 exit_code=0 seconds=83.3
+2026-11-17 14:00:32 | INFO     | ai_activity | ai_platform.zecpath_handbook_builder ok action_kind=self-test day=62 exit_code=0 seconds=22.7
+2026-11-17 14:00:32 | INFO     | ai_activity | ai_platform.demo_simulation_environment ok action_kind=self-test day=63 exit_code=0 seconds=15.2
+2026-11-17 14:01:10 | INFO     | ai_activity | ai_platform.internal_review_engine ok action_kind=self-test day=64 exit_code=0 seconds=72.7
+2026-11-17 14:01:23 | INFO     | ai_activity | ai_platform.production_ai_system ok action_kind=self-test day=65 exit_code=0 seconds=50.3
+2026-11-17 14:01:23 | INFO     | ai_activity | ai_platform.demo_presentation_kit ok action_kind=self-test day=66 exit_code=0 seconds=12.5
+2026-11-17 14:01:24 | INFO     | ai_activity | ai_platform.mock_demo_day ok action_kind=self-test day=67 exit_code=0 seconds=1.6
+2026-11-17 14:01:24 | INFO     | ai_activity | ai_platform.release_ready_system ok action_kind=self-test day=68 exit_code=0 seconds=0.4
+2026-11-17 14:01:25 | INFO     | ai_activity | ai_platform.final_submission_package ok action_kind=self-test day=69 exit_code=0 seconds=2.0
+2026-11-17 14:01:25 | INFO     | ai_activity | ai_platform.final_demo_handover ok action_kind=self-test day=70 exit_code=0 seconds=0.3
+2026-11-17 14:42:27 | INFO     | ai_activity | ai_platform.final_submission_package started day=69 args=
+2026-11-17 14:43:11 | INFO     | ai_activity | ai_platform.final_submission_package ok day=69 args= exit_code=0 seconds=43.91 last_line=wrote D:\Zecser Business LLP\zecpath-ai-hiring-platform\data\ai_platform_data\day_69\ai_internship_portfolio.json in 43.5 s - checks 12/12
+2026-11-17 14:43:11 | INFO     | ai_activity | ai_platform.final_demo_handover started day=70 args=
+2026-11-17 14:44:14 | INFO     | ai_activity | ai_platform.final_demo_handover ok day=70 args= exit_code=0 seconds=63.17 last_line=wrote final_demo_handover.json: READY (12/12 final checks) in 62.7 s
+2026-11-17 14:44:27 | INFO     | ats_engine.matcher | Matching candidate=Test Candidate against job_id=JOB-TEST
+2026-11-17 14:44:27 | INFO     | ats_engine.matcher | Match result for Test Candidate: eligible=True coverage=1.00
+2026-11-17 14:44:59 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--verify-release
+2026-11-17 14:45:00 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--verify-release exit_code=0 seconds=0.2 last_line=GO: the files on disk are the release
+2026-11-17 14:45:00 | INFO     | ai_activity | interview_ai.hr_interview_module started day=45 args=--verify-release
+2026-11-17 14:45:01 | INFO     | ai_activity | interview_ai.hr_interview_module ok day=45 args=--verify-release exit_code=0 seconds=0.96 last_line=release 1.1.0: 19 items, all fingerprints match
+2026-11-17 14:45:01 | INFO     | ai_activity | ai_platform.release_ready_system started day=68 args=--gates
+2026-11-17 14:45:01 | INFO     | ai_activity | ai_platform.release_ready_system ok day=68 args=--gates exit_code=0 seconds=0.16 last_line=decision: GO (14/14)
+2026-11-17 14:45:06 | INFO     | tests.logger | logger probe 7c1f
+2026-11-17 14:45:06 | INFO     | ai_activity | tests.probe started candidate=T-01
+2026-11-17 14:45:06 | INFO     | ai_activity | tests.probe ok seconds=0.0 score=87.5
+2026-11-17 14:45:06 | INFO     | ai_activity | tests.failing_probe started 
+2026-11-17 14:45:06 | ERROR    | ai_activity | tests.failing_probe error seconds=0.0 error=ValueError: bad input
+2026-11-17 14:45:06 | INFO     | ai_activity | tests.event info note=hello
+2026-11-17 14:45:06 | INFO     | main | === Starting AI recruitment pipeline ===
+2026-11-17 14:45:06 | INFO     | ai_activity | parsers.parse_inputs started resume=sample_resume.txt jd=sample_job_description.json
+2026-11-17 14:45:06 | INFO     | parsers.resume_parser | Parsing resume text (353 chars)
+2026-11-17 14:45:06 | INFO     | parsers.jd_parser | Loaded job description job_id=JOB-1001 title=Backend Software Engineer
+2026-11-17 14:45:06 | INFO     | ai_activity | parsers.parse_inputs ok seconds=0.001 candidate=Jordan Lee skills=5 job_id=JOB-1001
+2026-11-17 14:45:06 | INFO     | ai_activity | ats_engine.match started candidate=Jordan Lee job_id=JOB-1001
+2026-11-17 14:45:06 | INFO     | ats_engine.matcher | Matching candidate=Jordan Lee against job_id=JOB-1001
+2026-11-17 14:45:06 | INFO     | ats_engine.matcher | Match result for Jordan Lee: eligible=True coverage=0.75
+2026-11-17 14:45:06 | INFO     | ai_activity | ats_engine.match ok seconds=0.0 coverage=0.75 eligible=True
+2026-11-17 14:45:06 | INFO     | ai_activity | screening_ai.screen started candidate=Jordan Lee
+2026-11-17 14:45:06 | INFO     | screening_ai.screener | Screening decision for Jordan Lee: ADVANCE (coverage=0.75)
+2026-11-17 14:45:06 | INFO     | ai_activity | screening_ai.screen ok seconds=0.0 decision=ADVANCE
+2026-11-17 14:45:06 | INFO     | ai_activity | interview_ai.generate_questions started candidate=Jordan Lee
+2026-11-17 14:45:06 | INFO     | interview_ai.question_generator | Generating interview questions (matched=3, missing=1)
+2026-11-17 14:45:06 | INFO     | ai_activity | interview_ai.generate_questions ok seconds=0.0 questions=5
+2026-11-17 14:45:06 | INFO     | ai_activity | scoring.final_score started candidate=Jordan Lee
+2026-11-17 14:45:06 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-17 14:45:06 | INFO     | scoring.scorer | Final score computed: 84.38
+2026-11-17 14:45:06 | INFO     | ai_activity | scoring.final_score ok seconds=0.0 final_score=84.38
+2026-11-17 14:45:06 | INFO     | main | === Pipeline complete ===
+2026-11-17 14:45:06 | INFO     | ai_activity | scoring.final_recommendation_engine started day=52 args=--selftest
+2026-11-17 14:45:06 | INFO     | ai_activity | scoring.final_recommendation_engine ok day=52 args=--selftest exit_code=0 seconds=0.15 last_line=24/24 passed
+2026-11-17 14:45:08 | INFO     | parsers.resume_parser | Parsing resume text (53 chars)
+2026-11-17 14:45:08 | INFO     | parsers.resume_parser | Parsing resume text (42 chars)
+2026-11-17 14:45:08 | INFO     | parsers.resume_parser | Parsing resume text (41 chars)
+2026-11-17 14:45:08 | INFO     | scoring.scorer | Final score computed: 100.00
+2026-11-17 14:45:08 | INFO     | scoring.scorer | Final score computed: 0.00
+2026-11-17 14:45:08 | INFO     | scoring.scorer | No interview score provided; redistributing weight
+2026-11-17 14:45:08 | INFO     | scoring.scorer | Final score computed: 100.00
